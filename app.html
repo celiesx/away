@@ -2020,8 +2020,8 @@ function renderLog() {
             h('span', {}, subs.length + ' subscribed'),
             h('span', {}, pn + ' pinned'),
             h('span', {}, pics + ' photo' + (pics === 1 ? '' : 's')),
-            h('span', {}, fls + ' file' + (fls === 1 ? '' : 's'))),
-          null
+            h('span', {}, fls + ' file' + (fls === 1 ? '' : 's')),
+            here.length ? h('span', { class: 'bdhere' }, 'here now ', ...here.slice(0, 6).map(p => h('button', { class: 'chip', type: 'button', onclick: () => { const id = [...S.profiles].find(([k, v]) => v === p); if (id) selectProfile(id[0]); } }, p.sn)), here.length > 6 ? ' +' + (here.length - 6) : '') : null)
         );
       }
     }
@@ -2033,7 +2033,7 @@ function renderLog() {
     return;
   }
   const hrs = S.ttlH === 1 ? 'hour' : 'hours';
-  log.append(h('div', { class: 'sys' }, peer ? 'Only you and ' + peer.sn + ' can see this chat. Messages disappear after ' + S.ttlH + ' ' + hrs + ', photos and files after ' + IMG_H + '.' : 'Messages disappear after ' + S.ttlH + ' ' + hrs + ', photos and files after ' + IMG_H + '. Press and hold, or right-click, a message for pin, copy and delete.'));
+  log.append(h('div', { class: 'sys' }, peer ? 'Only you and ' + peer.sn + ' can see this chat. Messages disappear after ' + S.ttlH + ' ' + hrs + ', photos and files after ' + IMG_H + ' hours.' : 'Messages disappear after ' + S.ttlH + ' ' + hrs + ', photos and files after ' + IMG_H + ' hours. Press and hold, or right-click, a message for pin, copy and delete.'));
   if (!items.length) { log.append(h('p', { class: 'empty' }, peer ? 'Say hi to ' + peer.sn + '.' : 'It is quiet in here. Say something. /me does actions, @name pings someone, and links show up as cards.')); return; }
   const bySnMap = new Map([...S.profiles].map(([id, p]) => [p.sn.toLowerCase(), [id, p]]));
   let prev = null;
