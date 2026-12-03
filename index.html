@@ -4212,10 +4212,11 @@ const PAGES={home:()=>{hpLoad();newsLoad();
   const md=t=>{const d=new Date(t);return String(d.getMonth()+1).padStart(2,'0')+'月'+String(d.getDate()).padStart(2,'0')+'日'};
   const B=all.slice().sort((a,b)=>last(b)-last(a));
   const row=b=>{const id=String(b.id).replace(/'/g,''),t=last(b);
-    return '<li><i>'+(t?md(t):'--月--日')+'</i><a onclick="openBoard(\''+id+'\')" onmouseenter="bdTip(this,\''+id+'\',\''+e(b.name).replace(/'/g,'&#39;')+'\')" onmouseleave="bdTipOff()">'+e(b.name)+'</a></li>'};
+    const en=t?'last post '+new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'no posts yet';
+    return '<li><i>'+kt(t?md(t):'--月--日',en)+'</i><a onclick="openBoard(\''+id+'\')" onmouseenter="bdTip(this,\''+id+'\',\''+e(b.name).replace(/'/g,'&#39;')+'\')" onmouseleave="bdTipOff()">'+e(b.name)+'</a></li>'};
   return '<div class="nn2"><div class="nn2w">'
    +'<div class="nn2g"><span><i>▸</i>'+hi+(nm?', '+nm:'')+(hi==='Up late'?'?':'')+'</span><span><i>▸</i>'+nudge+'</span></div>'
-   +'<div class="nn2h">【ボード】</div>'
+   +'<div class="nn2h">'+kt('【ボード】','Boards')+'</div>'
    +'<ul class="nn2l">'+B.map(row).join('')+'</ul>'
    +'<div class="nn2f"><a data-go="away://home">« home</a></div>'
   +'</div></div>'},
@@ -6016,7 +6017,7 @@ function ntMail(){const R=[];
  if(c)R.push(['cm','New Comments!',c,'r',()=>{ntOpen(false);openBoard('lounge')}]);
  if(NTX.be)R.push(['bs','New Activity!',NTX.be,'b',()=>{ntSeenSet('be');ntOpen(false);openAway();setTab('blogs')}]);
  if(b)R.push(['bd','New Birthdays!',b,'p',()=>{ntOpen(false);try{openBday()}catch(e){}}]);
- if(NTX.kin)R.push(['kn','New 知恵袋 Replies!',NTX.kin,'g',()=>{const q=NTX.kinQ;ntSeenSet('kin');ntOpen(false);openAway();addTab('kin','知恵袋',APPICON);if(q)setTimeout(()=>{try{if(kinOk())kinOpen(q);else KIN.view=q}catch(e){}},300)}]);
+ if(NTX.kin)R.push(['kn','New '+kt('知恵袋','Q&A')+' Replies!',NTX.kin,'g',()=>{const q=NTX.kinQ;ntSeenSet('kin');ntOpen(false);openAway();addTab('kin','知恵袋',APPICON);if(q)setTimeout(()=>{try{if(kinOk())kinOpen(q);else KIN.view=q}catch(e){}},300)}]);
  if(NTX.bc)R.push(['bc','New Blog Comments!',NTX.bc,'g',()=>{ntSeenSet('bc');ntOpen(false);myPage()}]);
  return R}
 function ntAdd(n,silent){ntSeen=false;NOTIF.unshift(Object.assign({t:Date.now(),read:false},n));ntUI();if(!silent)ntBalloon(n)}
