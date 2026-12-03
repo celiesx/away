@@ -563,6 +563,12 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
 .npwin .npdrop[hidden]{display:none}.npwin .npdrop button{text-align:left;padding:2px 22px 2px 10px;font-family:inherit;font-size:19px;color:#111;background:transparent;border:0;border-radius:0;cursor:pointer}.npwin .npdrop button:hover{background:#3a54a8;color:#fff}
 .npwin textarea{margin:0 3px;height:min(56vh,420px);resize:none;background:#fff;color:#111;border:2px solid;border-color:#404040 #fff #fff #404040;border-radius:0;font-family:VT323,'Courier New',monospace;font-size:20px;line-height:1.15}
 .npwin .npst{padding:2px 8px 3px;font-size:16px;color:#333}
+.npwin .npce{margin:0 3px;height:min(56vh,420px);overflow:auto;background:#fff;color:#111;border:2px solid;border-color:#404040 #fff #fff #404040;font-family:VT323,'Courier New',monospace;font-size:20px;line-height:1.15;padding:2px 4px;outline:0;white-space:pre;word-break:normal}
+.npwin .npce img{max-width:100%;height:auto;display:inline-block;vertical-align:bottom}
+.npwin .npce ul{margin:0;padding-left:22px}
+.npwin .npfmt{display:flex;gap:2px;padding:3px 4px;align-items:center}
+.npwin .npfb{min-width:24px;height:22px;padding:0 5px;background:none;border:1px solid transparent;border-radius:3px;font:13px Tahoma,sans-serif;color:#333;cursor:pointer}
+.npwin .npfb:hover{background:rgba(0,0,0,.07);border-color:rgba(0,0,0,.12)}
 .vplay{display:inline-flex;align-items:center;gap:7px;margin-top:4px;padding:4px 9px 4px 4px;max-width:100%;background:#f9e3ec;border:1px solid #c98aa5;border-radius:14px;box-shadow:inset 0 1px #fff;color:#5a2a44;font:12px Tahoma,sans-serif}
 .vplay audio{display:none}.vpbtn{flex:none;width:22px;height:22px;padding:0;border-radius:50%;border:1px solid #a0566f;background:linear-gradient(#ffb7d0,#e07ba1);display:grid;place-items:center;cursor:pointer;box-shadow:inset 0 1px #fff8}
 .vpic{width:0;height:0;border-left:7px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:2px}.vplay.on .vpic{width:7px;height:9px;border:0;margin:0;background:linear-gradient(90deg,#fff 0 2px,transparent 2px 5px,#fff 5px 7px)}
@@ -4273,16 +4279,26 @@ let npEl = null, npTimer = null;
 const NP_HELP = ['hi', 'I need a hug', 'drink some water', 'you can do this', 'did you eat yet', 'pls stretch', 'this is just a notepad lol', 'ctrl+z cannot undo feelings', 'no help here, only vibes', 'go touch grass (briefly)', 'you are doing fine', 'hi again'];
 async function openNotepad() {
   if (npEl) return;
-  const ta = h('textarea', { maxlength: '3000', spellcheck: 'false', wrap: 'off', 'aria-label': 'Notepad text', placeholder: '' }), base = 'Private · clears every night at midnight', st = h('div', { class: 'npst' }, base);
+  const ed = h('div', { class: 'npce', contenteditable: 'true', spellcheck: 'false', role: 'textbox', 'aria-multiline': 'true', 'aria-label': 'Notepad text' });
+  const ta = { get value() { return ed.innerText.replace(/\n$/, ''); }, set value(v) { ed.textContent = v; }, focus: () => ed.focus(), addEventListener: (...a) => ed.addEventListener(...a), dispatchEvent: ev => ed.dispatchEvent(ev) };
+  const npClean = html => { const d = new DOMParser().parseFromString('<div>' + String(html || '') + '</div>', 'text/html'), OK = /^(B|STRONG|I|EM|U|S|STRIKE|UL|OL|LI|BR|DIV|P|SPAN|IMG)$/;
+    const walk = n => { [...n.childNodes].forEach(c => { if (c.nodeType === 3) return; if (c.nodeType !== 1 || !OK.test(c.tagName)) { if (c.nodeType === 1 && !/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|SVG|MATH)$/.test(c.tagName)) { walk(c); c.replaceWith(...c.childNodes); } else c.remove(); return; }
+      const src = c.tagName === 'IMG' ? c.getAttribute('src') || '' : ''; [...c.attributes].forEach(a => c.removeAttribute(a.name));
+      if (c.tagName === 'IMG') { if (/^(data:image\/(png|jpe?g|gif|webp);base64,|https:\/\/)/i.test(src)) c.setAttribute('src', src); else { c.remove(); return; } }
+      walk(c); }); };
+    const root = d.body.firstChild; walk(root); return root.innerHTML; };
+  const npBody = () => npClean(ed.innerHTML).slice(0, 900000);
+  const npSet = v => { v = String(v || ''); if (/<\/?(b|i|u|s|strike|ul|ol|li|br|div|p|span|img)\b/i.test(v)) ed.innerHTML = npClean(v); else ed.textContent = v; };
+  const base = 'Private · clears every night at midnight', st = h('div', { class: 'npst' }, base);
   let ready = false, title = clamp(LS.get('am.nptitle.' + S.uid) || 'Untitled', 30), stT = 0, helps = [], quiet = 0;
   const say = (m, ms) => { st.textContent = m; clearTimeout(stT); stT = setTimeout(() => { st.textContent = base; }, ms || 3500); };
-  const save = () => { clearTimeout(npTimer); npTimer = setTimeout(async () => { if (!ready) return; const { error } = await sb.from('notepad').upsert({ owner: S.uid, body: ta.value, title, updated_at: new Date().toISOString() }); st.textContent = error ? 'Could not save' : 'Saved · clears at midnight'; }, 700); };
+  const save = () => { clearTimeout(npTimer); npTimer = setTimeout(async () => { if (!ready) return; const { error } = await sb.from('notepad').upsert({ owner: S.uid, body: npBody(), title, updated_at: new Date().toISOString() }); st.textContent = error ? 'Could not save' : 'Saved · clears at midnight'; }, 700); };
   ta.addEventListener('input', () => { clearTimeout(stT); st.textContent = 'Typing...'; save(); });
-  const close = () => { clearTimeout(npTimer); clearTimeout(stT); if (ready) fire(sb.from('notepad').upsert({ owner: S.uid, body: ta.value, title, updated_at: new Date().toISOString() })); npEl.remove(); npEl = null; };
+  const close = () => { clearTimeout(npTimer); clearTimeout(stT); if (ready) fire(sb.from('notepad').upsert({ owner: S.uid, body: npBody(), title, updated_at: new Date().toISOString() })); npEl.remove(); npEl = null; };
   const tt = h('button', { type: 'button', class: 'nptt', title: 'Tap to rename' }, title + ' - Notepad');
   const rename = () => {
     const inp = h('input', { type: 'text', maxlength: '30', value: title, class: 'nptin', 'aria-label': 'File name' });
-    const done = () => { if (!inp.isConnected) return; title = clamp(inp.value.trim() || 'Untitled', 30); LS.set('am.nptitle.' + S.uid, title); tt.textContent = title + ' - Notepad'; inp.replaceWith(tt); if (ready) fire(sb.from('notepad').upsert({ owner: S.uid, body: ta.value, title, updated_at: new Date().toISOString() })); };
+    const done = () => { if (!inp.isConnected) return; title = clamp(inp.value.trim() || 'Untitled', 30); LS.set('am.nptitle.' + S.uid, title); tt.textContent = title + ' - Notepad'; inp.replaceWith(tt); if (ready) fire(sb.from('notepad').upsert({ owner: S.uid, body: npBody(), title, updated_at: new Date().toISOString() })); };
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); done(); } e.stopPropagation(); }); inp.addEventListener('blur', done);
     tt.replaceWith(inp); inp.focus(); inp.select();
   };
@@ -4295,9 +4311,9 @@ async function openNotepad() {
     say(NP_HELP[Math.floor(Math.random() * NP_HELP.length)]);
   };
   let wrap = LS.get('am.npwrap') !== '0', lastFind = '';
-  const ins = t => { ta.focus(); const a = ta.selectionStart, b = ta.selectionEnd; ta.setRangeText(t, a, b, 'end'); ta.dispatchEvent(new Event('input')); };
+  const ins = t => { ed.focus(); try { document.execCommand('insertText', false, t); } catch {} ed.dispatchEvent(new Event('input')); };
   let fdlg = null, mcase = false, dirUp = false;
-  const findNext = () => { if (!lastFind) return doFind(); const v = mcase ? ta.value : ta.value.toLowerCase(), q = mcase ? lastFind : lastFind.toLowerCase(); let j; if (dirUp) { j = v.lastIndexOf(q, Math.max(0, ta.selectionStart - 1)); } else { j = v.indexOf(q, ta.selectionEnd); } if (j < 0) { ask98('Cannot find "' + lastFind + '"', { title: 'Notepad', warn: 1, ok: 'OK' }); return; } ta.focus(); ta.setSelectionRange(j, j + lastFind.length); };
+  const findNext = () => { if (!lastFind) return doFind(); ed.focus(); let ok = false; try { ok = window.find(lastFind, mcase, dirUp, false, false, false, false); } catch {} const sel = getSelection(); if (!ok || !sel.rangeCount || !ed.contains(sel.anchorNode)) { ask98('Cannot find "' + lastFind + '"', { title: 'Notepad', warn: 1, ok: 'OK' }); } };
   const doFind = () => {
     if (fdlg) { fdlg.querySelector('input').focus(); return; }
     const inp = h('input', { class: 'a98in', value: lastFind });
@@ -4313,12 +4329,16 @@ async function openNotepad() {
     npEl.querySelector('.npwin').append(fdlg); setTimeout(() => { inp.focus(); inp.select(); }, 30);
   };
   const timeDate = () => { const d = new Date(); ins(d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + ' ' + d.toLocaleDateString([], { month: 'numeric', day: 'numeric', year: 'numeric' })); };
-  const applyWrap = () => { ta.wrap = wrap ? 'soft' : 'off'; ta.style.whiteSpace = wrap ? 'pre-wrap' : 'pre'; ta.style.overflowX = wrap ? 'hidden' : 'auto'; };
+  const applyWrap = () => { ed.style.whiteSpace = wrap ? 'pre-wrap' : 'pre'; ed.style.overflowX = wrap ? 'hidden' : 'auto'; };
   applyWrap();
-  const cmd = c => { ta.focus(); try { document.execCommand(c); } catch {} };
+  const cmd = c => { ed.focus(); try { document.execCommand(c); } catch {} ed.dispatchEvent(new Event('input')); };
+  const fbtn = (lab, title, fn, cls) => h('button', { type: 'button', class: 'npfb ' + (cls || ''), title, 'aria-label': title, onmousedown: e => e.preventDefault(), onclick: fn }, lab);
+  const imgIn = h('input', { type: 'file', accept: 'image/*', hidden: true });
+  imgIn.addEventListener('change', () => { const f = imgIn.files && imgIn.files[0]; imgIn.value = ''; if (!f) return; const fr = new FileReader(); fr.onload = () => { const im = new Image(); im.onload = () => { const W = Math.min(480, im.width), H = Math.round(im.height * W / im.width), c = document.createElement('canvas'); c.width = W; c.height = H; c.getContext('2d').drawImage(im, 0, 0, W, H); const u = c.toDataURL('image/jpeg', .8); if (npBody().length + u.length > 880000) { say('That picture is too big for the page.'); return; } ed.focus(); try { document.execCommand('insertImage', false, u); } catch {} ed.dispatchEvent(new Event('input')); }; im.src = fr.result; }; fr.readAsDataURL(f); });
+  const fmtBar = h('div', { class: 'npfmt' }, fbtn(h('b', {}, 'B'), 'Bold', () => cmd('bold')), fbtn(h('i', {}, 'I'), 'Italic', () => cmd('italic')), fbtn(h('u', {}, 'U'), 'Underline', () => cmd('underline')), fbtn(h('s', {}, 'S'), 'Strikethrough', () => cmd('strikeThrough')), fbtn('\u2022\u2261', 'List', () => cmd('insertUnorderedList')), fbtn('\u25a3', 'Add a picture', () => imgIn.click()), imgIn);
   const MENUS = {
     File: [['New', '', async () => { if (ta.value && !(await ask98('Start a new page? This clears what is written.', { title: 'Notepad', ok: 'Yes', no: 'No' }))) return; ta.value = ''; ta.dispatchEvent(new Event('input')); }], ['Rename...', '', rename], ['Save As...', '', exportTxt], null, ['Exit', '', close]],
-    Edit: [['Undo', 'Ctrl+Z', () => cmd('undo')], null, ['Cut', 'Ctrl+X', () => cmd('cut')], ['Copy', 'Ctrl+C', () => cmd('copy')], ['Paste', 'Ctrl+V', async () => { try { const t = await navigator.clipboard.readText(); ins(t); } catch { say('Use Ctrl+V to paste'); } }], ['Delete', 'Del', () => { ta.focus(); if (ta.selectionStart !== ta.selectionEnd) ins(''); }], null, ['Select All', '', () => { ta.focus(); ta.select(); }], ['Time/Date', 'F5', timeDate], null, ['Word Wrap', '', () => { wrap = !wrap; LS.set('am.npwrap', wrap ? '1' : '0'); applyWrap(); }, () => wrap]],
+    Edit: [['Undo', 'Ctrl+Z', () => cmd('undo')], null, ['Cut', 'Ctrl+X', () => cmd('cut')], ['Copy', 'Ctrl+C', () => cmd('copy')], ['Paste', 'Ctrl+V', async () => { try { const t = await navigator.clipboard.readText(); ins(t); } catch { say('Use Ctrl+V to paste'); } }], ['Delete', 'Del', () => { ed.focus(); try { document.execCommand('delete'); } catch {} ed.dispatchEvent(new Event('input')); }], null, ['Select All', '', () => { ed.focus(); const r = document.createRange(); r.selectNodeContents(ed); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); }], ['Time/Date', 'F5', timeDate], null, ['Word Wrap', '', () => { wrap = !wrap; LS.set('am.npwrap', wrap ? '1' : '0'); applyWrap(); }, () => wrap]],
     Search: [['Find...', '', doFind], ['Find Next', 'F3', findNext]],
     Help: [['Help Topics', '', help], null, ['About Notepad', '', () => say('Notepad · only you can see this page')]]
   };
@@ -4337,14 +4357,14 @@ async function openNotepad() {
   ta.addEventListener('pointerdown', shut);
   npEl = h('div', { class: 'ovl calov', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Notepad' }, h('div', { class: 'npwin' },
     h('div', { class: 'nptb' }, tt, h('button', { type: 'button', 'aria-label': 'Close notepad', onclick: close }, '×')),
-    npmenu, drop, ta, st));
+    npmenu, drop, ed, fmtBar, st));
   npEl.addEventListener('pointerdown', e => { if (!drop.hidden && !drop.contains(e.target) && !e.target.closest('.npm')) shut(); });
   npEl.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   document.body.append(npEl);
   let { data } = await sb.from('notepad').select('body,title,updated_at').eq('owner', S.uid).maybeSingle();
   if (data && data.updated_at) { const m0 = new Date(); m0.setHours(0, 0, 0, 0); if (new Date(data.updated_at) < m0) data = { title: data.title, body: '' }; }
-  if (!npEl) return; if (data && !ta.value) ta.value = data.body || ''; if (data && data.title && data.title !== title) { title = clamp(data.title, 30); LS.set('am.nptitle.' + S.uid, title); if (tt.isConnected) tt.textContent = title + ' - Notepad'; } ready = true;
-  if (!data || !data.title) { if (title !== 'Untitled') fire(sb.from('notepad').upsert({ owner: S.uid, body: ta.value, title, updated_at: new Date().toISOString() })); }
+  if (!npEl) return; if (data && !ta.value) npSet(data.body || ''); if (data && data.title && data.title !== title) { title = clamp(data.title, 30); LS.set('am.nptitle.' + S.uid, title); if (tt.isConnected) tt.textContent = title + ' - Notepad'; } ready = true;
+  if (!data || !data.title) { if (title !== 'Untitled') fire(sb.from('notepad').upsert({ owner: S.uid, body: npBody(), title, updated_at: new Date().toISOString() })); }
 }
 /* ---------- wiring ---------- */
 $('soForm').addEventListener('submit', onSignon);
