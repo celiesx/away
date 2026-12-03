@@ -3877,7 +3877,15 @@ async function yxPromoCount(){const el=document.getElementById('yxPro3');if(!el)
  const me=window.deskUid;if(me&&qy.neq)qy=qy.neq('uid',me);
  const {count}=await qy;const n=count||0;
  el.innerHTML='<i>▸</i>'+(n?n+' new question'+(n>1?'s':'')+' on 知恵袋<em class="yxnew">NEW!</em>':'Nothing new on 知恵袋')}catch(e){}}
-function yxTab(el){if(el.dataset.k==='qa'&&!(((document.getElementById('yxQ')||{}).value||'').trim())){KIN.search='';KIN.view=null;addTab('kin','知恵袋',APPICON);return}const off=el.classList.contains('on');window.YXTAB=off?'none':el.dataset.k;try{[...el.parentNode.querySelectorAll('.yxt')].forEach(x=>x.classList.toggle('on',!off&&x===el))}catch(e){}try{const q=document.getElementById('yxQ');q.focus();const n=q.value.length;q.setSelectionRange(n,n)}catch(e){}}
+function yxTab(el){const k=el.dataset.k,emp=!(((document.getElementById('yxQ')||{}).value||'').trim());
+ if(emp){if(k==='qa'){KIN.search='';KIN.view=null;addTab('kin','知恵袋',APPICON);return}
+  const D={web:'https://duckduckgo.com/',img:'https://duckduckgo.com/?ia=images&iax=images',map:'https://duckduckgo.com/?ia=maps&iaxm=maps',shop:'https://duckduckgo.com/?ia=shopping&iax=shopping'};
+  if(D[k]){try{window.open(D[k],'_blank','noopener')}catch(e){}return}
+  if(k==='vid'){addTab('yt','YouTube',YTICO);return}
+  if(k==='sites'){goUrl('away://sitemap');return}
+  if(k==='blog'){goUrl('away://activity');return}
+  if(k==='dict'){goUrl('away://word');return}}
+const off=el.classList.contains('on');window.YXTAB=off?'none':el.dataset.k;try{[...el.parentNode.querySelectorAll('.yxt')].forEach(x=>x.classList.toggle('on',!off&&x===el))}catch(e){}try{const q=document.getElementById('yxQ');q.focus();const n=q.value.length;q.setSelectionRange(n,n)}catch(e){}}
 function yxGo(){const q=((document.getElementById('yxQ')||{}).value||'').trim();if(!q)return;let t=window.YXTAB||'web';if(t==='none')t='web';const E=encodeURIComponent(q);
  const ext={web:'https://duckduckgo.com/?q='+E,img:'https://duckduckgo.com/?q='+E+'&iax=images&ia=images',
   vid:'https://www.youtube.com/results?search_query='+E,dict:'https://duckduckgo.com/?q=define+'+E+'&ia=definition',
