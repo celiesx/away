@@ -928,6 +928,72 @@ html{padding-bottom:env(safe-area-inset-bottom,0px)}
 
 /* board view: open flow, no boxes */
 body.boardview #convs{display:none!important}
+.jten{position:relative;cursor:default}.jten .jtip{display:none;position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);background:#ffffe1;border:1px solid #888;color:#222;font:11px Tahoma,sans-serif;padding:1px 5px;white-space:nowrap;z-index:50;pointer-events:none}.jten:hover>.jtip{display:block}
+html body.boardview #chatWin{background:#e6f3f6!important}
+html body.boardview .bdhead{background:#fff!important;padding:12px 16px 0!important;border:0!important;font:13px/1.45 'Meiryo','Hiragino Kaku Gothic Pro','MS PGothic',Tahoma,sans-serif!important;color:#333}
+html body.boardview .tgtop{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+html body.boardview .tgtags{display:flex;gap:3px;flex-wrap:wrap;flex:1}
+html body.boardview .tgtag{border:1px solid #cfcfcf;background:#f4f4f4;border-radius:2px;padding:0 5px;font-size:10px;line-height:16px;color:#555}
+html body.boardview .tgtag.tgplus{padding:0 4px;color:#777}
+html body.boardview .tgdate{font-size:11px;color:#999;white-space:nowrap}
+html body.boardview .tgtitle{margin:2px 0 8px;font:20px/1.35 'Meiryo','Hiragino Kaku Gothic Pro',sans-serif;color:#333;font-weight:normal}
+html body.boardview .tgquote{display:flex;gap:6px;align-items:flex-start;margin-bottom:8px}
+html body.boardview .tgquote .av,body.boardview .tgquote>span:first-child{flex:none;border-radius:3px}
+html body.boardview .tgqav{width:44px;height:44px;background:#ddd;border-radius:3px;display:inline-block}
+html body.boardview .tgqb{flex:1;position:relative;border:1px solid #ddd;border-radius:3px;background:#fafafa;padding:5px 8px;font-size:11px;color:#444}
+html body.boardview .tgqb:before{content:'';position:absolute;left:-6px;top:12px;border:6px solid transparent;border-left:0;border-right-color:#ddd}
+html body.boardview .tgqb:after{content:'';position:absolute;left:-5px;top:12px;border:6px solid transparent;border-left:0;border-right-color:#fafafa}
+html body.boardview .tgqb p{margin:0}
+html body.boardview .tgby{text-align:right;font-size:11px;color:#666}
+html body.boardview .tglink{background:none!important;border:0!important;padding:0!important;color:#2a6496!important;font:bold 11px Tahoma,sans-serif!important;cursor:pointer;box-shadow:none!important}
+html body.boardview .tgstat{display:flex;align-items:center;gap:12px;font-size:12px;color:#555;margin-bottom:6px}
+html body.boardview .tgfav b{color:#f0a30a}
+html body.boardview .tgperson{display:inline-block;width:10px;height:11px;border:2px solid #5aa6c6;border-radius:50% 50% 3px 3px;vertical-align:-1px}
+html body.boardview .tgsb{display:inline-flex;align-items:stretch;border:0;background:none;padding:0;cursor:pointer;font:11px Tahoma,sans-serif}
+html body.boardview .tgsbl{border:1px solid #b7c3d6;background:linear-gradient(#fff,#e7ecf3);border-radius:3px;padding:1px 6px;color:#3b5998;font-weight:bold}
+html body.boardview .tgsbn{margin-left:4px;border:1px solid #ccc;background:#fff;border-radius:2px;padding:1px 5px;color:#333;position:relative}
+html body.boardview .tgfavs{display:flex;align-items:center;gap:6px;border:1px solid #ddd;border-radius:4px;background:#f6f6f6;padding:4px 6px;margin-bottom:10px}
+html body.boardview .tgfavl{flex:1;display:flex;gap:3px;flex-wrap:wrap;min-height:28px}
+html body.boardview .tgfa{background:none!important;border:0!important;padding:0!important;cursor:pointer;box-shadow:none!important}
+html body.boardview .tgfavn{display:flex;flex-direction:column;align-items:center;border-left:1px solid #ddd;padding-left:6px;color:#bbb}
+html body.boardview .tgfavn b{font-size:20px;line-height:1}body.boardview .tgfavn small{border:1px solid #ccc;background:#fff;color:#555;padding:0 4px;font-size:10px}
+html body.boardview .tgbar{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #8dd0dc;padding:4px 0 3px;margin:0 -16px;padding-left:16px;padding-right:16px}
+html body.boardview .tgbt{font-size:14px;color:#555}
+html body.boardview .tgmenu{border:1px solid #c5c5c5!important;background:linear-gradient(#fff,#e9e9e9)!important;border-radius:3px!important;font:11px Tahoma,sans-serif!important;color:#444!important;padding:1px 8px!important;cursor:pointer;box-shadow:none!important;display:inline-flex;gap:3px;align-items:center}
+html body.boardview #log{background:#fff!important;padding:10px 16px!important}
+html body.boardview #log .m{padding:6px 0!important;gap:10px!important}
+html body.boardview #log .m>span:first-child .av,body.boardview #log .m>span:first-child img{width:48px!important;height:48px!important;border-radius:3px!important}
+html body.boardview #log .m>span:empty{width:48px!important}
+html body.boardview #log .m .body{position:relative;border:1px solid #d5dde0!important;border-radius:5px!important;background:#fff!important;padding:9px 12px 6px!important;display:flex;flex-direction:column;box-shadow:0 1px 0 #eef2f3!important}
+html body.boardview #log .m .body:before{content:'';position:absolute;left:-7px;top:16px;border:7px solid transparent;border-left:0;border-right-color:#d5dde0}
+html body.boardview #log .m .body:after{content:'';position:absolute;left:-6px;top:16px;border:7px solid transparent;border-left:0;border-right-color:#fff}
+html body.boardview #log .m .hd{order:2;justify-content:flex-end;margin:4px 0 0!important}
+html body.boardview #log .m .hd .chip{color:#888!important;font-size:12px!important}
+html body.boardview #log .m .hd time{color:#999!important;font-size:12px!important}
+html body.boardview #log .m .tx{font-size:13px!important;color:#333!important}
+html body.boardview #log .m:hover{background:transparent!important}
+.tgside{background:#e6f3f6!important;padding:10px!important;font:13px/1.4 'Meiryo','Hiragino Kaku Gothic Pro',Tahoma,sans-serif;color:#333}
+.tgside .tgmake{width:100%;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #bdbdbd;border-radius:3px;background:linear-gradient(#fdfdfd,#e4e4e4);padding:7px 0;font:bold 13px 'Meiryo',Tahoma,sans-serif;color:#333;cursor:pointer;margin-bottom:8px}
+.tgside .tgpen{width:12px;height:12px;background:linear-gradient(135deg,transparent 40%,#e0a83c 40%,#e0a83c 70%,transparent 70%);display:inline-block}
+.tgside .tgsearch{margin-bottom:8px}
+.tgside .tgsr1{display:flex;gap:4px}
+.tgside .tgq{flex:1;min-width:0;border:1px solid #aaa;padding:3px 5px;font:12px Tahoma,sans-serif;background:#fff}
+.tgside .tgsbtn{border:1px solid #aaa;background:linear-gradient(#fff,#e6e6e6);padding:2px 10px;font:12px 'Meiryo',Tahoma,sans-serif;cursor:pointer;border-radius:2px}
+.tgside .tgsr2{display:flex;gap:10px;font-size:11px;color:#555;margin-top:3px}
+.tgside .tgr{display:flex;align-items:center;gap:2px;white-space:nowrap;flex:none}
+.tgside .tgr input{margin:0 2px 0 0;width:auto!important;height:auto!important}
+.tgside .tgprof{border:1px solid #cfdde2;border-radius:4px;background:#fff;margin-bottom:6px;overflow:hidden}
+.tgside .tgph{display:flex;align-items:center;padding:5px 8px;background:linear-gradient(#fafafa,#eef1f2);border-bottom:1px solid #dfe7ea;font-size:13px;color:#444}
+.tgside .tgfol{border:1px solid #9ab7d3;background:linear-gradient(#fff,#e2edf7);color:#2a6496;font:bold 11px Tahoma,sans-serif;border-radius:3px;padding:1px 6px;cursor:pointer}
+.tgside .tgpb{display:flex;gap:8px;padding:8px;font-size:12px}
+.tgside .tgpb p{margin:0;flex:1}
+.tgside .tgpn{text-align:right;padding:0 8px 6px}
+.tgside .tgrow{background:#fff;border:1px solid #d9e4e8;border-radius:3px;margin-bottom:4px}
+.tgside .tgrh{width:100%;display:flex;align-items:center;gap:6px;background:none;border:0;padding:6px 8px;font:13px 'Meiryo',Tahoma,sans-serif;color:#2a6496;cursor:pointer;text-align:left}
+.tgside .tgcnt{border:1px solid #ccc;border-radius:9px;background:#f4f4f4;color:#666;font-size:11px;padding:0 7px}
+.tgside .tgchev{color:#999}
+.tgside .tgavs{display:flex;flex-wrap:wrap;gap:3px;padding:0 8px 8px}
+.tgside .tgtab{background:#fff;border:1px solid #d9e4e8;border-radius:3px;padding:6px}
 body.boardview #log{background:#fff;padding:6px 0 10px;font:13px/1.45 Tahoma,'Segoe UI',sans-serif;color:#1d2024}
 body.boardview #log .sys,body.boardview #log .empty{background:transparent;color:#8b8f96;font:italic 11px Tahoma,sans-serif;border:0;padding:4px 14px 8px}
 body.boardview #log .m{background:transparent!important;border:0!important;box-shadow:none!important;display:flex;gap:10px;align-items:flex-start;margin:0;padding:3px 14px;max-width:none}
@@ -2014,15 +2080,20 @@ function renderLog() {
         let pn = 0; try { pn = (S.pins.get(S.conv) || []).length } catch {}
         const pics = list.filter(m => m.image && !isFile(m)).length, fls = list.filter(m => m.image && isFile(m)).length;
         const here = [...S.online].map(u => profileOf(u)).filter(Boolean);
+        const jt = (ja, en) => h('span', { class: 'jten' }, ja, h('span', { class: 'jtip' }, en));
+        const lastM = list.length ? list[list.length - 1] : null, dt = lastM ? new Date(lastM.ts || lastM.created_at || Date.now()) : (chn && chn.created_at ? new Date(chn.created_at) : new Date());
+        const pad = n => String(n).padStart(2, '0'), dstr = dt.getFullYear() + '-' + pad(dt.getMonth() + 1) + '-' + pad(dt.getDate()) + ' ' + pad(dt.getHours()) + ':' + pad(dt.getMinutes()) + ':' + pad(dt.getSeconds());
+        const favs = subs.length ? subs : here;
+        const idOf = p => { for (const [k, v] of S.profiles) if (v === p) return k; return null; };
+        const pbtn = (lab, n, en, tab) => h('button', { type: 'button', class: 'tgsb', title: en, onclick: () => { S.infoTab = tab; try { renderProfile(); } catch {} } }, h('span', { class: 'tgsbl' }, lab), h('span', { class: 'tgsbn' }, String(n)));
         bh.replaceChildren(
-          h('div', { class: 'bdh1' + (chn && chn.color ? ' hasbc' : '') }, h('b', chn && chn.color ? { style: 'color:' + chn.color } : {}, chn ? '#' + chn.name : 'the lounge'), chn && chn.topic ? h('small', {}, chn.topic) : null),
-          h('div', { class: 'bdh2' },
-            owner ? h('span', {}, 'owner ', h('button', { class: 'chip', type: 'button', onclick: () => selectProfile(chn.by) }, owner.sn)) : null,
-            h('span', {}, subs.length + ' subscribed'),
-            h('span', {}, pn + ' pinned'),
-            h('span', {}, pics + ' photo' + (pics === 1 ? '' : 's')),
-            h('span', {}, fls + ' file' + (fls === 1 ? '' : 's')),
-            here.length ? h('span', { class: 'bdhere' }, 'here now ', ...here.slice(0, 6).map(p => h('button', { class: 'chip', type: 'button', onclick: () => { const id = [...S.profiles].find(([k, v]) => v === p); if (id) selectProfile(id[0]); } }, p.sn)), here.length > 6 ? ' +' + (here.length - 6) : '') : null)
+          h('div', { class: 'tgtop' }, h('div', { class: 'tgtags' }, ...[chn ? (chn.private ? jt('非公開', 'private') : jt('公開', 'open')) : jt('ラウンジ', 'lounge'), jt('掲示板', 'board'), chn && !chn.keep ? jt('期間限定', 'temporary') : null, owner ? h('span', {}, owner.sn) : null].filter(Boolean).map(x => h('span', { class: 'tgtag' }, x)), h('span', { class: 'tgtag tgplus' }, '+')), h('time', { class: 'tgdate' }, dstr)),
+          h('h1', { class: 'tgtitle' + (chn && chn.color ? ' hasbc' : '') }, h('span', chn && chn.color ? { style: 'color:' + chn.color } : {}, chn ? '#' + chn.name : 'the lounge')),
+          h('div', { class: 'tgquote' }, owner ? avatar(owner, 44) : h('span', { class: 'tgqav' }), h('div', { class: 'tgqb' }, h('p', {}, (chn ? chn.topic : LOUNGE_ABOUT) || 'no about yet.'), owner ? h('div', { class: 'tgby' }, 'by ', h('button', { type: 'button', class: 'tglink', onclick: () => selectProfile(chn.by) }, owner.sn)) : null)),
+          h('div', { class: 'tgstat' }, h('span', { class: 'tgfav' }, h('b', {}, '★'), ' ' + subs.length + ' ', jt('fav', 'subscribed')), h('span', { class: 'tgview' }, h('i', { class: 'tgperson' }), ' ' + list.length + ' ', jt('view', 'posts')), h('span', { class: 'grow' }), pbtn('ピン', pn, 'pinned', 'pins'), pbtn('写真', pics, 'photos', 'media'), pbtn('ファイル', fls, 'files', 'files')),
+          h('div', { class: 'tgfavs' }, h('div', { class: 'tgfavl' }, ...favs.slice(0, 16).map(p => h('button', { type: 'button', class: 'tgfa', title: p.sn, onclick: () => { const k = idOf(p); if (k) selectProfile(k); } }, avatar(p, 26)))), h('div', { class: 'tgfavn' }, h('b', {}, '☆'), h('small', {}, String(favs.length)))),
+          h('div', { class: 'tgbar' }, h('span', { class: 'tgbt' }, jt('まとめ', 'posts')), h('button', { type: 'button', class: 'tgmenu', onclick: () => { const b = $('infoBtn'); if (b) b.click(); } }, '▼', jt('メニューを開く', 'open menu'))),
+          here.length ? h('div', { class: 'bdhere', hidden: true }) : null
         );
       }
     }
@@ -2089,12 +2160,47 @@ const ago = ts => {
   const d = Math.round(hr / 24); return d + (d === 1 ? ' day ago' : ' days ago');
 };
 const LOUNGE_ABOUT = 'The lounge is for everyone. Be kind and no spamming.';
+function tgSide(body, ch, id, about) {
+  let tabSec = null;
+  if (S.infoTab && !['members', 'here', 'none'].includes(S.infoTab)) { S._tgSkip = true; try { renderInfo(); } catch {} S._tgSkip = false; const secs = [...body.querySelectorAll(':scope > .sec')]; tabSec = secs[secs.length - 1] || null; if (tabSec) tabSec.remove(); body.replaceChildren(); }
+  const jt = (ja, en) => h('span', { class: 'jten' }, ja, h('span', { class: 'jtip' }, en));
+  body.dataset.pat = 'none'; body.classList.add('tgside');
+  const owner = ch ? profileOf(ch.by) : null, mineCh = ch && ch.by === S.uid;
+  const subs = ch ? S.bms.filter(b => b.channel === ch.id && b.status === 'approved').map(b => [b.member, profileOf(b.member)]).filter(x => x[1]) : [...S.profiles];
+  const here = [...S.online].map(u => [u, profileOf(u)]).filter(x => x[1]);
+  const roomMsgs = S.msgs.filter(m => convOf(m) === S.conv);
+  const pn = (S.pins.get(pinKey(S.conv)) || []).length, pics = roomMsgs.filter(m => m.image && !isFile(m) && !isVoice(m) && !isVid(m)).length, fls = roomMsgs.filter(isFile).length;
+  const links = new Set(); for (const m of roomMsgs) for (const t of (m.text || '').matchAll(/https?:\/\/[^\s]+/g)) links.add(t[0]);
+  const q = h('input', { class: 'tgq', placeholder: 'キーワードを入れて検索', 'aria-label': 'Search this board' }); q.value = S.bdq || '';
+  let mode = S.bdqm || 'kw';
+  const runQ = () => { S.bdq = q.value.trim(); S.bdqm = mode; const v = S.bdq.toLowerCase(); document.querySelectorAll('#log .m').forEach(el => { if (!v) { el.style.display = ''; return; } const who = (el.querySelector('.hd') || {}).textContent || '', tx = (el.querySelector('.tx') || {}).textContent || ''; el.style.display = (mode === 'user' ? who : tx).toLowerCase().includes(v) ? '' : 'none'; }); };
+  q.addEventListener('keydown', e => { if (e.key === 'Enter') runQ(); });
+  const rad = (v, ja, en) => h('label', { class: 'tgr' }, (() => { const r = h('input', { type: 'radio', name: 'tgqm' }); r.checked = mode === v; r.onchange = () => { mode = v; runQ(); }; return r; })(), jt(ja, en));
+  const row = (ja, en, n, tab, extra) => h('div', { class: 'tgrow' + (S.infoTab === tab ? ' on' : '') }, h('button', { type: 'button', class: 'tgrh', onclick: () => { S.infoTab = S.infoTab === tab ? 'none' : tab; renderProfile(); } }, jt(ja, en), h('span', { class: 'grow' }), n != null ? h('span', { class: 'tgcnt' }, String(n)) : null, h('span', { class: 'tgchev' }, S.infoTab === tab ? '∨' : '›')), extra || null);
+  const av = ([k, p]) => h('button', { type: 'button', class: 'tgfa', title: p.sn, onclick: () => selectProfile(k) }, avatar(p, 30));
+  body.append(
+    h('button', { type: 'button', class: 'tgmake', onclick: () => { const b = $('newCh'); if (b) b.click(); } }, h('i', { class: 'tgpen' }), jt('まとめを作成する', 'make a board')),
+    h('div', { class: 'tgsearch' }, h('div', { class: 'tgsr1' }, q, h('button', { type: 'button', class: 'tgsbtn', onclick: runQ }, jt('検索', 'search'))), h('div', { class: 'tgsr2' }, rad('kw', 'キーワード', 'keyword'), rad('user', 'ユーザ名', 'username'))),
+    h('div', { class: 'tgprof' },
+      h('div', { class: 'tgph' }, jt('プロフィール', 'profile'), h('span', { class: 'grow' }), mineCh ? h('button', { type: 'button', class: 'tgfol', onclick: () => { S.aboutEdit = true; renderProfile(); } }, jt('編集', 'edit about')) : (ch && ch.private && !canRead(ch) ? h('button', { type: 'button', class: 'tgfol', onclick: askJoin }, jt('参加する', 'ask to join')) : null)),
+      h('div', { class: 'tgpb' }, owner ? avatar(owner, 48) : null, h('p', {}, about || 'no about yet.')),
+      owner ? h('div', { class: 'tgpn' }, h('button', { type: 'button', class: 'tglink', onclick: () => selectProfile(ch.by) }, owner.sn)) : null),
+    row('フォローされている', 'subscribed', subs.length, 'members', S.infoTab === 'members' || S.infoTab === 'none' || !S.infoTab ? h('div', { class: 'tgavs' }, subs.slice(0, 18).map(av)) : null),
+    row('いまここ', 'here now', here.length, 'here', S.infoTab === 'here' ? h('div', { class: 'tgavs' }, here.map(av)) : null),
+    row('ピン', 'pinned', pn, 'pins'),
+    row('写真', 'photos', pics, 'media'),
+    row('ファイル', 'files', fls, 'files'),
+    row('リンク', 'links', links.size, 'links'));
+  if (tabSec) body.append(h('div', { class: 'tgtab' }, tabSec));
+  if (S.bdq) setTimeout(runQ, 0);
+}
 function renderInfo() {
   const body = $('profBody'), win = $('profWin');
   body.replaceChildren(); applyTheme(win, S.theme); body.dataset.pat = S.theme.pat;
   const id = S.conv.startsWith('c:') ? S.conv.slice(2) : '', ch = id ? S.channels.get(id) : null;
   $('profTitle').textContent = ch ? '#' + ch.name : 'the lounge';
   const about = ch ? ch.topic : LOUNGE_ABOUT;
+  if (document.body.classList.contains('boardview') && !S.aboutEdit && !S._tgSkip) { tgSide(body, ch, id, about); return; }
   const mineCh = ch && ch.by === S.uid;
   const aboutSec = h('div', { class: 'sec' }, h('h3', {}, 'About'));
   if (S.aboutEdit && mineCh) {

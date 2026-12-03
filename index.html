@@ -5564,7 +5564,20 @@ async function vcCount(B){const sb=(typeof ASB==='function'&&ASB())||DSB();clear
   if(error){if(/VC_TWICE/.test(error.message||''))tip('You can\'t count twice in a row - wait for someone else');else tip('couldn\'t send that');i.value=t;return}last=-1;load()};
  B.querySelector('.vcsend').onclick=send;i.onkeydown=e=>{if(e.key==='Enter')send()};
  await load();B._cIv=setInterval(load,4000)}
-function vcOwn(b){const B=$('vcBoard');if(!B)return;if(b==='counting'){vcCount(B);return}clearInterval(B._cIv);const d=vcOwnGet();
+async function vcGen(B){const sb=(typeof ASB==='function'&&ASB())||DSB();clearInterval(B._cIv);
+ B.innerHTML='<div class="vcch"># general<small class="vccnt">messages clear after 4 hours</small></div><div class="vclog"></div><div class="vccomp"><input placeholder="Message #general" maxlength="300"><button class="vcsend">Send</button></div>';
+ const L=B.querySelector('.vclog'),i=B.querySelector('input');let last=-1;
+ const nm=u=>{try{const p=siteWin().AM.S.profiles.get(String(u));return p&&p.sn||'someone'}catch(e){return 'someone'}};
+ const load=async()=>{if(!document.contains(B)){clearInterval(B._cIv);return}if(!sb)return;try{const since=new Date(Date.now()-4*3600e3).toISOString();const {data}=await sb.from('vc_general').select('id,uid,body,created_at').gt('created_at',since).order('id',{ascending:false}).limit(150);const R=(data||[]).reverse();
+   const top=R.length?R[R.length-1].id:0;if(top===last)return;last=top;const atEnd=L.scrollTop+L.clientHeight>=L.scrollHeight-20;L.innerHTML='';
+   if(!R.length){const e=document.createElement('div');e.className='vcsys';e.textContent='#general - say anything. messages clear after 4 hours.';L.append(e)}
+   R.forEach(m=>{const e=document.createElement('div');e.innerHTML='<b></b> ';e.firstChild.style.color=vcColor(nm(m.uid));e.firstChild.textContent=nm(m.uid)+':';e.append(document.createTextNode(m.body));e.title=new Date(m.created_at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});L.append(e)});
+   if(atEnd||last===top)L.scrollTop=L.scrollHeight}catch(e){}};
+ const send=async()=>{const t=i.value.trim();if(!t||!sb)return;i.value='';const {error}=await sb.from('vc_general').insert({body:t.slice(0,300)});
+  if(error){tip(/VC_SLOW/.test(error.message||'')?'slow down a little':'couldn\'t send that');i.value=t;return}last=-1;load()};
+ B.querySelector('.vcsend').onclick=send;i.onkeydown=e=>{if(e.key==='Enter')send()};
+ await load();L.scrollTop=L.scrollHeight;B._cIv=setInterval(load,4000)}
+function vcOwn(b){const B=$('vcBoard');if(!B)return;if(b==='counting'){vcCount(B);return}if(b==='general'){vcGen(B);return}clearInterval(B._cIv);const d=vcOwnGet();
  B.innerHTML='<div class="vcch"># '+b+(b==='counting'?'<small class="vccnt">next number: '+((+d.count||0)+1)+'</small>':'')+'</div><div class="vclog"></div><div class="vccomp"><input placeholder="Message #'+b+'" maxlength="300"><button class="vcsend">Send</button></div>';
  const L=B.querySelector('.vclog');
  const line=(who,t,sys)=>{const e=document.createElement('div');if(sys){e.className='vcsys';e.textContent=t}else{e.innerHTML='<b style="color:'+vcColor(who)+'"></b> ';e.firstChild.textContent=who+':';e.append(document.createTextNode(t))}L.append(e)};
