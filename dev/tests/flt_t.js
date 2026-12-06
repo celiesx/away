@@ -1,0 +1,21 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1400,height:900}});const errs=[];p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
+await p.goto('http://localhost:8765/preview-desktop.html',{waitUntil:'load'});await p.waitForTimeout(4000);
+await p.evaluate(()=>{const Q=t=>{const q={select(){return q},single(){return q},in(){return q},eq(){return q},delete(){return q},update(){return q},upsert(){return q},insert(r){q.r=r;return q},then(f,g){return Promise.resolve({data:null,error:null}).then(f,g)}};return q};
+window.plSB=()=>({from:Q,auth:{getSession:async()=>({data:{session:{access_token:'x'}}})}});window.deskUid='u';sessionStorage.setItem('gate.plan.u','1');try{localStorage.setItem('pl.edit','1')}catch(e){}
+const d=n=>{const x=new Date();x.setDate(x.getDate()+n);return plDay(x)};
+PL.pages=[{id:'a',title:'Tasks',sort:1,blocks:[{id:'tb',t:'table',v:'Assignments',cols:[{id:'n',n:'Name',ty:'title'},{id:'s',n:'Status',ty:'select',st:1,o:[{n:'Not started',c:'gray'},{n:'In progress',c:'blue'},{n:'Done',c:'green'}]},{id:'d',n:'Due',ty:'date'}],rows:[{v:{n:'essay',s:'Not started',d:d(2)}},{v:{n:'quiz',s:'Done',d:d(20)}},{v:{n:'reading',s:'In progress',d:d(-5)}}]}]}];PL.tasks=[];PL.sects=[];PL.money=[];PL.loaded=1;PL.cur='a';window.PL_LIVE=true;openPlanner();wins.plan.querySelector('[data-max]').click()});
+await p.waitForTimeout(900);const ok=(c,m)=>console.log((c?'OK   ':'FAIL ')+m);const rows=()=>p.$$eval('.pltb .pltc',d=>d.map(x=>x.textContent).filter(Boolean));
+await p.click('[data-tt="filter"]');await p.waitForTimeout(250);ok(await p.locator('.plnm .plnms').count()===1,'filter menu has the "Filter by…" box');
+await p.keyboard.type('du');await p.waitForTimeout(100);ok((await p.$$eval('.plnm .plnmi',d=>d.filter(x=>x.style.display!=='none').map(x=>x.textContent))).join('|').startsWith('Due'),'typing narrows the list');
+await p.click('.plnm .plnmi:has-text("Due")');await p.waitForTimeout(400);await p.screenshot({path:'/tmp/cs/f1.png'});
+let r=await rows();ok(r.join()==='essay','Due: This week shows only this week '+r);
+await p.selectOption('.plfed [data-rn]','next');await p.waitForTimeout(300);await p.fill('.plfed [data-rc]','30');await p.waitForTimeout(700);r=await rows();ok(r.join()==='essay,quiz','Next 30 days '+r);
+await p.click('.plfrow [data-fadd]');await p.waitForTimeout(200);await p.click('.plnm .plnmi:has-text("Status")');await p.waitForTimeout(400);await p.click('.plfed [data-fo="Done"]');await p.waitForTimeout(300);r=await rows();ok(r.join()==='quiz','plus Status is Done '+r);await p.screenshot({path:'/tmp/cs/f2.png'});
+await p.mouse.click(1300,800);await p.click('[data-freset]');await p.waitForTimeout(300);r=await rows();ok(r.length===3,'Reset shows all');
+await p.click('[data-tt="sort"]');await p.waitForTimeout(200);await p.click('.plnm .plnmi:has-text("Due")');await p.waitForTimeout(300);r=await rows();ok(r.join()==='reading,essay,quiz','sort by Due ascending '+r);
+await p.click('[data-schip]');await p.waitForTimeout(200);await p.click('.plnm .plnmi:has-text("Descending")');await p.waitForTimeout(300);r=await rows();ok(r.join()==='quiz,essay,reading','descending '+r);
+await p.click('[data-tt="settings"]');await p.waitForTimeout(250);await p.screenshot({path:'/tmp/cs/f3.png'});ok((await p.$$eval('.plnm .plnmi b',d=>d.map(x=>x.textContent))).slice(0,5).join()==='Layout,Property visibility,Filter,Sort,Group','view settings items');
+await p.hover('.plnm .plnmi:has-text("Layout")');await p.waitForTimeout(250);await p.click('.plnm[data-l="1"] .plnmi:has-text("Board")');await p.waitForTimeout(300);ok(await p.locator('.plbd').count()===1,'Layout › Board switches');
+await p.click('[data-tnm]');await p.waitForTimeout(250);await p.screenshot({path:'/tmp/cs/f4.png'});ok((await p.$$eval('.plnm .plnmi b',d=>d.map(x=>x.textContent))).join('|').includes('New template|Add shortcut to sidebar'),'New ⌄ menu');
+await p.click('.plnm .plnmi:has-text("Add shortcut")');await p.waitForTimeout(200);ok(await p.evaluate(()=>!!PL.pages[0].fav),'Add shortcut to sidebar favourites the page');
+console.log('errs',JSON.stringify(errs));await b.close()})();
