@@ -67,6 +67,35 @@ export default {
         return J({ path: p });
       }
       const d = await req.json().catch(() => ({})), b = d.b;
+      // Notion template import: read a public Notion page's data (read-only API calls only)
+      if (A === '/nt') {
+        if (!await rpc('is_member')) return J({ error: 'denied' }, 403);
+        const host = String(d.host || ''), op = String(d.op || '');
+        if (!/^[a-z0-9-]+\.notion\.site$/.test(host) && host !== 'www.notion.so') return J({ error: 'host' }, 400);
+        if (!['loadPageChunk', 'queryCollection', 'syncRecordValues', 'getSignedFileUrls', 'loadCachedPageChunkV2'].includes(op)) return J({ error: 'op' }, 400);
+        const r = await fetch('https://' + host + '/api/v3/' + op, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d.body || {}) });
+        return new Response(await r.text(), { status: r.status, headers: { ...cors, 'content-type': 'application/json' } });
+      }
+      // copy one picture from a Notion template into the user's own planner folder
+      if (A === '/ntimg') {
+        const p = String(d.path || ''), src = String(d.src || ''), host = String(d.host || '');
+        if (!okP(p) || p.split('/')[0] !== who || !/^https:\/\//.test(src)) return J({ error: 'bad' }, 400);
+        if (!await rpc('is_member')) return J({ error: 'denied' }, 403);
+        let url = src;
+        if (/^https:\/\/(s3[.-][^/]*amazonaws\.com\/secure\.notion-static\.com|prod-files-secure\.s3|file\.notion\.so|[^/]*notion-static\.com)/.test(src)) {
+          if (!/^[a-z0-9-]+\.notion\.site$/.test(host) && host !== 'www.notion.so') return J({ error: 'host' }, 400);
+          url = 'https://' + host + '/image/' + encodeURIComponent(src) + '?table=' + encodeURIComponent(d.table || 'block') + '&id=' + encodeURIComponent(d.id || '') + '&cache=v2';
+        }
+        const r = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 away-files' } });
+        if (!r.ok) return J({ error: 'fetch ' + r.status }, 502);
+        const ct = (r.headers.get('content-type') || '').split(';')[0];
+        if (!/^image\//.test(ct)) return J({ error: 'not a picture' }, 415);
+        const body = await r.arrayBuffer();
+        if (body.byteLength > 15 * 1024 * 1024) return J({ error: 'too big' }, 413);
+        if (await total(env) + body.byteLength > CAP) return J({ error: 'full' }, 507);
+        await env.FILES.put('media/' + p, body, { httpMetadata: { contentType: ct } });
+        return J({ path: p, type: ct });
+      }
       if (!LIM[b]) return J({ error: 'bad' }, 400);
       if (A === '/sign') {
         const exp = Math.floor(Date.now() / 1000) + Math.max(30, Math.min(86400, +d.exp || 3600)), out = {};
