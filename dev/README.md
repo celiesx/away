@@ -52,10 +52,15 @@ python3 dev/build.py deploy     # writes ../index.html + ../app.html, then git a
 - **R2:** set up, tested for real with her login inside the live desk, and switched on.
 
 ## Still to do (ask her before starting each)
-1. **Notes app replacing the XP Notepad**, in Apple Notes style. Her answers so far: it **replaces** the Notepad, notes **still clear at midnight**, and the silly **Help messages stay** (4 clicks within a few seconds gives "ok ok that is enough :(" and a 10-second timeout). **Still to ask:** copy the Mac 3-column look (folders | list | note), or the iPhone list look (title, time, preview, picture on the right) that opens into a note with checklists? She sent 5 reference pictures in the old chat, so ask her to re-send them.
+1. **Notes (done Dec 6):** a Mac Notes copy (folders | list | note, red/yellow/green buttons) replaced the XP Notepad. It uses Supabase tables `mac_notes` and `note_folders`. Notes clear at midnight; folders stay. The Help easter egg is kept. **Never use the table `notes`**: that one holds people's private profile notes.
 2. **Desk timers still polling** (small, but she wants things to load only when something changes): the wifi icon pings `auth/v1/health` every 20 seconds per tab, the mail badge HEAD checks every 60 seconds, the board list every 30 seconds, and notifications and posts every 1 to 2.5 minutes. She may want these switched to pings.
 3. **Not built yet:** an audio player that plays uploaded files, and a Stats summary box.
 4. **Custom domain:** later, when she buys one. She doesn't want "github" in the URL.
+
+## Done Dec 6 (planner, still OFF)
+- The sticker picker has `mine` plus the old sticker sheet (574 stickers in 9 groups, read from `site-assets/stickers.json` + `stickers.webp`). A placed sheet sticker is saved as `gm:<id>`.
+- Stats box block (adds up a table: count / sum / sum×12, with editable words and pixel icons), plus the Weeks left and Done icon table columns.
+- She doesn't want an audio player.
 
 ## Reference pictures
 Her pictures (Files.pdf, 61 pages of planner and Notion references, plus many screenshots) were attached in the old chat and aren't in this repo. Ask her to re-attach the ones a task needs, and compare against all of them.
