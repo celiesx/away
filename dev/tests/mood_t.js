@@ -1,0 +1,22 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1400,height:900}});const errs=[];p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
+await p.goto('http://localhost:8765/preview-desktop.html',{waitUntil:'load'});await p.waitForTimeout(4000);
+await p.evaluate(()=>{const Q=t=>{const q={select(){return q},single(){return q},in(){return q},eq(){return q},delete(){return q},update(){return q},upsert(){return Promise.resolve({})},insert(r){q.r=r;return q},then(f){return Promise.resolve({data:null,error:null}).then(f)}};return q};
+window.plSB=()=>({from:Q,auth:{getSession:async()=>({data:{session:{access_token:'x'}}})}});window.plLoad=async()=>{PL.loaded=1;plDraw()};window.deskUid='u';sessionStorage.setItem('gate.plan.u','1');
+PL.pages=[{id:'a',title:'Mood',sort:1,blocks:[{id:'s',t:'text',h:''},{id:'s2',t:'divider'},{id:'s3',t:'divider'},{id:'s4',t:'divider'},{id:'m',t:'mood',v:'',...plBDef('mood')}]}];PL.tasks=[];PL.sects=[];PL.loaded=1;PL.cur='a';window.PL_LIVE=true;openPlanner();wins.plan.querySelector('[data-max]').click()});
+await p.waitForTimeout(700);const R=[];const ok=(c,m)=>R.push((c?'OK   ':'FAIL ')+m);
+await p.evaluate(()=>{document.querySelector('.plmain').scrollTop=0});
+const L=await p.evaluate(()=>[...document.querySelectorAll('.plmkn')].map(n=>Math.round(n.getBoundingClientRect().left)+'/'+getComputedStyle(n).textAlign));
+const tdText=await p.evaluate(()=>{const ks=[...document.querySelectorAll('.plmkn')];const r=document.createRange();return ks.map(k=>{r.selectNodeContents(k);return Math.round(r.getBoundingClientRect().left)})});
+ok(new Set(tdText).size===1,'mood key words all line up on the left '+JSON.stringify(tdText.slice(0,4)));
+// click a June cell low on the screen
+const cell=p.locator('[data-mc]').filter({has:p.locator('xpath=.')}).nth(160);await cell.scrollIntoViewIfNeeded();
+const box=await p.evaluate(()=>{const c=[...document.querySelectorAll('[data-mc]')];const last=c.filter(x=>x.getBoundingClientRect().bottom<innerHeight-40).pop();last.id='lowcell';return last.getBoundingClientRect().toJSON()});
+await p.click('#lowcell');await p.waitForTimeout(200);
+const pop=await p.evaluate(()=>{const m=document.querySelector('.plmpop');return m&&m.getBoundingClientRect().toJSON()});
+ok(pop&&pop.bottom<=900-34&&pop.top>=0,'mood picker stays above the taskbar '+JSON.stringify(pop&&[Math.round(pop.top),Math.round(pop.bottom)]));
+await p.click('#lowcell',{force:true});await p.waitForTimeout(300);ok(await p.locator('.plmpop').count()===0,'clicking the same day again closes it');
+await p.click('#lowcell');await p.waitForTimeout(200);ok(await p.locator('.plmpop').count()===1,'and it opens again on the next click');
+await p.mouse.click(1300,150);await p.waitForTimeout(200);ok(await p.locator('.plmpop').count()===0,'clicking elsewhere closes it');
+await p.click('#lowcell');await p.waitForTimeout(200);await p.locator('.plmpop a').nth(1).click();await p.waitForTimeout(300);
+ok(await p.evaluate(()=>Object.values(PL.pages[0].blocks.find(x=>x.t==='mood').m).includes(1)),'picking Happy saves that day');
+console.log(R.join('\n'));console.log('errs',JSON.stringify(errs));await b.close()})();
