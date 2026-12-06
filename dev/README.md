@@ -71,5 +71,13 @@ python3 dev/build.py deploy     # writes ../index.html + ../app.html, then git a
 - Her 5 imported templates (source: the YouTube video she sent, `sun-quiver-772.notion.site`) were checked side by side against Notion.
 - **Notes:** see Still to do #1 (done).
 
+## Done Dec 6 (later): boxes that hold stuff, live test
+- **Quote box (holds stuff)** (`qbox`): a second quote next to the old italic one. Normal text, line = text colour (`b.tc`), optional background (`b.bg`), "bigger words" (`b.big`). Children use `tg` = box id, `tn` 0, like columns. Columns are allowed inside quote boxes and note boxes; Tabs aren't allowed inside anything. CSS classes are `plqx*` (`plqb*` belongs to Quick buttons).
+- **Note box (callout)** can hold blocks too (`.plcalw` > `.plcalt` + `.plcalin`).
+- Notion quotes import as quote boxes and callouts import with their children.
+- Hidden "+ add a block" links under columns and boxes sit outside the flow (no gaps), and only one shows at a time.
+- **Bugs found in the live test and fixed:** new sections and her own stickers never actually saved (the save call was built but never sent; Supabase only sends when awaited / `.then`). "Move to a section" and "Add a page inside" opened in the top corner and closed straight away. Mood key words were centred; the mood picker went under the taskbar and didn't close on a second click. Bullets are Notion size now.
+- Her live planner has a **test** section: a copy of the let's get sh*t done template, "quote box test" (her 2023 Calender + first semester pics) and "toru's dashboard". She may want those deleted.
+
 ## Reference pictures
 Her pictures (Files.pdf, 61 pages of planner and Notion references, plus many screenshots) were attached in the old chat and aren't in this repo. Ask her to re-attach the ones a task needs, and compare against all of them.
