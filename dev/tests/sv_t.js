@@ -1,0 +1,24 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1400,height:900}});const errs=[];p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
+await p.goto('http://localhost:8765/preview-desktop.html',{waitUntil:'load'});await p.waitForTimeout(4000);
+await p.evaluate(()=>{const Q=t=>{const q={select(){return q},single(){return q},in(){return q},eq(){return q},delete(){return q},update(){return q},upsert(){return q},insert(r){q.r=r;return q},then(f,g){return Promise.resolve({data:q.r?Object.assign({id:'n1'},q.r):null,error:null}).then(f,g)}};return q};
+window.plSB=()=>({from:Q,auth:{getSession:async()=>({data:{session:{access_token:'x'}}})}});window.deskUid='u';sessionStorage.setItem('gate.plan.u','1');try{localStorage.setItem('pl.edit','1')}catch(e){}
+PL.pages=[{id:'a',title:'Tasks',sort:1,blocks:[{id:'tb',t:'table',view:'board',cols:[{id:'n',n:'Task name',ty:'title'},{id:'s',n:'Status',ty:'select',st:1,o:[{n:'Not started',c:'gray'},{n:'In progress',c:'blue'},{n:'Done',c:'green'}]},{id:'d',n:'Due',ty:'date'},{id:'pr',n:'Priority',ty:'select',o:[{n:'High',c:'red'},{n:'Low',c:'gray'}]}],rows:[{v:{n:'rwar',s:'Not started',d:'2026-12-09',pr:'High'}},{v:{n:'feed kitty',s:'Not started'}}]}]}];PL.tasks=[];PL.sects=[];PL.open={a:true};PL.money=[];PL.loaded=1;PL.cur='a';window.PL_LIVE=true;openPlanner();wins.plan.querySelector('[data-max]').click()});
+await p.waitForTimeout(900);const ok=(c,m)=>console.log((c?'OK   ':'FAIL ')+m);
+ok(await p.locator('.plvrow').count()===1,'sidebar shows the view under Tasks');
+await p.hover('.plvrow');await p.click('.plvrow [data-a="vmenu"]');await p.waitForTimeout(250);ok((await p.$$eval('.plnm .plnmi b',d=>d.map(x=>x.textContent))).join()==='Display as,Duplicate view','view menu items');
+await p.click('.plnm .plnmi:has-text("Duplicate view")');await p.waitForTimeout(250);ok(await p.locator('.plvrow').count()===2,'duplicate adds a second view row');
+await p.click('.plvrow >> nth=1');await p.waitForTimeout(200);ok(await p.evaluate(()=>PL.pages[0].blocks[0].av===1),'clicking a view row switches to it');
+await p.hover('.plvrow >> nth=1');await p.click('.plvrow >> nth=1 >> [data-a="vmenu"]');await p.waitForTimeout(250);await p.hover('.plnm .plnmi:has-text("Display as")');await p.waitForTimeout(250);await p.click('.plnm[data-l="1"] .plnmi:has-text("Table")');await p.waitForTimeout(250);
+ok(await p.evaluate(()=>{const b=PL.pages[0].blocks[0];return b.view==='table'&&b.vws[0].view==='board'}),'Display as › Table changes only that view');
+await p.click('.plvrow >> nth=0');await p.waitForTimeout(200);ok(await p.locator('#w_plan .plbd').count()>0,'first view is still a board');
+await p.screenshot({path:'/tmp/cs/sv1.png'});
+await p.evaluate(()=>{PL.pages[0].blocks[0].bsub='pr';plDraw()});await p.waitForTimeout(300);
+ok(await p.locator('.plsg').count()===3,'sub-groups: High, Low, No Priority lanes '+await p.locator('.plsg').count());
+ok(await p.evaluate(()=>{const h=document.querySelectorAll('.plbdhr .plbdc'),l=document.querySelectorAll('.plsg')[0].querySelectorAll('.plbdc');return h.length===l.length&&Math.abs(h[0].getBoundingClientRect().left-l[0].getBoundingClientRect().left)<1}),'lane columns line up under the headers');
+await p.screenshot({path:'/tmp/cs/sv2.png'});
+await p.click('.plsgh >> nth=0');await p.waitForTimeout(250);ok(await p.evaluate(()=>!document.querySelectorAll('.plsg')[0].querySelector('.plbd')),'lane folds shut');await p.click('.plsgh >> nth=0');await p.waitForTimeout(250);
+await p.click('.plsg >> nth=1 >> .plbda >> nth=0');await p.waitForTimeout(250);ok(await p.evaluate(()=>{const r=PL.pages[0].blocks[0].rows.at(-1).v;return r.pr==='Low'&&r.s==='Not started'}),'+ New in Low lane sets both');
+await p.locator('.pltb [data-tt="view"], [data-vset]').first().count();
+await p.evaluate(()=>{delete PL.pages[0].blocks[0].bsub;plDraw()});
+const n0=await p.evaluate(()=>PL.pages.length);await p.hover('.plrow[data-p="a"]');await p.click('.plrow[data-p="a"] [data-a="sub"]');await p.waitForTimeout(400);ok(await p.evaluate(n=>PL.pages.length===n+1&&!document.querySelector('.mdrop'),n0),'+ on a sidebar row makes a page inside right away');
+console.log('errs',JSON.stringify(errs));await b.close()})();
