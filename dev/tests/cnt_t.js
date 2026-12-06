@@ -1,0 +1,14 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1400,height:900}});const errs=[];p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
+await p.goto('http://localhost:8765/preview-desktop.html',{waitUntil:'load'});await p.waitForTimeout(4000);
+await p.evaluate(()=>{const Q=t=>{const q={select(){return q},single(){return q},in(){return q},eq(){return q},delete(){return q},update(){return q},upsert(){return Promise.resolve({})},insert(r){q.r=r;return q},then(f){return Promise.resolve({data:null,error:null}).then(f)}};return q};
+window.plSB=()=>({from:Q,auth:{getSession:async()=>({data:{session:{access_token:'x'}}})}});window.plLoad=async()=>{PL.loaded=1;plDraw()};window.deskUid='u';sessionStorage.setItem('gate.plan.u','1');
+PL.pages=[{id:'a',title:'t',sort:1,blocks:[{id:'c',t:'countdown',v:'winter break'}]}];PL.tasks=[];PL.sects=[];PL.money=[];PL.loaded=1;PL.cur='a';window.PL_LIVE=true;openPlanner();wins.plan.querySelector('[data-max]').click()});
+await p.waitForTimeout(800);const R=[];const ok=(c,m)=>R.push((c?'OK   ':'FAIL ')+m);
+const inp=p.locator('.plcnt input');await inp.click({position:{x:12,y:8}});await p.keyboard.type('12252026',{delay:80});await p.waitForTimeout(300);
+let v=await p.evaluate(()=>[document.querySelector('.plcnt input').value,PL.pages[0].blocks[0].d,document.querySelector('.plcntt').textContent]);
+ok(v[0]==='2026-12-25'&&v[1]==='2026-12-25'&&/days to go/.test(v[2]),'typing 12 25 2026 in one go works '+JSON.stringify(v));
+await p.keyboard.press('Shift+Tab');await p.keyboard.press('Shift+Tab');await p.keyboard.press('Backspace');await p.waitForTimeout(200);
+v=await p.evaluate(()=>[document.querySelector('.plcnt input').value]);ok(v[0]==='',"backspace clears just the part you're on "+JSON.stringify(v)+" (then the date is blank until it's whole again)");
+await p.keyboard.type('11');await p.keyboard.press('Tab');await p.waitForTimeout(200);
+v=await p.evaluate(()=>[document.querySelector('.plcnt input').value,document.activeElement.tagName]);ok(v[0]==='2026-11-25'&&v[1]==='INPUT','fixing the month keeps the rest '+JSON.stringify(v));
+console.log(R.join('\n'));console.log('errs',JSON.stringify(errs));await b.close()})();

@@ -1,0 +1,20 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1400,height:900},deviceScaleFactor:2});const errs=[];p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
+await p.goto('http://localhost:8765/preview-desktop.html',{waitUntil:'load'});await p.waitForTimeout(4000);
+await p.evaluate(()=>{const Q=t=>{const q={select(){return q},single(){return q},in(){return q},eq(){return q},delete(){return q},update(){return q},upsert(){return Promise.resolve({})},insert(r){q.r=r;return q},then(f){return Promise.resolve({data:null,error:null}).then(f)}};return q};
+window.plSB=()=>({from:Q,auth:{getSession:async()=>({data:{session:{access_token:'x'}}})}});window.plLoad=async()=>{PL.loaded=1;plDraw()};window.deskUid='u';sessionStorage.setItem('gate.plan.u','1');try{localStorage.removeItem('pl.side')}catch(e){}
+PL.pages=[{id:'a',title:'page',sort:1,blocks:[...Array(60)].map((_,i)=>({id:'t'+i,t:'text',h:'line '+i}))}];PL.tasks=[];PL.sects=[];PL.money=[];PL.mini='w-apple';PL.loaded=1;PL.cur='a';window.PL_LIVE=true;openPlanner();wins.plan.querySelector('[data-max]').click()});
+await p.waitForTimeout(900);const R=[];const ok=(c,m)=>R.push((c?'OK   ':'FAIL ')+m);
+const w=await p.evaluate(()=>{const a=document.querySelector('.plside .plapw'),s=document.querySelector('.plside');const r=a.getBoundingClientRect(),sr=s.getBoundingClientRect();const em=[...a.querySelectorAll('.plapg span em')].map(x=>parseFloat(getComputedStyle(x).fontSize));return {inside:r.left>=sr.left&&r.right<=sr.right,fs:Math.min(...em),w:Math.round(r.width),h:Math.round(r.height)}});
+ok(w.inside&&w.fs>=11,'sidebar Apple widget fits and numbers are readable '+JSON.stringify(w));
+await p.locator('.plside .plapw').screenshot({path:'/tmp/apw.png'});
+const sb=await p.evaluate(()=>{const m=document.querySelector('.plmain');return [m.offsetWidth-m.clientWidth,getComputedStyle(m,'::-webkit-scrollbar').width]});ok(sb[0]<=12,'thin scrollbar on the page '+JSON.stringify(sb));
+await p.hover('.plme');await p.waitForTimeout(200);await p.click('.plcollapse');await p.waitForTimeout(300);
+ok(await p.evaluate(()=>getComputedStyle(document.querySelector('.plside')).display==='none'),'« hides the sidebar');
+await p.hover('.plmain');await p.click('.plsideopen');await p.waitForTimeout(300);
+ok(await p.evaluate(()=>getComputedStyle(document.querySelector('.plside')).display!=='none'),'» brings it back');
+await p.click('.plmain .plce >> nth=3');await p.keyboard.press('Control+\\');await p.waitForTimeout(200);ok(await p.evaluate(()=>getComputedStyle(document.querySelector('.plside')).display==='none'),'Ctrl+\\ hides it');await p.keyboard.press('Control+\\');await p.waitForTimeout(200);ok(await p.evaluate(()=>getComputedStyle(document.querySelector('.plside')).display!=='none'),'Ctrl+\\ again shows it');
+const tr=await p.evaluate(()=>!!document.querySelector('[data-go="trash"] svg.pltrsh'));ok(tr,'trash can icon');
+await p.evaluate(()=>{PL.mini='plain';plDraw()});await p.waitForTimeout(300);
+const c1=await p.evaluate(()=>{const b=document.querySelector('.plside .plmh b').getBoundingClientRect();return Math.round(b.left+b.width/2)});await p.hover('.plside .plmini');await p.waitForTimeout(200);
+const c2=await p.evaluate(()=>{const b=document.querySelector('.plside .plmh b').getBoundingClientRect();return Math.round(b.left+b.width/2)});ok(c1===c2,'"December 2026" doesn\'t move when you hover ('+c1+','+c2+')');
+console.log(R.join('\n'));console.log('errs',JSON.stringify(errs));await b.close()})();
