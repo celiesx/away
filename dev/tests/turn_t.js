@@ -1,0 +1,18 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1400,height:900}});const errs=[];p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
+await p.goto('http://localhost:8765/preview-desktop.html',{waitUntil:'load'});await p.waitForTimeout(4000);
+await p.evaluate(()=>{const Q=t=>{const q={select(){return q},single(){return q},in(){return q},eq(){return q},delete(){return q},update(){return q},upsert(){return Promise.resolve({})},insert(r){q.r=r;return q},then(f){return Promise.resolve({data:null,error:null}).then(f)}};return q};
+window.plSB=()=>({from:Q,auth:{getSession:async()=>({data:{session:{access_token:'x'}}})}});window.plLoad=async()=>{PL.loaded=1;plDraw()};window.deskUid='u';sessionStorage.setItem('gate.plan.u','1');localStorage.setItem('pl.edit','1');
+PL.pages=[{id:'a',title:'m',sort:1,blocks:[{id:'t1',t:'text',h:'hello there',v:'hello there'},{id:'t2',t:'text',h:'second',v:'second'}]}];PL.tasks=[];PL.sects=[];PL.money=[];PL.loaded=1;PL.cur='a';window.PL_LIVE=true;openPlanner();wins.plan.querySelector('[data-max]').click()});
+await p.waitForTimeout(800);const ok=(c,m)=>console.log((c?'OK   ':'FAIL ')+m);
+const open=async id=>{const el=p.locator('.plb[data-bid='+id+']');await el.hover();await el.locator(':scope>.plbh [data-b=drag]').click();await p.waitForTimeout(200)};
+await open('t1');await p.locator('.mdrop >> text="Colour  ›"').click();await p.waitForTimeout(250);
+const m2=await p.evaluate(()=>{const d=document.querySelector('.mdrop');return d&&{t:d.innerText.split('\n').slice(0,4).join('|'),r:d.getBoundingClientRect().toJSON()}});ok(m2&&/Default text/.test(m2.t)&&m2.r.top>0,'Colour › opens the colour list next to it '+JSON.stringify(m2&&m2.t));
+await p.locator('.mdrop >> text="Pink text"').click();await p.waitForTimeout(250);
+ok(await p.evaluate(()=>PL.pages[0].blocks[0].tc==='#c14c8a'&&getComputedStyle(document.querySelector('.plb[data-bid=t1] .pltxw')).color==='rgb(193, 76, 138)'),'Pink text colours the line');
+await open('t1');await p.locator('.mdrop >> text="Colour  ›"').click();await p.waitForTimeout(250);await p.locator('.mdrop >> text="Yellow background"').click();await p.waitForTimeout(250);
+ok(await p.evaluate(()=>PL.pages[0].blocks[0].bg==='yellow'),'Yellow background works');
+await open('t2');await p.locator('.mdrop >> text="Turn into  ›"').click();await p.waitForTimeout(250);await p.locator('.mdrop >> text="Heading 2"').click();await p.waitForTimeout(250);
+ok(await p.evaluate(()=>PL.pages[0].blocks[1].t==='h'&&PL.pages[0].blocks[1].hs==='2'&&/second/.test(document.querySelector('.plb[data-bid=t2]').innerText)),'Turn into › Heading 2 keeps the words');
+await open('t2');await p.mouse.click(1300,880);await p.waitForTimeout(150);ok(await p.locator('.mdrop').count()===0,'menu closes on click elsewhere');
+await open('t2');await p.locator('.plb[data-bid=t2]>.plbh [data-b=drag]').click();await p.waitForTimeout(200);ok(await p.locator('.mdrop').count()===0,'clicking ⋮⋮ again closes it');
+console.log('errs',JSON.stringify(errs));await b.close()})();
