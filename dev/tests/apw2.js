@@ -1,0 +1,12 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1500,height:950}});
+await p.goto('http://localhost:8765/preview-desktop.html',{waitUntil:'load'});await p.waitForTimeout(5000);
+await p.evaluate(()=>{window.deskUid='u-me';sessionStorage.setItem('gate.plan.u-me','1');window.plLoad=async()=>{PL.loaded=1;plDraw()};window.plSavePage=()=>{};
+PL.pages=[{id:'p',title:'p',layout:1,blocks:[{id:'m1',t:'minical',st:'w-pink'}]}];PL.tasks=[{id:'t1',title:'lunch w kimchi',day:plDay(),at:'12:30',done:false}];PL.loaded=1;PL.cur='p';window.PL_LIVE=true;openPlanner()});
+await p.waitForTimeout(1200);const ok=(n,v)=>console.log((v?'OK   ':'FAIL ')+n);
+await p.hover('.plblocks .plmini');await p.click('.plblocks [data-mlk]');await p.waitForTimeout(200);await p.click('.mdrop >> text=Apple widget');await p.waitForTimeout(300);
+ok('switched to apple',await p.evaluate(()=>!!document.querySelector('.plblocks .plapw')));
+ok('shows today task',await p.evaluate(()=>/lunch w kimchi/.test(document.querySelector('.plblocks .plapw').innerText)));
+await p.click('.plblocks .plapw [data-mlk]',{force:true});await p.waitForTimeout(200);ok('look menu opens from apple',await p.evaluate(()=>/Pink widget/.test((document.querySelector('.mdrop')||{}).innerText||'')));
+await p.keyboard.press('Escape');await p.evaluate(()=>document.querySelectorAll('.mdrop').forEach(x=>x.remove()));
+await p.click('.plblocks .plapw span.td');await p.waitForTimeout(300);ok('clicking a day opens calendar',await p.evaluate(()=>PL.cur==='cal'));
+await b.close()})();

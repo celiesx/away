@@ -3,7 +3,7 @@
    so every storage call keeps the exact same shape the site already uses. */
 (function () {
   var W = 'https://away-files.celiesx.workers.dev';
-  function on() { try { return localStorage.getItem('am.r2') === '1'; } catch (e) { return false; } }
+  function on() { try { return localStorage.getItem('am.r2') !== '0'; } catch (e) { return true; } }
   window.R2WRAP = function (sb) {
     if (!sb || !sb.storage || sb.__r2) return sb;
     sb.__r2 = 1;

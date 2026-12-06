@@ -1,0 +1,28 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e)));
+let mode={up:200,sign:'url'};const seen=[];
+await p.route('https://away-files.celiesx.workers.dev/**',async r=>{const u=new URL(r.request().url());seen.push(u.pathname+' '+(r.request().headers().authorization||''));const J=(d,s=200)=>r.fulfill({status:s,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify(d)});
+ if(u.pathname==='/up')return J(mode.up===200?{path:u.searchParams.get('p')}:{error:'x'},mode.up);
+ if(u.pathname==='/sign'){const d=JSON.parse(r.request().postData());return J({urls:{[d.paths[0]]:mode.sign==='url'?'https://away-files.celiesx.workers.dev/o/x':mode.sign==='null'?null:false}})}
+ if(u.pathname==='/o/x')return r.fulfill({status:200,body:'r2data',headers:{'access-control-allow-origin':'*'}});
+ if(u.pathname==='/rm')return J({removed:[]});
+ if(u.pathname==='/cp')return J(mode.cp===404?{error:'missing'}:{path:'t'},mode.cp||200);
+ if(u.pathname==='/ls')return J({items:[{name:'new.jpg',created_at:'2026-12-05'}]});
+});
+await p.goto('http://localhost:8765/ss/_r2t.html');const ok=(n,v)=>console.log((v?'OK   ':'FAIL ')+n);
+const E=f=>p.evaluate(f);
+ok('off by default = plain supabase',await E(async()=>{await sb.storage.from('media').upload('u/a.jpg',new Blob(['x']));return CALLS.pop()==='sb.up u/a.jpg'}));
+await E(()=>localStorage.setItem('am.r2','1'));
+ok('upload goes to R2 with login token',await E(async()=>{CALLS.length=0;const r=await sb.storage.from('media').upload('u/b.jpg',new Blob(['x']),{contentType:'image/jpeg'});return r.data.path==='u/b.jpg'&&!r.error&&CALLS.length===0})&&seen.some(s=>s.startsWith('/up Bearer TOK')));
+mode.up=507;ok('R2 full -> saves to Supabase instead',await E(async()=>{CALLS.length=0;const r=await sb.storage.from('media').upload('u/c.jpg',new Blob(['x']));return CALLS[0]==='sb.up u/c.jpg'&&r.data.path==='u/c.jpg'}));
+mode.up=200;
+ok('signed link from R2',await E(async()=>{const r=await sb.storage.from('media').createSignedUrl('u/b.jpg',3600);return /workers\.dev\/o\/x/.test(r.data.signedUrl)}));
+mode.sign='null';ok('old file not on R2 -> Supabase link',await E(async()=>{const r=await sb.storage.from('media').createSignedUrl('u/old.jpg',3600);return r.data.signedUrl==='SB:u/old.jpg'}));
+mode.sign='false';ok('not allowed -> error, no sneaky fallback',await E(async()=>{CALLS.length=0;const r=await sb.storage.from('media').createSignedUrl('u/x.jpg',60);return !!r.error&&!r.data&&CALLS.length===0}));
+mode.sign='url';ok('download from R2',await E(async()=>{const r=await sb.storage.from('site-assets').download('stickers.json');return (await r.data.text())==='r2data'}));
+ok('remove clears both places',await E(async()=>{CALLS.length=0;const r=await sb.storage.from('media').remove(['u/b.jpg']);return !r.error&&CALLS[0]==='sb.rm u/b.jpg'})&&seen.some(s=>s.startsWith('/rm')));
+mode.cp=404;ok('move of old file -> Supabase move',await E(async()=>{CALLS.length=0;const r=await sb.storage.from('media').move('u/old.jpg','u/n.jpg');return CALLS[0]==='sb.mv'&&!r.error}));
+mode.cp=200;ok('copy on R2',await E(async()=>{CALLS.length=0;const r=await sb.storage.from('media').copy('u/b.jpg','pins/z.jpg');return !r.error&&CALLS.length===0}));
+ok('list shows R2 + old files, newest first',await E(async()=>{const r=await sb.storage.from('media').list('u/files',{limit:10,sortBy:{column:'created_at',order:'desc'}});return r.data.map(x=>x.name).join(',')==='new.jpg,old.jpg'}));
+ok('other buckets untouched',await E(()=>sb.storage.from('other').getPublicUrl()==='pub'));
+ok('other methods still there',await E(()=>sb.storage.from('media').getPublicUrl()==='pub'));
+console.log('errs',JSON.stringify(errs));await b.close()})();

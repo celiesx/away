@@ -1,0 +1,64 @@
+<meta name="robots" content="noindex,nofollow">
+<script>(function(){var q=location.search,h=location.hash;if(/[?&](code|state|error)=/.test(q)||/access_token|type=recovery|error_description/.test(h)){location.replace('app.html'+q+h)}})();</script>
+<script>
+/* swap each account's saved settings before any desk script reads them */
+(function(){
+ var raw=null;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k)){var v=localStorage.getItem(k);if(v){raw=v;break}}}}catch(e){}
+ if(!raw)return;
+ var uid='';try{var j=JSON.parse(raw);uid=(j&&j.user&&j.user.id)||(j&&j.currentSession&&j.currentSession.user&&j.currentSession.user.id)||'';}catch(e){}
+ if(!uid)return;
+ try{document.documentElement.setAttribute('data-awu',uid)}catch(e){}
+ var sys=function(k){return /^sb-/.test(k)||k==='deskUser'||/^amsnap:/.test(k)};
+ if(/[?&]fresh=1/.test(location.search)){try{var d0=[],z;for(z=0;z<localStorage.length;z++){var kf=localStorage.key(z);if(!/^sb-/.test(kf))d0.push(kf)}for(z=0;z<d0.length;z++)localStorage.removeItem(d0[z]);localStorage.setItem('deskUser',uid)}catch(e){}location.replace('./');return}
+ try{
+  var prev=localStorage.getItem('deskUser');
+  if(prev===uid)return;
+  if(prev){
+   var bag={},n;
+   for(n=0;n<localStorage.length;n++){var k2=localStorage.key(n);if(sys(k2))continue;var v2=localStorage.getItem(k2);if(v2!=null&&v2.length<60000)bag[k2]=v2}
+   try{localStorage.setItem('amsnap:'+prev,JSON.stringify(bag))}catch(e){}
+   var del=[];
+   for(n=0;n<localStorage.length;n++){var k3=localStorage.key(n);if(!sys(k3))del.push(k3)}
+   for(n=0;n<del.length;n++){try{localStorage.removeItem(del[n])}catch(e){}}
+   var mine=null;try{mine=JSON.parse(localStorage.getItem('amsnap:'+uid)||'null')}catch(e){}
+   if(mine&&typeof mine==='object'){var ks=Object.keys(mine);for(n=0;n<ks.length;n++){try{localStorage.setItem(ks[n],mine[ks[n]])}catch(e){}}}
+  }
+  localStorage.setItem('deskUser',uid);
+ }catch(e){}
+})();
+</script>
+<script>
+(function(){
+ var tok=false;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k)&&localStorage.getItem(k)){tok=true;break}}}catch(e){}
+ if(tok)return;
+ document.documentElement.style.visibility='hidden';
+ fetch('app.html',{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
+  document.open();document.write(t);document.close();
+ }).catch(function(){location.replace('app.html')});
+})();
+</script>
+<script src="config.js"></script>
+<script src="r2.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js"></script>
+<script>(async()=>{try{
+ var tok=false;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k)&&localStorage.getItem(k)){tok=true;break}}}catch(e){}
+ if(!tok)return;
+ const C=window.AWAY_CONFIG;if(!C||!C.url)return;
+ const sb=window.supabase.createClient(C.url,C.key,{auth:{persistSession:true,autoRefreshToken:true}});try{window.R2WRAP&&window.R2WRAP(sb)}catch(e){}
+ const {data:{session}}=await sb.auth.getSession();
+ if(!session){try{const r=await fetch('app.html',{cache:'no-store'});const t=await r.text();document.open();document.write(t);document.close()}catch(e){location.replace('app.html')}return}
+ window.deskSb=sb;window.deskUid=session.user.id;
+ let role=null;try{const {data}=await sb.from('profiles').select('role,sn,avatar').eq('id',session.user.id).maybeSingle();if(data){role=data.role;window.AWME={sn:data.sn||'',avatar:data.avatar||''}}}catch(e){}
+ try{
+  var lk=await sb.from('site_flags').select('val').eq('key','locked').maybeSingle();
+  var locked=!!(lk&&lk.data&&(lk.data.val===true||lk.data.val==='true'));
+  if(locked&&role!=='admin'){
+   document.documentElement.style.visibility='';
+   document.body.innerHTML='<div style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#1b3a6b;color:#eaf1ff;font:14px Tahoma,Verdana,sans-serif;text-align:center;padding:24px"><img src="icon-192.png" alt="" style="width:64px;height:64px;image-rendering:pixelated"><b style="font-size:20px">Away Message is under construction</b><p style="margin:0;max-width:360px;line-height:1.6;color:#c3d4f5">It is closed while it is being worked on. Check back soon.</p><button id="awOut" style="font:13px Tahoma;padding:6px 16px;cursor:pointer">Sign out</button></div>';
+   var ob=document.getElementById('awOut');
+   if(ob)ob.onclick=async function(){try{await sb.auth.signOut()}catch(e){}location.replace('app.html')};
+   return;
+  }
+ }catch(e){}
+ window.AWROLE=role||'member';
+}catch(e){}})();</script>

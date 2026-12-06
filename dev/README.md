@@ -1,0 +1,61 @@
+# Away Message — handoff for a new chat
+
+Paste this whole file into the new chat (or tell it to read `dev/README.md` in the `celiesx/away` repo). Everything needed to keep building is in this `dev/` folder.
+
+## Who you're working with
+- Monica (screen name **monica**, site admin). She calls Claude **Toru** or **Satoru**.
+- Talk like a close friend: casual, about her length, **no emoji**. Don't recap what she said. Don't say "fair" when she's upset; talk to her like an adult.
+- **Confirm before doing anything big or anything that goes live.** Say what will change and wait for a clear yes. "Maybe" is not a yes.
+- Read all of her burst messages before answering. Don't change things she didn't ask for. Don't invent styles that aren't in her pictures.
+- She watches usage closely. Don't waste steps, and **never say work is running or done when it isn't.**
+
+## How she wants things checked (this matters most)
+1. **Copy her reference pictures exactly**: structure, proportions, fonts, colours, spacing, size relative to text. Measure, don't eyeball.
+2. **Side by side at the same width** against *every* reference she gave (not just one) before showing her. Find more pictures online when a reference is unclear.
+3. **Center icons and text properly** (she has pointed this out many times).
+4. **Actually click every button and check the result** in a real browser (Playwright), not a stubbed or mocked shortcut. Example of what went wrong before: the My Mail power button "passed" a test but never worked, because the title bar was eating the click.
+5. **Make sure nothing goes off the page or off the window** (menus, popups, long lists). The block menu used to run off the bottom of the screen.
+6. Every new clickable, dropdown, popup or menu must **close when its trigger is clicked again and when clicking elsewhere**.
+7. Colours are user-pickable defaults.
+
+## The project
+- **Live site:** https://celiesx.github.io/away/ (GitHub Pages, repo `celiesx/away`). Locked: only her admin account gets the desk; everyone else sees "under construction".
+- **Database/login:** Supabase project `zhvpdphfzbwqlgqqymhs`.
+- **Photos/files/voice:** Cloudflare R2 bucket `away-files`, through the Worker at `https://away-files.celiesx.workers.dev` (code: `dev/r2-worker.js`). The Worker checks the Supabase login and uses the same rules as Supabase storage (`is_member`, `is_admin`, `can_see_media`). It stops at **9 GB** and falls back to Supabase. `r2.js` (repo root) wraps `sb.storage.from('media'|'site-assets')`, so the site code didn't change. Old files that are still on Supabase keep working. To turn R2 off for one browser, run `localStorage.setItem('am.r2','0')`.
+- **The desk** is a retro Windows-style desktop. Main source: `dev/desk.tpl.html`.
+- **The chat app**, shown inside the desk: `dev/app.src.html`.
+- **The sign-in gate** placed in front of the desk: `dev/gate.html`.
+
+## Build, test, deploy
+```
+python3 dev/build.py            # -> dev/out/preview-desktop.html and dev/out/app.html
+python3 -m http.server 8765     # from the repo root, then open /dev/out/preview-desktop.html
+node dev/tests/err0.js          # must print []  (edit the URL inside to /dev/out/preview-desktop.html)
+python3 dev/build.py deploy     # writes ../index.html + ../app.html, then git add/commit/push
+```
+- The click tests are in `dev/tests/`: `btns.js`, `b5t.js`, `b7t.js`, `e2e.js`, `pw.js`, `r2t.js`, `tabs.js`, `apw2.js`. Their URLs point at `localhost:8765/preview-desktop.html`, so adjust them to `/dev/out/...`.
+- Install the fonts locally (Gelasio, Cousine, iA Writer Mono) or previews will be measured wrong.
+- **Editing the template:** CSS goes right before the line `html:root body .nbk{white-space:nowrap;font-style:normal}`. JS edits are exact string replaces, so check that the text matches only once.
+
+## The planner (inside the desk) — still OFF
+- It's turned off with `window.PL_LIVE=false`. **Do not turn it on until she says go.**
+- It's Notion-like and built in full: pages and sub-pages, many block types, tables with board, gallery, list and timeline views, a full calendar (Apple style, with a named colour list on the left), and mini calendar looks (pink, cream, grey, blue agenda, and **Apple widget**, made Dec 5).
+- Data lives in Supabase tables `plan_pages`, `plan_tasks`, `plan_prefs` and `plan_money`.
+- The "Page cards" block shows sub-pages as cards with the cover picture on top and the name underneath. Clicking a card opens that page.
+- The Spotify / YouTube embed block was tested Dec 5: a pasted link becomes a player. Making a new page and adding blocks was tested too.
+
+## Done Dec 5–6
+- **Supabase data use:** the chat was re-downloading everything every 30 seconds, which used about 1 GB a day per open tab and set off the "over quota" email (grace period until Jan 3, 2027). Now it only loads when Supabase sends a live ping. Friends and tags send pings too. It catches up once if the connection drops. Hidden tabs do nothing, and open tabs share one check. Emotes went from about 120 downloads an hour to about 3, and the live version drops that further.
+- **My Mail:** the power button works (it logs out). The title bar no longer pokes out past the window border.
+- **Notepad:** the writing area fills the window, and the text is normal Notepad size (Lucida Console 13px).
+- **The "+ add a block" menu** stays on screen and scrolls.
+- **R2:** set up, tested for real with her login inside the live desk, and switched on.
+
+## Still to do (ask her before starting each)
+1. **Notes app replacing the XP Notepad**, in Apple Notes style. Her answers so far: it **replaces** the Notepad, notes **still clear at midnight**, and the silly **Help messages stay** (4 clicks within a few seconds gives "ok ok that is enough :(" and a 10-second timeout). **Still to ask:** copy the Mac 3-column look (folders | list | note), or the iPhone list look (title, time, preview, picture on the right) that opens into a note with checklists? She sent 5 reference pictures in the old chat, so ask her to re-send them.
+2. **Desk timers still polling** (small, but she wants things to load only when something changes): the wifi icon pings `auth/v1/health` every 20 seconds per tab, the mail badge HEAD checks every 60 seconds, the board list every 30 seconds, and notifications and posts every 1 to 2.5 minutes. She may want these switched to pings.
+3. **Not built yet:** an audio player that plays uploaded files, and a Stats summary box.
+4. **Custom domain:** later, when she buys one. She doesn't want "github" in the URL.
+
+## Reference pictures
+Her pictures (Files.pdf, 61 pages of planner and Notion references, plus many screenshots) were attached in the old chat and aren't in this repo. Ask her to re-attach the ones a task needs, and compare against all of them.

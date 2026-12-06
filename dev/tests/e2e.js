@@ -1,0 +1,24 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1500,height:1100}});const errs=[];p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
+await p.goto('http://localhost:8765/preview-desktop.html',{waitUntil:'load'});await p.waitForTimeout(5000);
+await p.evaluate(()=>{window.deskUid='u-me';sessionStorage.setItem('gate.plan.u-me','1');window.SAVED=[];window.INS=[];
+const q=t=>({insert:r=>{INS.push([t,r]);return{select:()=>({single:async()=>({data:Object.assign({id:'n'+INS.length,created_at:new Date().toISOString()},r)})})}},update:r=>{SAVED.push([t,r]);return{eq:async()=>({})}},delete:()=>({eq:async()=>({})}),select:()=>({eq:async()=>({data:[]}),order:async()=>({data:[]})}),upsert:async()=>({})});
+window.plSB=()=>({from:q});window.plLoad=async()=>{PL.loaded=1;plDraw()};PL.pages=[];PL.loaded=1;window.PL_LIVE=true;openPlanner()});
+await p.waitForTimeout(1200);const ok=(n,v)=>console.log((v?'OK   ':'FAIL ')+n);
+const np=await p.$('[data-a="newp"]');ok('new page button exists',!!np);await np.click();await p.waitForTimeout(200);
+await p.click('text=Blank page');await p.waitForTimeout(500);
+ok('page inserted into plan_pages',await p.evaluate(()=>INS.some(x=>x[0]==='plan_pages')));
+ok('new page is open',await p.evaluate(()=>PL.cur&&!!plPage(PL.cur)));
+const nb0=await p.evaluate(()=>plPage(PL.cur).blocks.length);
+async function add(label){await p.click('.pladdb[data-col="0"], .pladdb');await p.waitForTimeout(250);const m=await p.$$('text="'+label+'"');if(!m.length){ok('menu has '+label,false);return}await m[m.length-1].click();await p.waitForTimeout(300)}
+await add('Spotify / YouTube');ok('embed block added',await p.evaluate(()=>plPage(PL.cur).blocks.some(b=>b.t==='embed')));
+let inp=await p.$('.plembin input');ok('embed input shows',!!inp);
+await inp.fill('https://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC');await inp.press('Enter');await p.waitForTimeout(300);
+ok('spotify iframe',await p.evaluate(()=>[...document.querySelectorAll('.bembed iframe')].some(f=>/open\.spotify\.com\/embed\/track\/4uLU6hMCjMI75M1A2tKUQC/.test(f.src))));
+await add('Spotify / YouTube');inp=(await p.$$('.plembin input')).pop();
+await inp.fill('https://youtu.be/dQw4w9WgXcQ');await inp.press('Enter');await p.waitForTimeout(300);
+ok('youtube iframe',await p.evaluate(()=>[...document.querySelectorAll('.bembed iframe')].some(f=>/youtube\.com\/embed\/dQw4w9WgXcQ/.test(f.src))));
+await add('Text');ok('text block added',await p.evaluate(()=>plPage(PL.cur).blocks.some(b=>b.t==='text')));
+await add('Table (with tags)');ok('table block added',await p.evaluate(()=>plPage(PL.cur).blocks.some(b=>b.t==='table')));
+ok('blocks grew',await p.evaluate(n=>plPage(PL.cur).blocks.length>=n+4,nb0));
+ok('saves fired to plan_pages',await p.evaluate(()=>SAVED.filter(x=>x[0]==='plan_pages').length>0));
+await p.screenshot({path:'/home/claude/ss/e2e.png'});console.log('errors',JSON.stringify(errs));await b.close()})();
