@@ -1,6 +1,6 @@
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1400,height:900}});const errs=[];p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
 await p.goto('http://localhost:8765/preview-desktop.html',{waitUntil:'load'});await p.waitForTimeout(4000);
-await p.evaluate(()=>{const Q=t=>{const q={select(){return q},single(){return q},in(){return q},eq(){return q},delete(){return q},update(){return q},upsert(){return Promise.resolve({})},insert(r){q.r=r;return q},then(f){return Promise.resolve({data:q.r?Object.assign({id:'n'+Math.random().toString(36).slice(2,6)},q.r):null,error:null}).then(f)}};return q};
+await p.evaluate(()=>{const Q=t=>{const q={select(){return q},single(){return q},in(){return q},eq(){return q},delete(){return q},update(){return q},upsert(v){return {then(f,r){(window.UPS=window.UPS||[]).push(v);return Promise.resolve({data:null,error:null}).then(f,r)}}},insert(r){q.r=r;return q},then(f){return Promise.resolve({data:q.r?Object.assign({id:'n'+Math.random().toString(36).slice(2,6)},q.r):null,error:null}).then(f)}};return q};
 window.plSB=()=>({from:Q,auth:{getSession:async()=>({data:{session:{access_token:'x'}}})}});window.plLoad=async()=>{PL.loaded=1;plDraw()};window.deskUid='u';sessionStorage.setItem('gate.plan.u','1');
 PL.pages=[{id:'a',title:'Daily',sort:1,blocks:[]}];PL.tasks=[];PL.sects=['test'];PL.loaded=1;PL.cur='a';window.PL_LIVE=true;openPlanner();wins.plan.querySelector('[data-max]').click()});
 await p.waitForTimeout(700);const R=[];const ok=(c,m)=>R.push((c?'OK   ':'FAIL ')+m);
@@ -18,4 +18,7 @@ const m2=await p.evaluate(()=>{const d=document.querySelector('.mdrop');return d
 await p.mouse.move(m2.r.left+20,m2.r.top+10,{steps:4});await p.waitForTimeout(400);
 ok(m2&&m2.r.top>100&&await p.locator('.mdrop').count()===1,'"Add a page inside" list also opens next to the page '+JSON.stringify(m2&&[Math.round(m2.r.left),Math.round(m2.r.top),m2.t]));
 await p.mouse.click(900,700);await p.waitForTimeout(200);ok(await p.locator('.mdrop').count()===0,'clicking elsewhere closes it');
+await p.locator('[data-nsec]').first().click();await p.waitForTimeout(200);await p.keyboard.type('school');await p.keyboard.press('Enter');await p.waitForTimeout(400);
+const ups=await p.evaluate(()=>JSON.stringify((window.UPS||[]).map(v=>v.sections).filter(Boolean)));
+ok(/school/.test(ups),'a new section is really sent to the database (not just shown) '+ups);
 console.log(R.join('\n'));console.log('errs',JSON.stringify(errs));await b.close()})();
