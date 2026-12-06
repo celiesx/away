@@ -1,0 +1,15 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1400,height:900}});const errs=[];p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
+await p.goto('http://localhost:8765/preview-desktop.html',{waitUntil:'load'});await p.waitForTimeout(4000);
+await p.evaluate(()=>{const ups=[];window._ups=ups;const Q=t=>{const q={select(){return q},single(){return q},in(){return q},eq(){return q},delete(){return q},update(){return q},upsert(r){ups.push(r);return q},insert(r){q.r=r;return q},then(f,g){return Promise.resolve({data:q.r?Object.assign({id:'n1'},q.r):null,error:null}).then(f,g)}};return q};
+window.plSB=()=>({from:Q,auth:{getSession:async()=>({data:{session:{access_token:'x'}}})}});window.deskUid='u';sessionStorage.setItem('gate.plan.u','1');
+PL.pages=[];PL.tasks=[{id:'1',title:'study group',day:plDay(),at:'10:00',till:'11:30',colour:0}];PL.labels=['school'];PL.palette='strawberry milk';PL.calc=null;PL.sects=[];PL.money=[];PL.loaded=1;PL.cur='cal';PL.cview='week';window.PL_LIVE=true;openPlanner();wins.plan.querySelector('[data-max]').click()});
+await p.waitForTimeout(800);const ok=(c,m)=>console.log((c?'OK   ':'FAIL ')+m);
+await p.click('.plcalr[data-ci="0"] span',{button:'right'});await p.waitForTimeout(150);ok((await p.$$eval('.mdrop div',d=>d.map(x=>x.textContent))).join()==='Rename,Colour…','calendar right-click has Colour…');
+await p.click('.mdrop div:has-text("Colour")');await p.waitForTimeout(200);await p.screenshot({path:'/tmp/cs/cpk.png'});
+const n=await p.locator('.plevm.cpk i[data-c]').count();ok(n>50,'all your colours in one list: '+n);
+const inv=await p.evaluate(()=>{const r=document.querySelector('.plevm.cpk').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight});ok(inv,'picker on screen');
+await p.click('.plevm.cpk i[data-c="#A38FBE"]');await p.waitForTimeout(200);
+const r=await p.evaluate(()=>({c:PL.calc[0],ev:getComputedStyle(document.querySelector('.plblk[data-t="1"]')).borderLeftColor,box:getComputedStyle(document.querySelector('.plcalr[data-ci="0"] i')).backgroundColor,saved:JSON.stringify(window._ups.slice(-1)[0].cal_colours)}));ok(r.c==='#A38FBE'&&r.ev.includes('163')&&r.saved.includes('#A38FBE'),'picked kuromi purple: calendar + its events changed + saved '+JSON.stringify(r));
+await p.click('.plcaladd');await p.keyboard.type('work');await p.keyboard.press('Enter');await p.waitForTimeout(150);ok(await p.evaluate(()=>PL.labels[1]==='work'&&PL.calc[1]&&PL.calc[1]!==PL.calc[0]),'new calendar gets its own colour');
+await p.click('[data-a="cols"]');await p.waitForTimeout(150);ok(await p.evaluate(()=>!document.querySelector('.plcolm [data-pl]')),'old colour sets gone from the colours menu');await p.screenshot({path:'/tmp/cs/cols.png'});
+console.log('errs',JSON.stringify(errs));await b.close()})();
