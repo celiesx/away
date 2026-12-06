@@ -17,7 +17,7 @@ const hb=await p.evaluate(()=>{const h=document.querySelector('.plb[data-bid=x1]
 ok(hb.left&&hb.items.join()==='plus,drag','hovering shows just + and ⋮⋮ on the left, like Notion '+JSON.stringify(hb));
 const y0=await p.evaluate(()=>document.querySelector('.plb[data-bid=x2]').getBoundingClientRect().top);await p.hover('.plb[data-bid=x1]');await p.waitForTimeout(150);const y1=await p.evaluate(()=>document.querySelector('.plb[data-bid=x2]').getBoundingClientRect().top);ok(y0===y1,'hovering doesn\'t shift anything');
 await p.click('.plb[data-bid=x1]>.plbh [data-b=drag]');await p.waitForTimeout(200);
-const menu=await p.evaluate(()=>document.querySelector('.mdrop')&&document.querySelector('.mdrop').innerText);ok(/Delete/.test(menu||'')&&/Duplicate/.test(menu)&&/Move up/.test(menu),'clicking ⋮⋮ opens the block menu');
+const menu=await p.evaluate(()=>document.querySelector('.plnm')&&document.querySelector('.plnm').innerText);ok(/Delete/.test(menu||'')&&/Duplicate/.test(menu)&&/Move up/.test(menu),'clicking ⋮⋮ opens the block menu');
 await p.mouse.click(1300,850);await p.waitForTimeout(150);
 await p.hover('.plb[data-bid=x1]');await p.click('.plb[data-bid=x1]>.plbh [data-b=plus]');await p.waitForTimeout(200);await p.locator('.mdrop >> text="To-do list"').first().click().catch(async()=>{await p.locator('.mdrop div').first().click()});await p.waitForTimeout(300);
 ok(await p.evaluate(()=>PL.pages[0].blocks[1].id!=='x2'),'+ adds a new block right under that one');
