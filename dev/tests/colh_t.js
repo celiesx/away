@@ -1,0 +1,14 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1400,height:900}});const errs=[];p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
+await p.goto('http://localhost:8765/preview-desktop.html',{waitUntil:'load'});await p.waitForTimeout(4000);
+await p.evaluate(()=>{const Q=t=>{const q={select(){return q},single(){return q},in(){return q},eq(){return q},delete(){return q},update(){return q},upsert(){return q},insert(r){q.r=r;return q},then(f,g){return Promise.resolve({data:null,error:null}).then(f,g)}};return q};
+window.plSB=()=>({from:Q,auth:{getSession:async()=>({data:{session:{access_token:'x'}}})}});window.deskUid='u';sessionStorage.setItem('gate.plan.u','1');try{localStorage.setItem('pl.edit','1')}catch(e){}
+PL.pages=[{id:'a',title:'Tasks',sort:1,blocks:[{id:'tb',t:'table',v:'A',cols:[{id:'n',n:'Name',ty:'title'},{id:'s',n:'Status',ty:'select',st:1,o:[{n:'Not started',c:'gray'},{n:'Done',c:'green'}]},{id:'d',n:'Due',ty:'date'}],rows:[{v:{n:'essay',s:'Not started'}},{v:{n:'quiz',s:'Done'}}]}]}];PL.tasks=[];PL.sects=[];PL.money=[];PL.loaded=1;PL.cur='a';window.PL_LIVE=true;openPlanner();wins.plan.querySelector('[data-max]').click()});
+await p.waitForTimeout(900);const ok=(c,m)=>console.log((c?'OK   ':'FAIL ')+m);const B=()=>p.evaluate(()=>PL.pages[0].blocks[0]);
+await p.click('th[data-tc="2"]');await p.waitForTimeout(250);await p.screenshot({path:'/tmp/cs/h1.png'});
+ok((await p.$$eval('.plnm .plnmi b',d=>d.map(x=>x.textContent))).join('|')==='Edit property|Filter|Sort|Calculate|Hide|Wrap content|Insert left|Insert right|Duplicate property|Delete property','column menu items');
+await p.click('th[data-tc="2"]');await p.waitForTimeout(200);ok(await p.locator('.plnm').count()===0,'clicking header again closes');
+await p.click('th[data-tc="2"]');await p.waitForTimeout(200);await p.click('.plnm .plnmi:has-text("Insert right")');await p.waitForTimeout(250);let r=await B();ok(r.cols.length===4&&r.cols[3].ty==='text','Insert right adds a column');
+await p.click('th[data-tc="1"]');await p.waitForTimeout(200);await p.click('.plnm .plnmi:has-text("Filter")');await p.waitForTimeout(400);ok(await p.locator('.plfed').count()===1,'Filter from header opens filter editor');await p.keyboard.press('Escape');
+await p.click('th[data-tc="1"]');await p.waitForTimeout(200);await p.hover('.plnm .plnmi:has-text("Sort")');await p.waitForTimeout(250);await p.click('.plnm[data-l="1"] .plnmi:has-text("Descending")');await p.waitForTimeout(250);r=await B();ok(r.sort&&r.sort.c==='s'&&r.sort.d===-1,'Sort › Descending');
+await p.click('th[data-tc="0"]');await p.waitForTimeout(200);const inp=p.locator('.plnm .plnmin').first();await inp.fill('Task');await inp.press('Enter');await p.waitForTimeout(250);r=await B();ok(r.cols[0].n==='Task','rename from header');
+console.log('errs',JSON.stringify(errs));await b.close()})();
