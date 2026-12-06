@@ -62,5 +62,14 @@ python3 dev/build.py deploy     # writes ../index.html + ../app.html, then git a
 - Stats box block (adds up a table: count / sum / sum×12, with editable words and pixel icons), plus the Weeks left and Done icon table columns.
 - She doesn't want an audio player.
 
+## Done Dec 6 (planner, still OFF): sidebar, templates, Notion import
+- **Bug fixed:** the `plan_pages` security rule referred to itself ("infinite recursion"), so making a planner page had never worked. Fixed with the function `plan_page_owned(pid)`.
+- **Sidebar:** Favorites (page menu → Add to favorites), her own sections (+ New section, then "Move to a section…" in the page menu), + Add a page, Templates, Trash (pages wait 30 days, then delete themselves; Restore puts them back). Columns `fav`, `sect`, `tpl`, `trashed_at`, `wide` on `plan_pages`; `plan_prefs.sections`.
+- **Templates:** Templates → paste a public Notion link → a full copy (pictures copied into her own R2 folder, sizes, colours, columns, links, sub-pages, databases with their views). "Use" copies a template and its sub-pages into her pages. The Worker's `/nt` reads Notion's public page data; `/ntimg` copies one picture.
+- How Notion sizes are copied: `block_width` = picture/embed width in px, but `block_page_width` / `block_full_width` = fill the column (`b.fw`). Rows of 5+ columns on a normal-width page spread to the window width, like Notion. Database pages (`collection_view_page`) are full width with the icon next to the title and no second title over the table (`b.dbp`).
+- Empty text blocks show their hint only while typing in them (or when it's the only block on the page), like Notion.
+- Her 5 imported templates (source: the YouTube video she sent, `sun-quiver-772.notion.site`) were checked side by side against Notion.
+- **Notes:** see Still to do #1 (done).
+
 ## Reference pictures
 Her pictures (Files.pdf, 61 pages of planner and Notion references, plus many screenshots) were attached in the old chat and aren't in this repo. Ask her to re-attach the ones a task needs, and compare against all of them.
