@@ -25,7 +25,7 @@ app = open(os.path.join(D, 'app.src.html')).read()
 open(os.path.join(OUT, 'app.html'), 'w').write(app.replace('__BUILD__', '999'))
 print('built', len(t))
 if len(sys.argv) > 1 and sys.argv[1] == 'deploy':
-    n = str(int(time.time())); g = open(os.path.join(D, 'gate.html')).read()
+    n = str(int(time.time())); g = open(os.path.join(D, 'gate.html')).read().replace('src="r2.js"', 'src="r2.js?v=' + n + '"')
     i = t.index('<body'); j = t.index('>', i) + 1
     open(os.path.join(D, '..', 'index.html'), 'w').write(t[:j] + '<script>window.DESKBUILD=' + n + '</script>' + g + t[j:])
     open(os.path.join(D, '..', 'app.html'), 'w').write(app.replace('__BUILD__', n))
