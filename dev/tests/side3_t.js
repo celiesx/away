@@ -9,10 +9,10 @@ ok(w.inside&&w.fs>=11,'sidebar Apple widget fits and numbers are readable '+JSON
 await p.locator('.plside .plapw').screenshot({path:'/tmp/apw.png'});
 const sb=await p.evaluate(()=>{const m=document.querySelector('.plmain');return [m.offsetWidth-m.clientWidth,getComputedStyle(m,'::-webkit-scrollbar').width]});ok(sb[0]<=12,'thin scrollbar on the page '+JSON.stringify(sb));
 await p.hover('.plme');await p.waitForTimeout(200);await p.click('.plcollapse');await p.waitForTimeout(300);
-ok(await p.evaluate(()=>getComputedStyle(document.querySelector('.plside')).display==='none'),'« hides the sidebar');
+ok(await p.evaluate(()=>document.querySelector('.plside').getBoundingClientRect().width<2),'« hides the sidebar');
 await p.hover('.plmain');await p.click('.plsideopen');await p.waitForTimeout(300);
-ok(await p.evaluate(()=>getComputedStyle(document.querySelector('.plside')).display!=='none'),'» brings it back');
-await p.click('.plmain .plce >> nth=3');await p.keyboard.press('Control+\\');await p.waitForTimeout(200);ok(await p.evaluate(()=>getComputedStyle(document.querySelector('.plside')).display==='none'),'Ctrl+\\ hides it');await p.keyboard.press('Control+\\');await p.waitForTimeout(200);ok(await p.evaluate(()=>getComputedStyle(document.querySelector('.plside')).display!=='none'),'Ctrl+\\ again shows it');
+ok(await p.evaluate(()=>document.querySelector('.plside').getBoundingClientRect().width>200),'» brings it back');
+await p.click('.plmain .plce >> nth=3');await p.keyboard.press('Control+\\');await p.waitForTimeout(350);ok(await p.evaluate(()=>document.querySelector('.plside').getBoundingClientRect().width<2),'Ctrl+\\ hides it');await p.keyboard.press('Control+\\');await p.waitForTimeout(350);ok(await p.evaluate(()=>document.querySelector('.plside').getBoundingClientRect().width>200),'Ctrl+\\ again shows it');
 const tr=await p.evaluate(()=>!!document.querySelector('[data-go="trash"] svg.pltrsh'));ok(tr,'trash can icon');
 await p.evaluate(()=>{PL.mini='plain';plDraw()});await p.waitForTimeout(300);
 const c1=await p.evaluate(()=>{const b=document.querySelector('.plside .plmh b').getBoundingClientRect();return Math.round(b.left+b.width/2)});await p.hover('.plside .plmini');await p.waitForTimeout(200);

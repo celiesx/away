@@ -31,7 +31,7 @@ await p.hover('.plqxt');await p.locator('.bqbox > .plbh [data-b="drag"]').click(
 ok(m1===1&&m2===0,'options menu closes when clicking elsewhere');
 // only the hovered inner block shows its bar
 await p.hover('.plqxin > .plb >> nth=0');await p.waitForTimeout(150);
-const bars=await p.evaluate(()=>[...document.querySelectorAll('.plbh')].filter(x=>getComputedStyle(x).display!=='none').map(x=>x.parentElement.className));
+const bars=await p.evaluate(()=>[...document.querySelectorAll('.plbh')].filter(x=>getComputedStyle(x).display!=='none'&&getComputedStyle(x).opacity!=='0').map(x=>x.parentElement.className));
 ok(bars.length===1&&/btext/.test(bars[0]),'hovering an inner line shows only its own controls '+JSON.stringify(bars));
 // remove inner block
 await p.locator('.plqxin > .plb >> nth=0').hover();await p.locator('.plqxin > .plb >> nth=0').locator(':scope>.plbh [data-b="drag"]').click();await p.waitForTimeout(200);await p.locator('.mdrop >> text="Delete"').click();await p.waitForTimeout(300);
