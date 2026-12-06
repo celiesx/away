@@ -1,0 +1,7 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1400,height:900}});
+await p.goto('http://localhost:8765/preview-desktop.html',{waitUntil:'load'});await p.waitForTimeout(4000);
+await p.evaluate(()=>{window.deskUid='u';sessionStorage.setItem('gate.plan.u','1');window.plLoad=async()=>{PL.loaded=1;plDraw()};PL.pages=[];PL.loaded=1;openPlanner();try{openNotes()}catch(e){}});await p.waitForTimeout(1500);
+const r=await p.evaluate(()=>{const A=EXT.cur_arrow.slice(30,90),G=EXT.cur_grab.slice(30,90);const f=s=>{const e=document.querySelector(s);if(!e)return s+' none';const c=getComputedStyle(e).cursor;return s+' => '+(c.includes(A)?'ARROW':c.includes(G)?'GRAB':c.slice(0,30))};const o=document.createElement('div');o.className='w';o.innerHTML='<div class="wt">x</div>';document.body.append(o);const out=['#w_plan>.wt','#w_memo>.wt','#w_gate_plan>.wt'].map(f);out.push('a normal XP window title bar => '+(getComputedStyle(o.firstChild).cursor.includes(G)?'GRAB':'ARROW'));o.remove();return out});
+console.log(r.join('\n'));
+const r2=await p.evaluate(()=>{const e=document.querySelector('.w:not(#w_plan):not(#w_memo)>.wt');return e?e.parentElement.id+' '+(getComputedStyle(e).cursor.includes('cur_grab')||/grab/.test(getComputedStyle(e).cursor)?'still grab (other windows unchanged)':'changed'):'no other window open'});console.log(r2);
+await b.close()})();
