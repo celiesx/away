@@ -1,0 +1,33 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1200,height:820}});const errs=[];p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
+await p.goto('http://localhost:8765/preview-desktop.html',{waitUntil:'load'});await p.waitForTimeout(4000);
+await p.evaluate(()=>{document.getElementById('welcome')?.remove();const DB={notes:[{id:'old',owner:'me',folder:'Notes',body:'<div>yesterday stuff</div>',updated_at:new Date(Date.now()-864e5*2).toISOString()},{id:'a1',owner:'me',folder:'Notes',body:'<div>what is this??</div>',updated_at:new Date(Date.now()-60000).toISOString()},{id:'a2',owner:'me',folder:'school',body:'<div>IA3</div><div>El Salvador notes</div>',updated_at:new Date(Date.now()-120000).toISOString()}],note_folders:[{owner:'me',name:'school',sort:1}],notepad:[]};window.DB=DB;window.OPS=[];
+ const q=t=>{let rows=()=>DB[t],flt=[],op='select',val=null;const Q={select(){return Q},order(){return Q},eq(k,v){flt.push(r=>r[k]===v);return Q},lt(k,v){flt.push(r=>r[k]<v);return Q},single(){Q.one=1;return Q},maybeSingle(){Q.one=1;return Q},
+  insert(r){op='insert';val=r;return Q},update(r){op='update';val=r;return Q},delete(){op='delete';return Q},
+  then(res,rej){const m=r=>flt.every(f=>f(r));let data=null;OPS.push(t+':'+op);if(op==='select'){data=DB[t].filter(m);if(Q.one)data=data[0]||null}else if(op==='insert'){const r=Object.assign({id:'n'+Math.random().toString(36).slice(2,7),created_at:new Date().toISOString(),updated_at:new Date().toISOString()},val);DB[t].push(r);data=r}else if(op==='update'){DB[t].filter(m).forEach(r=>Object.assign(r,val))}else if(op==='delete'){DB[t]=DB[t].filter(r=>!m(r))}return Promise.resolve({data,error:null}).then(res,rej)}};return Q};
+ window.deskSb={from:q};MEPROF={id:'me'};});
+await p.evaluate(()=>openNotes());await p.waitForTimeout(800);const ok=(n,v)=>console.log((v?'OK   ':'FAIL ')+n);
+ok('old note from before midnight cleared',await p.evaluate(()=>!DB.notes.some(n=>n.id==='old')&&!MN.notes.some(n=>n.id==='old')));
+ok('folders: Notes + school with counts',await p.evaluate(()=>[...document.querySelectorAll('.mnf')].map(a=>a.innerText.replace(/\s+/g,' ').trim()).join('|')==='Notes 1|school 1'));
+ok('list shows title + time + folder',await p.evaluate(()=>{const a=document.querySelector('.mni');return /what is this\?\?/.test(a.innerText)&&/No additional text/.test(a.innerText)&&/(am|pm)/.test(a.innerText)}));
+ok('editor shows note + date line',await p.evaluate(()=>/what is this/.test(document.querySelector('.mned').innerText)&&/ at /.test(document.querySelector('.mnd').innerText)));
+await p.screenshot({path:'/home/claude/ss/notes1.png',clip:await p.evaluate(()=>{const r=wins.memo.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height}})});
+await p.click('.mnnew');await p.waitForTimeout(300);await p.keyboard.type('groceries');await p.keyboard.press('Enter');await p.keyboard.type('eggs and rice');await p.waitForTimeout(900);
+ok('new note: title + preview in list, saved',await p.evaluate(()=>{const a=document.querySelector('.mni.on');return a&&/groceries/.test(a.querySelector('b').innerText)&&/eggs and rice/.test(a.innerText)&&DB.notes.some(n=>/eggs and rice/.test(n.body))}));
+await p.click('.mnck1');await p.waitForTimeout(150);ok('checklist makes a circle line',await p.evaluate(()=>!!document.querySelector('.mned .mnck .mnbx')));
+await p.click('.mned .mnbx');await p.waitForTimeout(150);ok('clicking the circle ticks it',await p.evaluate(()=>!!document.querySelector('.mned .mnck.on')));
+await p.click('.mnaa');await p.waitForTimeout(150);ok('Aa menu opens',await p.evaluate(()=>!document.querySelector('.mnaam').hidden));
+await p.click('.mnaa');await p.waitForTimeout(150);ok('Aa closes when clicked again',await p.evaluate(()=>document.querySelector('.mnaam').hidden));
+await p.click('.mnaa');await p.click('.mned',{position:{x:30,y:300}});await p.waitForTimeout(150);ok('Aa closes when clicking elsewhere',await p.evaluate(()=>document.querySelector('.mnaam').hidden));
+await p.click('.mnnf');await p.keyboard.type('ideas');await p.keyboard.press('Enter');await p.waitForTimeout(300);
+ok('new folder saved + selected',await p.evaluate(()=>MN.fol==='ideas'&&DB.note_folders.some(f=>f.name==='ideas')&&document.querySelector('.mnf.on').innerText.includes('ideas')));
+await p.click('.mnf[data-f="school"]');await p.waitForTimeout(200);ok('switch folder shows its notes',await p.evaluate(()=>[...document.querySelectorAll('.mni b')].map(x=>x.innerText).join()==='IA3'));
+await p.click('.mnsq');await p.keyboard.type('rice');await p.waitForTimeout(200);ok('search finds across folders',await p.evaluate(()=>[...document.querySelectorAll('.mni b')].map(x=>x.innerText).join()==='groceries'));
+await p.click('.mnsq');await p.waitForTimeout(150);
+await p.click('.mnv[data-v="grid"]');await p.waitForTimeout(150);ok('gallery view toggles',await p.evaluate(()=>document.querySelector('.mnl').classList.contains('grid')));await p.click('.mnv[data-v="list"]');
+await p.click('.mnf[data-f="Notes"]');await p.waitForTimeout(200);const before=await p.evaluate(()=>DB.notes.length);await p.click('.mni:not(.on)');await p.click('.mndel');await p.waitForTimeout(300);
+ok('trash deletes the note',await p.evaluate(n=>DB.notes.length===n-1,before));
+for(let i=0;i<4;i++){await p.click('.mnhelp');await p.waitForTimeout(80)}ok('Help: 4th click says enough',await p.evaluate(()=>document.querySelector('.mntoast').innerText==='ok ok that is enough :('));
+const box=await p.evaluate(()=>{const r=wins.memo.getBoundingClientRect(),o={};document.querySelectorAll('#w_memo .mnw *').forEach(e=>{const q=e.getBoundingClientRect();if(q.width&&(q.right>r.right+1||q.left<r.left-1))o[e.className]=1});return Object.keys(o)});ok('nothing sticks out of the window '+JSON.stringify(box),!box.length);
+await p.click('#w_memo [data-x]');await p.waitForTimeout(200);ok('red button closes it',await p.evaluate(()=>!wins.memo));
+await p.evaluate(()=>openNotes());await p.waitForTimeout(500);ok('reopens fine',await p.evaluate(()=>!!wins.memo&&document.querySelectorAll('.mni').length>0));
+console.log('errs',JSON.stringify(errs));await b.close()})();
