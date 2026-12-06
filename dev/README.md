@@ -37,8 +37,8 @@ python3 dev/build.py deploy     # writes ../index.html + ../app.html, then git a
 - Install the fonts locally (Gelasio, Cousine, iA Writer Mono) or previews will be measured wrong.
 - **Editing the template:** CSS goes right before the line `html:root body .nbk{white-space:nowrap;font-style:normal}`. JS edits are exact string replaces, so check that the text matches only once.
 
-## The planner (inside the desk) — still OFF
-- It's turned off with `window.PL_LIVE=false`. **Do not turn it on until she says go.**
+## The planner (inside the desk) — ON since Dec 6 (she said yes)
+- Switched on Dec 6 with `window.PL_LIVE=true` (she said yes). The desk is admin-only, so only she sees it.
 - It's Notion-like and built in full: pages and sub-pages, many block types, tables with board, gallery, list and timeline views, a full calendar (Apple style, with a named colour list on the left), and mini calendar looks (pink, cream, grey, blue agenda, and **Apple widget**, made Dec 5).
 - Data lives in Supabase tables `plan_pages`, `plan_tasks`, `plan_prefs` and `plan_money`.
 - The "Page cards" block shows sub-pages as cards with the cover picture on top and the name underneath. Clicking a card opens that page.
