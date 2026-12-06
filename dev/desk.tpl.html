@@ -7577,7 +7577,7 @@ function plAlarms(){const td=plDay(),n=new Date(),hm=String(n.getHours()).padSta
 setInterval(()=>{try{if(PL.tasks.length)plAlarms()}catch(e){}},30000);
 setTimeout(async()=>{try{if(window.deskUid&&!PL.loaded){const sb=plSB();if(!sb)return;const {data}=await sb.from('plan_tasks').select('*').eq('done',false).not('at','is',null).eq('day',plDay());(data||[]).forEach(t=>{if(!PL.tasks.some(x=>x.id===t.id))PL.tasks.push(t)});PL.loaded=PL.loaded||0;plAlarms()}}catch(e){}},12000);
 function openPlanner(){if(!gateOk('plan')){awGate('plan','Planner',openPlanner);return}if(wins.plan){const w=wins.plan;if(!w.classList.contains('hide')&&w.style.display!=='none'){show('plan');return}show('plan');plLoad();return}
- const w=mkWin('plan','Planner',IMG.calendar,'<div class="plw"></div>',{w:920,h:600,x:Math.max(20,innerWidth/2-460),y:30});w._pf=1;plDraw();plLoad()}
+ const pw=Math.min(920,innerWidth-40),ph=Math.min(600,innerHeight-80);const w=mkWin('plan','Planner',IMG.calendar,'<div class="plw"></div>',{w:pw,h:ph,x:Math.max(20,innerWidth/2-pw/2),y:30});w._pf=1;plDraw();plLoad()}
 window.PL_LIVE=true;{const _aw2=appWin;appWin=function(id){if(id==='plan'&&window.PL_LIVE){openPlanner();return wins.plan}return _aw2.apply(this,arguments)}}
 
 function ntBalloon(n){const old=$('ntBal');old&&old.remove();const b=document.createElement('div');b.id='ntBal';b.innerHTML='<b></b><span></span><button title="Close">×</button>';b.querySelector('b').textContent=n.title;b.querySelector('span').textContent=n.text;
