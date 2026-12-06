@@ -1,7 +1,7 @@
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1400,height:900}});const errs=[];p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
 await p.goto('http://localhost:8765/preview-desktop.html',{waitUntil:'load'});await p.waitForTimeout(4000);
 await p.evaluate(()=>{const Q=t=>{const q={select(){return q},single(){return q},in(){return q},eq(){return q},delete(){return q},update(){return q},upsert(){return Promise.resolve({})},insert(r){q.r=r;return q},then(f){return Promise.resolve({data:null,error:null}).then(f)}};return q};
-window.plSB=()=>({from:Q,auth:{getSession:async()=>({data:{session:{access_token:'x'}}})}});window.plLoad=async()=>{PL.loaded=1;plDraw()};window.deskUid='u';sessionStorage.setItem('gate.plan.u','1');
+window.plSB=()=>({from:Q,auth:{getSession:async()=>({data:{session:{access_token:'x'}}})}});window.plLoad=async()=>{PL.loaded=1;plDraw()};window.deskUid='u';sessionStorage.setItem('gate.plan.u','1');try{localStorage.setItem('pl.edit','1')}catch(e){};
 const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return plDay(d)};
 const hb={id:'hb',t:'habit',v:'',rows:[{n:'wake up by 7 am',d:{[ago(0)]:1,[ago(1)]:1,[ago(3)]:1,[ago(9)]:1,[ago(20)]:1}},{n:'exercise',d:{[ago(23)]:1}},{n:'drink water',d:{}}]};
 const sl={id:'sl',t:'sleep',v:'SLEEP TRACKER',n:{[ago(2)]:7,[ago(3)]:8,[ago(5)]:6}};
@@ -21,11 +21,11 @@ ok(/5\/30 days/.test(tx[5])&&/1\/30 days/.test(tx[5]),'bars: habits days done in
 // add one from the menu and switch look with the options menu
 await p.locator('.plpg > .pladdb').first().click();await p.waitForTimeout(200);await p.locator('.mdrop >> text="Insights (last logged · bars · week grid)"').click();await p.waitForTimeout(400);
 const n=await p.locator('.binsight').count();ok(n===8,'Insights is in the add menu and lands on the page');
-const last=p.locator('.binsight').last();await last.hover();await last.locator(':scope > .plbh [data-b="opt"]').click();await p.waitForTimeout(200);
+const last=p.locator('.binsight').last();await last.hover();await last.locator(':scope > .plbh [data-b="drag"]').click();await p.waitForTimeout(200);
 const opts=await p.evaluate(()=>document.querySelector('.mdrop').innerText);ok(/read: .*weekly habit tracker|read: habit tracker/i.test(opts)&&/read: expenses/.test(opts)&&/look: week grid/.test(opts),'options list the trackers on the page and the 3 looks');
 await p.locator('.mdrop >> text="read: expenses"').click();await p.waitForTimeout(300);
 const t8=await p.evaluate(()=>[...document.querySelectorAll('.binsight')].pop().innerText.replace(/\s+/g,' '));ok(/expenses · last logged yesterday · \$60\.50 this month, most on school/.test(t8),'switching to the expenses table: '+t8.slice(0,120));
-await last.hover();await last.locator(':scope > .plbh [data-b="opt"]').click();await p.waitForTimeout(200);await p.mouse.click(1300,120);await p.waitForTimeout(200);ok(await p.locator('.mdrop').count()===0,'options menu closes on click elsewhere');
+await last.hover();await last.locator(':scope > .plbh [data-b="drag"]').click();await p.waitForTimeout(200);await p.mouse.click(1300,120);await p.waitForTimeout(200);ok(await p.locator('.mdrop').count()===0,'options menu closes on click elsewhere');
 const off=await p.evaluate(()=>{const m=document.querySelector('.plmain');return m.scrollWidth-m.clientWidth});ok(off===0,'nothing runs off sideways');
 const gx=await p.evaluate(()=>{const r=[...document.querySelectorAll('.binsight')[4].querySelectorAll('tr')[1].querySelectorAll('td i')].map(i=>Math.round(i.getBoundingClientRect().left));return r.slice(1).map((x,i)=>x-r[i])});ok(new Set(gx).size===1,'GRIDX week squares evenly spaced '+JSON.stringify(gx));
 const bx=await p.evaluate(()=>[...document.querySelectorAll('.binsight')[6].querySelectorAll('.plinb .t')].map(x=>Math.round(x.getBoundingClientRect().right)));ok(new Set(bx).size===1,'bars all end at the same place '+JSON.stringify(bx));

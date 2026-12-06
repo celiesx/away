@@ -1,7 +1,7 @@
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1400,height:900},deviceScaleFactor:2});
 await p.goto('http://localhost:8765/preview-desktop.html',{waitUntil:'load'});await p.waitForTimeout(4000);
 await p.evaluate(()=>{const Q=t=>{const q={select(){return q},single(){return q},in(){return q},eq(){return q},delete(){return q},update(){return q},upsert(){return Promise.resolve({})},insert(r){q.r=r;return q},then(f){return Promise.resolve({data:null,error:null}).then(f)}};return q};
-window.plSB=()=>({from:Q,auth:{getSession:async()=>({data:{session:{access_token:'x'}}})}});window.plLoad=async()=>{PL.loaded=1;plDraw()};window.deskUid='u';sessionStorage.setItem('gate.plan.u','1');
+window.plSB=()=>({from:Q,auth:{getSession:async()=>({data:{session:{access_token:'x'}}})}});window.plLoad=async()=>{PL.loaded=1;plDraw()};window.deskUid='u';sessionStorage.setItem('gate.plan.u','1');try{localStorage.setItem('pl.edit','1')}catch(e){};
 PL.pages=[{id:'a',title:'b',font:'mono',sort:1,blocks:['Reading','Running','Routine'].map((s,i)=>({id:'x'+i,t:'text',h:s,v:s,mk:'bul'})).concat([{id:'y',t:'text',h:'normal line',v:'normal line'}])}];PL.tasks=[];PL.sects=[];PL.loaded=1;PL.cur='a';window.PL_LIVE=true;openPlanner();wins.plan.querySelector('[data-max]').click()});
 await p.waitForTimeout(700);
 const m=await p.evaluate(()=>[...document.querySelectorAll('.txbul')].map(x=>{const k=x.querySelector('.plmk'),c=x.querySelector('.plce');const r=document.createRange();r.selectNodeContents(k);const kr=r.getBoundingClientRect();r.selectNodeContents(c);const cr=r.getBoundingClientRect();return [Math.round(kr.top+kr.height/2),Math.round(cr.top+cr.height/2),Math.round(x.getBoundingClientRect().height)]}));

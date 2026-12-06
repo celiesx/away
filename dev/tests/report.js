@@ -1,6 +1,6 @@
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1300,height:900}});const errs=[];p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
 await p.goto('http://localhost:8765/preview-desktop.html',{waitUntil:'load'});await p.waitForTimeout(4000);
-await p.evaluate(()=>{const td=plDay();window.SAVED=0;window.plSavePage=()=>{SAVED++};window.plLoad=async()=>{PL.loaded=1;plDraw()};window.deskUid='u';sessionStorage.setItem('gate.plan.u','1');
+await p.evaluate(()=>{const td=plDay();window.SAVED=0;window.plSavePage=()=>{SAVED++};window.plLoad=async()=>{PL.loaded=1;plDraw()};window.deskUid='u';sessionStorage.setItem('gate.plan.u','1');try{localStorage.setItem('pl.edit','1')}catch(e){};
 PL.pages=[{id:'p',title:'Daily',layout:1,blocks:[{id:'r1',t:'report',ps:'bar'},{id:'h1',t:'habit',rows:[{n:'water',d:{[td]:1}},{n:'walk',d:{}}]},{id:'b1',t:'board',cols:[{id:'c',n:'To do',c:'pink',cards:[{id:'k',t:'morning',items:[{t:'a',done:true},{t:'b'},{t:'c'},{t:'d'}]}]}]}]},{id:'q',title:'Gym',layout:1,blocks:[{id:'h2',t:'habit',rows:[{n:'lift',d:{}}]}]}];
 PL.tasks=[{id:'t1',title:'x',day:td,done:true},{id:'t2',title:'y',day:td,done:false}];PL.loaded=1;PL.cur='p';window.PL_LIVE=true;openPlanner()});
 await p.waitForTimeout(1500);const ok=(n,v)=>console.log((v?'OK   ':'FAIL ')+n);

@@ -1,7 +1,7 @@
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1400,height:900}});const errs=[];p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
 await p.goto('http://localhost:8765/preview-desktop.html',{waitUntil:'load'});await p.waitForTimeout(4000);
 await p.evaluate(()=>{const Q=t=>{const q={select(){return q},single(){return q},in(){return q},eq(){return q},delete(){return q},update(){return q},upsert(){return Promise.resolve({})},insert(r){q.r=r;return q},then(f){return Promise.resolve({data:null,error:null}).then(f)}};return q};
-window.plSB=()=>({from:Q,auth:{getSession:async()=>({data:{session:{access_token:'x'}}})}});window.plLoad=async()=>{PL.loaded=1;plDraw()};window.deskUid='u';sessionStorage.setItem('gate.plan.u','1');
+window.plSB=()=>({from:Q,auth:{getSession:async()=>({data:{session:{access_token:'x'}}})}});window.plLoad=async()=>{PL.loaded=1;plDraw()};window.deskUid='u';sessionStorage.setItem('gate.plan.u','1');try{localStorage.setItem('pl.edit','1')}catch(e){};
 PL.pages=[{id:'q',title:'quote test',sort:1,font:'mono',blocks:[{id:'t0',t:'text',h:'hello'}]},{id:'mw',title:'Monthly Wrap',icon:'✿',sort:2,blocks:[]}];PL.tasks=[];PL.sects=[];PL.loaded=1;PL.cur='q';window.PL_LIVE=true;openPlanner();wins.plan.querySelector('[data-max]').click()});
 await p.waitForTimeout(800);
 const R=[];const ok=(c,m)=>R.push((c?'OK   ':'FAIL ')+m);
@@ -21,20 +21,20 @@ await p.hover('.plqx');await p.locator('.plqxin > .pladdb').click();await p.wait
 const st=await p.evaluate(()=>{const pg=PL.pages[0],q=pg.blocks.find(x=>x.t==='qbox');return {q:q&&q.h,kids:pg.blocks.filter(x=>x.tg===q.id).map(x=>x.t),inside:document.querySelectorAll('.plqxin > .plb').length,top:document.querySelectorAll('.plblocks > .plb').length}});
 ok(st.kids.join()==='text,toggle'&&st.inside===2&&st.top===2,'blocks added inside stay inside '+JSON.stringify(st));
 // colour: pink line + words
-await p.hover('.plqxt');await p.locator('.bqbox > .plbh [data-b="opt"]').click();await p.waitForTimeout(200);await menuPick('pink line + words');await p.waitForTimeout(300);
+await p.hover('.plqxt');await p.locator('.bqbox > .plbh [data-b="drag"]').click();await p.waitForTimeout(200);await menuPick('pink line + words');await p.waitForTimeout(300);
 const c1=await p.evaluate(()=>{const q=document.querySelector('.plqx');return [getComputedStyle(q).borderLeftColor,getComputedStyle(q.querySelector('.plqxt')).color,getComputedStyle(q.querySelector('.plqxin .plce')||q).color]});
 ok(c1[0]==='rgb(193, 76, 138)'&&c1[1]==='rgb(193, 76, 138)','pink: line and quote words go pink '+c1);
-await p.hover('.plqxt');await p.locator('.bqbox > .plbh [data-b="opt"]').click();await p.waitForTimeout(200);await menuPick('green background');await p.waitForTimeout(300);
+await p.hover('.plqxt');await p.locator('.bqbox > .plbh [data-b="drag"]').click();await p.waitForTimeout(200);await menuPick('green background');await p.waitForTimeout(300);
 const c2=await p.evaluate(()=>getComputedStyle(document.querySelector('.plqx')).backgroundColor);ok(c2==='rgb(237, 243, 236)','background colour works '+c2);
 // menu closes on second click and click elsewhere
-await p.hover('.plqxt');await p.locator('.bqbox > .plbh [data-b="opt"]').click();await p.waitForTimeout(200);const m1=await p.locator('text="bigger words"').count();await p.mouse.click(700,800);await p.waitForTimeout(200);const m2=await p.locator('text="bigger words"').count();
+await p.hover('.plqxt');await p.locator('.bqbox > .plbh [data-b="drag"]').click();await p.waitForTimeout(200);const m1=await p.locator('text="bigger words"').count();await p.mouse.click(700,800);await p.waitForTimeout(200);const m2=await p.locator('text="bigger words"').count();
 ok(m1===1&&m2===0,'options menu closes when clicking elsewhere');
 // only the hovered inner block shows its bar
 await p.hover('.plqxin > .plb >> nth=0');await p.waitForTimeout(150);
 const bars=await p.evaluate(()=>[...document.querySelectorAll('.plbh')].filter(x=>getComputedStyle(x).display!=='none').map(x=>x.parentElement.className));
 ok(bars.length===1&&/btext/.test(bars[0]),'hovering an inner line shows only its own controls '+JSON.stringify(bars));
 // remove inner block
-await p.locator('.plqxin > .plb >> nth=0').locator('[data-b="del"]').click();await p.waitForTimeout(300);
+await p.locator('.plqxin > .plb >> nth=0').hover();await p.locator('.plqxin > .plb >> nth=0').locator(':scope>.plbh [data-b="drag"]').click();await p.waitForTimeout(200);await p.locator('.mdrop >> text="Delete"').click();await p.waitForTimeout(300);
 ok(await p.evaluate(()=>document.querySelectorAll('.plqxin > .plb').length)===1,'× removes a block from inside the box');
 // nothing runs off
 const off=await p.evaluate(()=>{const m=document.querySelector('.plmain');return m.scrollWidth-m.clientWidth});ok(off===0,'nothing runs off sideways');

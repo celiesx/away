@@ -1,7 +1,7 @@
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:747,height:898}});const errs=[];p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
 await p.goto('http://localhost:8765/preview-desktop.html',{waitUntil:'load'});await p.waitForTimeout(4000);
 await p.evaluate(()=>{const Q=t=>{const q={select(){return q},single(){return q},in(){return q},eq(){return q},delete(){return q},update(){return q},upsert(){return Promise.resolve({})},insert(r){q.r=r;return q},then(f){return Promise.resolve({data:null,error:null}).then(f)}};return q};
-window.plSB=()=>({from:Q,auth:{getSession:async()=>({data:{session:{access_token:'x'}}})}});window.plLoad=async()=>{PL.loaded=1;plDraw()};window.deskUid='u';sessionStorage.setItem('gate.plan.u','1');
+window.plSB=()=>({from:Q,auth:{getSession:async()=>({data:{session:{access_token:'x'}}})}});window.plLoad=async()=>{PL.loaded=1;plDraw()};window.deskUid='u';sessionStorage.setItem('gate.plan.u','1');try{localStorage.setItem('pl.edit','1')}catch(e){};
 const B=(t,o)=>Object.assign({id:Math.random().toString(36).slice(2,9),t,v:''},plBDef(t),o||{});const c=B('cols',{r:[.26,.48,.26]});
 PL.pages=[{id:'a',title:"toru's dashboard",sort:1,wide:true,blocks:[c,B('minical',{tg:c.id,tn:0}),B('calb',{tg:c.id,tn:1}),B('qbox',{h:'daily routine',tg:c.id,tn:2}),B('days'),B('habit'),B('insight',{st:'grid'}),B('mood')]}];PL.tasks=[];PL.sects=[];PL.money=[];PL.loaded=1;PL.cur='a';window.PL_LIVE=true;openPlanner();wins.plan.querySelector('[data-max]').click()});
 await p.waitForTimeout(900);await p.hover('.pltitle');await p.waitForTimeout(150);

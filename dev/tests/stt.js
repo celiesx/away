@@ -2,7 +2,7 @@ const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(
 await p.goto('http://localhost:8765/preview-desktop.html',{waitUntil:'load'});await p.waitForTimeout(4000);
 await p.evaluate(()=>{const d=n=>{const x=new Date();x.setDate(x.getDate()+n);return plDay(x)};
 const T={id:'t1',t:'table',title:'Subscriptions',cols:[{id:'n',n:'Name',ty:'title'},{id:'d',n:'Next bill',ty:'date'},{id:'w',n:'Weeks left',ty:'weeks'},{id:'c',n:'Cost',ty:'number'},{id:'a',n:'Active',ty:'check'},{id:'i',n:'Done?',ty:'done'}],rows:[{v:{n:'Spotify',d:d(20),c:'11.99',a:true}},{v:{n:'Netflix',d:d(3),c:'15.49',a:false}},{v:{n:'iCloud',d:d(-8),c:'2.99',a:true}},{v:{}}]};
-window.SAVED=0;window.plSavePage=()=>{SAVED++};window.plLoad=async()=>{PL.loaded=1;plDraw()};window.deskUid='u';sessionStorage.setItem('gate.plan.u','1');
+window.SAVED=0;window.plSavePage=()=>{SAVED++};window.plLoad=async()=>{PL.loaded=1;plDraw()};window.deskUid='u';sessionStorage.setItem('gate.plan.u','1');try{localStorage.setItem('pl.edit','1')}catch(e){};
 PL.pages=[{id:'p',title:'p',layout:1,blocks:[T,{id:'s1',t:'stats'}]}];PL.tasks=[];PL.loaded=1;PL.cur='p';window.PL_LIVE=true;openPlanner()});
 await p.waitForTimeout(1500);const ok=(n,v)=>console.log((v?'OK   ':'FAIL ')+n);
 const wk=await p.evaluate(()=>[...document.querySelectorAll('.btable td.tddl')].map(t=>t.innerText.trim()).slice(0,3));ok('weeks left: '+wk.join(' | '),wk[0]==='2 weeks left'&&wk[1]==='this week'&&wk[2]==='1 week ago');

@@ -3,7 +3,7 @@ await p.goto('http://localhost:8765/preview-desktop.html',{waitUntil:'load'});aw
 await p.evaluate(()=>{const J={cats:[['faces','Moods'],['shape','Shapes']],atlases:['stickers.webp'],items:[0,1,2,3].map(i=>({id:i+1,c:'faces',a:0,x:i*100,y:0,w:100,h:100})).concat([0,1,2,3].map(i=>({id:i+10,c:'shape',a:0,x:i*100,y:100,w:100,h:100})))};
 window.SAVED=0;const st={download:async()=>({data:new Blob([JSON.stringify(J)])}),createSignedUrl:async()=>({data:{signedUrl:'http://localhost:8765/ss/_atlas.webp'}})};
 window.plSB=()=>({storage:{from:()=>st},from:()=>({upsert:async()=>({}),update:()=>({eq:async()=>({})})})});window.plSavePage=()=>{SAVED++};window.plLoad=async()=>{PL.loaded=1;plDraw()};
-window.deskUid='u';sessionStorage.setItem('gate.plan.u','1');PL.pages=[{id:'p',title:'p',layout:1,blocks:[{id:'s1',t:'sticker'}]}];PL.tasks=[];PL.stk=[];PL.loaded=1;PL.cur='p';window.PL_LIVE=true;openPlanner()});
+window.deskUid='u';sessionStorage.setItem('gate.plan.u','1');try{localStorage.setItem('pl.edit','1')}catch(e){};PL.pages=[{id:'p',title:'p',layout:1,blocks:[{id:'s1',t:'sticker'}]}];PL.tasks=[];PL.stk=[];PL.loaded=1;PL.cur='p';window.PL_LIVE=true;openPlanner()});
 await p.waitForTimeout(1500);const ok=(n,v)=>console.log((v?'OK   ':'FAIL ')+n);
 ok('stickers label + groups show',await p.evaluate(()=>{const t=document.querySelector('.plgmt');return t&&/stickers/.test(t.innerText)&&/Moods/.test(t.innerText)&&/Shapes/.test(t.innerText)}));
 await p.click('.plgmt [data-gmt="faces"]');await p.waitForTimeout(300);
