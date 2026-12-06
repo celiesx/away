@@ -11,7 +11,7 @@ await p.mouse.move(col.x,col.y+34*3+5);await p.mouse.down();await p.mouse.move(c
 let r=await p.evaluate(()=>{const t=PL.tasks[PL.tasks.length-1];const m=document.querySelector('.plevm.apl');return {t:t.title,at:t.at,till:t.till,pop:!!m,foc:document.activeElement&&document.activeElement.className}});ok(r.t==='New Event'&&r.at==='10:00'&&r.till==='12:00'&&r.pop&&r.foc==='ti','drag 10–12 makes New Event + popover with title focused '+JSON.stringify(r));
 await p.screenshot({path:'/tmp/cs/pop.png'});
 await p.keyboard.type('chem lab');await p.keyboard.press('Enter');await p.waitForTimeout(100);
-await p.click('.plevm .cl');await p.keyboard.type('chem');await p.click('.plevm .no');await p.keyboard.type('bring goggles');
+await p.click('.plevm .plds');await p.waitForTimeout(250);await p.screenshot({path:'/tmp/cs/pop2.png'});await p.click('.plevm .cl');await p.keyboard.type('chem');await p.click('.plevm .no');await p.keyboard.type('bring goggles');
 await p.mouse.click(700,850);await p.waitForTimeout(200);
 r=await p.evaluate(()=>{const t=PL.tasks[PL.tasks.length-1];return [t.title,t.cls,t.note,!!document.querySelector('.plevm')]});ok(r[0]==='chem lab'&&r[1]==='chem'&&r[2]==='bring goggles'&&!r[3],'title/class/notes saved, closes on outside click '+JSON.stringify(r));
 // click event opens, click again closes
@@ -20,7 +20,7 @@ await ev.click();await p.waitForTimeout(150);ok(await p.locator('.plevm.apl').co
 await ev.click();await p.waitForTimeout(150);
 const pos=await p.evaluate(()=>{const m=document.querySelector('.plevm').getBoundingClientRect(),e=document.querySelector('.plblk[data-t="1"]').getBoundingClientRect();return {ml:m.left,er:e.right,inv:m.bottom<=innerHeight&&m.right<=innerWidth}});ok(pos.ml>pos.er&&pos.inv,'popover sits beside event, on screen '+JSON.stringify(pos));
 // all-day toggle
-await p.click('.plevm .plchk');await p.waitForTimeout(100);r=await p.evaluate(()=>{const t=PL.tasks.find(x=>x.id==='1');return [t.at,getComputedStyle(document.querySelector('.plevm .a')).display]});ok(r[0]==null&&r[1]==='none','all-day tick clears times '+JSON.stringify(r));
+await p.click('.plevm .plds');await p.waitForTimeout(250);await p.click('.plevm .plchk');await p.waitForTimeout(100);r=await p.evaluate(()=>{const t=PL.tasks.find(x=>x.id==='1');return [t.at,getComputedStyle(document.querySelector('.plevm .a')).display]});ok(r[0]==null&&r[1]==='none','all-day tick clears times '+JSON.stringify(r));
 await p.click('.plevm .plchk');await p.waitForTimeout(100);r=await p.evaluate(()=>{const t=PL.tasks.find(x=>x.id==='1');return [t.at,t.till]});ok(r[0]==='10:00'&&r[1]==='11:30','untick puts times back '+JSON.stringify(r));
 // calendar picker
 await p.click('.plevm .plcsq');await p.waitForTimeout(150);const items=await p.$$eval('.mdrop div',d=>d.map(x=>x.textContent.trim()));ok(items.join()==='✓ school,work','calendar picker lists named calendars '+items);
