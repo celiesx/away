@@ -4,8 +4,8 @@ await p.evaluate(()=>{const ups=[];window._ups=ups;const Q=t=>{const q={select()
 window.plSB=()=>({from:Q,auth:{getSession:async()=>({data:{session:{access_token:'x'}}})}});window.deskUid='u';sessionStorage.setItem('gate.plan.u','1');
 PL.pages=[];PL.tasks=[{id:'1',title:'study group',day:plDay(),at:'10:00',till:'11:30',colour:0}];PL.labels=['school'];PL.palette='strawberry milk';PL.calc=null;PL.sects=[];PL.money=[];PL.loaded=1;PL.cur='cal';PL.cview='week';window.PL_LIVE=true;openPlanner();wins.plan.querySelector('[data-max]').click()});
 await p.waitForTimeout(800);const ok=(c,m)=>console.log((c?'OK   ':'FAIL ')+m);
-await p.click('.plcalr[data-ci="0"] span',{button:'right'});await p.waitForTimeout(150);ok((await p.$$eval('.mdrop div',d=>d.map(x=>x.textContent))).join()==='Rename,Colour…','calendar right-click has Colour…');
-await p.click('.mdrop div:has-text("Colour")');await p.waitForTimeout(200);await p.screenshot({path:'/tmp/cs/cpk.png'});
+await p.click('.plcalr[data-ci="0"] span',{button:'right'});await p.waitForTimeout(150);ok((await p.$$eval('.mdrop div',d=>d.map(x=>x.textContent))).join()==='Get Info,,Custom Colour…','calendar right-click has Colour…');
+await p.screenshot({path:'/tmp/cs/cm.png',clip:{x:0,y:240,width:420,height:200}});await p.click('.mdrop div:has-text("Custom")');await p.waitForTimeout(200);await p.screenshot({path:'/tmp/cs/cpk.png'});
 const n=await p.locator('.plevm.cpk i[data-c]').count();ok(n>50,'all your colours in one list: '+n);
 const inv=await p.evaluate(()=>{const r=document.querySelector('.plevm.cpk').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight});ok(inv,'picker on screen');
 await p.click('.plevm.cpk i[data-c="#A38FBE"]');await p.waitForTimeout(200);
