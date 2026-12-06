@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1400,height:900}});const errs=[];p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
+await p.goto('http://localhost:8765/preview-desktop.html',{waitUntil:'load'});await p.waitForTimeout(4000);
+await p.evaluate(()=>{const Q=t=>{const q={select(){return q},single(){return q},in(){return q},eq(){return q},delete(){return q},update(){return q},upsert(){return q},insert(r){q.r=r;return q},then(f){return Promise.resolve({data:null,error:null}).then(f)}};return q};
+window.plSB=()=>({from:Q,auth:{getSession:async()=>({data:{session:{access_token:'x'}}})}});window.deskUid='u';sessionStorage.setItem('gate.plan.u','1');localStorage.setItem('pl.edit','0');
+PL.pages=[{id:'a',title:'',sort:1,blocks:[]}];PL.tasks=[];PL.sects=[];PL.money=[];PL.loaded=1;PL.cur='a';PL.edit=null;window.PL_LIVE=true;openPlanner();wins.plan.querySelector('[data-max]').click()});
+await p.waitForTimeout(800);const ok=(c,m)=>console.log((c?'OK   ':'FAIL ')+m);await p.screenshot({path:'/tmp/cs/gs.png'});
+ok((await p.$$eval('.plgsr a',d=>d.map(x=>x.textContent))).join('|')==='Database|Templates|','Get started with: Database, Templates, ···');
+await p.click('[data-gs="more"]');await p.waitForTimeout(250);ok((await p.$$eval('.plnm .plnmi b',d=>d.map(x=>x.textContent))).join('|')==='Import|Board|Gallery|Calendar|Timeline|List','··· has Import, Board, Gallery, Calendar, Timeline, List');
+await p.click('.plnm .plnmi:has-text("Board")');await p.waitForTimeout(300);ok(await p.evaluate(()=>PL.pages[0].blocks[0].view==='board'&&!!document.querySelector('.plbd')&&!document.querySelector('.plgs')),'Board adds a board and the bar goes away');
+console.log('errs',JSON.stringify(errs));await b.close()})();

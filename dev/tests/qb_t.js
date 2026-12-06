@@ -34,7 +34,7 @@ await p.hover('.plqxin > .plb >> nth=0');await p.waitForTimeout(150);
 const bars=await p.evaluate(()=>[...document.querySelectorAll('.plbh')].filter(x=>getComputedStyle(x).display!=='none'&&getComputedStyle(x).opacity!=='0').map(x=>x.parentElement.className));
 ok(bars.length===1&&/btext/.test(bars[0]),'hovering an inner line shows only its own controls '+JSON.stringify(bars));
 // remove inner block
-await p.locator('.plqxin > .plb >> nth=0').hover();await p.locator('.plqxin > .plb >> nth=0').locator(':scope>.plbh [data-b="drag"]').click();await p.waitForTimeout(200);await p.locator('.mdrop >> text="Delete"').click();await p.waitForTimeout(300);
+await p.locator('.plqxin > .plb >> nth=0').hover();await p.locator('.plqxin > .plb >> nth=0').locator(':scope>.plbh [data-b="drag"]').click();await p.waitForTimeout(200);await p.locator('.plnm >> text="Delete"').click();await p.waitForTimeout(300);
 ok(await p.evaluate(()=>document.querySelectorAll('.plqxin > .plb').length)===1,'× removes a block from inside the box');
 // nothing runs off
 const off=await p.evaluate(()=>{const m=document.querySelector('.plmain');return m.scrollWidth-m.clientWidth});ok(off===0,'nothing runs off sideways');
