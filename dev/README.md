@@ -79,5 +79,12 @@ python3 dev/build.py deploy     # writes ../index.html + ../app.html, then git a
 - **Bugs found in the live test and fixed:** new sections and her own stickers never actually saved (the save call was built but never sent; Supabase only sends when awaited / `.then`). "Move to a section" and "Add a page inside" opened in the top corner and closed straight away. Mood key words were centred; the mood picker went under the taskbar and didn't close on a second click. Bullets are Notion size now.
 - Her live planner has a **test** section: a copy of the let's get sh*t done template, "quote box test" (her 2023 Calender + first semester pics) and "toru's dashboard". She may want those deleted.
 
+## Done Dec 6 (afternoon)
+- **Planner switched ON** (she said yes). The desktop icon, start menu and taskbar open the new planner.
+- **Insights block** (`insight`): reads a habit tracker, mood, sleep, day cards, a table or the money page on the same page. Looks: words ("last logged 3 days ago" / "no record yet", with pixel icons), bar chart, or a 12-week grid. Test: `dev/tests/ins_t.js`.
+- Mac-style windows (planner, Notes) show the normal arrow over the title bar, not the grab hand; XP windows keep the grab hand.
+- Planner sign-in: both bars the same width and centred, the arrow sits inside the password bar (like the macOS login), checkbox labels in Korean with English on hover (`kt()` uses `data-en`).
+- The layout/font bar under page titles wraps on narrow screens (it ran off the side).
+
 ## Reference pictures
 Her pictures (Files.pdf, 61 pages of planner and Notion references, plus many screenshots) were attached in the old chat and aren't in this repo. Ask her to re-attach the ones a task needs, and compare against all of them.
