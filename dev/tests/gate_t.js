@@ -1,0 +1,13 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1400,height:900},deviceScaleFactor:2});const errs=[];p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
+await p.goto('http://localhost:8765/preview-desktop.html',{waitUntil:'load'});await p.waitForTimeout(4000);
+await p.evaluate(()=>{window.deskUid='u';try{sessionStorage.removeItem('gate.plan.u');localStorage.removeItem('gatek.plan.u')}catch(e){};openPlanner()});await p.waitForTimeout(800);
+const R=[];const ok=(c,m)=>R.push((c?'OK   ':'FAIL ')+m);
+const m=await p.evaluate(()=>{const w=document.querySelector('#w_gate_plan'),wr=w.getBoundingClientRect(),g=w.querySelector('.gid').getBoundingClientRect(),pw=w.querySelector('.gpw').getBoundingClientRect(),bt=w.querySelector('.gok').getBoundingClientRect(),row=w.querySelector('.krow').getBoundingClientRect(),av=w.querySelector('.gav').getBoundingClientRect();const c=x=>Math.round(x.left+x.width/2);return {win:c(wr),id:c(g),pw:c(pw),row:c(row),av:c(av),wid:[Math.round(g.width),Math.round(pw.width)],btnIn:bt.left>=pw.left&&bt.right<=pw.right+0.5&&bt.top>=pw.top-1&&bt.bottom<=pw.bottom+1,btnMid:Math.round((bt.top+bt.bottom)/2-(pw.top+pw.bottom)/2),labels:[...w.querySelectorAll('.ksave')].map(l=>l.innerText.trim()+' / hover: '+(l.querySelector('[data-en]')||{dataset:{}}).dataset.en),ph:[w.querySelector('.gid').placeholder,w.querySelector('.gpw').placeholder]}});
+console.log(JSON.stringify(m));console.log(await p.evaluate(()=>{let n=document.querySelector('#w_gate_plan .gid'),o=[];while(n&&n.id!=='w_gate_plan'){const s=getComputedStyle(n),r=n.getBoundingClientRect();o.push(n.className+' L'+Math.round(r.left)+' R'+Math.round(r.right)+' pad '+s.paddingLeft+'/'+s.paddingRight+' mar '+s.marginLeft+'/'+s.marginRight+' ovf '+s.overflowY);n=n.parentElement}const w=document.querySelector('#w_gate_plan').getBoundingClientRect();o.push('win L'+w.left+' R'+w.right);return o.join('\n')}));
+ok(m.wid[0]===m.wid[1],'both bars the same width '+m.wid);
+ok(Math.abs(m.id-m.win)<=1&&Math.abs(m.pw-m.win)<=1&&Math.abs(m.av-m.win)<=1,'picture, bars centred in the window');
+ok(Math.abs(m.row-m.win)<=2,'checkbox row centred');
+ok(m.btnIn&&Math.abs(m.btnMid)<=1,'arrow sits inside the password bar, middle of it');
+ok(/로그인 상태 유지/.test(m.labels[0])&&/Stay signed in/.test(m.labels[0])&&/아이디저장/.test(m.labels[1])&&/Save ID/.test(m.labels[1]),'checkboxes in Korean, English on hover');
+await p.locator('#w_gate_plan').screenshot({path:'/tmp/claude-0/-home-claude/7749d2aa-cc8c-54ea-b1f8-bf449c2ad739/scratchpad/gate.png'});
+console.log(R.join('\n'));console.log('errs',JSON.stringify(errs));await b.close()})();
