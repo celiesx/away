@@ -19,7 +19,7 @@ EXT['rain'] = b64(ic('rain.gif'), 'image/gif'); EXT['room'] = b64(ic('room.gif')
 PT = {k: b64(os.path.join(A, 'pt', k + '.png'), 'image/png') for k in ['freesel','select','eraser','fill','picker','zoom','pencil','brush','spray','text','line','curve','rect','poly','ellipse','rrect']}
 t = open(os.path.join(D, 'desk.tpl.html')).read()
 icon = open(os.path.join(A, 'icon.b64')).read(); inner = base64.b64encode(open(os.path.join(A, 'site-inner.html'), 'rb').read()).decode()
-t = t.replace('<script>\n/* ---------- pixel icons', '<script>const APPICON="data:image/png;base64,' + icon + '",INNER="' + inner + '",EXT=' + json.dumps(EXT) + ',PT=' + json.dumps(PT) + ',MEPFP="data:image/jpeg;base64,' + open(os.path.join(A, 'me.b64')).read().strip() + '";</script>\n<script>\n/* ---------- pixel icons', 1)
+t = t.replace('<script>\n/* ---------- pixel icons', '<script>const APPICON="data:image/png;base64,' + icon + '",INNER="' + inner + '",EXT=' + json.dumps(EXT) + ',PT=' + json.dumps(PT) + ',MEPFP="";</script>\n<script>\n/* ---------- pixel icons', 1)
 open(os.path.join(OUT, 'preview-desktop.html'), 'w').write(t)
 app = open(os.path.join(D, 'app.src.html')).read()
 open(os.path.join(OUT, 'app.html'), 'w').write(app.replace('__BUILD__', '999'))
