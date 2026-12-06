@@ -1,0 +1,11 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1400,height:900}});const errs=[];p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
+await p.goto('http://localhost:8765/preview-desktop.html',{waitUntil:'load'});await p.waitForTimeout(4000);
+await p.evaluate(()=>{const Q=t=>{const q={select(){return q},single(){return q},in(){return q},eq(){return q},delete(){return q},update(){return q},upsert(){return q},insert(r){q.r=r;return q},then(f,g){return Promise.resolve({data:q.r?Object.assign({id:'n1'},q.r):null,error:null}).then(f,g)}};return q};
+window.plSB=()=>({from:Q,auth:{getSession:async()=>({data:{session:{access_token:'x'}}})}});window.deskUid='u';sessionStorage.setItem('gate.plan.u','1');try{localStorage.setItem('pl.edit','1')}catch(e){}
+PL.pages=[{id:'a',title:'Tasks',sort:1,blocks:[{id:'tb',t:'table',view:'table',peek:'center',cols:[{id:'n',n:'Task name',ty:'title'},{id:'s',n:'Status',ty:'select',st:1,o:[{n:'Not started',c:'gray'},{n:'In progress',c:'blue'},{n:'Done',c:'green'}]},{id:'d',n:'Due',ty:'date'}],rows:[{v:{n:'rwar',s:'Not started',d:'2026-12-09'}},{v:{n:'feed kitty',s:'Not started'}}]}]}];PL.tasks=[];PL.sects=[];PL.money=[];PL.loaded=1;PL.cur='a';window.PL_LIVE=true;openPlanner();wins.plan.querySelector('[data-max]').click()});
+await p.waitForTimeout(900);const ok=(c,m)=>console.log((c?'OK   ':'FAIL ')+m);
+await p.evaluate(()=>plRowPage(PL.pages[0].blocks[0],0,PL.pages[0]));await p.waitForTimeout(300);await p.screenshot({path:'/tmp/cs/rp1.png'});
+await p.click('.plrowfull');await p.waitForTimeout(300);ok(await p.evaluate(()=>{const r=document.querySelector('.plrowin').getBoundingClientRect(),m=document.querySelector('#w_plan .plmain').getBoundingClientRect();return Math.abs(r.width-m.width)<2}),'open as full page fills the page');await p.screenshot({path:'/tmp/cs/rp2.png'});
+await p.click('.plrowfull');await p.waitForTimeout(200);ok(await p.evaluate(()=>!document.querySelector('.plrowpg.full')),'click again goes back to peek');
+await p.keyboard.press('Escape');await p.waitForTimeout(200);ok(await p.locator('.plrowpg').count()===0,'Escape closes');
+console.log('errs',JSON.stringify(errs));await b.close()})();
