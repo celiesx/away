@@ -19,7 +19,7 @@ const y0=await p.evaluate(()=>document.querySelector('.plb[data-bid=x2]').getBou
 await p.click('.plb[data-bid=x1]>.plbh [data-b=drag]');await p.waitForTimeout(200);
 const menu=await p.evaluate(()=>document.querySelector('.plnm')&&document.querySelector('.plnm').innerText);ok(/Delete/.test(menu||'')&&/Duplicate/.test(menu)&&/Move up/.test(menu),'clicking ⋮⋮ opens the block menu');
 await p.mouse.click(1300,850);await p.waitForTimeout(150);
-await p.hover('.plb[data-bid=x1]');await p.click('.plb[data-bid=x1]>.plbh [data-b=plus]');await p.waitForTimeout(200);await p.locator('.mdrop >> text="To-do list"').first().click().catch(async()=>{await p.locator('.mdrop div').first().click()});await p.waitForTimeout(300);
+await p.hover('.plb[data-bid=x1]');await p.click('.plb[data-bid=x1]>.plbh [data-b=plus]');await p.waitForTimeout(200);await p.waitForTimeout(300);await p.locator('.plsl .plsli',{has:p.locator('.plslt',{hasText:/^To-do list$/})}).first().dispatchEvent('mousedown');await p.waitForTimeout(300);
 ok(await p.evaluate(()=>PL.pages[0].blocks[1].id!=='x2'),'+ adds a new block right under that one');
 // drag x3 to the right side of x1 -> columns
 await p.hover('.plb[data-bid=x3] .plce');await p.waitForTimeout(150);const g=await p.evaluate(()=>{const b=document.querySelector('.plb[data-bid=x3]');const h=b.querySelector(':scope>.plbh [data-b=drag]').getBoundingClientRect(),t=document.querySelector('.plb[data-bid=x1]').getBoundingClientRect();return {hx:h.left+h.width/2,hy:h.top+h.height/2,tx:t.right-10,ty:t.top+t.height/2}});

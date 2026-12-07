@@ -5,7 +5,7 @@ window.plSB=()=>({from:Q,auth:{getSession:async()=>({data:{session:{access_token
 PL.pages=[{id:'q',title:'quote test',sort:1,font:'mono',blocks:[{id:'t0',t:'text',h:'hello'}]},{id:'mw',title:'Monthly Wrap',icon:'✿',sort:2,blocks:[]}];PL.tasks=[];PL.sects=[];PL.loaded=1;PL.cur='q';window.PL_LIVE=true;openPlanner();wins.plan.querySelector('[data-max]').click()});
 await p.waitForTimeout(800);
 const R=[];const ok=(c,m)=>R.push((c?'OK   ':'FAIL ')+m);
-const menuPick=async txt=>{await p.waitForSelector('.ctxm, .ctx, .menu98',{timeout:3000}).catch(()=>{});const it=p.locator('text="'+txt+'"').last();await it.click()};
+const menuPick=async txt=>{await p.waitForTimeout(150);if(await p.locator('.plsl').count()){const it=p.locator('.plsl .plsli',{has:p.locator('.plslt',{hasText:new RegExp('^'+txt.replace(/[()+.]/g,'\\$&')+'$')})}).first();await it.dispatchEvent('mousedown');return}await p.waitForSelector('.ctxm, .ctx, .menu98',{timeout:3000}).catch(()=>{});const it=p.locator('text="'+txt+'"').last();await it.click()};
 // add a quote box from the page's + add a block
 await p.locator('.plpg > .pladdb').first().click();await p.waitForTimeout(200);
 const hasQ=await p.locator('text="Quote box (holds stuff)"').count();ok(hasQ>0,'"Quote box (holds stuff)" is in the add menu, next to the old Quote ('+await p.locator('text="Quote"').count()+')');
@@ -15,7 +15,7 @@ await p.keyboard.type('To-do');await p.waitForTimeout(200);
 // add a block inside it
 await p.hover('.plqx');await p.locator('.plqxin > .pladdb').click();await p.waitForTimeout(200);
 const inMenu=await p.evaluate(()=>[...document.querySelectorAll('body > div')].filter(d=>getComputedStyle(d).position==='fixed'||getComputedStyle(d).position==='absolute').map(d=>d.innerText).filter(s=>/Quote box/.test(s)).pop()||'');
-ok(!/\bTabs\b/.test(inMenu)&&/Columns/.test(inMenu),'inside the box: Columns allowed, Tabs not');
+ok(!/\bTabs\b/.test(inMenu)&&/columns/i.test(inMenu),'inside the box: Columns allowed, Tabs not');
 await menuPick('Text');await p.waitForTimeout(300);await p.keyboard.type('prep for interview on 18th');
 await p.hover('.plqx');await p.locator('.plqxin > .pladdb').click();await p.waitForTimeout(200);await menuPick('Toggle list');await p.waitForTimeout(300);
 const st=await p.evaluate(()=>{const pg=PL.pages[0],q=pg.blocks.find(x=>x.t==='qbox');return {q:q&&q.h,kids:pg.blocks.filter(x=>x.tg===q.id).map(x=>x.t),inside:document.querySelectorAll('.plqxin > .plb').length,top:document.querySelectorAll('.plblocks > .plb').length}});
@@ -42,12 +42,12 @@ const off=await p.evaluate(()=>{const m=document.querySelector('.plmain');return
 await p.locator('.plpg > .pladdb').first().click();await p.waitForTimeout(200);await menuPick('Quote');await p.waitForTimeout(300);await p.keyboard.type('old style');
 ok(await p.evaluate(()=>getComputedStyle(document.querySelector('.bquote .plce')).fontStyle)==='italic','old Quote still there, still the italic one');
 // note box (callout) holds stuff
-await p.locator('.plpg > .pladdb').first().click();await p.waitForTimeout(200);await menuPick('Note box');await p.waitForTimeout(300);await p.keyboard.type('lucky girl syndrome');
+await p.locator('.plpg > .pladdb').first().click();await p.waitForTimeout(200);await menuPick('Callout');await p.waitForTimeout(300);await p.keyboard.type('lucky girl syndrome');
 const cbg0=await p.evaluate(()=>getComputedStyle(document.querySelector('.bcall .plcalw')).backgroundColor);
 await p.hover('.plcalt');await p.waitForTimeout(150);await p.locator('.plcalin > .pladdb').click();await p.waitForTimeout(200);
 const cm=await p.evaluate(()=>[...document.querySelectorAll('body > div')].map(d=>d.innerText).filter(s=>/Quote box/.test(s)).pop()||'');
-ok(/Columns/.test(cm)&&!/\bTabs\b/.test(cm),'inside the note box: Columns allowed, Tabs not');
-await menuPick('Columns (side by side)');await p.waitForTimeout(300);
+ok(/columns/i.test(cm)&&!/\bTabs\b/.test(cm),'inside the note box: Columns allowed, Tabs not');
+await menuPick('2 columns');await p.waitForTimeout(300);
 await p.locator('.plcalin .plccol >> nth=0').hover();await p.locator('.plcalin .plccol >> nth=0').locator(':scope > .pladdb').click();await p.waitForTimeout(200);await menuPick('To-do list');await p.waitForTimeout(300);
 await p.locator('.plcalin .plccol >> nth=1').hover();await p.locator('.plcalin .plccol >> nth=1').locator(':scope > .pladdb').click();await p.waitForTimeout(200);await menuPick('Quote box (holds stuff)');await p.waitForTimeout(300);await p.keyboard.type('math assessments');
 const nest=await p.evaluate(()=>{const c=document.querySelector('.bcall'),pg=PL.pages[0],cal=pg.blocks.find(x=>x.t==='callout');return {cols:c.querySelectorAll('.plccol').length,todo:c.querySelectorAll('.plccol')[0].querySelectorAll(':scope>.plb').length,qb:c.querySelectorAll('.plccol')[1].querySelectorAll('.bqbox').length,inBg:c.querySelector('.plcalw').contains(c.querySelector('.plccs')),calT:cal&&cal.h,top:document.querySelectorAll('.plblocks > .plb').length,childBg:getComputedStyle(c.querySelector('.plccol .plb')).backgroundColor}});
