@@ -26,8 +26,8 @@ await p.fill('.bvin','yes');await p.keyboard.press('Enter');await p.waitForTimeo
 await p.click('.bvpl');await p.waitForTimeout(300);ok((await p.$$eval('.bvplm button',d=>d.map(x=>x.textContent))).join()==='File,Voice message,Emotes','+ menu: File, Voice message, Emotes');
 ok(await p.evaluate(()=>document.querySelector('.bvpl').classList.contains('on')),'+ turns into the red x');
 await p.click('.bvpl');await p.waitForTimeout(200);ok(await p.locator('.bvplm').count()===0,'clicking + again closes it');
-await p.click('[data-pop="act"]');await p.waitForTimeout(300);await p.screenshot({path:'/tmp/cs/bv2.png'});ok(/here right now/.test(await p.locator('.bvpop').innerText()),'activity pop shows here right now');
-await p.click('[data-pop="act"]');await p.waitForTimeout(200);ok(await p.locator('.bvpop').count()===0,'activity closes on second click');
+await p.click('[data-drop="act"]');await p.waitForTimeout(300);await p.screenshot({path:'/tmp/cs/bv2.png'});ok(/here right now/.test(await p.locator('.bvdrop').innerText()),'activity drops down with here right now');
+await p.click('[data-drop="act"]');await p.waitForTimeout(200);ok(await p.locator('.bvdrop').count()===0,'activity folds back up on second click');
 await p.click('.bvwho >> nth=1');await p.waitForTimeout(300);ok(await p.locator('.bvr .bvprof').count()===1,'clicking a name opens their profile in the right panel');await p.click('[data-unwho]');await p.waitForTimeout(200);ok(await p.locator('.bvprof').count()===0,'‹ board info goes back');await p.click('#bInfo');await p.waitForTimeout(200);ok(await p.locator('.bvr').count()===0,'Info hides the right panel');await p.click('#bInfo');await p.waitForTimeout(200);ok(await p.locator('.bvr').count()===1,'Info brings it back');
 await p.click('[data-sub]');await p.waitForTimeout(500);ok(await p.evaluate(()=>!_DB.board_subs.some(x=>x.member==='me')),'star unsubscribes');
 ok(await p.evaluate(()=>{const o=document.querySelector('#pageOv');return o.scrollWidth<=o.clientWidth+1}),'nothing runs off sideways');
