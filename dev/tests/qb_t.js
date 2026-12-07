@@ -5,7 +5,7 @@ window.plSB=()=>({from:Q,auth:{getSession:async()=>({data:{session:{access_token
 PL.pages=[{id:'q',title:'quote test',sort:1,font:'mono',blocks:[{id:'t0',t:'text',h:'hello'}]},{id:'mw',title:'Monthly Wrap',icon:'✿',sort:2,blocks:[]}];PL.tasks=[];PL.sects=[];PL.loaded=1;PL.cur='q';window.PL_LIVE=true;openPlanner();wins.plan.querySelector('[data-max]').click()});
 await p.waitForTimeout(800);
 const R=[];const ok=(c,m)=>R.push((c?'OK   ':'FAIL ')+m);
-const menuPick=async txt=>{await p.waitForTimeout(150);if(await p.locator('.plsl').count()){const it=p.locator('.plsl .plsli',{has:p.locator('.plslt',{hasText:new RegExp('^'+txt.replace(/[()+.]/g,'\\$&')+'$')})}).first();await it.dispatchEvent('mousedown');return}await p.waitForSelector('.ctxm, .ctx, .menu98',{timeout:3000}).catch(()=>{});const it=p.locator('text="'+txt+'"').last();await it.click()};
+const menuPick=async txt=>{await p.waitForTimeout(150);if(await p.locator('.plxm').count()){const it=p.locator('.plxm .plxmi',{has:p.locator('.plxmt',{hasText:new RegExp('^'+txt.replace(/[()+.]/g,'\\$&')+'$')})}).first();await it.dispatchEvent('mousedown');return}await p.waitForSelector('.ctxm, .ctx, .menu98',{timeout:3000}).catch(()=>{});const it=p.locator('text="'+txt+'"').last();await it.click()};
 // add a quote box from the page's + add a block
 await p.locator('.plpg > .pladdb').first().click();await p.waitForTimeout(200);
 const hasQ=await p.locator('text="Quote box (holds stuff)"').count();ok(hasQ>0,'"Quote box (holds stuff)" is in the add menu, next to the old Quote ('+await p.locator('text="Quote"').count()+')');
