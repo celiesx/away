@@ -31,4 +31,10 @@ await p.click('[data-pop="act"]');await p.waitForTimeout(200);ok(await p.locator
 await p.click('.bvwho >> nth=1');await p.waitForTimeout(300);ok(await p.locator('.bvcard').count()===1,'clicking a name opens their profile');await p.keyboard.press('Escape');
 await p.click('[data-sub]');await p.waitForTimeout(500);ok(await p.evaluate(()=>!_DB.board_subs.some(x=>x.member==='me')),'star unsubscribes');
 ok(await p.evaluate(()=>{const o=document.querySelector('#pageOv');return o.scrollWidth<=o.clientWidth+1}),'nothing runs off sideways');
+await p.evaluate(()=>{_DB.channels[0].private=true;_DB.channels[0].created_by='u2';_DB.board_members=[]});await p.evaluate(()=>bvLoad('c1'));await p.waitForTimeout(500);
+ok(await p.locator('.bvlock [data-join]').count()===1&&await p.locator('.bvin').count()===0,'private board: ask to join, no messages or box');
+await p.click('[data-join]');await p.waitForTimeout(300);ok(await p.evaluate(()=>(_rpc||[]).includes('request_join')),'ask to join sends the request');
+await p.evaluate(()=>goUrl('away://boards'));await p.waitForTimeout(500);await p.click('[data-mk]');await p.waitForTimeout(300);
+await p.fill('.bvnew [name=name]','lounge');await p.check('.bvnew [name=priv]');await p.click('[data-save]');await p.waitForTimeout(800);
+ok(await p.evaluate(()=>{const r=_ins.filter(x=>x[0]==='channels').at(-1);return r&&r[1].private===true&&!('created_by' in r[1])}),'new private board saves without created_by');
 console.log('errs',JSON.stringify(errs));await b.close()})();
