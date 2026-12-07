@@ -28,7 +28,7 @@ ok(await p.evaluate(()=>document.querySelector('.bvpl').classList.contains('on')
 await p.click('.bvpl');await p.waitForTimeout(200);ok(await p.locator('.bvplm').count()===0,'clicking + again closes it');
 await p.click('[data-pop="act"]');await p.waitForTimeout(300);await p.screenshot({path:'/tmp/cs/bv2.png'});ok(/here right now/.test(await p.locator('.bvpop').innerText()),'activity pop shows here right now');
 await p.click('[data-pop="act"]');await p.waitForTimeout(200);ok(await p.locator('.bvpop').count()===0,'activity closes on second click');
-await p.click('.bvwho >> nth=1');await p.waitForTimeout(300);ok(await p.locator('.bvcard').count()===1,'clicking a name opens their profile');await p.keyboard.press('Escape');
+await p.click('.bvwho >> nth=1');await p.waitForTimeout(300);ok(await p.locator('.bvr .bvprof').count()===1,'clicking a name opens their profile in the right panel');await p.click('[data-unwho]');await p.waitForTimeout(200);ok(await p.locator('.bvprof').count()===0,'‹ board info goes back');await p.click('#bInfo');await p.waitForTimeout(200);ok(await p.locator('.bvr').count()===0,'Info hides the right panel');await p.click('#bInfo');await p.waitForTimeout(200);ok(await p.locator('.bvr').count()===1,'Info brings it back');
 await p.click('[data-sub]');await p.waitForTimeout(500);ok(await p.evaluate(()=>!_DB.board_subs.some(x=>x.member==='me')),'star unsubscribes');
 ok(await p.evaluate(()=>{const o=document.querySelector('#pageOv');return o.scrollWidth<=o.clientWidth+1}),'nothing runs off sideways');
 await p.evaluate(()=>{_DB.channels[0].private=true;_DB.channels[0].created_by='u2';_DB.board_members=[]});await p.evaluate(()=>bvLoad('c1'));await p.waitForTimeout(500);
