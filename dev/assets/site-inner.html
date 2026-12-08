@@ -928,9 +928,11 @@ document.getElementById("xbPw").addEventListener("click",start);addEventListener
         <details class="esec"><summary>Photo and banner</summary>
           <label for="eAv">Profile photo</label>
           <div class="avrow"><span id="eAvPrev"></span><input id="eAv" type="file" accept="image/*" aria-label="Profile photo"><button id="eAvRm" class="btn sm" type="button">Remove photo</button></div>
+          <small id="eAvNote" class="muted"></small>
           <p class="muted">JPG, PNG, WEBP or GIF. Pictures shrink to fit. GIFs stay animated but need to be under about 145 KB.</p>
           <label for="eBn">Banner (wide picture across the top of your page)</label>
           <div class="avrow"><span id="eBnPrev" class="bnprev"></span><input id="eBn" type="file" accept="image/*" aria-label="Profile banner"><button id="eBnRm" class="btn sm" type="button">Remove banner</button></div>
+          <small id="eBnNote" class="muted"></small>
         </details>
         <details class="esec"><summary>Page look</summary>
           <div id="ePre" class="presets"></div>
@@ -1184,7 +1186,7 @@ function applyViewer(t) { applyTheme(document.documentElement, t); document.body
 
 /* ---------- profiles ---------- */
 const safeUrl = u => { try { const x = new URL(String(u).trim()); return (x.protocol === 'https:' || x.protocol === 'http:') ? x.href : null; } catch { return null; } };
-const okBanner = a => (typeof a === 'string' && a.length < 70000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(a)) ? a : '';
+const okBanner = a => (typeof a === 'string' && a.length < 120000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(a)) ? a : '';
 const okWall = a => (typeof a === 'string' && a.length < 120000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(a)) ? a : '';
 const okAvatar = a => (typeof a === 'string' && (/^data:image\/gif;base64,/.test(a) ? a.length < 200000 : a.length < 40000) && /^data:image\/(jpeg|png|gif);base64,[A-Za-z0-9+/=]+$/.test(a)) ? a : '';
 function fromRow(r) {
@@ -3119,7 +3121,7 @@ function livePreview() { readEditor(); syncLook(); applyViewer(S.draft.theme); r
 function openEditor() {
   const p = mine(); if (!p) return;
   document.body.classList.remove('noprof'); S.draft = JSON.parse(JSON.stringify(p)); S.editing = true; S.selected = S.uid;
-  document.body.classList.add('editing'); fillEditor(); renderEmotes(); emoErr(''); renderAll(); setTab('chat');
+  document.body.classList.add('editing'); fillEditor(); eNote('eBnNote', ''); eNote('eAvNote', ''); renderEmotes(); emoErr(''); renderAll(); setTab('chat');
 }
 function closeEditor() {
   S.editing = false; S.draft = null; S.showInfo = false; S.selected = S.uid; document.body.classList.remove('editing');
@@ -3142,10 +3144,11 @@ async function saveEditor(ev) {
   $('eSave').disabled = true;
   const { error } = await sb.from('profiles').update(toRow(next)).eq('id', S.uid);
   $('eSave').disabled = false;
-  if (error) return fail(error.code === '23505' ? 'Somebody already has that screen name.' : 'Could not save. Try again in a moment.');
+  if (error) return fail(error.code === '23505' ? 'Somebody already has that screen name.' : error.code === '23514' ? 'One of your pictures is too big to save. Try a smaller one.' : 'Could not save. Try again in a moment.');
   S.profiles.set(S.uid, next); S.theme = next.theme; LS.set('am.theme', JSON.stringify(next.theme));
   closeEditor();
 }
+function eNote(id, t) { const n = $(id); if (n) n.textContent = t || ''; }
 function showBnPrev() { const el = $('eBnPrev'); el.replaceChildren(); el.style.backgroundImage = S.draft && S.draft.banner ? 'url(' + S.draft.banner + ')' : ''; }
 function pickBanner(file) {
   if (!file) return;
@@ -3153,12 +3156,16 @@ function pickBanner(file) {
   fr.onload = () => {
     const img = new Image();
     img.onload = () => {
-      const W = 480, H = 160, c = document.createElement('canvas'); c.width = W; c.height = H;
-      const sc = Math.max(W / img.width, H / img.height), sw = W / sc, sh = H / sc;
-      c.getContext('2d').drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, 0, 0, W, H);
       let out = '';
-      for (const q of [.72, .55, .4]) { out = okBanner(c.toDataURL('image/jpeg', q)); if (out) break; }
+      for (const [W, H] of [[960, 320], [720, 240], [480, 160]]) {
+        const c = document.createElement('canvas'); c.width = W; c.height = H;
+        const sc = Math.max(W / img.width, H / img.height), sw = W / sc, sh = H / sc;
+        c.getContext('2d').drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, 0, 0, W, H);
+        for (const q of [.78, .68, .55, .4, .3]) { out = okBanner(c.toDataURL('image/jpeg', q)); if (out) break; }
+        if (out) break;
+      }
       if (!out) { const e = $('eErr'); e.textContent = 'That banner is too detailed. Try another picture.'; e.hidden = false; return; }
+      $('eErr').hidden = true; eNote('eBnNote', 'Banner added. Press Save to keep it.');
       S.draft.banner = out; showBnPrev(); renderProfile();
     };
     img.onerror = () => { const e = $('eErr'); e.textContent = 'That file could not be read as a picture.'; e.hidden = false; };
@@ -3195,12 +3202,12 @@ function pickAvatar(file) {
       if (file.type === 'image/gif' && /^data:image\/gif;base64,/.test(fr.result)) {
         const g = okAvatar(fr.result), e = $('eErr');
         if (!g) { e.textContent = 'That gif is too big. Keep it under about 145 KB (try ezgif.com to shrink it).'; e.hidden = false; return; }
-        e.hidden = true; S.draft.avatar = g; $('eAvPrev').replaceChildren(avatar(S.draft, 44)); renderProfile(); return;
+        e.hidden = true; eNote('eAvNote', 'Photo added. Press Save to keep it.'); S.draft.avatar = g; $('eAvPrev').replaceChildren(avatar(S.draft, 44)); renderProfile(); return;
       }
       const c = document.createElement('canvas'); c.width = c.height = 96;
       const s = Math.min(img.width, img.height);
       c.getContext('2d').drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 96, 96);
-      S.draft.avatar = okAvatar(c.toDataURL('image/jpeg', .78));
+      S.draft.avatar = okAvatar(c.toDataURL('image/jpeg', .78)); eNote('eAvNote', 'Photo added. Press Save to keep it.');
       $('eAvPrev').replaceChildren(avatar(S.draft, 44)); renderProfile();
     };
     img.onerror = () => { const e = $('eErr'); e.textContent = 'That file could not be read as a picture.'; e.hidden = false; };
@@ -4377,8 +4384,8 @@ $('eBn').addEventListener('change', e => { pickBanner(e.target.files && e.target
 $('eWp').addEventListener('change', e => { pickWall(e.target.files && e.target.files[0]); e.target.value = ''; });
 $('eWpRm').addEventListener('click', () => { S.draft.wallpaper = ''; showWpPrev(); renderProfile(); });
 $('eWd').addEventListener('input', e => { S.draft.wallDim = +e.target.value; showWpPrev(); renderProfile(); });
-$('eBnRm').addEventListener('click', () => { S.draft.banner = ''; showBnPrev(); renderProfile(); });
-$('eAvRm').addEventListener('click', () => { S.draft.avatar = ''; $('eAv').value = ''; $('eAvPrev').replaceChildren(avatar(S.draft, 44)); renderProfile(); });
+$('eBnRm').addEventListener('click', () => { S.draft.banner = ''; eNote('eBnNote', ''); showBnPrev(); renderProfile(); });
+$('eAvRm').addEventListener('click', () => { S.draft.avatar = ''; eNote('eAvNote', ''); $('eAv').value = ''; $('eAvPrev').replaceChildren(avatar(S.draft, 44)); renderProfile(); });
 $('ePre').addEventListener('click', e => {
   const b = e.target.closest('[data-preset]'); if (!b) return;
   const p = PRESETS[b.dataset.preset];
