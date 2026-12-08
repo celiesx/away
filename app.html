@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Away Message</title>
 <meta name="theme-color" content="#0b0b0c">
-<meta name="build" content="1796752518">
-<link rel="icon" type="image/png" href="icon-64.png?v=1796752518">
-<link rel="shortcut icon" href="favicon.ico?v=1796752518">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=1796752518">
-<link rel="manifest" href="manifest.webmanifest?v=1796752518">
+<meta name="build" content="1796752899">
+<link rel="icon" type="image/png" href="icon-64.png?v=1796752899">
+<link rel="shortcut icon" href="favicon.ico?v=1796752899">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=1796752899">
+<link rel="manifest" href="manifest.webmanifest?v=1796752899">
 <script>window.__errs=[];addEventListener('error',function(e){__errs.push(String(e.message).slice(0,200)+' @'+e.lineno+':'+e.colno)});addEventListener('unhandledrejection',function(e){__errs.push('rej '+String(e.reason&&e.reason.message||e.reason).slice(0,200))});</script>
 <script>try{var _t=JSON.parse(localStorage.getItem('am.theme')||'null'),_h=/^#[0-9a-f]{6}$/i,_s=document.documentElement.style;if(_t&&_h.test(_t.bg)&&_h.test(_t.fg)&&_h.test(_t.ac)){_s.setProperty('--bg',_t.bg);_s.setProperty('--fg',_t.fg);_s.setProperty('--ac',_t.ac);var _n=function(x){return parseInt(x.slice(1,3),16)*.299+parseInt(x.slice(3,5),16)*.587+parseInt(x.slice(5,7),16)*.114};_s.colorScheme=_n(_t.bg)<128?'dark':'light';var _m=document.querySelector('meta[name=theme-color]');if(_m)_m.content=_t.bg}}catch(e){}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Nunito:wght@400;700;800&family=Patrick+Hand&family=Share+Tech+Mono&family=VT323&family=DotGothic16&display=swap">
@@ -1028,7 +1028,7 @@ addEventListener('DOMContentLoaded',function(){try{
 </script>
 </head>
 <body>
-<div id="xpBoot" hidden><div class="xb-logo"><img src="icon-192.png?v=578" alt="" onerror="this.style.display='none'"><div class="xb-name"><b>Away Message<i>xp</i></b><small class="xb-ver">Version 2.5 &middot; Build 1796752518</small><script>try{(function(){var e=document.querySelector('#xpBoot .xb-ver'),d=new Date(document.lastModified);e.textContent='Version 2.5 \u00b7 Build 1796752518.'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')})()}catch(e){}</script></div></div><div class="xb-bar"><span><i></i><i></i><i></i></span></div><div class="xb-pw"><button type="button" id="xbPw" title="Turn on"><svg viewBox="0 0 10 10" shape-rendering="crispEdges"><path fill="#ff9a2e" d="M4 0h2v5H4zM2 2h1v1H2zM7 2h1v1H7zM1 3h1v3H1zM8 3h1v3H8zM2 6h1v1H2zM7 6h1v1H7zM3 7h4v1H3z"/></svg></button><span>press to start</span></div><div class="xb-foot">Copyright &copy; monica</div><div class="xb-foot2">away</div></div>
+<div id="xpBoot" hidden><div class="xb-logo"><img src="icon-192.png?v=578" alt="" onerror="this.style.display='none'"><div class="xb-name"><b>Away Message<i>xp</i></b><small class="xb-ver">Version 2.5 &middot; Build 1796752899</small><script>try{(function(){var e=document.querySelector('#xpBoot .xb-ver'),d=new Date(document.lastModified);e.textContent='Version 2.5 \u00b7 Build 1796752899.'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')})()}catch(e){}</script></div></div><div class="xb-bar"><span><i></i><i></i><i></i></span></div><div class="xb-pw"><button type="button" id="xbPw" title="Turn on"><svg viewBox="0 0 10 10" shape-rendering="crispEdges"><path fill="#ff9a2e" d="M4 0h2v5H4zM2 2h1v1H2zM7 2h1v1H7zM1 3h1v3H1zM8 3h1v3H8zM2 6h1v1H2zM7 6h1v1H7zM3 7h4v1H3z"/></svg></button><span>press to start</span></div><div class="xb-foot">Copyright &copy; monica</div><div class="xb-foot2">away</div></div>
 <script>(function(){try{if(/[?&]desk=1/.test(location.search)||navigator.webdriver)return;var b=document.getElementById("xpBoot");b.hidden=false;var go=false;var a=new Audio("snd/startup.mp3");a.preload="auto";a.volume=.6;a.load();
 function hum(){try{var C=ctx();if(!C)return;var t=C.currentTime+.02,o=C.createOscillator(),f=C.createBiquadFilter(),g=C.createGain();o.type="sawtooth";o.frequency.value=72;f.type="lowpass";f.frequency.value=240;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.025,t+.6);g.gain.linearRampToValueAtTime(0,t+4.2);o.connect(f);f.connect(g);g.connect(C.destination);o.start(t);o.stop(t+4.4)}catch(e){}}
 var AC=null;function ctx(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC}catch(e){return null}}
@@ -1171,7 +1171,7 @@ document.getElementById("xbPw").addEventListener("click",start);addEventListener
           <label for="eAv">Profile photo</label>
           <div class="avrow"><span id="eAvPrev"></span><input id="eAv" type="file" accept="image/*" aria-label="Profile photo"><button id="eAvRm" class="btn sm" type="button">Remove photo</button></div>
           <small id="eAvNote" class="muted"></small>
-          <p class="muted">JPG, PNG, WEBP or GIF. Pictures shrink to fit. GIFs stay animated but need to be under about 145 KB.</p>
+          <p class="muted">JPG, PNG, WEBP or GIF. Pictures stay sharp, and GIFs stay animated (up to 8 MB). Same for the banner.</p>
           <label for="eBn">Banner (wide picture across the top of your page)</label>
           <div class="avrow"><span id="eBnPrev" class="bnprev"></span><input id="eBn" type="file" accept="image/*" aria-label="Profile banner"><button id="eBnRm" class="btn sm" type="button">Remove banner</button></div>
           <small id="eBnNote" class="muted"></small>
@@ -1228,8 +1228,8 @@ document.getElementById("xbPw").addEventListener("click",start);addEventListener
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js"></script>
-<script src="config.js?v=1796752518"></script>
-<script src="r2.js?v=1796752518"></script>
+<script src="config.js?v=1796752899"></script>
+<script src="r2.js?v=1796752899"></script>
 <script>
 (() => {
 'use strict';
@@ -1321,9 +1321,11 @@ function applyViewer(t) { applyTheme(document.documentElement, t); document.body
 
 /* ---------- profiles ---------- */
 const safeUrl = u => { try { const x = new URL(String(u).trim()); return (x.protocol === 'https:' || x.protocol === 'http:') ? x.href : null; } catch { return null; } };
-const okBanner = a => (typeof a === 'string' && a.length < 120000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(a)) ? a : '';
+const PPW = 'https://away-files.celiesx.workers.dev';
+const PP_RE = /^https:\/\/away-files\.celiesx\.workers\.dev\/pp\/[0-9a-f-]{36}\/prof\/[A-Za-z0-9_-]{8,40}\.(gif|png|jpg|webp)$/;
+const okBanner = a => (typeof a === 'string' && PP_RE.test(a)) ? a : (typeof a === 'string' && a.length < 120000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(a)) ? a : '';
 const okWall = a => (typeof a === 'string' && a.length < 120000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(a)) ? a : '';
-const okAvatar = a => (typeof a === 'string' && (/^data:image\/gif;base64,/.test(a) ? a.length < 200000 : a.length < 40000) && /^data:image\/(jpeg|png|gif);base64,[A-Za-z0-9+/=]+$/.test(a)) ? a : '';
+const okAvatar = a => (typeof a === 'string' && PP_RE.test(a)) ? a : (typeof a === 'string' && (/^data:image\/gif;base64,/.test(a) ? a.length < 200000 : a.length < 40000) && /^data:image\/(jpeg|png|gif);base64,[A-Za-z0-9+/=]+$/.test(a)) ? a : '';
 function fromRow(r) {
   r = r && typeof r === 'object' ? r : {};
   const links = Array.isArray(r.links) ? r.links : [];
@@ -3427,7 +3429,34 @@ function amSaved(m) { try { if (window.parent && window.parent !== window && typ
   t.textContent = m; t.style.display = 'block'; clearTimeout(t._t); t._t = setTimeout(() => { t.style.display = 'none'; }, 2600); }
 function eNote(id, t) { const n = $(id); if (n) n.textContent = t || ''; }
 function showBnPrev() { const el = $('eBnPrev'); el.replaceChildren(); el.style.backgroundImage = S.draft && S.draft.banner ? 'url(' + S.draft.banner + ')' : ''; }
+/* profile pictures + banners: kept full quality in R2 (GIFs stay animated), the profile only stores the link */
+async function ppUp(blob, ext) {
+  const g = await sb.auth.getSession(); const t = g && g.data && g.data.session && g.data.session.access_token; if (!t || !S.uid) throw new Error('auth');
+  const p = S.uid + '/prof/' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36) + '.' + ext;
+  const r = await fetch(PPW + '/up?b=media&p=' + encodeURIComponent(p), { method: 'POST', headers: { authorization: 'Bearer ' + t, 'content-type': blob.type || 'application/octet-stream' }, body: blob });
+  if (!r.ok) throw new Error('up ' + r.status);
+  return PPW + '/pp/' + p;
+}
+async function ppPick(file, kind) {
+  if (file.type === 'image/gif') { if (file.size > 8 * 1048576) throw new Error('big'); return ppUp(file, 'gif'); }
+  const bmp = await createImageBitmap(file); let W, H, sx, sy, sw, sh;
+  if (kind === 'avatar') { const s = Math.min(bmp.width, bmp.height); W = H = Math.min(512, s); sw = sh = s; sx = (bmp.width - s) / 2; sy = (bmp.height - s) / 2; }
+  else { W = Math.min(1500, bmp.width); H = Math.round(W / 3); const sc = Math.max(W / bmp.width, H / bmp.height); sw = W / sc; sh = H / sc; sx = (bmp.width - sw) / 2; sy = (bmp.height - sh) / 2; }
+  const c = document.createElement('canvas'); c.width = W; c.height = H; c.getContext('2d').drawImage(bmp, sx, sy, sw, sh, 0, 0, W, H);
+  const png = /png|webp/.test(file.type); const b = await new Promise(r => c.toBlob(r, png ? 'image/png' : 'image/jpeg', .9));
+  if (!b) throw new Error('canvas'); return ppUp(b, png ? 'png' : 'jpg');
+}
+function pickAvatar(file) {
+  if (!file) return; const e = $('eErr'); eNote('eAvNote', 'Uploading…');
+  ppPick(file, 'avatar').then(u => { e.hidden = true; S.draft.avatar = u; eNote('eAvNote', 'Photo added. Press Save to keep it.'); $('eAvPrev').replaceChildren(avatar(S.draft, 44)); renderProfile(); })
+    .catch(err => { if (err && err.message === 'big') { eNote('eAvNote', ''); e.textContent = 'That gif is over 8 MB. Try a smaller one.'; e.hidden = false; $('eAv').value = ''; return; } pickAvatarSmall(file); });
+}
 function pickBanner(file) {
+  if (!file) return; const e = $('eErr'); eNote('eBnNote', 'Uploading…');
+  ppPick(file, 'banner').then(u => { e.hidden = true; S.draft.banner = u; eNote('eBnNote', 'Banner added. Press Save to keep it.'); showBnPrev(); renderProfile(); })
+    .catch(err => { if (err && err.message === 'big') { eNote('eBnNote', ''); e.textContent = 'That gif is over 8 MB. Try a smaller one.'; e.hidden = false; $('eBn').value = ''; return; } pickBannerSmall(file); });
+}
+function pickBannerSmall(file) {
   if (!file) return;
   const fr = new FileReader();
   fr.onload = () => {
@@ -3470,7 +3499,7 @@ function pickWall(file) {
   };
   fr.readAsDataURL(file);
 }
-function pickAvatar(file) {
+function pickAvatarSmall(file) {
   if (!file) return;
   const fr = new FileReader();
   fr.onload = () => {
@@ -4800,12 +4829,12 @@ window.addEventListener('focus', () => { if (S.pings) { S.pings = 0; setBadge();
 const BUILD = (document.querySelector('meta[name=build]') || {}).content || '';
 let newBuild = '';
 async function checkUpdate() {
-  if (!BUILD || BUILD === '1796752518' || location.protocol === 'file:') return;
+  if (!BUILD || BUILD === '1796752899' || location.protocol === 'file:') return;
   try {
     const r = await fetch(location.pathname + '?c=' + Date.now(), { cache: 'no-store' });
     if (!r.ok) return;
     const m = (await r.text()).match(/<meta name="build" content="([^"]+)"/);
-    if (m && m[1] !== BUILD && m[1] !== '1796752518') { newBuild = m[1]; updFlag(); }
+    if (m && m[1] !== BUILD && m[1] !== '1796752899') { newBuild = m[1]; updFlag(); }
   } catch {}
 }
 function updFlag() {

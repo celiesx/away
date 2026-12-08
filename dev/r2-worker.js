@@ -42,6 +42,15 @@ export default {
         const dl = u.searchParams.get('dl'); if (dl) h.set('content-disposition', 'attachment; filename="' + dl.replace(/["\\\r\n]/g, '') + '"');
         return new Response(ob.body, { headers: h });
       }
+      // profile pictures and banners (public, unguessable names, cached for a long time)
+      if (req.method === 'GET' && u.pathname.startsWith('/pp/')) {
+        const p = decodeURIComponent(u.pathname.slice(4));
+        if (!/^[0-9a-f-]{36}\/prof\/[A-Za-z0-9_-]{8,40}\.(gif|png|jpg|webp)$/.test(p)) return new Response('Not found', { status: 404, headers: cors });
+        const ob = await env.FILES.get('media/' + p);
+        if (!ob) return new Response('Not found', { status: 404, headers: cors });
+        const h = new Headers(cors); ob.writeHttpMetadata(h); h.set('etag', ob.httpEtag); h.set('Access-Control-Allow-Origin', '*'); h.set('cache-control', 'public, max-age=31536000, immutable');
+        return new Response(ob.body, { headers: h });
+      }
       if (req.method === 'GET' && u.pathname === '/') return new Response('ok', { headers: cors });
       if (req.method !== 'POST') return J({ error: 'method' }, 405);
       const tok = (req.headers.get('authorization') || '').replace(/^Bearer /, '');
