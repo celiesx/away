@@ -585,7 +585,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
 .ibtn:disabled{opacity:.35}
 .ibtn img{display:block}
 .banner{height:96px;margin:-14px -14px 12px;background-size:cover;background-position:center;border-bottom:2px solid var(--ac)}
-.esec [hidden]{display:none!important}.elk{display:block;font-size:11px;margin:1px 0 4px}.bnprev{display:block;width:180px;height:60px;touch-action:none;flex:none;border:1px solid var(--line);background:var(--panel2) center/cover}
+.esec [hidden]{display:none!important}.pcrow{display:flex;gap:6px;align-items:center;margin:2px 0 6px}.pcrow input[type=color]{width:44px;height:26px;padding:0}.pcprev{display:flex;align-items:center;gap:8px;width:220px;padding:8px;border:2px solid var(--line);border-radius:8px;margin:2px 0 10px;background:var(--panel2)}.pcprev i{width:30px;height:30px;border-radius:4px;background:#fff8;flex:none}.pcprev b{font-size:13px}.pcprev span{font-size:11px;opacity:.75}.elk{display:block;font-size:11px;margin:1px 0 4px}.bnprev{display:block;width:180px;height:60px;touch-action:none;flex:none;border:1px solid var(--line);background:var(--panel2) center/cover}
 .pstars{display:flex;gap:5px;align-items:center;margin-top:4px;color:var(--muted);cursor:default}
 .pstars .dn{margin-left:8px}
 .rolechip{margin-left:6px;padding:0 6px;border-radius:5px;border:1px solid var(--ac);color:var(--ac);font-size:11px;text-transform:uppercase}
@@ -943,7 +943,7 @@ document.getElementById("xbPw").addEventListener("click",start);addEventListener
           </div>
           <label for="eFont" hidden>Font</label><select id="eFont" hidden></select>
           <label class="chk"><input type="checkbox" id="eHand"> Handwriting font everywhere (only on this device)</label>
-          <label for="ePat">Wallpaper</label><small class="muted elk">the pattern behind your blog page</small><select id="ePat"></select>
+          <label>Profile colours</label><small class="muted elk">your profile card in boards and your profile window, top colour to bottom colour (the outline uses the top one)</small><div class="pcrow"><input id="eP1" type="color" aria-label="Profile top colour"><input id="eP2" type="color" aria-label="Profile bottom colour"><button id="eP0" class="btn sm" type="button">No colours</button></div><label for="eNc">Name colour</label><small class="muted elk">your username everywhere: boards, buddy list, blog, activity</small><div class="pcrow"><input id="eNc" type="color" aria-label="Name colour"><button id="eNc0" class="btn sm" type="button">Normal colour</button></div><div id="ePcPrev" class="pcprev" aria-hidden="true"><i></i><b>you</b><span>how your card looks</span></div><label for="ePat">Wallpaper</label><small class="muted elk">the pattern behind your blog page</small><select id="ePat"></select>
           <label for="eWp">Or use your own picture (shows instead of the pattern)</label>
           <div class="avrow"><span id="eWpPrev"></span><input id="eWp" type="file" accept="image/*" aria-label="Wallpaper picture"><button id="eWpRm" class="btn sm" type="button">Remove picture</button></div>
           <label for="eWd">Picture dimming</label><small class="muted elk">how dark your picture gets so the boxes on your blog stay easy to read</small>
@@ -1175,7 +1175,7 @@ function cleanTheme(t) {
   const p = PRESETS[t.preset] ? t.preset : 'dollars', d = PRESETS[p];
   return { preset: p, ac: HEX.test(t.ac) ? t.ac.toLowerCase() : d.ac, bg: HEX.test(t.bg) ? t.bg.toLowerCase() : d.bg, fg: HEX.test(t.fg) ? t.fg.toLowerCase() : d.fg, font: FONTS[t.font] ? t.font : d.font, pat: PATS[t.pat] ? t.pat : d.pat, ...keepTheme(t) };
 }
-function keepTheme(t) { const o = {}; if (typeof t.likes === 'string') o.likes = t.likes.slice(0, 300); try { if (t.desk && typeof t.desk === 'object' && JSON.stringify(t.desk).length < 6000) o.desk = t.desk; } catch {} return o; }
+function keepTheme(t) { const o = {}; ['p1', 'p2', 'nc'].forEach(k => { if (typeof t[k] === 'string' && /^#[0-9a-f]{6}$/i.test(t[k])) o[k] = t[k]; }); if (typeof t.likes === 'string') o.likes = t.likes.slice(0, 300); try { if (t.desk && typeof t.desk === 'object' && JSON.stringify(t.desk).length < 6000) o.desk = t.desk; } catch {} return o; }
 function applyTheme(el, t) {
   const s = el.style;
   s.setProperty('--ac', t.ac); s.setProperty('--bg', t.bg); s.setProperty('--fg', t.fg); s.setProperty('--on-ac', readable(t.ac));
@@ -3109,6 +3109,7 @@ function fillEditor() {
 function syncLook() {
   const t = S.draft.theme;
   $('eAc').value = t.ac; $('eBg').value = t.bg; $('eFg').value = t.fg; $('eFont').value = t.font; $('ePat').value = t.pat;
+  { const hx = v => /^#[0-9a-f]{6}$/i.test(v || ''); $('eP1').value = hx(t.p1) ? t.p1 : '#f4c6d7'; $('eP2').value = hx(t.p2) ? t.p2 : '#c9d8f5'; $('eP1').dataset.on = $('eP2').dataset.on = hx(t.p1) ? '1' : ''; $('eNc').value = hx(t.nc) ? t.nc : '#2a5db0'; $('eNc').dataset.on = hx(t.nc) ? '1' : ''; pcPrev(); }
   document.querySelectorAll('#ePre [data-preset]').forEach(b => b.setAttribute('aria-pressed', b.dataset.preset === t.preset ? 'true' : 'false'));
   const hint = $('eHint'), msgs = [];
   if (ratio(t.ac, t.bg) < 3) msgs.push('Your accent is hard to read on that background.');
@@ -3120,12 +3121,20 @@ function readEditor() {
   d.dmFriends = $('eDm').value === 'friends'; d.lastfm = ($('eLf').value.trim().match(/^[A-Za-z0-9_-]{1,30}$/) || [''])[0]; d.sn = $('eSn').value; d.bio = $('eBio').value; d.song = { title: $('eSongT').value, url: $('eSongU').value };
   d.links = [0, 1, 2].map(i => ({ label: $('eL' + i + 'n').value, url: $('eL' + i + 'u').value }));
   Object.assign(d.theme, { ac: $('eAc').value, bg: $('eBg').value, fg: $('eFg').value, font: $('eFont').value, pat: $('ePat').value });
+  if ($('eP1').dataset.on) { d.theme.p1 = $('eP1').value; d.theme.p2 = $('eP2').value; } else { delete d.theme.p1; delete d.theme.p2; }
+  if ($('eNc').dataset.on) d.theme.nc = $('eNc').value; else delete d.theme.nc;
 }
+function pcPrev() { const el = $('ePcPrev'); if (!el) return; const on = !!$('eP1').dataset.on; el.style.background = on ? 'linear-gradient(180deg,' + $('eP1').value + ',' + $('eP2').value + ')' : ''; el.style.borderColor = on ? $('eP1').value : ''; el.querySelector('b').style.color = $('eNc').dataset.on ? $('eNc').value : ''; }
+function pcWire() { if (!$('eP1') || $('eP1').dataset.w) return; $('eP1').dataset.w = 1;
+  ['eP1', 'eP2'].forEach(id => $(id).addEventListener('input', () => { $('eP1').dataset.on = $('eP2').dataset.on = '1'; pcPrev(); }));
+  $('eNc').addEventListener('input', () => { $('eNc').dataset.on = '1'; pcPrev(); });
+  $('eP0').addEventListener('click', () => { $('eP1').dataset.on = $('eP2').dataset.on = ''; pcPrev(); });
+  $('eNc0').addEventListener('click', () => { $('eNc').dataset.on = ''; pcPrev(); }); }
 function livePreview() { readEditor(); syncLook(); applyViewer(S.draft.theme); renderProfile(); }
 function openEditor() {
   const p = mine(); if (!p) return;
   document.body.classList.remove('noprof'); S.draft = JSON.parse(JSON.stringify(p)); S.editing = true; S.selected = S.uid;
-  document.body.classList.add('editing'); BNSRC = null; fillEditor(); eNote('eBnNote', ''); eNote('eAvNote', ''); renderEmotes(); emoErr(''); renderAll(); setTab('chat');
+  document.body.classList.add('editing'); BNSRC = null; pcWire(); fillEditor(); eNote('eBnNote', ''); eNote('eAvNote', ''); renderEmotes(); emoErr(''); renderAll(); setTab('chat');
 }
 function closeEditor() {
   S.editing = false; S.draft = null; S.showInfo = false; S.selected = S.uid; document.body.classList.remove('editing');
