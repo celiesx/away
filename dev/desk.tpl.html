@@ -5258,7 +5258,7 @@ function hpSearch(){const q=(($('hpQ')||{}).value||'').trim();if(!q)return;
   if(t==='boards'){openBoard('lounge');return}
   openAway();setTab('blogs');setTimeout(()=>{try{blFind(q)}catch(e){}},300);
  }catch(e){}}
-function fbWrite(sn){const ta=document.querySelector('.bposts .bcnew textarea');if(ta){ta.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>ta.focus(),300);tip('Write under their newest post');return}tip(String(sn)+' has not posted anything yet')}
+function fbWrite(sn){openPeer(sn);let t=0;const go=()=>{const ta=document.querySelector('#w_pc_'+String(sn).replace(/\W/g,'')+' .fcmc textarea');if(ta){ta.focus();return}if(++t<20)setTimeout(go,150)};go()}
 function hpGo(sn){const me=(window.MEPROF&&MEPROF.sn)||((window.AWME&&AWME.sn)||'');if(!sn)return;if(sn===me){myPage();return}addTab('p_'+sn,sn,picOf(sn))}
 const YXT=[['web','ウェブ','Web',217.5],['sites','登録サイト','Sites',262],['img','画像','Images',303],['vid','動画','Videos',332],['blog','ブログ','Blogs',364],['dict','辞書','Dictionary',395],['qa','知恵袋','Q&A',429],['map','地図','Maps',462.5],['shop','商品','Products',491]];
 function yxPromo(){const nm=bEsc((window.MEPROF&&MEPROF.sn)||((window.AWME&&AWME.sn)||'')),h=new Date().getHours();
