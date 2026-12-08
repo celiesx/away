@@ -8,7 +8,7 @@
  var uid='';try{var j=JSON.parse(raw);uid=(j&&j.user&&j.user.id)||(j&&j.currentSession&&j.currentSession.user&&j.currentSession.user.id)||'';}catch(e){}
  if(!uid)return;
  try{document.documentElement.setAttribute('data-awu',uid)}catch(e){}
- var sys=function(k){return /^sb-/.test(k)||k==='deskUser'||/^amsnap:/.test(k)};
+ var sys=function(k){return /^sb-/.test(k)||k==='deskUser'||/^amsnap:/.test(k)||k==='am.accts'||k==='am.last'||k==='am.lastEm'};
  if(/[?&]fresh=1/.test(location.search)){try{var d0=[],z;for(z=0;z<localStorage.length;z++){var kf=localStorage.key(z);if(!/^sb-/.test(kf))d0.push(kf)}for(z=0;z<d0.length;z++)localStorage.removeItem(d0[z]);localStorage.setItem('deskUser',uid)}catch(e){}location.replace('./');return}
  try{
   var prev=localStorage.getItem('deskUser');
@@ -21,7 +21,7 @@
    for(n=0;n<localStorage.length;n++){var k3=localStorage.key(n);if(!sys(k3))del.push(k3)}
    for(n=0;n<del.length;n++){try{localStorage.removeItem(del[n])}catch(e){}}
    var mine=null;try{mine=JSON.parse(localStorage.getItem('amsnap:'+uid)||'null')}catch(e){}
-   if(mine&&typeof mine==='object'){var ks=Object.keys(mine);for(n=0;n<ks.length;n++){try{localStorage.setItem(ks[n],mine[ks[n]])}catch(e){}}}
+   if(mine&&typeof mine==='object'){var ks=Object.keys(mine);for(n=0;n<ks.length;n++){if(sys(ks[n]))continue;try{localStorage.setItem(ks[n],mine[ks[n]])}catch(e){}}}
   }
   localStorage.setItem('deskUser',uid);
  }catch(e){}
