@@ -2607,6 +2607,7 @@ html body #w_plan .plwxa .wid i,html body #w_plan .plwxa .wipl{color:rgba(255,25
 html body #w_plan .plwxa{filter:brightness(1.22) saturate(1.05)}
 html body .bvin{height:22px!important;overflow-y:hidden!important}
 html body .bvin.tall{overflow-y:auto!important}
+html body div.bvin{height:auto!important;min-height:22px;max-height:140px;overflow-y:auto!important;white-space:pre-wrap;word-break:break-word;cursor:text}html body div.bvin .ceemo{height:20px;width:auto;vertical-align:-5px;margin:0 1px}html body div.bvin:empty::before{content:attr(data-ph);color:#aaa}
 html body .bvpbn{height:70px;background:#ddd center/cover no-repeat}
 html body .bvpb.hasbn .bvpav{margin-top:-34px}
 html body .bvpav{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--pc)!important;position:relative}
@@ -8969,9 +8970,9 @@ function bvAgo(t){const s=(Date.now()-new Date(t).getTime())/1000;if(s<60)return
 async function bvProfs(ids){ids=[...new Set(ids.filter(x=>x&&!BV.prof[x]))];if(!ids.length)return;const sb=bvSB();if(!sb)return;try{const {data}=await sb.from('profiles').select('id,sn,avatar,theme,bio,mood,away,away_on,last_seen,banner').in('id',ids);(data||[]).forEach(p=>BV.prof[p.id]=p)}catch(e){}}
 async function bvLoadList(){const sb=bvSB();if(!sb)return;try{const {data}=await sb.from('channels').select('id,name,created_at,created_by,color,tags,topic,private,keep,views,expires_at,locked').order('created_at',{ascending:false});BV.list=data||[];try{const sc=await sb.from('board_subs').select('channel');BV.subc={};(sc.data||[]).forEach(x=>BV.subc[x.channel]=(BV.subc[x.channel]||0)+1)}catch(z){}await bvProfs(BV.list.map(c=>c.created_by));const r=await sb.from('messages').select('channel,created_at').not('channel','is',null).order('created_at',{ascending:false}).limit(400);BV.last={};(r.data||[]).forEach(m=>{if(!BV.last[m.channel])BV.last[m.channel]=m.created_at})}catch(e){}bvRedraw('boards')}
 function bvRedraw(k){try{if(curTab!==k)return;const ov=$('pageOv');if(!ov||ov.hidden)return;
- const inp=ov.querySelector('.bvin'),val=inp?inp.value:null,foc=inp&&document.activeElement===inp,st=ov.scrollTop,log=ov.querySelector('.bvlog');
+ const inp=ov.querySelector('.bvin'),val=inp?inp.innerHTML:null,foc=inp&&document.activeElement===inp,st=ov.scrollTop,log=ov.querySelector('.bvlog');
  ov.innerHTML=PAGES[k]();if(k==='bv')bvWire();else bvWireList();
- const i2=ov.querySelector('.bvin');if(i2&&val!=null){i2.value=val;if(foc){i2.focus();i2.setSelectionRange(val.length,val.length)}}ov.scrollTop=st}catch(e){}}
+ const i2=ov.querySelector('.bvin');if(i2&&val!=null){i2.innerHTML=val;if(foc){i2.focus();ceEnd(i2)}}ov.scrollTop=st}catch(e){}}
 async function bvLoad(id,full){const sb=bvSB();if(!sb||!id)return;const me=bvMe();
  try{const c=await sb.from('channels').select('*').eq('id',id).maybeSingle();if(!c.data){BV.ch=null;bvRedraw('bv');return}BV.ch=c.data;
   const bm=await sb.from('board_members').select('member,status,created_at').eq('channel',id);BV.bm=bm.data||[];const [m,s,v,p]=await Promise.all([sb.from('messages').select('id,sender,body,created_at,image,file_name,transcript,style').eq('channel',id).order('created_at',{ascending:true}).limit(400),sb.from('board_subs').select('member,created_at').eq('channel',id),sb.from('board_seen').select('member,seen_at').eq('channel',id).order('seen_at',{ascending:false}),sb.from('pins').select('*').eq('channel',id).order('created_at',{ascending:false})]);
@@ -9019,7 +9020,7 @@ PAGES.bv=()=>{const e=bEsc,c=BV.ch,me=bvMe();setTimeout(bvWire,0);
   +'<div class="bvln"></div>'
   +(canRead?'<div class="bvlog">'+BV.msgs.map((m,i)=>bvMsg(m,BV.msgs[i-1])).join('')+'</div>':'<div class="bvlock">this board is private. '+(mine&&mine.status==='pending'?'waiting on '+e(bvSn(c.created_by))+' to say yes':'<a data-join="1">ask to join</a>')+'</div>')
   +(canRead?'<div class="bvcw">'+(BV.re?'<div class="bvrep"><span><b>replying to @'+e(BV.re.sn)+'</b> '+e(BV.re.b)+'</span><a data-unre="1" title="Cancel">×</a></div>':'')
-   +'<div class="bvcomp"><button class="vcplus bvpl" title="File, voice message or emotes"><svg class="pp" viewBox="0 0 9 9" width="9" height="9" shape-rendering="crispEdges"><path d="M3 0h3v3h3v3H6v3H3V6H0V3h3z"/></svg></button><textarea class="bvin" rows="1" maxlength="2000" aria-label="Message"></textarea><input type="file" class="bvfi" hidden></div></div>':'')
+   +'<div class="bvcomp"><button class="vcplus bvpl" title="File, voice message or emotes"><svg class="pp" viewBox="0 0 9 9" width="9" height="9" shape-rendering="crispEdges"><path d="M3 0h3v3h3v3H6v3H3V6H0V3h3z"/></svg></button><div class="bvin" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Message" spellcheck="true"></div><input type="file" class="bvfi" hidden></div></div>':'')
   +'</div>'+(BV.infoOff?'':'<div class="bvr">'+(BV.who?bvProfPanel(BV.who):(''
   +((c.announce||own)?'<div class="bvbox"><div class="bvbh"><span>Announcements</span>'+(own?'<a data-ann="1">'+(c.announce?'edit':'post one')+'</a>':'')+'</div>'+(c.announce?'<div class="bvann">'+bvAv(c.created_by,'bvav bvav3')+'<p>'+bvText(c.announce)+'</p></div><div class="bvannd"><a class="bvwho" data-u="'+c.created_by+'">'+e(bvSn(c.created_by))+'</a> '+(c.announce_at?bvD(c.announce_at,1):'')+'</div>':'')+'</div>':'')
   +(reqs.length?'<div class="bvbox">'+row('reqs','Asking to join',reqs.length)+'</div>':'')
@@ -9083,15 +9084,15 @@ function bvWire(){const ov=$('pageOv');const R=ov&&ov.querySelector('.bv');if(!R
   const save=async v=>{const {error}=await sb.from('channels').update({announce:v||null}).eq('id',c.id);if(error)tip('Couldn\'t save that.');bvLoad(c.id)};t.querySelector('[data-s]').onclick=()=>save(ta.value.trim());t.querySelector('[data-c]').onclick=()=>t.remove();const rm=t.querySelector('[data-r]');if(rm)rm.onclick=()=>save('')};
  const ed=R.querySelector('[data-edit]');if(ed)ed.onclick=()=>{BV.mk=Object.assign({},c);goUrl('away://boards')};
  const inp=R.querySelector('.bvin'),fi=R.querySelector('.bvfi'),pl=R.querySelector('.bvpl');if(!inp)return;
- const go=async()=>{const t=inp.value.trim();if(!t)return;inp.style.height='22px';inp.value='';const ok=await bvSend(t);if(!ok)inp.value=t};
- const fit=()=>{inp.style.height='22px';const sh=inp.scrollHeight;inp.style.height=Math.min(140,Math.max(22,sh))+'px';inp.classList.toggle('tall',sh>140)};const pv=document.createElement('div');pv.className='bvprev';pv.hidden=true;R.querySelector('.bvcomp').before(pv);const prev=()=>{const v=inp.value;let ok=false;try{ok=/:[\w-]+:/.test(v)&&EMOTES&&EMOTES.length}catch(_){}if(ok){pv.textContent=v;delete pv.dataset.emo;emoteify(pv);pv.hidden=false}else pv.hidden=true};inp.oninput=()=>{fit();prev()};setTimeout(fit,0);inp.onkeydown=ev=>{if(ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing){ev.preventDefault();go().then(()=>{fit();prev()})}};
+ const go=async()=>{const t=ceVal(inp).trim().slice(0,2000);if(!t)return;inp.innerHTML='';const ok=await bvSend(t);if(!ok)ceInsert(inp,t)};
+ const fit=()=>{},prev=()=>{};ceWire(inp,go);
  fi.onchange=async()=>{const f=fi.files[0];fi.value='';if(!f)return;if(f.size>25*1024*1024){tip('That file is over 25 MB.');return}const ex=((/\.([a-z0-9]{1,5})$/i.exec(f.name)||[])[1]||'').toLowerCase();if(!/^(jpg|jpeg|png|gif|webp|heic|heif|pdf|webm|m4a|ogg|mp3|mp4|mov|aac|wav|txt|csv|zip|doc|docx|xls|xlsx|ppt|pptx|rtf)$/.test(ex)){tip('That kind of file can\'t be sent here.');return}const path=await bvUpload(f,f.name,f.type);if(path)bvSend('',Object.assign({image:path},/^image\//.test(f.type)&&!/heic|heif/.test(ex)?{}:{file_name:f.name.slice(0,80)}))};
  pl.onclick=ev=>{ev.stopPropagation();const old=document.querySelector('.bvplm');if(old){old.remove();pl.classList.remove('on');return}pl.classList.add('on');const m=document.createElement('div');m.className='implm bvplm';
   m.innerHTML='<button data-a="f"><img src="'+EXT.folder+'">File</button><button data-a="v"><img src="'+IMG.mic+'">Voice message</button><button data-a="e"><span class="mbear"><svg viewBox="0 0 11 11" width="14" height="14" shape-rendering="crispEdges"><path fill="#f5c542" d="M3 0h5v1h2v2h1v5h-1v2H8v1H3v-1H1V8H0V3h1V1h2z"/><path fill="#5a3b00" d="M3 0h5v1H3zM1 1h2v1H1zM8 1h2v1H8zM0 3h1v5H0zM10 3h1v5h-1zM1 8h1v2H1zM9 8h1v2H9zM3 10h5v1H3zM3 4h1v2H3zM7 4h1v2H7zM3 7h1v1H3zM7 7h1v1H7zM4 8h3v1H4z"/></svg></span>Emotes</button>';
   const shut=()=>{m.remove();pl.classList.remove('on')};
   m.querySelector('[data-a=f]').onclick=()=>{shut();fi.click()};
   m.querySelector('[data-a=v]').onclick=()=>{shut();recVoice(R.querySelector('.bvcomp'),'#'+c.name,async url=>{try{const blob=await (await fetch(url)).blob();const path=await bvUpload(blob,'',blob.type);if(path)bvSend('',{image:path})}catch(e){tip('Voice message didn\'t send.')}})};
-  m.querySelector('[data-a=e]').onclick=ev2=>{ev2.stopPropagation();shut();kaoMenu(pl,t=>{inp.value+=(inp.value&&!inp.value.endsWith(' ')?' ':'')+t;inp.focus();fit();prev()})};
+  m.querySelector('[data-a=e]').onclick=ev2=>{ev2.stopPropagation();shut();kaoMenu(pl,t=>{ceInsert(inp,t)})};
   R.querySelector('.bvcomp').append(m)};
  if(log&&!R.dataset.sc){const ov2=$('pageOv');if(ov2&&ov2.scrollTop===0&&BV.msgs.length>6)ov2.scrollTop=ov2.scrollHeight}}
 function bvHovOff(){const h=document.querySelector('.bvhov');if(h)h.remove()}
@@ -9818,6 +9819,20 @@ async function meProf(){if(MEPROF)return MEPROF;const sb=DSB();if(!sb||!window.d
 function applyBan(b,ban){b._ban=ban;b.classList.toggle('hasban',!!ban);if(ban){b.style.setProperty('background','url("'+ban+'") center/100% 100% no-repeat','important');const im=new Image();im.onload=()=>b.style.setProperty('--ar',im.naturalWidth/im.naturalHeight);im.src=ban}else{b.style.removeProperty('background');b.style.removeProperty('--ar')}}
 function peerBanner(w,n){let t=0;const go=()=>{if(!w||!w.isConnected)return;const p=profOfName(n);if(!p){if(++t<40)setTimeout(go,500);return}const b=w.querySelector('.fban');if(b&&p.banner)applyBan(b,p.banner)};go()}
 function myBanner(w){let t=0;const go=()=>{if(!w||!w.isConnected)return;let p=null;try{const S=siteWin().AM.S;p=S.profiles.get(S.uid)}catch(e){}if(!p){if(++t<60)setTimeout(go,500);return}const b=w.querySelector('.fban');if(b)applyBan(b,p.banner||'');const im=w.querySelector('.fpfp img');if(im&&p.avatar&&im.src!==p.avatar)im.src=p.avatar};go()}
+function emoMap(){return Object.fromEntries((EMOTES||[]).map(e=>[e.name,e.data]))}
+function ceImg(code,src){const im=document.createElement('img');im.src=src;im.className='emoimg ceemo';im.dataset.c=code;im.alt=code;im.title=code;im.draggable=false;return im}
+function ceVal(el){let s='';const walk=n=>{n.childNodes.forEach(c=>{if(c.nodeType===3)s+=c.data;else if(c.nodeName==='IMG')s+=c.dataset.c||'';else if(c.nodeName==='BR')s+='\n';else{if(/^(DIV|P)$/.test(c.nodeName)&&s&&!s.endsWith('\n'))s+='\n';walk(c)}})};walk(el);return s.replace(/\u200b/g,'')}
+function ceEnd(el){try{const r=document.createRange();r.selectNodeContents(el);r.collapse(false);const q=getSelection();q.removeAllRanges();q.addRange(r)}catch(e){}}
+function ceInsert(el,t){el.focus();const q=getSelection();let r=q.rangeCount&&el.contains(q.anchorNode)?q.getRangeAt(0):null;if(!r){r=document.createRange();r.selectNodeContents(el);r.collapse(false)}r.deleteContents();const map=emoMap(),f=document.createDocumentFragment();let last=null;
+ String(t).split(/(:[\w-]+:|\n)/).forEach(p=>{if(!p)return;const k=p.slice(1,-1);last=p==='\n'?document.createElement('br'):(/^:[\w-]+:$/.test(p)&&map[k])?ceImg(p,map[k]):document.createTextNode(p);f.append(last)});
+ if(!last)return;r.insertNode(f);r.setStartAfter(last);r.collapse(true);q.removeAllRanges();q.addRange(r)}
+function ceAuto(el){const q=getSelection();if(!q.rangeCount)return;const n=q.anchorNode,o=q.anchorOffset;if(!n||n.nodeType!==3||!el.contains(n))return;const m=/:([\w-]+):$/.exec(n.data.slice(0,o));if(!m)return;const map=emoMap();if(!map[m[1]])return;
+ const r=document.createRange();r.setStart(n,o-m[0].length);r.setEnd(n,o);r.deleteContents();const im=ceImg(m[0],map[m[1]]);r.insertNode(im);r.setStartAfter(im);r.collapse(true);q.removeAllRanges();q.addRange(r)}
+function ceWire(el,send){if(!EMOTES)try{loadEmotes()}catch(e){}
+ el.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();if(ev.shiftKey){document.execCommand('insertLineBreak');return}send()}});
+ el.addEventListener('input',()=>{ceAuto(el);if(!el.textContent&&!el.querySelector('img'))el.innerHTML=''});
+ el.addEventListener('paste',ev=>{const d=ev.clipboardData;if(!d)return;if(d.files&&d.files.length)return;ev.preventDefault();ceInsert(el,d.getData('text/plain')||'')});
+ el.addEventListener('drop',ev=>{if(ev.dataTransfer&&ev.dataTransfer.files&&ev.dataTransfer.files.length)return;ev.preventDefault()})}
 let EMOTES=null;async function loadEmotes(){if(EMOTES&&EMOTES.length)return EMOTES;const sb=ASB();if(!sb)return [];try{try{await sb.auth.getSession()}catch(e){}let r=await sb.from('emotes').select('name,data').order('name');if((!r.data||!r.data.length)&&r.error){try{await sb.auth.refreshSession()}catch(e){}r=await sb.from('emotes').select('name,data').order('name')}EMOTES=(r.data||[]).filter(x=>/^data:image\//.test(x.data))}catch(e){EMOTES=[]}return EMOTES}
 /* bear picker: Emotes (your emotes + kaomoji) | GIFs, like the real site */
 function pickTarget(pk){const box=pk.closest('.wim,.vccomp,#awPop');return {ta:box&&(box.querySelector('textarea')||box.querySelector('input:not([type=file]):not([type=checkbox]):not([type=color])')),log:box&&(box.classList.contains('wim')?box.querySelector('.imlog'):box.parentNode.querySelector('.vclog'))}}
