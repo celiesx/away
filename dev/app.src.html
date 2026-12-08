@@ -1199,7 +1199,7 @@ document.getElementById("xbPw").addEventListener("click",start);addEventListener
           <div class="lrow"><input id="eL2n" maxlength="24" placeholder="Label" aria-label="Link 3 label"><input id="eL2u" maxlength="300" inputmode="url" placeholder="https://" aria-label="Link 3 address"></div>
         </details>
         <details class="esec" id="emSet"><summary>My emotes</summary>
-          <p class="muted">Tiny pictures anyone can use by typing :name: or from the emoji button. Up to 10, and up to 3 of those can be animated gifs (under about 55 KB).</p>
+          <p class="muted">Tiny pictures anyone can use by typing :name: or from the emoji button. Up to 10, and up to 3 of those can be animated gifs (under 2 MB).</p>
           <div id="emList"></div>
           <label for="emFile">Picture</label><input id="emFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
           <label for="emName">Name (letters, numbers, _)</label><input id="emName" maxlength="20" autocomplete="off" placeholder="catjam">
@@ -1470,7 +1470,7 @@ function stkEl(name, cls) {
   const it = stkFace(name); if (!it) return null;
   return h('span', { class: (cls || 'em') + ' stkem', role: 'img', 'aria-label': ':' + name + ':', title: ':' + name + ':', style: 'background-image:url(' + STK.url + ');background-size:' + (STK.aw / it.w * 100) + '% ' + (STK.ah / it.h * 100) + '%;background-position:' + (STK.aw > it.w ? it.x / (STK.aw - it.w) * 100 : 0) + '% ' + (STK.ah > it.h ? it.y / (STK.ah - it.h) * 100 : 0) + '%' });
 }
-function emoImg(name, cls) { if (!(S.emotes && S.emotes.get(name)) && /^mood\d{1,2}$/.test(name)) return stkEl(name, cls); const e = S.emotes && S.emotes.get(name); return e && /^data:image\//.test(e.data) ? h('img', { class: cls || 'em', src: e.data, alt: ':' + name + ':', title: ':' + name + ':' }) : null; }
+function emoImg(name, cls) { if (!(S.emotes && S.emotes.get(name)) && /^mood\d{1,2}$/.test(name)) return stkEl(name, cls); const e = S.emotes && S.emotes.get(name); return e && (/^data:image\//.test(e.data) || PP_RE.test(e.data)) ? h('img', { class: cls || 'em', src: e.data, alt: ':' + name + ':', title: ':' + name + ':' }) : null; }
 const MOODTOK = /\s?(:[a-z0-9_]{2,20}:)$/;
 function moodSplit(m) { const x = MOODTOK.exec(m || ''); return x ? { t: m.slice(0, x.index).trim(), e: x[1] } : { t: m || '', e: '' }; }
 function moodNodes(m) { const x = moodSplit(m); return emoText(m, !x.t && x.e ? 'em' : 'em sm'); }
@@ -3558,7 +3558,7 @@ function renderEmotes() {
   $('emList').replaceChildren(...mineE.map(([n, v]) => h('div', { class: 'emrow' }, emoImg(n, 'em'), h('span', {}, ':' + n + ':'),
     h('button', { class: 'btn sm', type: 'button', 'aria-label': 'Remove emote ' + n, onclick: async () => { const { error } = await sb.from('emotes').delete().eq('id', v.id); if (error) return emoErr('Could not remove that.'); S.emotes.delete(n); renderEmotes(); } }, 'Remove'))));
 }
-function makeEmote(file) {
+function makeEmoteSmall(file) {
   return new Promise((res, rej) => {
     const fr = new FileReader();
     fr.onerror = () => rej(new Error('That file could not be read.'));
@@ -3566,7 +3566,7 @@ function makeEmote(file) {
       const img = new Image();
       img.onerror = () => rej(new Error('That file could not be read as a picture.'));
       img.onload = () => {
-        if (file.type === 'image/gif' && /^data:image\/gif/.test(fr.result)) { fr.result.length < 82000 ? res(fr.result) : rej(new Error('That gif is too big. Keep it under about 55 KB (a small 64 to 128 px one).')); return; }
+        if (file.type === 'image/gif' && /^data:image\/gif/.test(fr.result)) { fr.result.length < 82000 ? res(fr.result) : rej(new Error('Could not upload that gif right now. Try again in a bit.')); return; }
         const c = document.createElement('canvas'); c.width = c.height = 64;
         const x = c.getContext('2d'), k = Math.min(64 / img.width, 64 / img.height), w = img.width * k, hh = img.height * k;
         x.drawImage(img, (64 - w) / 2, (64 - hh) / 2, w, hh);
@@ -3578,6 +3578,20 @@ function makeEmote(file) {
     };
     fr.readAsDataURL(file);
   });
+}
+/* emotes live as files on the worker now, so gifs can be up to 2 MB; small data pictures are only the fallback */
+async function makeEmote(file) {
+  if (file.type === 'image/gif') {
+    if (file.size > 2 * 1024 * 1024) throw new Error('That gif is too big. Keep it under 2 MB.');
+    try { return await ppUp(file, 'gif'); } catch { return makeEmoteSmall(file); }
+  }
+  try {
+    const bmp = await createImageBitmap(file), c = document.createElement('canvas'); c.width = c.height = 128;
+    const k = Math.min(128 / bmp.width, 128 / bmp.height), w = bmp.width * k, hh = bmp.height * k;
+    c.getContext('2d').drawImage(bmp, (128 - w) / 2, (128 - hh) / 2, w, hh);
+    const b = await new Promise(r => c.toBlob(r, 'image/png')); if (!b) throw 0;
+    return await ppUp(b, 'png');
+  } catch { return makeEmoteSmall(file); }
 }
 async function addEmote() {
   emoErr('');
