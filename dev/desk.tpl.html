@@ -9601,12 +9601,12 @@ $('trMic').addEventListener('click',()=>blip(muted));$('trHp').addEventListener(
 /* real camera in your tile */
 let camStream=null;
 let scrStream=null;
-function scrStop(){if(scrStream){scrStream.getTracks().forEach(x=>x.stop());scrStream=null}const t=document.querySelector('#vcTiles .vct');if(t){t.classList.remove('scr');const v=t.querySelector('video.vcscrv');v&&v.remove()}}
-async function scrStart(){const t=document.querySelector('#vcTiles .vct');if(!t)return false;try{const st=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});scrStream=st;let v=t.querySelector('video.vcscrv');if(!v){v=document.createElement('video');v.className='vccam vcscrv';v.autoplay=true;v.muted=true;v.playsInline=true;t.prepend(v)}v.srcObject=st;t.classList.add('scr');st.getVideoTracks()[0].addEventListener('ended',()=>{scrStop();window._shUI&&window._shUI(false);vcCtlSync()});return true}catch(e){tip(e&&e.name==='NotAllowedError'?'Screen share was cancelled or blocked':'Could not share the screen');return false}}
+function scrStop(){if(scrStream){scrStream.getTracks().forEach(x=>x.stop());scrStream=null;try{vcrLocalVideo()}catch(z){}}const t=document.querySelector('#vcTiles .vct');if(t){t.classList.remove('scr');const v=t.querySelector('video.vcscrv');v&&v.remove()}}
+async function scrStart(){const t=document.querySelector('#vcTiles .vct');if(!t)return false;try{const st=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});scrStream=st;let v=t.querySelector('video.vcscrv');if(!v){v=document.createElement('video');v.className='vccam vcscrv';v.autoplay=true;v.muted=true;v.playsInline=true;t.prepend(v)}v.srcObject=st;t.classList.add('scr');try{vcrLocalVideo()}catch(z){}st.getVideoTracks()[0].addEventListener('ended',()=>{scrStop();window._shUI&&window._shUI(false);vcCtlSync()});return true}catch(e){tip(e&&e.name==='NotAllowedError'?'Screen share was cancelled or blocked':'Could not share the screen');return false}}
 function camSet(on){const t=document.querySelector('#vcTiles .vct');if(!t)return;
- if(!on){if(camStream){camStream.getTracks().forEach(x=>x.stop());camStream=null}t.classList.remove('cam');const v=t.querySelector('video');v&&v.remove();return}
+ if(!on){if(camStream){camStream.getTracks().forEach(x=>x.stop());camStream=null;try{vcrLocalVideo()}catch(z){}}t.classList.remove('cam');const v=t.querySelector('video');v&&v.remove();return}
  t.classList.add('cam');
- try{navigator.mediaDevices.getUserMedia({video:{width:640,height:360},audio:false}).then(st=>{camStream=st;let v=t.querySelector('video:not(.vcscrv)');if(!v){v=document.createElement('video');v.className='vccam';v.autoplay=true;v.muted=true;v.playsInline=true;t.prepend(v)}v.srcObject=st}).catch(e=>camFail(e))}catch(e){camFail(e)}}
+ try{navigator.mediaDevices.getUserMedia({video:{width:640,height:360},audio:false}).then(st=>{camStream=st;let v=t.querySelector('video:not(.vcscrv)');if(!v){v=document.createElement('video');v.className='vccam';v.autoplay=true;v.muted=true;v.playsInline=true;t.prepend(v)}v.srcObject=st;try{vcrLocalVideo()}catch(z){}}).catch(e=>camFail(e))}catch(e){camFail(e)}}
 function camFail(e){const b=$('vcCam');if(b){b.classList.remove('on');b.innerHTML=CAMOFF;b.title='Turn on camera'}const t=document.querySelector('#vcTiles .vct');t&&t.classList.remove('cam');vcCtlSync();tip(e&&e.name==='NotFoundError'?'No camera found on this computer.':'The browser blocked the camera. Click the camera or lock icon in the address bar, allow it for this site, then try again.')}
 
 /* click anyone's tile to blow it up (like watching a stream) */
@@ -9895,7 +9895,7 @@ function vcTimers(){const w=wins.vc;if(!w)return;w.querySelectorAll('.vcbd[data-
  const s2=Math.floor((Date.now()-VCT0[key])/1000),h=Math.floor(s2/3600),m=Math.floor(s2%3600/60),sec=s2%60;t.textContent=(h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(sec).padStart(2,'0')});if(!w.querySelector('.vcpriv'))VCT0.priv=null}
 setInterval(vcTimers,1000);
 /* real hangout voice: who's in voice (presence) + voice between everyone in it (WebRTC, signalled over Supabase realtime) */
-const VR={ch:null,ready:null,joined:false,stream:null,peers:new Map(),auds:new Map(),ac:null,levels:new Map(),tick:0,w:null};
+const VR={vk:{},rs:{},ch:null,ready:null,joined:false,stream:null,peers:new Map(),auds:new Map(),ac:null,levels:new Map(),tick:0,w:null};
 function vcrE(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function vcrBg(sn){let p='';try{p=picOf(sn)||''}catch(e){}return p?'url("'+String(p).replace(/"/g,'%22')+'") center/cover':'#ccc'}
 function vcrWire(w){const sb=DSB(),me=window.deskUid;if(!sb||!me){setTimeout(()=>{if(w.isConnected&&!VR.ch)vcrWire(w)},1500);return}
@@ -9917,24 +9917,38 @@ async function vcrJoin(){if(VR.joined)return;VR.joined=true;
  VR.iceList=await vcrIce();if(!VR.joined){vcrStop();return}vcrMute();if(VR.stream)vcrMeter(window.deskUid,VR.stream);
  try{await VR.ready;await VR.ch.track({sn:vcOwnName(),at:Date.now(),m:!!muted})}catch(e){}vcrSync();vcrLoop()}
 function vcrStop(){if(VR.stream){VR.stream.getTracks().forEach(t=>t.stop());VR.stream=null}}
-async function vcrLeave(){if(!VR.joined)return;VR.joined=false;clearTimeout(VR._mt);try{await VR.ch.untrack()}catch(e){}[...VR.peers.keys()].forEach(vcrDrop);vcrStop();VR.levels.clear();vcrSync()}
+async function vcrLeave(){if(!VR.joined)return;try{if(camStream){const b=$('vcCam');if(b&&b.classList.contains('on'))b.click()}if(scrStream){scrStop();window._shUI&&window._shUI(false)}}catch(e){}VR.joined=false;clearTimeout(VR._mt);try{await VR.ch.untrack()}catch(e){}[...VR.peers.keys()].forEach(vcrDrop);vcrStop();VR.levels.clear();vcrSync()}
 function vcrMute(){if(VR.stream)VR.stream.getAudioTracks().forEach(t=>t.enabled=!muted);VR.auds.forEach(a=>a.muted=!!deaf);
  if(VR.joined&&VR.ch){clearTimeout(VR._mt);VR._mt=setTimeout(()=>{if(!VR.joined)return;try{VR.ch.track({sn:vcOwnName(),at:VR._at||(VR._at=Date.now()),m:!!muted})}catch(e){}},250)}}
 function vcrSend(to,d){try{VR.ch.send({type:'broadcast',event:'sig',payload:Object.assign({to:to,from:window.deskUid},d)})}catch(e){}}
 function vcrPc(u){let pc=VR.peers.get(u);if(pc)return pc;
  pc=new RTCPeerConnection({iceServers:VR.iceList||[{urls:'stun:stun.l.google.com:19302'}]});pc._q=[];pc._t0=Date.now();VR.peers.set(u,pc);
  if(VR.stream)VR.stream.getTracks().forEach(t=>pc.addTrack(t,VR.stream));else pc.addTransceiver('audio',{direction:'recvonly'});
+ vcrPcVideo(pc);
+ pc.onnegotiationneeded=async()=>{try{pc._making=true;await pc.setLocalDescription();vcrSend(u,{t:'sdp',sdp:pc.localDescription.toJSON()})}catch(e){}finally{pc._making=false}};
  pc.onicecandidate=e=>{if(e.candidate)vcrSend(u,{t:'ice',c:e.candidate.toJSON()})};
- pc.ontrack=e=>{let a=VR.auds.get(u);if(!a){a=document.createElement('audio');a.autoplay=true;a.setAttribute('playsinline','');a.hidden=true;document.body.append(a);VR.auds.set(u,a)}
-  const s=e.streams&&e.streams[0]?e.streams[0]:new MediaStream([e.track]);a.srcObject=s;a.muted=!!deaf;try{a.volume=Math.min(1,Math.max(0,(typeof VOL==='number'?VOL:.5)*2))}catch(z){}a.play().catch(()=>{});vcrMeter(u,s)};
- pc.onconnectionstatechange=()=>{if(pc.connectionState==='failed'||pc.connectionState==='closed')vcrDrop(u);vcrSync()};return pc}
-async function vcrCall(u){try{const pc=vcrPc(u);const o=await pc.createOffer();await pc.setLocalDescription(o);vcrSend(u,{t:'offer',sdp:pc.localDescription.toJSON()})}catch(e){}}
+ pc.ontrack=e=>{const s=e.streams&&e.streams[0]?e.streams[0]:new MediaStream([e.track]);
+  if(e.track.kind==='video'){(VR.rs[u]=VR.rs[u]||{})[s.id]=s;e.track.addEventListener('unmute',()=>vcrVid(u));s.addEventListener('removetrack',()=>vcrVid(u));vcrVid(u);return}
+  let a=VR.auds.get(u);if(!a){a=document.createElement('audio');a.autoplay=true;a.setAttribute('playsinline','');a.hidden=true;document.body.append(a);VR.auds.set(u,a)}
+  a.srcObject=s;a.muted=!!deaf;try{a.volume=Math.min(1,Math.max(0,(typeof VOL==='number'?VOL:.5)*2))}catch(z){}a.play().catch(()=>{});vcrMeter(u,s)};
+ pc.onconnectionstatechange=()=>{if(pc.connectionState==='connected')vcrSendVk(u);if(pc.connectionState==='failed'||pc.connectionState==='closed')vcrDrop(u);vcrSync()};return pc}
+function vcrCall(u){vcrPc(u)}
 function vcrFlush(pc){const q=pc._q||[];pc._q=[];q.forEach(c=>pc.addIceCandidate(c).catch(()=>{}))}
-async function vcrSig(p){if(!VR.joined||!p||p.to!==window.deskUid||!p.from)return;const u=p.from;try{
- if(p.t==='offer'){const old=VR.peers.get(u);if(old&&old.signalingState!=='stable')vcrDrop(u);else if(old&&old.remoteDescription)vcrDrop(u);const pc=vcrPc(u);await pc.setRemoteDescription(p.sdp);const a=await pc.createAnswer();await pc.setLocalDescription(a);vcrSend(u,{t:'answer',sdp:pc.localDescription.toJSON()});vcrFlush(pc)}
- else if(p.t==='answer'){const pc=VR.peers.get(u);if(pc&&pc.signalingState==='have-local-offer'){await pc.setRemoteDescription(p.sdp);vcrFlush(pc)}}
- else if(p.t==='ice'){const pc=VR.peers.get(u)||vcrPc(u);if(pc.remoteDescription)await pc.addIceCandidate(p.c);else pc._q.push(p.c)}}catch(e){}}
-function vcrDrop(u){const pc=VR.peers.get(u);if(pc){VR.peers.delete(u);try{pc.close()}catch(e){}}const a=VR.auds.get(u);if(a){a.srcObject=null;a.remove();VR.auds.delete(u)}VR.levels.delete(u)}
+async function vcrSig(p){if(!VR.joined||!p||p.to!==window.deskUid||!p.from)return;const u=p.from,me=window.deskUid;try{
+ if(p.t==='sdp'){const pc=vcrPc(u),d=p.sdp,polite=me>u,clash=d.type==='offer'&&(pc._making||pc.signalingState!=='stable');pc._ignore=!polite&&clash;if(pc._ignore)return;
+  await pc.setRemoteDescription(d);vcrFlush(pc);if(d.type==='offer'){await pc.setLocalDescription();vcrSend(u,{t:'sdp',sdp:pc.localDescription.toJSON()})}}
+ else if(p.t==='ice'){const pc=vcrPc(u);if(pc.remoteDescription)await pc.addIceCandidate(p.c).catch(()=>{});else pc._q.push(p.c)}
+ else if(p.t==='vk'){VR.vk[u]={cam:p.cam||'',scr:p.scr||''};vcrVid(u);vcrSync()}}catch(e){}}
+/* camera + screen share go to everyone in the call */
+function vcrPcVideo(pc){const cam=camStream&&camStream.getVideoTracks()[0],scr=scrStream&&scrStream.getVideoTracks()[0];
+ const set=(k,tr,st)=>{const sd=pc['_'+k];if(sd&&(!tr||sd.track!==tr)){try{pc.removeTrack(sd)}catch(e){}pc['_'+k]=null}if(tr&&!pc['_'+k]){try{pc['_'+k]=pc.addTrack(tr,st)}catch(e){}}};set('cam',cam,camStream);set('scr',scr,scrStream)}
+function vcrSendVk(u){vcrSend(u,{t:'vk',cam:camStream&&camStream.getVideoTracks()[0]?camStream.id:'',scr:scrStream&&scrStream.getVideoTracks()[0]?scrStream.id:''})}
+function vcrLocalVideo(){if(!VR.joined)return;VR.peers.forEach((pc,u)=>{vcrPcVideo(pc);vcrSendVk(u)})}
+function vcrVid(u){const t=document.querySelector('#vcTiles .vct[data-u="'+u+'"]');if(!t)return;const k=VR.vk[u]||{},R=VR.rs[u]||{};
+ const live=id=>{const s=id&&R[id];return s&&s.getVideoTracks().some(x=>x.readyState==='live')?s:null};
+ const put=(cls,s)=>{let v=t.querySelector('video.'+cls);if(!s){if(v)v.remove();return}if(!v){v=document.createElement('video');v.className='vccam '+cls;v.autoplay=true;v.muted=true;v.playsInline=true;t.prepend(v)}if(v.srcObject!==s){v.srcObject=s;v.play().catch(()=>{})}};
+ const cam=live(k.cam),scr=live(k.scr);put('vcrcam',cam);put('vcscrv',scr);t.classList.toggle('cam',!!cam);t.classList.toggle('scr',!!scr)}
+function vcrDrop(u){delete VR.vk[u];delete VR.rs[u];const pc=VR.peers.get(u);if(pc){VR.peers.delete(u);try{pc.close()}catch(e){}}const a=VR.auds.get(u);if(a){a.srcObject=null;a.remove();VR.auds.delete(u)}VR.levels.delete(u)}
 function vcrMeter(u,s){try{VR.ac=VR.ac||new (window.AudioContext||window.webkitAudioContext)();if(VR.ac.state==='suspended')VR.ac.resume();const src=VR.ac.createMediaStreamSource(s),an=VR.ac.createAnalyser();an.fftSize=512;src.connect(an);VR.levels.set(u,an)}catch(e){}}
 function vcrLoop(){if(VR.tick)return;const buf=new Uint8Array(512);VR.tick=setInterval(()=>{if(!VR.joined){clearInterval(VR.tick);VR.tick=0;document.querySelectorAll('#vcTiles .vct.talk').forEach(t=>t.classList.remove('talk'));return}
  VR.levels.forEach((an,u)=>{an.getByteTimeDomainData(buf);let m=0;for(let i=0;i<buf.length;i++){const v=Math.abs(buf[i]-128);if(v>m)m=v}const on=m>12&&!(u===window.deskUid&&muted);const t=document.querySelector('#vcTiles .vct[data-u="'+u+'"]');if(t)t.classList.toggle('talk',on)})},180)}
@@ -9942,9 +9956,10 @@ function vcrSync(){const w=VR.w;if(!w||!w.isConnected||w._priv)return;const me=w
  if(VR.joined){others.forEach(x=>{const pc=VR.peers.get(x.uid);if(pc&&pc.connectionState==='new'&&!pc.remoteDescription&&Date.now()-pc._t0>15000)vcrDrop(x.uid);if(!VR.peers.has(x.uid)&&me<x.uid)vcrCall(x.uid)});
   [...VR.peers.keys()].forEach(u=>{if(!others.some(x=>x.uid===u))vcrDrop(u)})}
  const n=others.length+(VR.joined?1:0),cap=$('vcCap');if(cap)cap.textContent=n+'/8';
- const T=$('vcTiles');if(T){const mine=T.querySelector('.vct');if(mine){mine.dataset.u=me;mine.classList.toggle('vcmuted',!!muted)}T.querySelectorAll('.vct').forEach((t,i)=>{if(i>0)t.remove()});
-  if(VR.joined)others.forEach(x=>T.insertAdjacentHTML('beforeend','<div class="vct" data-u="'+vcrE(x.uid)+'"><span class="vcpf" style="background:'+vcrBg(x.sn)+'"></span><span class="vcnm"><i class="vcst '+(typeof modeOf==='function'?modeOf(x.sn):'on')+'"></i>'+vcrE(x.sn)+'</span>'+(x.m?'<span class="vcmt"><img src="'+IMG.micOff+'"></span>':'')+'</div>'))}
- w.querySelectorAll('.vcm.vcr').forEach(r=>r.remove());const row=$('vcMeRow');let at=row;others.forEach(x=>{const d=document.createElement('div');d.className='vcm vcr';d.innerHTML='<span style="background:'+vcrBg(x.sn)+'"></span>'+vcrE(x.sn)+(x.m?' <img src="'+IMG.micOff+'" style="height:11px;vertical-align:-1px;opacity:.6">':'');if(at)at.after(d);else w.querySelector('.vcbo').append(d);at=d});
+ const T=$('vcTiles');if(T){const mine=T.querySelector('.vct');if(mine){mine.dataset.u=me;mine.classList.toggle('vcmuted',!!muted)}const keep=VR.joined?others.map(x=>x.uid):[];T.querySelectorAll('.vct').forEach((t,i)=>{if(i>0&&!keep.includes(t.dataset.u))t.remove()});
+  if(VR.joined)others.forEach(x=>{let t=T.querySelector('.vct[data-u="'+x.uid+'"]');if(!t){T.insertAdjacentHTML('beforeend','<div class="vct" data-u="'+vcrE(x.uid)+'"><span class="vcpf" style="background:'+vcrBg(x.sn)+'"></span><span class="vcnm"></span></div>');t=T.lastElementChild;vcrVid(x.uid)}
+   t.querySelector('.vcnm').innerHTML='<i class="vcst '+(typeof modeOf==='function'?modeOf(x.sn):'on')+'"></i>'+vcrE(x.sn);let mt=t.querySelector('.vcmt');if(x.m&&!mt)t.insertAdjacentHTML('beforeend','<span class="vcmt"><img src="'+IMG.micOff+'"></span>');else if(!x.m&&mt)mt.remove()})}
+ w.querySelectorAll('.vcm.vcr').forEach(r=>r.remove());const row=$('vcMeRow');let at=row;others.forEach(x=>{const d=document.createElement('div');d.className='vcm vcr';d.innerHTML='<span style="background:'+vcrBg(x.sn)+'"></span>'+vcrE(x.sn)+(x.m?' <img src="'+IMG.micOff+'" style="height:11px;vertical-align:-1px;opacity:.6">':'')+(VR.vk[x.uid]&&VR.vk[x.uid].scr?' <b class="vclive">LIVE</b>':'');if(at)at.after(d);else w.querySelector('.vcbo').append(d);at=d});
  const J=$('vcJoin');if(J){const sm=J.querySelector('small');if(sm&&LIVE)sm.textContent=others.length?(others.map(x=>x.sn).slice(0,3).join(', ')+(others.length>3?' +'+(others.length-3):'')+(others.length===1?' is':' are')+' in voice'):'nobody\'s in voice yet'}}
 {const _cu=callUI;callUI=function(){_cu.apply(this,arguments);try{vcrMute();vcrSync()}catch(e){}}}
 function vcJoined(){const w=wins.vc;if(!w)return;w.querySelectorAll('.vcbd[data-b=""]').forEach(r=>{const priv=r.classList.contains('vcpriv');r.classList.toggle('joined',!!inCall&&(priv?!!w._priv:!w._priv))})}
