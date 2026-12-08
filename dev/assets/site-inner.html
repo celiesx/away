@@ -3142,12 +3142,16 @@ async function saveEditor(ev) {
   }
   const next = fromRow(Object.assign(toRow(Object.assign({}, d, { sn: d.sn.trim(), song, links })), { id: S.uid, created_at: d.created ? new Date(d.created).toISOString() : null }));
   $('eSave').disabled = true;
-  const { error } = await sb.from('profiles').update(toRow(next)).eq('id', S.uid);
+  const { data: upd, error } = await sb.from('profiles').update(toRow(next)).eq('id', S.uid).select('id');
   $('eSave').disabled = false;
   if (error) return fail(error.code === '23505' ? 'Somebody already has that screen name.' : error.code === '23514' ? 'One of your pictures is too big to save. Try a smaller one.' : 'Could not save. Try again in a moment.');
+  if (!upd || !upd.length) return fail('That did not save to your account. Try signing out and back in, then edit again.');
   S.profiles.set(S.uid, next); S.theme = next.theme; LS.set('am.theme', JSON.stringify(next.theme));
-  closeEditor();
+  closeEditor(); amSaved('Saved');
 }
+function amSaved(m) { try { if (window.parent && window.parent !== window && typeof window.parent.tip === 'function') { window.parent.tip(m); return; } } catch {}
+  let t = document.getElementById('amToast'); if (!t) { t = document.createElement('div'); t.id = 'amToast'; t.setAttribute('role', 'status'); t.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:99999;background:#ffffe1;color:#000;border:1px solid #000;border-radius:7px;padding:7px 12px;font:12px Tahoma,Verdana,sans-serif;box-shadow:2px 2px 0 #0003;display:none'; document.body.append(t); }
+  t.textContent = m; t.style.display = 'block'; clearTimeout(t._t); t._t = setTimeout(() => { t.style.display = 'none'; }, 2600); }
 function eNote(id, t) { const n = $(id); if (n) n.textContent = t || ''; }
 function showBnPrev() { const el = $('eBnPrev'); el.replaceChildren(); el.style.backgroundImage = S.draft && S.draft.banner ? 'url(' + S.draft.banner + ')' : ''; }
 function pickBanner(file) {
@@ -3164,7 +3168,7 @@ function pickBanner(file) {
         for (const q of [.78, .68, .55, .4, .3]) { out = okBanner(c.toDataURL('image/jpeg', q)); if (out) break; }
         if (out) break;
       }
-      if (!out) { const e = $('eErr'); e.textContent = 'That banner is too detailed. Try another picture.'; e.hidden = false; return; }
+      if (!out) { const e = $('eErr'); e.textContent = 'That banner is too detailed. Try another picture.'; e.hidden = false; $('eBn').value = ''; return; }
       $('eErr').hidden = true; eNote('eBnNote', 'Banner added. Press Save to keep it.');
       S.draft.banner = out; showBnPrev(); renderProfile();
     };
@@ -4380,7 +4384,7 @@ $('eCancel').addEventListener('click', closeEditor);
 $('editForm').addEventListener('submit', saveEditor);
 $('editForm').addEventListener('input', e => { if (e.target.type === 'file' || e.target.type === 'checkbox') return; livePreview(); });
 $('editForm').addEventListener('change', e => { if (e.target.id === 'eAv') pickAvatar(e.target.files[0]); });
-$('eBn').addEventListener('change', e => { pickBanner(e.target.files && e.target.files[0]); e.target.value = ''; });
+$('eBn').addEventListener('change', e => { pickBanner(e.target.files && e.target.files[0]); });
 $('eWp').addEventListener('change', e => { pickWall(e.target.files && e.target.files[0]); e.target.value = ''; });
 $('eWpRm').addEventListener('click', () => { S.draft.wallpaper = ''; showWpPrev(); renderProfile(); });
 $('eWd').addEventListener('input', e => { S.draft.wallDim = +e.target.value; showWpPrev(); renderProfile(); });
