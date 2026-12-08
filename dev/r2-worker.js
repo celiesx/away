@@ -52,6 +52,13 @@ export default {
       const canR = async (b, p) => b === 'media' ? ((own(p) && await rpc('is_member')) || await rpc('can_see_media', { p_name: p })) : b === 'site-assets' ? await rpc('is_member') : false;
       const okP = p => typeof p === 'string' && p.length > 0 && p.length < 500 && !p.includes('..') && !p.startsWith('/');
       const A = u.pathname;
+      // relay servers for voice calls (Cloudflare TURN), only for members, short-lived logins
+      if (A === '/turn') {
+        if (!await rpc('is_member')) return J({ error: 'denied' }, 403);
+        const r = await fetch('https://rtc.live.cloudflare.com/v1/turn/keys/' + env.TURN_ID + '/credentials/generate-ice-servers', { method: 'POST', headers: { authorization: 'Bearer ' + env.TURN_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ ttl: 43200 }) });
+        if (!r.ok) return J({ error: 'turn' }, 502);
+        return J(await r.json());
+      }
       if (A === '/up') {
         const b = u.searchParams.get('b'), p = u.searchParams.get('p'), ups = u.searchParams.get('upsert') === '1';
         if (!LIM[b] || !okP(p)) return J({ error: 'bad' }, 400);
