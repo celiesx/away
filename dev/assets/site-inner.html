@@ -1172,8 +1172,9 @@ const STYLES = {
 function cleanTheme(t) {
   t = t && typeof t === 'object' ? t : {};
   const p = PRESETS[t.preset] ? t.preset : 'dollars', d = PRESETS[p];
-  return { preset: p, ac: HEX.test(t.ac) ? t.ac.toLowerCase() : d.ac, bg: HEX.test(t.bg) ? t.bg.toLowerCase() : d.bg, fg: HEX.test(t.fg) ? t.fg.toLowerCase() : d.fg, font: FONTS[t.font] ? t.font : d.font, pat: PATS[t.pat] ? t.pat : d.pat };
+  return { preset: p, ac: HEX.test(t.ac) ? t.ac.toLowerCase() : d.ac, bg: HEX.test(t.bg) ? t.bg.toLowerCase() : d.bg, fg: HEX.test(t.fg) ? t.fg.toLowerCase() : d.fg, font: FONTS[t.font] ? t.font : d.font, pat: PATS[t.pat] ? t.pat : d.pat, ...keepTheme(t) };
 }
+function keepTheme(t) { const o = {}; if (typeof t.likes === 'string') o.likes = t.likes.slice(0, 300); try { if (t.desk && typeof t.desk === 'object' && JSON.stringify(t.desk).length < 6000) o.desk = t.desk; } catch {} return o; }
 function applyTheme(el, t) {
   const s = el.style;
   s.setProperty('--ac', t.ac); s.setProperty('--bg', t.bg); s.setProperty('--fg', t.fg); s.setProperty('--on-ac', readable(t.ac));

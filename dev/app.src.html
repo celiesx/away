@@ -1306,8 +1306,9 @@ const STYLES = {
 function cleanTheme(t) {
   t = t && typeof t === 'object' ? t : {};
   const p = PRESETS[t.preset] ? t.preset : 'dollars', d = PRESETS[p];
-  return { preset: p, ac: HEX.test(t.ac) ? t.ac.toLowerCase() : d.ac, bg: HEX.test(t.bg) ? t.bg.toLowerCase() : d.bg, fg: HEX.test(t.fg) ? t.fg.toLowerCase() : d.fg, font: FONTS[t.font] ? t.font : d.font, pat: PATS[t.pat] ? t.pat : d.pat };
+  return { preset: p, ac: HEX.test(t.ac) ? t.ac.toLowerCase() : d.ac, bg: HEX.test(t.bg) ? t.bg.toLowerCase() : d.bg, fg: HEX.test(t.fg) ? t.fg.toLowerCase() : d.fg, font: FONTS[t.font] ? t.font : d.font, pat: PATS[t.pat] ? t.pat : d.pat, ...keepTheme(t) };
 }
+function keepTheme(t) { const o = {}; if (typeof t.likes === 'string') o.likes = t.likes.slice(0, 300); try { if (t.desk && typeof t.desk === 'object' && JSON.stringify(t.desk).length < 6000) o.desk = t.desk; } catch {} return o; }
 function applyTheme(el, t) {
   const s = el.style;
   s.setProperty('--ac', t.ac); s.setProperty('--bg', t.bg); s.setProperty('--fg', t.fg); s.setProperty('--on-ac', readable(t.ac));
@@ -3367,7 +3368,7 @@ function fillTop() {
 }
 function fillEditor() {
   const d = S.draft; fire(renderSp());
-  $('eLf').value = d.lastfm || ''; $('eDm').value = d.dmFriends ? 'friends' : 'all'; $('eFontBox').hidden = !isAdmin(); if (isAdmin()) fire(showUploads()); $('eSn').value = d.sn; $('eBio').value = d.bio; $('eLikes').value = (d.theme && d.theme.likes) || ''; { const bd = (d.birthday || '').split('-'); $('eBdM').value = bd[0] || ''; $('eBdD').value = bd[1] || ''; } $('eHealth').value = d.health || ''; { const lc = (d.location || '').split(/\s*,\s*/); $('eLocS').value = lc.length > 1 ? lc.slice(0, -1).join(', ') : (lc[0] || ''); $('eLocC').value = lc.length > 1 ? lc[lc.length - 1] : ''; } [0, 1, 2].forEach(i => { const l = (d.links || [])[i] || { label: '', url: '' }; const a = $('eL' + i + 'n'), b = $('eL' + i + 'u'); if (a) a.value = l.label || ''; if (b) b.value = l.url || ''; }); $('eSongT').value = d.song.title; $('eSongU').value = d.song.url;
+  $('eLf').value = d.lastfm || ''; $('eDm').value = d.dmFriends ? 'friends' : 'all'; $('eFontBox').hidden = !isAdmin(); if (isAdmin()) fire(showUploads()); $('eSn').value = d.sn; $('eBio').value = d.bio; if ($('eLikes')) $('eLikes').value = (d.theme && d.theme.likes) || ''; { const bd = (d.birthday || '').split('-'); $('eBdM').value = bd[0] || ''; $('eBdD').value = bd[1] || ''; } $('eHealth').value = d.health || ''; { const lc = (d.location || '').split(/\s*,\s*/); $('eLocS').value = lc.length > 1 ? lc.slice(0, -1).join(', ') : (lc[0] || ''); $('eLocC').value = lc.length > 1 ? lc[lc.length - 1] : ''; } [0, 1, 2].forEach(i => { const l = (d.links || [])[i] || { label: '', url: '' }; const a = $('eL' + i + 'n'), b = $('eL' + i + 'u'); if (a) a.value = l.label || ''; if (b) b.value = l.url || ''; }); $('eSongT').value = d.song.title; $('eSongU').value = d.song.url;
   for (let i = 0; i < 3; i++) { const l = d.links[i] || { label: '', url: '' }; $('eL' + i + 'n').value = l.label; $('eL' + i + 'u').value = l.url; }
   syncLook(); fillTop(); showBnPrev(); showWpPrev(); $('eAvPrev').replaceChildren(avatar(d, 44)); $('eErr').hidden = true;
 }
@@ -3382,7 +3383,7 @@ function syncLook() {
 }
 function readEditor() {
   const d = S.draft;
-  d.dmFriends = $('eDm').value === 'friends'; d.lastfm = ($('eLf').value.trim().match(/^[A-Za-z0-9_-]{1,30}$/) || [''])[0]; d.sn = $('eSn').value; d.bio = $('eBio').value; d.theme = Object.assign({}, d.theme || {}, { likes: clamp($('eLikes').value.trim(), 300) }); d.birthday = ($('eBdM').value && $('eBdD').value) ? $('eBdM').value + '-' + $('eBdD').value : ''; d.health = clamp($('eHealth').value.trim(), 200); d.location = clamp([$('eLocS').value.trim(), $('eLocC').value.trim()].filter(Boolean).join(', '), 60); d.song = { title: $('eSongT').value, url: $('eSongU').value };
+  d.dmFriends = $('eDm').value === 'friends'; d.lastfm = ($('eLf').value.trim().match(/^[A-Za-z0-9_-]{1,30}$/) || [''])[0]; d.sn = $('eSn').value; d.bio = $('eBio').value; d.theme = Object.assign({}, d.theme || {}, $('eLikes') ? { likes: clamp($('eLikes').value.trim(), 300) } : {}); d.birthday = ($('eBdM').value && $('eBdD').value) ? $('eBdM').value + '-' + $('eBdD').value : ''; d.health = clamp($('eHealth').value.trim(), 200); d.location = clamp([$('eLocS').value.trim(), $('eLocC').value.trim()].filter(Boolean).join(', '), 60); d.song = { title: $('eSongT').value, url: $('eSongU').value };
   d.links = [0, 1, 2].map(i => ({ label: $('eL' + i + 'n').value, url: $('eL' + i + 'u').value }));
   Object.assign(d.theme, { ac: $('eAc').value, bg: $('eBg').value, fg: $('eFg').value, font: $('eFont').value, pat: $('ePat').value });
 }
