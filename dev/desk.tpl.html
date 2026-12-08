@@ -1612,6 +1612,8 @@ html body #w_doco{box-shadow:none!important;outline:0!important}
 .amq{border:0!important;border-bottom:1px solid #e3cbcd!important;background:transparent!important;width:120px!important}
 .amacts.top{border-bottom:1px solid #f0e4e5!important}.amtabs{border-bottom:0!important}
 .amr .f{color:#2a5db0}.amhd div:nth-child(-n+2){color:#2a5db0}.amhd div:nth-child(3){color:#222}.amhd b{color:#444!important}.amr.u .f{color:#1d4690;text-shadow:.6px 0 #1d4690}.amr.fr .f{color:#e0457b}
+/* My Mail paused: hide 'mail this person' buttons */
+[data-mail]{display:none!important}
 /* gates: arrow button beside the password (Enter works too) */
 html body #w_gate_mail .gpwr,html body #w_gate_im .gpwr{display:flex!important;align-items:center;gap:6px;flex:0 0 100%;width:100%;margin:0 0 5px}html body #w_gate_mail .gpwr .kin,html body #w_gate_im .gpwr .kin{flex:1;min-width:0;margin:0!important;width:auto!important}html body #w_gate_mail .gpwr .kbtn,html body #w_gate_mail .gpwr .kbtn:hover{display:block!important;flex:none!important;position:static!important;width:26px!important;height:24px!important;margin:0!important;padding:0!important;text-align:center!important;text-decoration:none!important;font:13px/22px 'DotGothic16',monospace!important;color:#4a3b3e!important;background:linear-gradient(#fdf6f6,#ead6d8)!important;border:1px solid!important;border-color:#fff #a3878b #a3878b #fff!important;box-shadow:0 0 0 1px #c9a9ae!important;border-radius:0!important;cursor:pointer}html body #w_gate_mail .gpwr .kbtn:hover{color:#e0457b!important}html body #w_gate_im .gpwr .kbtn,html body #w_gate_im .gpwr .kbtn:hover{display:block!important;flex:none!important;position:static!important;width:26px!important;height:23px!important;margin:0!important;padding:0!important;text-align:center!important;text-decoration:none!important;font:bold 13px/21px Tahoma,sans-serif!important;color:#2a5db0!important;background:linear-gradient(#fff,#ece9d8)!important;border:1px solid #7f9db9!important;border-radius:3px!important;box-shadow:none!important;cursor:pointer}html body #w_gate_im .gpwr .kbtn:hover{border-color:#e5a03c!important}html body #w_gate_mail .kdisc:hover{margin:10px 0 0!important}
 html body #w_gate_mail .ksave{flex:0 0 100%!important;margin:2px 0!important}
@@ -6995,6 +6997,7 @@ function signOff(){window._booted=false;try{localStorage.removeItem('deskOn')}ca
 $('wLogo').src=APPICON;$('wPfp').src=IMG.me;$('lkPfp').src=IMG.me;let signedIn=true;
 {const nb=()=>{const b=document.querySelector('#wUser b');if(!b)return false;const me=window.AWME||null;if(me&&me.sn){b.textContent=me.sn;if(me.avatar){$('wPfp').src=me.avatar;$('lkPfp').src=me.avatar}return true}if(!window.deskUid){b.textContent='Sign in';const sub=document.getElementById('wSub');if(sub)sub.textContent='click to sign in';return false}return false};nb();let n=0;const iv=setInterval(()=>{if(nb()||++n>24)clearInterval(iv)},300)}
 $('wUser').onclick=()=>{signedIn=true;logOn()};
+var MAILOFF=true;/* My Mail paused: the bell's old panel is the only mail for now */
 function awReload(){const go=()=>{try{sessionStorage.setItem('am.powered','1')}catch(e){}location.reload()};if(!document.getElementById('boot')){go();return}const iv=setInterval(()=>{if(!document.getElementById('boot')){clearInterval(iv);go()}},400)}
 {const sysk=k=>/^sb-/.test(k)||k==='deskUser'||k==='amwx'||/^amsnap:/.test(k)||k==='am.accts'||k==='am.last'||k==='am.lastEm';
  const swap=()=>{const u=window.deskUid;if(!u)return false;let prev=null;try{prev=localStorage.getItem('deskUser')}catch(e){}
@@ -7443,7 +7446,7 @@ function ntSeenSet(k){const now=Date.now();if(k==='bc'){NTX.bc=0;NTX.bcSeen=now;
 function ntMail(){const R=[];
  const m=ntKind('msg'),f=ntFrReq(),c=ntKind('cmt'),ca=ntKind('call'),b=ntBdays();
  if(m)R.push(['ms','New Messages!',m,'r',()=>{ntOpen(false);msgPop()}]);
- if(DOCO.un)R.push(['ml','New Mail!',DOCO.un,'p',()=>{ntOpen(false);openDoco()}]);
+ if(DOCO.un&&!MAILOFF)R.push(['ml','New Mail!',DOCO.un,'p',()=>{ntOpen(false);openDoco()}]);
  if(ca)R.push(['cl','Missed Calls!',ca,'r',()=>{ntOpen(false);msgPop()}]);
  if(c)R.push(['cm','New Comments!',c,'r',()=>{ntOpen(false);openBoard('lounge')}]);
  if(NTX.be)R.push(['bs','New Activity!',NTX.be,'b',()=>{ntSeenSet('be');ntOpen(false);openAway();setTab('blogs')}]);
@@ -7564,7 +7567,7 @@ function docoDraw(){const w=wins.doco;if(!w)return;const e=bEsc,B=w.querySelecto
   else if(d==='board'){try{openBoard(cur.link.channel)}catch(z){}}
   else if(d==='kin'){const qid=cur.link.qid;try{openAway();addTab('kin','知恵袋',APPICON);setTimeout(()=>{try{if(kinOk())kinOpen(qid);else KIN.view=qid}catch(z){}},300)}catch(z){}}
  })}
-function openDoco(){if(!gateOk('mail')){awGate('mail','My Mail',openDoco);return}if(wins.doco){const w=wins.doco;if(!w.classList.contains('hide')&&w.style.display!=='none'){w.querySelector('[data-x]').click();return}show('doco');docoLoad();return}
+function openDoco(){if(MAILOFF){ntOpen(true);return}if(!gateOk('mail')){awGate('mail','My Mail',openDoco);return}if(wins.doco){const w=wins.doco;if(!w.classList.contains('hide')&&w.style.display!=='none'){w.querySelector('[data-x]').click();return}show('doco');docoLoad();return}
  mkWin('doco','My Mail',APPICON,'<div class="dcbodyw"></div>',{w:380,h:470,x:Math.max(20,innerWidth/2-190),y:40});docoDraw();docoLoad()}
 /* ===== Planner ===== */
 const PL={labels:[],theme:'grey',palette:'cherry latte',cview:'week',wo:0,pages:[],tasks:[],money:[],cur:'cal',open:{},mo:0,co:0,urls:{},saveT:{},loaded:0};
@@ -8728,7 +8731,7 @@ window.PL_LIVE=true;{const _aw2=appWin;appWin=function(id){if(id==='plan'&&windo
 
 function ntBalloon(n){const old=$('ntBal');old&&old.remove();const b=document.createElement('div');b.id='ntBal';b.innerHTML='<b></b><span></span><button title="Close">×</button>';b.querySelector('b').textContent=n.title;b.querySelector('span').textContent=n.text;
  b.onclick=e=>{b.remove();if(e.target.tagName==="BUTTON")return;ntSeen=true;ntOpen(true)};document.body.append(b);let an=$(n.anchor||'ntIco');if(an&&(!an.getBoundingClientRect().width||an.closest('#trOver')))an=$('trMore')||an;if(an){const r=an.getBoundingClientRect();b.style.right=Math.max(4,innerWidth-(r.left+r.width/2)-69)+'px'}pling&&pling();setTimeout(()=>b.remove(),6000)}
-function ntOpen(on){if((on===true||(on===undefined&&!($('ntPane')&&$('ntPane').classList.contains('on'))))&&!gateOk('mail')){awGate('mail','My Mail',()=>ntOpen(true));return}let p=$('ntPane');if(!p){p=document.createElement('div');p.id='ntPane';p.innerHTML='<div class="nth"><b>My Mail</b><button class="ntall">Mark all read</button><button class="ntc" title="Close">×</button></div><div id="ntMailBox" class="ntmail"></div><div class="ntbtns"><button data-a="in">inbox</button><button data-a="fr">friend requests</button><button data-a="bl">my blog</button><button data-a="po">post an entry</button><button data-a="ml">my mail</button></div><div class="ntsep">Lately</div><div id="ntList"></div><div class="ntf"><label><input type="checkbox" id="ntPop" checked> Show pop-ups</label><button class="ntclr">Clear all</button></div>';document.body.append(p);
+function ntOpen(on){if((on===true||(on===undefined&&!($('ntPane')&&$('ntPane').classList.contains('on'))))&&!gateOk('mail')){awGate('mail','My Mail',()=>ntOpen(true));return}let p=$('ntPane');if(!p){p=document.createElement('div');p.id='ntPane';p.innerHTML='<div class="nth"><b>My Mail</b><button class="ntall">Mark all read</button><button class="ntc" title="Close">×</button></div><div id="ntMailBox" class="ntmail"></div><div class="ntbtns"><button data-a="in">inbox</button><button data-a="fr">friend requests</button><button data-a="bl">my blog</button><button data-a="po">post an entry</button></div><div class="ntsep">Lately</div><div id="ntList"></div><div class="ntf"><label><input type="checkbox" id="ntPop" checked> Show pop-ups</label><button class="ntclr">Clear all</button></div>';document.body.append(p);
   p.querySelectorAll('.ntbtns button').forEach(x=>x.onclick=()=>{const a=x.dataset.a;ntOpen(false);
    try{
     if(a==='in'){msgPop()}
