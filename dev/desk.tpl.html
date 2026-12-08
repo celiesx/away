@@ -296,6 +296,7 @@ html:root body .bfeed .bfmore{margin-left:auto;color:#2b4a8b}
 html:root body .bfeed .bfmore:hover{text-decoration:underline}
 html:root body .bfeed .bfthumb{width:72px;height:72px;object-fit:cover;flex:none;border:1px solid #d5d5cc;background:#eee;align-self:flex-start}
 html:root body .bfeed .bmood{font-size:11px;color:#7a7768;margin:0 0 4px}
+:root{--zoom:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%229.5%22%20cy%3D%229.5%22%20r%3D%226.5%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.55%22%20stroke%3D%22%23000%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%229.5%22%20cy%3D%229.5%22%20r%3D%226.5%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.2%22/%3E%3Cpath%20d%3D%22M14.5%2014.5l6.5%206.5%22%20stroke%3D%22%23000%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M14.5%2014.5l6.5%206.5%22%20stroke%3D%22%23f2a7c3%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M9.5%206.5v6M6.5%209.5h6%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22/%3E%3C/svg%3E") 9 9}
 html:root body .fban.hasban,html:root body .pban.hasban,html:root body .vpban.hasban{cursor:var(--zoom),zoom-in!important}
 html:root body .yjsvc img{width:16px!important;height:16px!important;object-fit:contain!important}
 html:root body:not(.awmonica) .w:not(.wfrog):not(.wbare){--tb:#0053ee;border-color:#0b3fa8!important}
@@ -701,7 +702,7 @@ html:root body .vcnm .vcst.off{background:#9aa}
 html:root body .vcnm{display:inline-flex;align-items:center}
 
 html:root body .fbcomp.open .fbci{display:none}
-html:root body .fbcomp .bform{margin:6px 0 0;border:0;padding:0;background:transparent}
+html:root body .fbcomp .bform{margin:6px 0 0;border:0;padding:0 12px 10px;background:transparent;box-sizing:border-box}html:root body .fbcomp .bform *{box-sizing:border-box}html:root body .fbcomp .bform .bfr input:not([type=file]){min-width:0}
 html:root body .bfmt{position:relative}
 html:root body .bfmt .bemo{font:14px Tahoma,sans-serif;line-height:1}
 
@@ -1612,11 +1613,14 @@ html body #w_doco{box-shadow:none!important;outline:0!important}
 .amq{border:0!important;border-bottom:1px solid #e3cbcd!important;background:transparent!important;width:120px!important}
 .amacts.top{border-bottom:1px solid #f0e4e5!important}.amtabs{border-bottom:0!important}
 .amr .f{color:#2a5db0}.amhd div:nth-child(-n+2){color:#2a5db0}.amhd div:nth-child(3){color:#222}.amhd b{color:#444!important}.amr.u .f{color:#1d4690;text-shadow:.6px 0 #1d4690}.amr.fr .f{color:#e0457b}
-/* profile banners: whole picture at its real shape (not squished, not cut) */
-html body .wfrog .fban.hasban{height:auto!important;aspect-ratio:var(--ar,3/1)!important;background-size:100% 100%!important;max-height:50vh}
+/* profile banners: a steady 3:1 strip (people pick which part shows in Edit Profile), never squished */
+html body .wfrog .fban.hasban{height:auto!important;aspect-ratio:3/1!important;max-height:170px!important;background-size:cover!important}
+html body .wfrog .wc,html body .wfrog .wc *{scrollbar-width:none}html body .wfrog .wc::-webkit-scrollbar,html body .wfrog .wc *::-webkit-scrollbar{display:none}
 /* profile comments (Steam-style) */
 html:root body .fbfcm{border:0;margin:0;padding:0 8px 8px}html:root body .fbfcm .fcmc{align-items:stretch}html:root body .fbfcm .fcmc textarea.fbci{margin:8px 0 0;height:34px;cursor:text;color:#333;font:12px Tahoma,sans-serif}html:root body .fbfcm .fcmc button{margin-top:8px}html:root body .fbfcm .fcml{max-height:260px}
 html:root body .fcm{margin:4px 8px 6px;padding-top:6px;border-top:1px solid #0000001f;font:12px Tahoma,Verdana,sans-serif;color:#222}html:root body .fcmh{font-weight:bold;margin:0 0 5px}html:root body .fcmc{display:flex;gap:4px;align-items:flex-end}html:root body .fcmc textarea{flex:1;min-width:0;height:36px;resize:none;font:12px Tahoma,sans-serif;border:1px solid #7f9db9;padding:3px 5px;box-sizing:border-box;background:#fff}html:root body .fcmc button{font:11px Tahoma,sans-serif;padding:3px 8px;cursor:pointer}html:root body .fcml{margin-top:6px;max-height:190px;overflow:auto}html:root body .pcmwin .fcml{max-height:none}html:root body .fcmi{display:flex;gap:7px;padding:6px 0;border-bottom:1px dotted #00000026}html:root body .fcmi>i{width:26px;height:26px;flex:none;background:#ccc center/cover no-repeat;border-radius:2px}html:root body .fcmi>div{min-width:0;flex:1}html:root body .fcmi b{cursor:pointer;color:#2a5db0}html:root body .fcmi b:hover{text-decoration:underline}html:root body .fcmi small{color:#888;margin-left:5px;font-size:10px}html:root body .fcmi p{margin:2px 0 0;white-space:pre-wrap;word-break:break-word}html:root body .fcmx{color:#999;cursor:pointer;margin-left:6px;font-size:10px}html:root body .fcmx:hover{color:#c33}html:root body .fcm0{color:#888}html:root body .fcmpg{display:flex;justify-content:space-between;align-items:center;padding:8px 0 2px;font-size:11px;color:#888}html:root body .fcmpg a{color:#2a5db0;cursor:pointer}html:root body .fcmpg a:hover{text-decoration:underline}html:root body .pcmwin{overflow:auto;height:100%}html:root body .mspcm .mspin{padding:9px 12px;font:12px Tahoma,Verdana,sans-serif;color:#222;line-height:1.5}html:root body .mspcm b{color:#2a3fb0;cursor:pointer}html:root body .mspcm b:hover{text-decoration:underline}html:root body .mspcm small{color:#888;margin-left:6px;white-space:nowrap;flex:none}html:root body .mspcmh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}html:root body .mspcmb{margin:4px 0 0;white-space:pre-wrap;word-break:break-word}
+/* magnifying glass on everything that opens bigger when clicked (wins over the custom arrow pointer) */
+html:root body .fbav,html:root body .fbcover:not(.nob),html:root body .fban.hasban,html:root body .pban.hasban,html:root body .vpban.hasban,html body .fpfp,html body .fpfp *,html body .poppic,html body .bpic,html body .bhd .bpic,html body .bimgw .bimg,html body .imlog img.imimg,html body .imimg,html body .bvimg,html body .bvph img,html body .vclog img,html body .nkgimg img,html body .pcp{cursor:var(--zoom),zoom-in!important}
 /* My Mail paused: hide 'mail this person' buttons */
 [data-mail]{display:none!important}
 /* gates: arrow button beside the password (Enter works too) */
@@ -5787,14 +5791,14 @@ function personPage(n){const isMe=(n===((window.MEPROF&&MEPROF.sn)||((window.AWM
  +'<div class="fbcols"><div class="fbl">'+main+'</div><div class="fbr">'
   +actBox('About'+(isMe?'<a class="fbed" onclick="fbEdit(\'bio\')">edit</a>':''),'<div class="fbtxt" data-f="bio">'+((P.bio||(pr.bio||''))?emoBio(P.bio||pr.bio):'<small class="non">'+(isMe?'add something about you':'no bio yet')+'</small>')+'</div>'+((byfOf(pr)||isMe)?'<div class="fbbyf"><i>byf</i><div class="fbtxt" data-f="byf">'+(byfOf(pr)?emoBio(String(byfOf(pr))):'<small class="non">before you follow\u2026</small>')+'</div>'+(isMe?'<a class="fbed" onclick="fbEdit(\'byf\')">edit</a>':'')+'</div>':'')
    +(locOf(n)?'<div class="fbkv"><i>lives in</i>'+e(locOf(n))+'</div>':''))
-  +actBox('Activity','<div class="fbkv"><i>friends</i>'+friends.length+'</div>'
-     +'<div class="fbkv fbstat">'+(on?(presBon(n)||'<i>'+presTxt(n)+'</i>'):'<i>offline</i>')+(on?'<span class="fbtxt" data-f="mood">'+((pr.mood||P.mood)?e(pr.mood||P.mood):'<small class="non"></small>')+'</span>':'<b>'+(P.lastSeen?new Date(P.lastSeen).toLocaleDateString([],{month:'short',day:'numeric'}):'a while ago')+'</b>')+'</div>')
   +actBox(isMe?'Your links':'Find them',(()=>{
    const LK=(()=>{try{const a=pr.links||P.links||[];return Array.isArray(a)?a.filter(x=>x&&x.url):[]}catch(q2){return []}})();
    const rows=LK.slice(0,6).map(x=>'<div class="fbkv"><i>'+e(String(x.label||'link').slice(0,22))+'</i><a class="fblk" href="'+e(x.url)+'" target="_blank" rel="noopener" title="'+e(x.url)+'">'+e(String(x.url).replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/[?#].*$/,'').replace(/\/$/,''))+'</a></div>').join('');
    return rows
      +(isMe&&!rows?'<div class="fbkv"><i>none yet</i><a onclick="openEditWin()">add some</a></div>':'')
      +'<div class="fbkv"><i>boards</i><a onclick="openBoard(\'lounge\')">all the boards</a></div>'})())
+  +actBox('Activity','<div class="fbkv"><i>friends</i>'+friends.length+'</div>'
+     +'<div class="fbkv fbstat">'+(on?(presBon(n)||'<i>'+presTxt(n)+'</i>'):'<i>offline</i>')+(on?'<span class="fbtxt" data-f="mood">'+((pr.mood||P.mood)?e(pr.mood||P.mood):'<small class="non"></small>')+'</span>':'<b>'+(P.lastSeen?new Date(P.lastSeen).toLocaleDateString([],{month:'short',day:'numeric'}):'a while ago')+'</b>')+'</div>')
  +'</div></div></div>'}
 async function setMood(v){v=String(v||'').trim().slice(0,60);
  const sb=(typeof ASB==='function'?ASB():DSB());let uid=null;try{uid=(siteWin().AM.S||{}).uid}catch(e){}if(!uid)uid=window.deskUid;

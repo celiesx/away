@@ -45,7 +45,7 @@
  var tok=false;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k)&&localStorage.getItem(k)){tok=true;break}}}catch(e){}
  if(!tok)return;
  const C=window.AWAY_CONFIG;if(!C||!C.url)return;
- const sb=window.supabase.createClient(C.url,C.key,{auth:{persistSession:true,autoRefreshToken:true}});try{window.R2WRAP&&window.R2WRAP(sb)}catch(e){}
+ const sb=window.supabase.createClient(C.url,C.key,{auth:{persistSession:true,autoRefreshToken:true,lock:function(n,t,fn){if(!navigator.locks||!window.AbortSignal||!AbortSignal.timeout)return fn();return navigator.locks.request(n,{signal:AbortSignal.timeout(4000)},function(){return fn()}).catch(function(e){if(e&&(e.name==='AbortError'||e.name==='TimeoutError'))return fn();throw e})}}});try{window.R2WRAP&&window.R2WRAP(sb)}catch(e){}
  const {data:{session}}=await sb.auth.getSession();
  if(!session){try{const r=await fetch('app.html',{cache:'no-store'});const t=await r.text();document.open();document.write(t);document.close()}catch(e){location.replace('app.html')}return}
  window.deskSb=sb;window.deskUid=session.user.id;

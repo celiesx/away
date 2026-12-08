@@ -682,7 +682,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
 .ibtn:disabled{opacity:.35}
 .ibtn img{display:block}
 .banner{height:96px;margin:-14px -14px 12px;background-size:cover;background-position:center;border-bottom:2px solid var(--ac)}
-.bnprev{display:block;width:96px;height:32px;flex:none;border:1px solid var(--line);background:var(--panel2) center/cover}
+.esec [hidden]{display:none!important}.elk{display:block;font-size:11px;margin:1px 0 4px}.bnprev{display:block;width:180px;height:60px;touch-action:none;flex:none;border:1px solid var(--line);background:var(--panel2) center/cover}
 .pstars{display:flex;gap:5px;align-items:center;margin-top:4px;color:var(--muted);cursor:default}
 .pstars .dn{margin-left:8px}
 .rolechip{margin-left:6px;padding:0 6px;border-radius:5px;border:1px solid var(--ac);color:var(--ac);font-size:11px;text-transform:uppercase}
@@ -1177,18 +1177,18 @@ document.getElementById("xbPw").addEventListener("click",start);addEventListener
           <small id="eBnNote" class="muted"></small>
         </details>
         <details class="esec"><summary>Page look</summary>
-          <div id="ePre" class="presets"></div>
+          <div id="ePre" class="presets" hidden></div>
           <div class="colors">
-            <div><label for="eAc">Accent</label><input id="eAc" type="color"></div>
-            <div><label for="eBg">Background</label><input id="eBg" type="color"></div>
-            <div><label for="eFg">Text</label><input id="eFg" type="color"></div>
+            <div><label for="eAc">Accent</label><input id="eAc" type="color"><small class="muted elk">the colour of the lines, links and your name on your blog</small></div>
+            <div hidden><label for="eBg">Background</label><input id="eBg" type="color"></div>
+            <div hidden><label for="eFg">Text</label><input id="eFg" type="color"></div>
           </div>
-          <label for="eFont">Font</label><select id="eFont"></select>
+          <label for="eFont" hidden>Font</label><select id="eFont" hidden></select>
           <label class="chk"><input type="checkbox" id="eHand"> Handwriting font everywhere (only on this device)</label>
-          <label for="ePat">Wallpaper</label><select id="ePat"></select>
+          <label for="ePat">Wallpaper</label><small class="muted elk">the pattern behind your blog page</small><select id="ePat"></select>
           <label for="eWp">Or use your own picture (shows instead of the pattern)</label>
           <div class="avrow"><span id="eWpPrev"></span><input id="eWp" type="file" accept="image/*" aria-label="Wallpaper picture"><button id="eWpRm" class="btn sm" type="button">Remove picture</button></div>
-          <label for="eWd">Picture dimming (keeps your text easy to read)</label>
+          <label for="eWd">Picture dimming</label><small class="muted elk">how dark your picture gets so the boxes on your blog stay easy to read</small>
           <input id="eWd" type="range" min="0" max="90" step="5" value="60" aria-label="Wallpaper dimming">
           <p class="muted">Pictures shrink to fit. The little preview shows how dark it will look. Nothing changes until you save.</p>
           <p id="eHint" class="warn" hidden></p>
@@ -1257,7 +1257,8 @@ const CFG = window.AWAY_CONFIG || {};
 let sb = null;
 try {
   if (window.supabase && CFG.url && CFG.key && !/PASTE/i.test(String(CFG.url) + String(CFG.key))) {
-    sb = window.supabase.createClient(CFG.url, CFG.key, { auth: { persistSession: true, autoRefreshToken: true } });
+const amLock = async (name, acquireTimeout, fn) => { if (!navigator.locks || typeof AbortSignal === 'undefined' || !AbortSignal.timeout) return fn(); try { return await navigator.locks.request(name, { signal: AbortSignal.timeout(4000) }, async () => fn()); } catch (e) { if (e && (e.name === 'AbortError' || e.name === 'TimeoutError')) return fn(); throw e; } };
+    sb = window.supabase.createClient(CFG.url, CFG.key, { auth: { persistSession: true, autoRefreshToken: true, lock: amLock } });
     try { if (window.R2WRAP) window.R2WRAP(sb); } catch (e) {}
   }
 } catch { sb = null; }
@@ -3393,7 +3394,7 @@ function livePreview() { readEditor(); syncLook(); applyViewer(S.draft.theme); r
 function openEditor() {
   const p = mine(); if (!p) return;
   document.body.classList.remove('noprof'); S.draft = JSON.parse(JSON.stringify(p)); S.editing = true; S.selected = S.uid;
-  document.body.classList.add('editing'); fillEditor(); eNote('eBnNote', ''); eNote('eAvNote', ''); renderEmotes(); emoErr(''); renderAll(); setTab('chat');
+  document.body.classList.add('editing'); BNSRC = null; fillEditor(); eNote('eBnNote', ''); eNote('eAvNote', ''); renderEmotes(); emoErr(''); renderAll(); setTab('chat');
   try { fillTop(); } catch {}
   try { loadFriends().then(() => { try { fillTop(); } catch {} }); } catch {}
 }
@@ -3428,7 +3429,7 @@ function amSaved(m) { try { if (window.parent && window.parent !== window && typ
   let t = document.getElementById('amToast'); if (!t) { t = document.createElement('div'); t.id = 'amToast'; t.setAttribute('role', 'status'); t.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:99999;background:#ffffe1;color:#000;border:1px solid #000;border-radius:7px;padding:7px 12px;font:12px Tahoma,Verdana,sans-serif;box-shadow:2px 2px 0 #0003;display:none'; document.body.append(t); }
   t.textContent = m; t.style.display = 'block'; clearTimeout(t._t); t._t = setTimeout(() => { t.style.display = 'none'; }, 2600); }
 function eNote(id, t) { const n = $(id); if (n) n.textContent = t || ''; }
-function showBnPrev() { const el = $('eBnPrev'); el.replaceChildren(); el.style.backgroundImage = S.draft && S.draft.banner ? 'url(' + S.draft.banner + ')' : ''; }
+function showBnPrev() { const el = $('eBnPrev'); el.replaceChildren(); bnReposWire(); if (BNSRC && S.draft && S.draft.banner) { el.style.backgroundImage = 'url(' + BNSRC.url + ')'; el.style.backgroundPosition = 'center ' + BNSRC.y + '%'; el.title = 'Drag up or down to pick which part shows'; el.style.cursor = 'ns-resize'; } else { el.style.backgroundImage = S.draft && S.draft.banner ? 'url(' + S.draft.banner + ')' : ''; el.style.backgroundPosition = ''; el.title = ''; el.style.cursor = ''; } }
 /* profile pictures + banners: kept full quality in R2 (GIFs stay animated), the profile only stores the link */
 async function ppUp(blob, ext) {
   const g = await sb.auth.getSession(); const t = g && g.data && g.data.session && g.data.session.access_token; if (!t || !S.uid) throw new Error('auth');
@@ -3437,11 +3438,31 @@ async function ppUp(blob, ext) {
   if (!r.ok) throw new Error('up ' + r.status);
   return PPW + '/pp/' + p;
 }
+let BNSRC = null;
+async function bnCrop(bmp, png, y) {
+  const W = Math.min(1500, bmp.width), H = Math.round(W / 3), sc = Math.max(W / bmp.width, H / bmp.height), sw = W / sc, sh = H / sc;
+  const sx = (bmp.width - sw) / 2, sy = (bmp.height - sh) * Math.max(0, Math.min(100, y)) / 100;
+  const c = document.createElement('canvas'); c.width = W; c.height = H; c.getContext('2d').drawImage(bmp, sx, sy, sw, sh, 0, 0, W, H);
+  const b = await new Promise(r => c.toBlob(r, png ? 'image/png' : 'image/jpeg', .9)); if (!b) throw new Error('canvas'); return b;
+}
+/* drag the banner preview up/down to pick which part shows (like a Notion cover) */
+function bnReposWire() {
+  const el = $('eBnPrev'); if (!el || el.dataset.w) return; el.dataset.w = 1;
+  el.addEventListener('pointerdown', ev => {
+    if (!BNSRC) return; ev.preventDefault(); const y0 = ev.clientY, s0 = BNSRC.y, r = el.getBoundingClientRect();
+    const sc = Math.max(r.width / BNSRC.bmp.width, r.height / BNSRC.bmp.height), extra = Math.max(1, BNSRC.bmp.height * sc - r.height);
+    el.style.backgroundImage = 'url(' + BNSRC.url + ')'; el.style.backgroundPosition = 'center ' + s0 + '%';
+    const mv = e => { BNSRC.y = Math.max(0, Math.min(100, s0 - (e.clientY - y0) / extra * 100)); el.style.backgroundPosition = 'center ' + BNSRC.y + '%'; };
+    const up = async () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); if (BNSRC.y === s0) return;
+      eNote('eBnNote', 'Moving\u2026'); try { const u = await ppUp(await bnCrop(BNSRC.bmp, BNSRC.png, BNSRC.y), BNSRC.png ? 'png' : 'jpg'); S.draft.banner = u; eNote('eBnNote', 'Banner moved. Press Save to keep it.'); renderProfile(); } catch { eNote('eBnNote', 'Could not move it. Try again.'); } };
+    addEventListener('pointermove', mv); addEventListener('pointerup', up);
+  });
+}
 async function ppPick(file, kind) {
   if (file.type === 'image/gif') { if (file.size > 8 * 1048576) throw new Error('big'); return ppUp(file, 'gif'); }
   const bmp = await createImageBitmap(file); let W, H, sx, sy, sw, sh;
   if (kind === 'avatar') { const s = Math.min(bmp.width, bmp.height); W = H = Math.min(512, s); sw = sh = s; sx = (bmp.width - s) / 2; sy = (bmp.height - s) / 2; }
-  else { W = Math.min(1500, bmp.width); H = Math.round(W / 3); const sc = Math.max(W / bmp.width, H / bmp.height); sw = W / sc; sh = H / sc; sx = (bmp.width - sw) / 2; sy = (bmp.height - sh) / 2; }
+  else { const png0 = /png|webp/.test(file.type); BNSRC = { bmp, png: png0, y: 50, url: URL.createObjectURL(file) }; return ppUp(await bnCrop(bmp, png0, 50), png0 ? 'png' : 'jpg'); }
   const c = document.createElement('canvas'); c.width = W; c.height = H; c.getContext('2d').drawImage(bmp, sx, sy, sw, sh, 0, 0, W, H);
   const png = /png|webp/.test(file.type); const b = await new Promise(r => c.toBlob(r, png ? 'image/png' : 'image/jpeg', .9));
   if (!b) throw new Error('canvas'); return ppUp(b, png ? 'png' : 'jpg');
@@ -3453,7 +3474,7 @@ function pickAvatar(file) {
 }
 function pickBanner(file) {
   if (!file) return; const e = $('eErr'); eNote('eBnNote', 'Uploading…');
-  ppPick(file, 'banner').then(u => { e.hidden = true; S.draft.banner = u; eNote('eBnNote', 'Banner added. Press Save to keep it.'); showBnPrev(); renderProfile(); })
+  BNSRC = null; ppPick(file, 'banner').then(u => { e.hidden = true; S.draft.banner = u; eNote('eBnNote', BNSRC ? 'Banner added. Drag the little preview up or down to pick which part shows, then Save.' : 'Banner added. Press Save to keep it.'); showBnPrev(); renderProfile(); })
     .catch(err => { if (err && err.message === 'big') { eNote('eBnNote', ''); e.textContent = 'That gif is over 8 MB. Try a smaller one.'; e.hidden = false; $('eBn').value = ''; return; } pickBannerSmall(file); });
 }
 function pickBannerSmall(file) {
@@ -4808,7 +4829,7 @@ $('eBn').addEventListener('change', e => { pickBanner(e.target.files && e.target
 $('eWp').addEventListener('change', e => { pickWall(e.target.files && e.target.files[0]); e.target.value = ''; });
 $('eWpRm').addEventListener('click', () => { S.draft.wallpaper = ''; showWpPrev(); renderProfile(); });
 $('eWd').addEventListener('input', e => { S.draft.wallDim = +e.target.value; showWpPrev(); renderProfile(); });
-$('eBnRm').addEventListener('click', () => { S.draft.banner = ''; eNote('eBnNote', ''); showBnPrev(); renderProfile(); });
+$('eBnRm').addEventListener('click', () => { S.draft.banner = ''; BNSRC = null; eNote('eBnNote', ''); showBnPrev(); renderProfile(); });
 $('eAvRm').addEventListener('click', () => { S.draft.avatar = ''; eNote('eAvNote', ''); $('eAv').value = ''; $('eAvPrev').replaceChildren(avatar(S.draft, 44)); renderProfile(); });
 $('ePre').addEventListener('click', e => {
   const b = e.target.closest('[data-preset]'); if (!b) return;
