@@ -3148,6 +3148,7 @@ async function saveEditor(ev) {
   if (error) return fail(error.code === '23505' ? 'Somebody already has that screen name.' : error.code === '23514' ? 'One of your pictures is too big to save. Try a smaller one.' : 'Could not save. Try again in a moment.');
   if (!upd || !upd.length) return fail('That did not save to your account. Try signing out and back in, then edit again.');
   S.profiles.set(S.uid, next); S.theme = next.theme; LS.set('am.theme', JSON.stringify(next.theme));
+  try { const P = window.parent; if (P && P !== window && typeof P.siteWin === 'function') { const M = P.siteWin(); if (M && M.AM && M.AM.S && M.AM.S !== S) { M.AM.S.profiles.set(S.uid, next); } if (typeof P.realSync === 'function') P.realSync(); } } catch {}
   closeEditor(); amSaved('Saved');
 }
 function amSaved(m) { try { if (window.parent && window.parent !== window && typeof window.parent.tip === 'function') { window.parent.tip(m); return; } } catch {}
