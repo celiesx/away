@@ -141,3 +141,11 @@
 - 13:42 DELETE old Windows Media Player (pink skin) everywhere -> DONE: voice msgs, voicemail, Shared stuff videos/voice all open in the new Mac player; WMP code + CSS removed
 - 13:42 video msgs simpler: blue dot until you watch, then you can rewatch; everything (sent too) deletes after a day; no auto copy into Shared stuff -> DONE
 - 13:42 YES private voice channel: "+ private room", invite from buddy list -> link in their IM, locked room, others see lock, gone when empty. Phone calls stay Nokia. DONE + tested (3 people local)
+
+## 13:55 cleanup
+- Mail To: dropdown Carrd style -> SCRAPPED, fine as is
+- hover card (games/anime/favorites), planner palettes, planner dragging -> she says done (dragging not checked by her yet)
+- kimchi name colour -> fine
+- YES follow / following on blogs -> TODO
+- homepage (with Articles link) -> TODO next
+- she's checking Spotify (Start menu > Spotify, reconnect)
