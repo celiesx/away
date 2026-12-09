@@ -29,7 +29,9 @@
 - 10:41: REPOSITION BANNERS ANYWHERE -> drag up/down done for profile banner + blog banner (editor), position shows on full profile, hover card, board, blog, app profile. Articles covers/header not yet
 - 10:42: colour panel must open BESIDE the window, not over it (done: slides window over if needed). Blog pfp was changing profile pfp -> blog has own picture now
 - 10:45: menus must close when clicking their button again (fpMenu fixed); envelope 'on' ring softened
-- 10:46: board Profile panel looked different -> now the Discord-style card
+- 10:46/10:48: board Profile panel = KEEP THE ORIGINAL (it's just for us). I wrongly swapped it, reverted
+- 10:48: emotes didn't show in Favorites status (:mlem:) -> now pictures in profiles
+- 10:48: envelope button = shows Favorites (the friends w/ little statuses). KEEP IT
 - normal-size homepage/feed; an article opens as a pop-out page on top, Substack size
 - at most a small "X posted something" ping elsewhere
 - writing: title, subtitle, author chip, headings (headings make the Contents rail), bold/italic, colour, highlight, link, image (our file folder), audio, video, pull quote, lists
