@@ -64,6 +64,16 @@
 - asked: why the send sound / it's loud with a picture -> waiting on whether to keep, soften, or remove
 - asked: why the pink outline around the open letter -> it's copied from Mac Mail (shows the selected letter); waiting on keep/remove
 
+## Music (09:46)
+- Apple Music look, NOT full screen (size like her 4 refs). Sidebar, playlists grid w/ covers + names, player bar, pink now-playing card when small. Built 12/9
+- tiny Spotify icon in taskbar only when Spotify is connected
+- Music app on her Mac is blocked for computer use; explored music.apple.com (she signed in) instead
+
+## Other 12/9 morning
+- PNG black/white background: was JPG conversion; fixed in Mail, messages, boards, blog, wallpaper. Explain the why when asked
+- Mail to non-friends: she likes it (it already works, To: lists everyone)
+- Mail "your own" colour picker didn't close (panel redraw) -> fixed
+
 ## Later / waiting on you
 - follow / following on blogs
 - Discord-like hover card with more info (likes, games, anime)
