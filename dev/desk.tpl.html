@@ -639,7 +639,7 @@ html:root body .ntmail .nm-bd i{background-image:url("data:image/svg+xml;utf8,%3
 html:root body .ntmail .nmnon{font:12px Tahoma,sans-serif;color:#8a8a8a;padding:2px 0}
 html:root body .ntbtns{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#c6d2e6;border-top:1px solid #c6d2e6;border-bottom:1px solid #c6d2e6}
 html:root body .ntbtns button{background:#dce7f6;border:0;padding:7px 4px;font:12px Tahoma,sans-serif;color:#1b45b5;cursor:pointer}
-html:root body .ntbtns button:hover{background:#eaf1fc}
+html:root body .ntbtns button:hover{background:#eaf1fc}html:root body .ntbtns .ntdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#e0242b;margin-left:6px;vertical-align:1px;box-shadow:0 0 0 1.5px #fff}
 html:root body .ntsep{font:bold 10px Tahoma,sans-serif;color:#7b8aa6;letter-spacing:.4px;text-transform:uppercase;padding:5px 10px 2px;background:#fff}
 
 html:root body .bdl2l .bdot{display:inline-block;width:8px;height:8px;border-radius:2px;margin:0 6px 0 0;vertical-align:1px;box-shadow:0 0 0 1px rgba(0,0,0,.22) inset;text-decoration:none}
@@ -8105,7 +8105,7 @@ function ntSeenSet(k){const now=Date.now();if(k==='bc'){NTX.bc=0;NTX.bcSeen=now;
 function ntMail(){const R=[];
  const m=ntKind('msg'),f=ntFrReq(),c=ntKind('cmt'),ca=ntKind('call'),b=ntBdays();
  if(m)R.push(['ms','New Messages!',m,'r',()=>{ntOpen(false);msgPop()}]);
- if(DOCO.un&&!MAILOFF)R.push(['ml','New Mail!',DOCO.un,'p',()=>{ntOpen(false);openDoco()}]);
+ 
  if(ca)R.push(['cl','Missed Calls!',ca,'r',()=>{ntOpen(false);msgPop()}]);
  if(c)R.push(['cm','New Comments!',c,'r',()=>{ntOpen(false);openBoard('lounge')}]);
  if(NTX.be)R.push(['bs','New Activity!',NTX.be,'b',()=>{ntSeenSet('be');ntOpen(false);openAway();setTab('blogs')}]);
@@ -8114,10 +8114,10 @@ function ntMail(){const R=[];
 
  return R}
 function ntAdd(n,silent){ntSeen=false;NOTIF.unshift(Object.assign({t:Date.now(),read:false},n));ntUI();if(!silent)ntBalloon(n)}
-function ntUI(){const M=ntMail();const extra=M.reduce((a,r)=>a+r[2],0);
+function ntUI(){const M=ntMail();const mun=(DOCO.un&&!MAILOFF)?DOCO.un:0,frn=(()=>{try{return ntFrReq()||0}catch(e){return 0}})();const extra=M.reduce((a,r)=>a+r[2],0)+mun;
  const u=NOTIF.filter(x=>!x.read).length,tot=Math.max(u,extra),b=$('ntBadge');if(b){b.hidden=!tot;b.textContent=tot>9?'9+':tot}
  const nw=$('ntWrap');if(nw)nw.classList.toggle('wig',!!tot&&!ntSeen);
- {const mb=$('ntMailBox');if(mb){mb.innerHTML=M.length?M.map(r=>'<a class="nmr nm-'+r[0]+' c'+r[3]+'" data-k="'+r[0]+'"><i></i>'+r[1]+(r[2]>1?' <b>('+r[2]+')</b>':'')+'</a>').join(''):'<div class="nmnon">No new mail.</div>';
+ {const mb=$('ntMailBox');if(mb){mb.innerHTML=M.length?M.map(r=>'<a class="nmr nm-'+r[0]+' c'+r[3]+'" data-k="'+r[0]+'"><i></i>'+r[1]+(r[2]>1?' <b>('+r[2]+')</b>':'')+'</a>').join(''):'<div class="nmnon">'+(mun?mun+' new letter'+(mun>1?'s':''):'No new mail.')+'</div>';{const p=$('ntPane');if(p){const bi=p.querySelector('.ntbtns [data-a="in"]'),bf=p.querySelector('.ntbtns [data-a="fr"]');[[bi,mun],[bf,frn]].forEach(([b,n])=>{if(!b)return;let d=b.querySelector('.ntdot');if(n&&!d){d=document.createElement('i');d.className='ntdot';b.append(d)}else if(!n&&d)d.remove()})}}
   mb.querySelectorAll('.nmr').forEach((el,i)=>el.onclick=M[i][4])}}
  const L=$('ntList');if(!L)return;
  L.innerHTML=NOTIF.length?'':'<div class="ntempty">Nothing new. You\'re all caught up.</div>';
