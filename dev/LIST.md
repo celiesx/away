@@ -140,4 +140,4 @@
 - 13:33 idea: keep phone calls; ALSO "private voice channel" you make, invite someone by sending a little link in their IM. She said "maybe" -> confirm before building
 - 13:42 DELETE old Windows Media Player (pink skin) everywhere -> DONE: voice msgs, voicemail, Shared stuff videos/voice all open in the new Mac player; WMP code + CSS removed
 - 13:42 video msgs simpler: blue dot until you watch, then you can rewatch; everything (sent too) deletes after a day; no auto copy into Shared stuff -> DONE
-- 13:42 YES private voice channel: "+ private room", invite from buddy list -> link in their IM, locked room, others see lock, gone when empty. Phone calls stay Nokia. BUILDING
+- 13:42 YES private voice channel: "+ private room", invite from buddy list -> link in their IM, locked room, others see lock, gone when empty. Phone calls stay Nokia. DONE + tested (3 people local)
