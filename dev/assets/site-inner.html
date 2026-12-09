@@ -4039,7 +4039,7 @@ async function pvRender() {
   } catch { /* links are optional */ }
 }
 /* ---------- spotify ---------- */
-const SP_SCOPE = 'user-read-currently-playing user-read-playback-state user-modify-playback-state';
+const SP_SCOPE = 'user-read-currently-playing user-read-playback-state user-modify-playback-state playlist-read-private playlist-read-collaborative user-library-read user-read-recently-played';
 const spRedirect = () => location.origin + location.pathname.replace(/[^/]*\.html$/, '');
 const spGet = () => { try { return JSON.parse(LS.get('am.sp.' + S.uid) || 'null'); } catch { return null; } };
 const spSet = v => LS.set('am.sp.' + S.uid, v ? JSON.stringify(v) : '');
@@ -4075,6 +4075,7 @@ async function spToken() {
   try { const j = await spTokenCall({ grant_type: 'refresh_token', refresh_token: t.r }); const n = { a: j.access_token, r: j.refresh_token || t.r, e: Date.now() + j.expires_in * 1000, sc: j.scope || t.sc || '' }; spSet(n); return n.a; }
   catch { spSet(null); return ''; }
 }
+try { window.spToken = spToken; window.spConnect = spConnect; window.spScope = () => ((spGet() || {}).sc || ''); } catch (e) {}
 const npOf = id => { const n = id === S.uid ? S.np : (S.online.has(id) && S.pmeta[id] && S.pmeta[id].st !== 'invis' ? S.pmeta[id].np : null); return n && n.t && typeof n.d === 'number' ? { t: clamp(String(n.t), 80), a: clamp(String(n.a || ''), 80), g: /^https:\/\/(i\.scdn\.co|lastfm\.freetls\.fastly\.net)\//.test(String(n.g || '')) ? String(n.g) : '', d: Math.max(0, +n.d || 0), p: Math.max(0, +n.p || 0), s: +n.s || Date.now(), pz: n.pz ? 1 : 0 } : null; };
 const npChip = id => npOf(id) ? h('button', { type: 'button', class: 'npchip', title: 'Open the player', 'aria-label': 'Open the player', onclick: e => { e.stopPropagation(); openPlayer(id); } }, '\u266a') : null;
 function svgIc(kind) {
