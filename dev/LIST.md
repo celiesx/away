@@ -135,6 +135,6 @@
 - Video message: waiting for her Apple photos
 
 ## 13:29-13:33
-- Video message -> Apple look (QuickTime HUD + Photo Booth red button, videos only, sidebar to replay last 24h). BUILDING
+- Video message -> Apple look (QuickTime HUD + Photo Booth red button, videos only, sidebar to replay last 24h). DONE + tested (local fake cam + live on laptop)
 - Q: private calls get their own VC? Real calls stay on the Nokia, the locked room is demo-only. Told her
 - 13:33 idea: keep phone calls; ALSO "private voice channel" you make, invite someone by sending a little link in their IM. She said "maybe" -> confirm before building
