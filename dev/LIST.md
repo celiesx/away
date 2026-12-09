@@ -64,6 +64,7 @@
 - send sound (soft one) + pink outline on open letter: KEEP both (she answered, don't ask again)
 - 10:11: "New Mail!" showed for her own sent letter -> fixed (only incoming counts)
 - 10:11 idea (waiting on yes): control panel = red dot after "inbox" / "friend requests", top line says "1 new letter", drop purple "New Mail!"
+- 10:13: "Change banner" pill blocks banner -> faded until hover (done)
 - 10:12: couldn't find music player -> it's "Away Tunes" (asked if rename to Music)
 - NEXT UP (10:03): build the Articles site now. Stop pausing it.
 

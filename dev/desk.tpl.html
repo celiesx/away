@@ -1734,7 +1734,7 @@ html body .epwin .eppage>.blog.fbp{flex:1 0 auto;margin:0!important;width:auto!i
 .epwin .epdock button:hover{background:var(--eppill)}
 .epwin .epsw{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002;background:#888;display:block}
 .epwin .epbgsw{border-radius:4px}
-.epwin .eppop{position:absolute;left:50%;transform:translateX(-50%);bottom:56px;width:min(380px,calc(100% - 24px));max-height:min(420px,calc(100% - 80px));overflow:auto;box-sizing:border-box;padding:14px 14px 12px;background:#fffdf9;border:1px solid var(--epline);border-radius:12px;box-shadow:0 14px 36px #2a211a2e;z-index:7;scrollbar-width:thin}
+.epwin .eppop{position:absolute;left:auto;right:14px;transform:none;top:84px;bottom:68px;width:min(380px,calc(100% - 24px));max-height:none;overflow:auto;box-sizing:border-box;padding:14px 14px 12px;background:#fffdf9;border:1px solid var(--epline);border-radius:12px;box-shadow:0 14px 36px #2a211a2e;z-index:7;scrollbar-width:thin}
 .epwin .eppop>b{display:block;font:600 17px Gelasio,Georgia,serif;color:var(--epink)}
 .epwin .eppop>small{display:block;margin:2px 0 10px;font:italic 13px Gelasio,Georgia,serif;color:var(--epsub)}
 .epwin .eppal{display:flex;align-items:center;gap:8px;padding:4px 0;border-top:1px solid #f0e9de}
@@ -8648,7 +8648,7 @@ async function fpActivity(box){const host=box.querySelector('.fpact');if(!host)r
 function fpMenu(anchor,items){document.querySelectorAll('.fpmenu').forEach(x=>x.remove());const m=document.createElement('div');m.className='fpmenu';items.forEach(([h,fn])=>{const b=document.createElement('button');b.innerHTML=h;b.onclick=ev=>{ev.stopPropagation();m.remove();fn()};m.append(b)});document.body.append(m);const r=anchor.getBoundingClientRect();m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,r.right-m.offsetWidth))+'px';m.style.top=(r.bottom+6+m.offsetHeight>innerHeight-30?r.top-m.offsetHeight-6:r.bottom+6)+'px';m.style.zIndex=99999;setTimeout(()=>document.addEventListener('pointerdown',function f(e){if(!m.contains(e.target)){m.remove();document.removeEventListener('pointerdown',f,true)}},true),0)}
 function fpPick(cb){const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=async()=>{const f=i.files&&i.files[0];if(!f)return;const W=EP.f&&EP.f.contentWindow;if(!W||typeof W.ppUp!=='function')return epToast('Still opening\u2026 try again in a sec.');epToast('Adding your picture\u2026');
  try{let blob=f,ext=(f.type.split('/')[1]||'png').replace('jpeg','jpg');if(!/^(gif|png|jpg|webp)$/.test(ext))ext='png';
-  if(ext!=='gif'){const bmp=await createImageBitmap(f),s=Math.min(1,600/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.88));ext='jpg'}
+  if(ext!=='gif'){const bmp=await createImageBitmap(f),s=Math.min(1,600/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);const keep=/png|webp/.test(f.type);blob=await new Promise(r=>c.toBlob(r,keep?'image/png':'image/jpeg',.88));ext=keep?'png':'jpg'}
   else if(f.size>4*1024*1024)return epToast('That gif is over 4 MB. Try a smaller one.');
   const u=await W.ppUp(blob,ext);cb(u);epToast('Added. Press Save to keep it.')}catch(e){epToast('Could not add that picture. Try again.')}};i.click()}
 function fpFavPick(anchor){const W=EP.f.contentWindow,dc=epDoc(),d=epDraft();if(!d)return;try{W.fillTop&&W.fillTop()}catch(e){}const rows=[...dc.querySelectorAll('#eTop input[data-uid]')];
@@ -11472,7 +11472,7 @@ function muPlayList(idx,start,shuffle){MU.q=idx.slice();if(shuffle){window.MSHUF
 {const _ms=mStep;mStep=function(dir){const Q=MU.q;if(Q&&Q.length&&Q.includes(tr)){if(window.MSHUF&&Q.length>1){let n=tr,g=0;while(n===tr&&g++<40)n=Q[Math.floor(Math.random()*Q.length)];play(n);muRecAdd(n);return}const k=Q.indexOf(tr),n=Q[(k+(dir||1)+Q.length)%Q.length];play(n);muRecAdd(n);return}_ms(dir);muRecAdd(tr)}}
 {const _ui=ui;ui=function(){_ui();try{muBar()}catch(e){}}}
 function muSongsFor(view){const all=TRACKS.map((t,i)=>i).filter(i=>TRACKS[i]&&TRACKS[i].n);if(view==='songs')return all;if(view==='fav')return all.filter(muIsFav);if(view==='recent')return muLS('mu.rec',[]).map(muIdx).filter(i=>i>=0);if(view==='search'){const q=MU.srch.toLowerCase();return all.filter(i=>(TRACKS[i].n+' '+ARTIST[i]).toLowerCase().includes(q))}if(String(view).startsWith('pl:')){const p=muPLs().find(x=>x.id===view.slice(3));return p?(p.songs||[]).map(muIdx).filter(i=>i>=0):[]}return all}
-function openMusic(){if(wins.amus){show('amus');muDraw();return}
+function openAMus(){if(wins.amus){show('amus');muDraw();return}
  const W=Math.min(860,innerWidth-60),H=Math.min(580,innerHeight-70);
  const w=mkWin('amus','Music',IMG.cd,'<div class="muw"><aside class="muside"></aside><main class="mumain"></main><div class="mubar"></div><div class="mumini" hidden></div></div>',{x:Math.max(10,(innerWidth-W)/2),y:Math.max(6,(innerHeight-30-H)/2),w:W,h:H});
  w.classList.add('mmwin','muwin');try{mmDrag(w,w.querySelector('.muside'))}catch(e){}
@@ -11540,7 +11540,7 @@ function muBar(){const w=wins.amus;if(!w)return;const b=w.querySelector('.mubar'
  w.querySelectorAll('.mutr').forEach(r=>{const i=+r.dataset.i;r.classList.toggle('cur',i===tr&&src==='away')})}
 function muProg(){const w=wins.amus;if(!w)return;const c=muCurInfo(),p=c.len?Math.min(100,c.now/c.len*100):0;w.querySelectorAll('.mupg u').forEach(u=>u.style.width=p+'%');const a=w.querySelector('.muct0'),b=w.querySelector('.muct1');if(a)a.textContent=muTime(c.now);if(b)b.textContent='-'+muTime(c.len-c.now)}
 /* Spotify: a tiny icon in the taskbar only when Spotify is connected; it opens the same little now-playing card */
-async function spTray(){const has=!!(await spTok());let b=$('spTray');if(!has){b&&b.remove();return}if(!b){const m=$('musBtn');if(!m)return;b=document.createElement('button');b.className='tbtn';b.id='spTray';b.title='Spotify';b.innerHTML='<img src="'+SPOTICO+'" alt="">';m.after(b);b.onclick=()=>{openMusic();src='spotify';spPoll();setTimeout(()=>muMini(true),60)}}}
+async function spTray(){const has=!!(await spTok());let b=$('spTray');if(!has){b&&b.remove();return}if(!b){const m=$('musBtn');if(!m)return;b=document.createElement('button');b.className='tbtn';b.id='spTray';b.title='Spotify';b.innerHTML='<img src="'+SPOTICO+'" alt="">';m.after(b);b.onclick=()=>{openAMus();src='spotify';spPoll();setTimeout(()=>muMini(true),60)}}}
 setTimeout(spTray,9000);setInterval(spTray,120000);
 
 </script>

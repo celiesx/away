@@ -3176,6 +3176,7 @@ async function ppUp(blob, ext) {
   if (!r.ok) throw new Error('up ' + r.status);
   return PPW + '/pp/' + p;
 }
+try { window.ppUp = ppUp; } catch (e) {}
 let BNSRC = null;
 async function bnCrop(bmp, png, y) {
   const W = Math.min(1500, bmp.width), H = Math.round(W / 3), sc = Math.max(W / bmp.width, H / bmp.height), sw = W / sc, sh = H / sc;
