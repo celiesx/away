@@ -84,7 +84,7 @@ svg.i{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-
 .cv .cvp{display:flex;align-items:center;gap:8px;font:600 11px/20px var(--cmp);letter-spacing:.2px;text-transform:uppercase}
 .cv .cvp img{width:20px;height:20px;border-radius:4px;object-fit:cover}
 .cv .cvt{font:700 24px/28px var(--disp);margin:4px 0 8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.cv .cvs{font:13px/20px var(--sans);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;padding-right:44px}
+.cv .cvs{font:13px/20px var(--sans);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .cv .cvb{position:absolute;right:20px;bottom:20px;width:28px;height:28px;border-radius:6px;background:rgba(255,255,255,.18);display:grid;place-items:center;z-index:2}
 .cv .cvb svg.i{width:16px;height:16px}
 .cv.plain{background:var(--accd)}

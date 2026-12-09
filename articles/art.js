@@ -146,7 +146,7 @@ function postHtml(it) {
 }
 function coverCard(a) {
   const cv = a.cover && mediaOK(a.cover);
-  return '<a class="card cv' + (cv ? '' : ' plain') + '" data-at="top"' + (cv ? ' style="background-image:url(\'' + esc(a.cover) + '\')"' : '') + '><div class="cvi"><div class="cvp">' + avs(a.uid, 20, '') + '<span>' + esc(nm(a.uid)) + '</span></div><div class="cvt">' + esc(a.title || 'Untitled') + '</div>' + (a.subtitle ? '<div class="cvs">' + esc(a.subtitle) + '</div>' : '') + '</div><span class="cvb">' + ic('mark') + '</span></a>';
+  return '<a class="card cv' + (cv ? '' : ' plain') + '" data-at="top"' + (cv ? ' style="background-image:url(\'' + esc(a.cover) + '\')"' : '') + '><div class="cvi"><div class="cvp">' + avs(a.uid, 20, '') + '<span>' + esc(nm(a.uid)) + '</span></div><div class="cvt">' + esc(a.title || 'Untitled') + '</div>' + (a.subtitle ? '<div class="cvs">' + esc(a.subtitle) + '</div>' : '') + '</div></a>';
 }
 function actsHtml(a) {
   const id = a.id;
