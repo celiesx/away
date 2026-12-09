@@ -23,7 +23,9 @@
 - found + fixed: saving the profile was throwing away likes / before-you-follow (now kept, plus widgets)
 
 ## Articles (its own separate site, NOT in the feed, NOT in activity)
-- 12/9 10:30 BUILT v1 at /away/articles/ : feed w/ swipe page previews + Keep reading, tap -> opens at spot + flash, pop-out reader (top bar hides, contents rail, bottom bar like/comment/restack/share), comments Top/Newest/Oldest threaded + Liked by writer, Open Bio +, archive (Latest/Top/Discussions), search, writer page grid, activity, editor (style, B/I/S, colour, highlight, sup, link, image/audio/video upload, quote/pull quote, lists, More: divider/footnote/collapsed/poetry/poll/code, byline +, header/footer, word count, version history, preview desktop/phone, publish sheet: cover, your colour, voiceover, disappear 1 day/1 week, unpublish). Save as PDF via print. No link from desk yet (ask her where)
+- 12/9 10:30 BUILT v1 at /away/articles/ : feed w/ swipe page previews + Keep reading, tap -> opens at spot + flash, pop-out reader (top bar hides, contents rail, bottom bar like/comment/restack/share), comments Top/Newest/Oldest threaded + Liked by writer, Open Bio +, archive (Latest/Top/Discussions), search, writer page grid, activity, editor (style, B/I/S, colour, highlight, sup, link, image/audio/video upload, quote/pull quote, lists, More: divider/footnote/collapsed/poetry/poll/code, byline +, header/footer, word count, version history, preview desktop/phone, publish sheet: cover, your colour, voiceover, disappear 1 day/1 week, unpublish). Save as PDF via print. Test post 'Test article (kimchi)' published on kimchi.
+- ASKED 10:40: where's the way in from the desk (icon / Start / both)? orange Substack colour or her colour?
+- NEXT: Spotify app (Apple look) once she reconnects
 - normal-size homepage/feed; an article opens as a pop-out page on top, Substack size
 - at most a small "X posted something" ping elsewhere
 - writing: title, subtitle, author chip, headings (headings make the Contents rail), bold/italic, colour, highlight, link, image (our file folder), audio, video, pull quote, lists
@@ -72,7 +74,7 @@
 ## 10:27
 - gif emotes 3 -> 5 (DB trigger + text) DONE
 - Spotify: she'll reconnect. Told her dev mode = 5 users/app, Premium owner, add by email in dashboard; up to 25 apps since July. BUILD the Spotify app (Apple look) w/ playlists (/me/playlists, /playlists/{id}/items) + player
-- BLOG = ITS OWN THING (yes): own banner + own name & bio, separate from Discord profile. TO BUILD
+- BLOG = ITS OWN THING (yes): own banner + own name & bio -> DONE 10:40 (theme.blog {bn,sn,bio}, typed on the blog tab, Name & bio button removed)
 
 ## Edit Profile 10:15-10:22
 - Listening to on kimchi = typed by hand, not her last.fm (told her)
