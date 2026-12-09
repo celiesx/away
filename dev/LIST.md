@@ -63,12 +63,23 @@
 - 09:14: send sound softer (done, quiet two-note); swapping users in one tab must not mix Mail settings (done, per account)
 - send sound (soft one) + pink outline on open letter: KEEP both (she answered, don't ask again)
 - 10:11: "New Mail!" showed for her own sent letter -> fixed (only incoming counts)
-- 10:11 idea (waiting on yes): control panel = red dot after "inbox" / "friend requests", top line says "1 new letter", drop purple "New Mail!"
+- 10:15 she said purple line redundant -> DONE: red dot after inbox / friend requests, top line "1 new letter", purple New Mail! row removed
 - 10:13: "Change banner" pill blocks banner -> faded until hover (done)
-- 10:12: couldn't find music player -> it's "Away Tunes" (asked if rename to Music)
+- 10:12: couldn't find music player -> it's "Away Tunes"
+- 10:15: Away Tunes = HER UPLOAD PLAYER, must stay as it was (restored). Apple-style app = SEPARATE Spotify app, own app, Spotify icon in taskbar when playing. Asked: ok to reconnect Spotify for playlists?
+
+## Edit Profile 10:15-10:22
+- Listening to on kimchi = typed by hand, not her last.fm (told her)
+- Games I like + didn't work (ppUp not exposed) -> fixed + tested; widget pics keep PNG
+- colour popovers open on the RIGHT side so page stays visible (done)
+- Save must NOT close the editor (done)
+- blog Accent did nothing visible -> now tabs/links/box headers (done)
+- blog banner "can't change": worked in my test; same banner as profile. Asked: separate blog banner? what happens when she clicks?
+- "Name & bio" on blog tab opens same as Discord profile -> asked: remove button or separate blog bio?
 - NEXT UP (10:03): build the Articles site now. Stop pausing it.
 
 ## Music (09:46)
+- (10:15) this is the SPOTIFY app, separate from Away Tunes
 - Apple Music look, NOT full screen (size like her 4 refs). Sidebar, playlists grid w/ covers + names, player bar, pink now-playing card when small. Built 12/9
 - tiny Spotify icon in taskbar only when Spotify is connected
 - Music app on her Mac is blocked for computer use; explored music.apple.com (she signed in) instead
