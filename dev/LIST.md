@@ -29,6 +29,9 @@
   - preview: see it as phone / desktop before posting
   - text colour palette + highlight, superscript/subscript, align
   - ignore templates
+- 12/9 answers: YES poetry, YES collapsed content (the dropdown one, fun), byline = tag people in the article
+- preview: not sure about the phone-frame one; likes the phone-size look from her screenshot (Maria's Substack)
+- Archive section on the articles site (all past articles)
 - Open as PDF / download so people keep a copy
 - keep articles forever by default (writer can delete); maybe optional "disappear after a day/week"
 - Story Club card size for articles vs smaller posts
