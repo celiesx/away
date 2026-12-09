@@ -131,3 +131,5 @@
 - 12:44 last.fm: keep it on the Spotify app for people who can't connect Spotify (read-only) -> DONE
 - Mail threads DONE (count badge + whole conversation in reader)
 - 13:03 VC clicking a person = weird layout (my tile sizer fought the focus view) -> fixed\n- 13:04 Video message WMP skin confusing per her friend -> change it; asked what to
+- 13:08 Articles reader = phone-size card like her refs (back ‹, small pic center, name/date left + pic right, bold title), expand button for big. Pop out button (when Articles is open inside Away) -> own phone-size window on the desk w/ taskbar tab, only articles not feed. DONE + tested
+- Video message: waiting for her Apple photos
