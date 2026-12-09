@@ -394,3 +394,10 @@ svg.i{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-
 .solo #rd{left:0!important;right:0!important;top:0!important;bottom:0!important;width:auto!important;transform:none!important;border-radius:0!important;border:0!important;box-shadow:none!important}
 .solo .toc{display:none!important}
 @media (max-width:700px){#rd{left:0;right:0;top:0;bottom:0;width:auto;transform:none;border-radius:0}}
+
+/* reader fades in and out like a slideshow */
+#rd{transition:opacity .3s ease,translate .38s cubic-bezier(.2,.8,.2,1)}
+#rd.rin{opacity:0;translate:0 16px}
+#rd.rout{opacity:0;translate:0 10px;transition:opacity .22s ease,translate .22s ease;pointer-events:none}
+.solo #rd{transition:none}
+@media (prefers-reduced-motion:reduce){#rd{transition:none}}

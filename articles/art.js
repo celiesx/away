@@ -387,7 +387,7 @@ async function openReader(id, at) {
   const a = await getArticle(id);
   if (!a) { toast('That article is gone'); location.hash = BASE; return; }
   if (RA === id && !rd.hidden) { if (at != null) jump(at); return; }
-  RA = id; rd.hidden = false; document.body.style.overflow = 'hidden'; try { rd.classList.toggle('big', !SOLO && localStorage.getItem('art.big') === '1'); } catch (e) {}
+  RA = id; { const fresh = rd.hidden || rd.classList.contains('rout'); rd.classList.remove('rout'); rd.hidden = false; if (fresh) rd.classList.add('rin'); } document.body.style.overflow = 'hidden'; try { rd.classList.toggle('big', !SOLO && localStorage.getItem('art.big') === '1'); } catch (e) {}
   if (CNT.lk[id] == null) mergeC(await counts([id]));
   const b = bodyOf(a), d = blocksEl(a), pr = PREF[a.uid] || {};
   const by = [a.uid].concat((a.byline || []).filter(u => u !== a.uid && P[u]));
@@ -427,21 +427,24 @@ async function openReader(id, at) {
     if (hs.length) { let cur = -1; hs.forEach((h, i) => { if (h.getBoundingClientRect().top < innerHeight * .35) cur = i; }); $$('.toc [data-h]', rd).forEach(x => x.classList.toggle('on', +x.dataset.h === cur)); }
   };
   comments(a);
-  if (at != null) requestAnimationFrame(() => setTimeout(() => jump(at), 60)); else sc.scrollTop = 0;
+  const reveal = () => requestAnimationFrame(() => rd.classList.remove('rin'));
+  if (at != null) requestAnimationFrame(() => setTimeout(() => { const el = jump(at, true); reveal(); if (el) setTimeout(() => flash(el), 300); }, 60)); else { sc.scrollTop = 0; reveal(); }
 }
 function bioHtml(a) {
   const p = P[a.uid] || {}, bio = String(p.bio || '').replace(/<[^>]+>/g, '').trim();
   return '<div class="bio">' + avs(a.uid, 100, 'av bpic') + '<a class="bname" href="#@' + esc(nm(a.uid)) + '">' + esc(nm(a.uid)) + '</a><div class="bx"><div>' + (bio ? '<p>' + esc(bio) + '</p>' : '') + '<p><a href="#@' + esc(nm(a.uid)) + '">See all of ' + esc(nm(a.uid)) + '\u2019s writing</a></p></div></div><button class="bt" aria-expanded="false"><span>Open Bio</span><i>+</i></button></div>';
 }
-function jump(at) {
-  const el = $('.abody [data-bi="' + at + '"]', rd), sc = $('.rscroll', rd); if (!el || !sc) return;
+function jump(at, quiet) {
+  const el = $('.abody [data-bi="' + at + '"]', rd), sc = $('.rscroll', rd); if (!el || !sc) return null;
   const top = el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - 120;
-  sc.scrollTop = Math.max(0, top); flash(el);
+  sc.scrollTop = Math.max(0, top); if (!quiet) flash(el); return el;
 }
 function flash(el) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 2300); }
 function closeReader(silent) {
   if (SOLO) { try { window.parent.postMessage({ t: 'artClose' }, location.origin); } catch (e) {} return; }
-  if (rd.hidden) return; rd.hidden = true; rd.innerHTML = ''; RA = null; document.body.style.overflow = '';
+  if (rd.hidden || rd.classList.contains('rout')) return; RA = null; document.body.style.overflow = '';
+  const done = () => { if (RA !== null) return; rd.hidden = true; rd.innerHTML = ''; rd.classList.remove('rout', 'rin'); };
+  if (silent) done(); else { rd.classList.remove('rin'); rd.classList.add('rout'); setTimeout(done, 230); }
   if (!silent) location.hash = BASE;
 }
 
