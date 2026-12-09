@@ -8138,7 +8138,7 @@ function docoAll(){const me=window.deskUid,R=[];
  DOCO.L.forEach(l=>{const out=l.sender===me,o=docoWho(out?l.recipient:l.sender),nm=o?o.sn:'someone';R.push({key:'l'+l.id,l,type:'letter',out,kind:'mail',from:out?ME:nm,to:out?nm:ME,who:nm,fid:out?l.recipient:l.sender,subject:l.subject||'(no subject)',body:l.body||'',ts:new Date(l.created_at).getTime(),unread:!out&&!l.read_at,folder:out?(l.folder_sender==='in'?'sent':l.folder_sender):l.folder_recipient})});
  return R.sort((a,b)=>b.ts-a.ts)}
 function docoItems(){let R=docoAll().filter(x=>x.folder===DOCO.f);const q=DOCO.q.toLowerCase();if(q)R=R.filter(x=>(x.subject+' '+x.body+' '+x.from+' '+x.to).toLowerCase().includes(q));return R}
-function docoCount(){DOCO.un=docoAll().filter(x=>x.unread&&x.folder!=='trash').length;try{ntUI()}catch(e){}}
+function docoCount(){DOCO.un=docoAll().filter(x=>x.unread&&!x.out&&x.folder!=='trash').length;try{ntUI()}catch(e){}}
 async function docoPoll(){if(!window.deskUid)return;const sb=docoSB();if(!sb)return;try{const me=window.deskUid;const [a,b]=await Promise.all([sb.from('letters').select('id',{count:'exact',head:true}).eq('recipient',me).is('read_at',null).eq('del_by_recipient',false).neq('folder_recipient','trash'),sb.from('mail_notes').select('id',{count:'exact',head:true}).is('read_at',null).neq('folder','trash')]);
  const n=(a.count||0)+(b.count||0);if(n!==DOCO.un){DOCO.un=n;try{ntUI()}catch(e){}if(wins.doco||wins.amail)docoLoad()}}catch(e){}}
 setTimeout(()=>{try{docoPoll()}catch(e){}},7000);setInterval(()=>{try{docoPoll()}catch(e){}},60000);
