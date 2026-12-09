@@ -391,7 +391,7 @@ html:root body .fbacts a{font-size:11px;padding:3px 9px;border:1px solid #9aa4bb
 html:root body .fbok{font-size:11px;color:#4b4f56;padding:3px 6px}
 html:root body .fbtabs{display:flex;gap:0;padding:0 14px;border-top:1px solid #e5e7ea}
 html:root body .fbtabs a{font-size:12px;padding:7px 16px;color:#4b4f56;border-bottom:3px solid transparent}
-html:root body .fbtabs a.on{color:#3b5998;font-weight:bold;border-bottom-color:#3b5998}
+html:root body .fbtabs a.on{color:#3b5998;font-weight:bold;border-bottom-color:#3b5998}.fbp .fbtabs a.on{color:var(--ac,#3b5998);border-bottom-color:var(--ac,#3b5998)}.fbp .fbbox a:not(.btn):not(.epedit),.fbp .fbbd a{color:var(--ac,#3b5998)}.fbp .fbbox h4{border-left:3px solid var(--ac,transparent);padding-left:8px}
 html:root body .fbcols{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:10px;padding:10px 14px 16px;align-items:start}
 html:root body .fbbox{background:#fff;border:1px solid #d3d6db;margin:0 0 10px}
 html:root body .fbbox h4{margin:0;font:bold 11px Tahoma;text-transform:uppercase;letter-spacing:.4px;color:#4b4f56;padding:5px 8px;background:#f5f6f7;border-bottom:1px solid #e5e7ea}
@@ -8532,7 +8532,7 @@ function epPop(k,btn,re){const w=wins.eprof,p=w.querySelector('.eppop'),d=epDraf
  p.hidden=false}
 function epSave(){const d=epDoc(),b=d&&d.getElementById('eSave');if(!b){epToast('Still opening\u2026 try again in a sec.');return}const w=wins.eprof,sv=w.querySelector('.epsave');sv.disabled=true;sv.textContent='Saving\u2026';
  const er=d.getElementById('eErr');if(er)er.hidden=true;EP.notes.eErr='';b.click();let t=0;
- const iv=setInterval(()=>{const on=d.body.classList.contains('editing');if(!on){clearInterval(iv);tip('Profile saved!');try{if(/^p_/.test(curTab))setTab(curTab)}catch(e){}const x=w.querySelector('[data-x]');x&&x.click();return}
+ const iv=setInterval(()=>{const on=d.body.classList.contains('editing');if(!on){clearInterval(iv);try{if(/^p_/.test(curTab))setTab(curTab)}catch(e){}sv.disabled=false;sv.textContent='Saved';setTimeout(()=>{if(sv.textContent==='Saved')sv.textContent='Save'},1600);epToast('Saved');let k=0;const re=()=>{const eb=d.querySelector('#editBtn');if(eb&&!d.body.classList.contains('editing'))eb.click();if(d.body.classList.contains('editing')){try{epRender()}catch(e){}return}if(++k<20)setTimeout(re,150)};re();return}
   if((er&&!er.hidden&&er.textContent.trim())||++t>60){clearInterval(iv);sv.disabled=false;sv.textContent='Save';if(er&&!er.hidden)epGo(/picture/i.test(er.textContent)?'pics':'about')}},250)}
 openEditWin=function(){openEProf()};
 openEditTab=function(rx){const t=EP_TABS.find(x=>x[2]&&x[2].test(String(rx).replace(/^\/|\/[a-z]*$/g,'')))||EP_TABS.find(x=>x[2]&&rx.test(x[1]));openEProf(t?t[0]:null)};
