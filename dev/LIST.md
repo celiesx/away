@@ -58,6 +58,8 @@
 - 12/9 01:02: emoji button -> our actual emotes, keep the smiley icon (done); PNG background came out black (fixed, keeps transparency); "Re:" on replies (already there); "(no subject)" ok
 - 01:04: unread didn't work (sent mail) -> fixed; hidden sidebar left no way back + lights over "Flagged" -> fixed; page colours from her palettes (whole window, not just accent) -> Window colours in Fonts & Colors; CLICK EVERY BUTTON MYSELF before saying done
 - 01:06 editor: birthday / lives in / before you follow / listening to / connections all typed on the page (no other page); rail list should close after clicking; Activity = her blog entries; Friends = clickable friends
+- 09:04: palette "window colours" grid was confusing/repeated -> replaced with ONE colours panel: Accent / Background / Sidebar / Text, all her colours once, tiny live preview; saves by itself to her account (done, tested on kimchi)
+- BOARDS: other people's profiles = Discord hover card + tiny button -> full Discord profile; My Profile (thin AIM one) stays for her. Envelope buttons go in the Discord button row under the name (envelope+Message, then blog/call/gift/add/star icons, thumbs down inside ⋯) -> asked her yes, waiting
 - asked: why the send sound / it's loud with a picture -> waiting on whether to keep, soften, or remove
 - asked: why the pink outline around the open letter -> it's copied from Mac Mail (shows the selected letter); waiting on keep/remove
 
