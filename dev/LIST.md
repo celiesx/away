@@ -108,3 +108,22 @@
 - Discord-like hover card with more info (likes, games, anime)
 - planner: easier to drag and lay out like Notion
 - new palettes in the planner?
+
+
+## 12/9 10:50-12:42 burst (TO DO, in order)
+1. Edit Profile window edges look wonky (top-right corner near Save) - check live
+2. Blog: posting an entry gets stuck on loading; clicking pfp opens Picture viewer (awkward)
+3. BOARD Profile panel = the LEFT SIDE of the actual Discord profile (full, long is ok). (Earlier revert was wrong)
+4. Remove the envelope button from the Discord profile (redundant w/ Favorite friends widget)
+5. Mail: replies should thread like real email (conversation)
+6. 11:02 "did u not change it for everyone, swap users to me" - unclear, ask (was about monica's account)
+7. Articles: Open Bio should be smooth like SAPIENS; + button = just the plus (no "Write" label); + should offer Post too (short posts like notes), not only articles
+8. Answer: last.fm works with Spotify (if she linked Spotify in last.fm), not Away Tunes mp3. "no spotify on my acc" - check Start menu on monica
+9. Voice channel: other person's avatar missing in voice list (kimchi saw monica w/o pic, monica saw kimchi w/o pic)
+10. Voice window has a scrollbar / scrolls - no scroll
+11. Camera off then screenshare: camera tile froze on last frame - should go away
+12. Hangout chat emoji picker goes off screen; no GIFs in + menu
+13. Hangout chat side panel should only show when viewing the VC, not follow to #general/#counting
+14. Refreshing makes lounge (board window) blank - must restore
+15. Emotes saved in Edit Profile should work without refreshing
+16. 12:42 kimchi name colour is not the one she picked
