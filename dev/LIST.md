@@ -16,6 +16,11 @@
 - emotes she uploaded didn't save (she's at 3/3 gifs) -> show the reason clearly
 - friends not showing in Favorites on her account -> check
 - idea: Social -> "accepting friend requests" on/off (asked if now or later)
+- emotes: old ones not showing in the editor list (she said it twice) -> fixed to keep checking + reload on open
+- FULL PROFILE = the giant pink Discord one (wide, likes + widget boxes), NOT the thin frog window. Refs: pink one (8b109cdc), blake full profile (e4caf4cb)
+- HOVER CARD = small Discord card (blake popout ref 1613ffb2) with likes etc; instead of the big "View Full Profile" button, a TINY button on the card opens the full profile
+- the full profile is also what the editor's My page shows
+- found + fixed: saving the profile was throwing away likes / before-you-follow (now kept, plus widgets)
 
 ## Articles (its own separate site, NOT in the feed, NOT in activity)
 - normal-size homepage/feed; an article opens as a pop-out page on top, Substack size
