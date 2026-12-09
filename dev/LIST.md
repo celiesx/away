@@ -133,3 +133,8 @@
 - 13:03 VC clicking a person = weird layout (my tile sizer fought the focus view) -> fixed\n- 13:04 Video message WMP skin confusing per her friend -> change it; asked what to
 - 13:08 Articles reader = phone-size card like her refs (back ‹, small pic center, name/date left + pic right, bold title), expand button for big. Pop out button (when Articles is open inside Away) -> own phone-size window on the desk w/ taskbar tab, only articles not feed. DONE + tested
 - Video message: waiting for her Apple photos
+
+## 13:29-13:33
+- Video message -> Apple look (QuickTime HUD + Photo Booth red button, videos only, sidebar to replay last 24h). BUILDING
+- Q: private calls get their own VC? Real calls stay on the Nokia, the locked room is demo-only. Told her
+- 13:33 idea: keep phone calls; ALSO "private voice channel" you make, invite someone by sending a little link in their IM. She said "maybe" -> confirm before building
