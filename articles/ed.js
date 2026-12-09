@@ -394,6 +394,7 @@ async function upload(f0) {
   if (!r.ok) throw new Error('up ' + r.status);
   return A.W + '/pp/' + p;
 }
+window.edUpload = f => upload(f);
 async function addMedia(accept, file) {
   const A = R(); const f = file || await pick(accept); if (!f) return;
   const ph = document.createElement('div'); ph.className = 'upl'; ph.contentEditable = 'false'; ph.innerHTML = 'Uploading ' + A.esc(f.name) + '<i></i>';
