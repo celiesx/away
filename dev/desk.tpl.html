@@ -8121,7 +8121,7 @@ function openEProf(tab){if(wins.eprof){show('eprof');if(tab)epGo(tab);return}
 function epReady(){const d=epDoc();if(!d||d.getElementById('epincss'))return;try{xpEdit(EP.f)}catch(e){}
  const l=d.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,600;1,400&display=swap';d.head.append(l);
  const st=d.createElement('style');st.id='epincss';st.textContent=EPINCSS;d.head.append(st);
- setTimeout(()=>{try{const W=EP.f.contentWindow;W.renderEmotes&&W.renderEmotes();W.fillTop&&W.fillTop()}catch(e){}},300);
+ {let k=0;const iv=setInterval(()=>{try{const W=EP.f.contentWindow;W.renderEmotes&&W.renderEmotes();W.fillTop&&W.fillTop()}catch(e){}if(++k>15)clearInterval(iv)},1000)}
  epRender();if(EP.want){epGo(EP.want);EP.want=null}}
 function epMax(w){const big=!w.classList.contains('epbig'),H=innerHeight-30;let ww,hh;if(big){ww=Math.min(860,innerWidth-40);hh=Math.min(H-20,900)}else{ww=440;hh=Math.min(760,innerHeight-70)}
  Object.assign(w.style,{width:ww+'px',height:hh+'px',left:Math.max(0,(innerWidth-ww)/2)+'px',top:Math.max(4,(H-hh)/2)+'px'});w.classList.toggle('epbig',big);const m=w.querySelector('.epmax');m.innerHTML=big?EP_I.min:EP_I.max;m.title=big?'Smaller':'Bigger'}
@@ -8131,7 +8131,7 @@ function epGo(t){const w=wins.eprof;if(!w)return;EP.tab=t;const tb=EP_TABS.find(
  if(t==='page'){sh.classList.remove('on');epRender();return}
  sh.querySelector('.epsh b').textContent=tb[1];sh.classList.add('on');
  const d=epDoc();if(!d)return;const W=EP.f.contentWindow;
- if(t==='health'){try{W.__hlTab(true)}catch(e){}}
+ if(t==='emo'||t==='fav'){try{W.renderEmotes&&W.renderEmotes();W.fillTop&&W.fillTop()}catch(e){}}if(t==='health'){try{W.__hlTab(true)}catch(e){}}
  else{try{W.__hlTab&&W.__hlTab(false)}catch(e){}const b=[...d.querySelectorAll('.xptabs button')].find(x=>tb[2].test(x.textContent));b&&b.click()}
  try{d.getElementById('editForm').scrollTop=0}catch(e){}}
 function epSig(d){const t=d.theme||{};return [d.sn,d.bio,d.avatar,d.banner,d.wallpaper,d.wallDim,t.ac,t.pat,t.p1,t.p2,t.nc,t.likes,JSON.stringify(d.links||[]),d.birthday].join('|')}
