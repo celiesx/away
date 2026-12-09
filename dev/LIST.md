@@ -19,6 +19,16 @@
 - SAPIENS-style closed bio at the end ("Open Bio +"), name links to their page with a grid of their works
 - subscriptions on the side, random quote
 - polls, schedule a post, emoji (ours), emotes (ours)
+- from the Substack article editor (explored 12/9):
+  - byline + = add co-writers on one article
+  - header banner + footer sign-off that shows on every article you write (theirs is called Email header / footer)
+  - More menu: divider, footnote, collapsed content (tap to open), poetry (keeps your exact spacing/indents), poll, code, recipe; skip the money/email stuff
+  - Button menu: subscribe / share / leave a comment / send a message / custom. On Substack the writer adds these by hand; ours can just be automatic at the end
+  - info button: words, characters, reading time, speaking time
+  - version history: every save kept, restore an older one
+  - preview: see it as phone / desktop before posting
+  - text colour palette + highlight, superscript/subscript, align
+  - ignore templates
 - Open as PDF / download so people keep a copy
 - keep articles forever by default (writer can delete); maybe optional "disappear after a day/week"
 - Story Club card size for articles vs smaller posts
