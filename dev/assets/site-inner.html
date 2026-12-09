@@ -943,9 +943,9 @@ document.getElementById("xbPw").addEventListener("click",start);addEventListener
           </div>
           <label for="eFont" hidden>Font</label><select id="eFont" hidden></select>
           <label class="chk"><input type="checkbox" id="eHand"> Handwriting font everywhere (only on this device)</label>
-          <label>Profile colours</label><small class="muted elk">your profile card in boards and your profile window, top colour to bottom colour (the outline uses the top one)</small><div class="pcrow"><input id="eP1" type="color" aria-label="Profile top colour"><input id="eP2" type="color" aria-label="Profile bottom colour"><button id="eP0" class="btn sm" type="button">No colours</button></div><label for="eNc">Name colour</label><small class="muted elk">your username everywhere: boards, buddy list, blog, activity</small><div class="pcrow"><input id="eNc" type="color" aria-label="Name colour"><button id="eNc0" class="btn sm" type="button">Normal colour</button></div><div id="ePcPrev" class="pcprev" aria-hidden="true"><i></i><b>you</b><span>how your card looks</span></div><label for="ePat">Wallpaper</label><small class="muted elk">the pattern behind your blog page</small><select id="ePat"></select>
+          <label>Profile colours</label><small class="muted elk">the background of your card on boards and your profile window. It fades from the first colour into the second.</small><div class="pcrow"><input id="eP1" type="color" aria-label="Profile top colour"><input id="eP2" type="color" aria-label="Profile bottom colour"><button id="eP0" class="btn sm" type="button">Clear</button></div><label for="eNc">Name colour</label><small class="muted elk">the colour of your name everywhere people see it</small><div class="pcrow"><input id="eNc" type="color" aria-label="Name colour"><button id="eNc0" class="btn sm" type="button">Clear</button></div><small class="muted elk">preview:</small><div id="ePcPrev" class="pcprev" aria-hidden="true"><i></i><b>you</b><span>how your card looks</span></div><label for="ePat">Wallpaper</label><small class="muted elk">the pattern behind your blog page</small><select id="ePat"></select>
           <label for="eWp">Or use your own picture (shows instead of the pattern)</label>
-          <div class="avrow"><span id="eWpPrev"></span><input id="eWp" type="file" accept="image/*" aria-label="Wallpaper picture"><button id="eWpRm" class="btn sm" type="button">Remove picture</button></div>
+          <div class="avrow"><span id="eWpPrev"></span><input id="eWp" type="file" accept="image/*" aria-label="Wallpaper picture"><button id="eWpRm" class="btn sm" type="button">Remove picture</button></div><small id="eWpNote" class="muted elk"></small>
           <label for="eWd">Picture dimming</label><small class="muted elk">how dark your picture gets so the boxes on your blog stay easy to read</small>
           <input id="eWd" type="range" min="0" max="90" step="5" value="60" aria-label="Wallpaper dimming">
           <p class="muted">Pictures shrink to fit. The little preview shows how dark it will look. Nothing changes until you save.</p>
@@ -1191,7 +1191,7 @@ const safeUrl = u => { try { const x = new URL(String(u).trim()); return (x.prot
 const PPW = 'https://away-files.celiesx.workers.dev';
 const PP_RE = /^https:\/\/away-files\.celiesx\.workers\.dev\/pp\/[0-9a-f-]{36}\/prof\/[A-Za-z0-9_-]{8,40}\.(gif|png|jpg|webp)$/;
 const okBanner = a => (typeof a === 'string' && PP_RE.test(a)) ? a : (typeof a === 'string' && a.length < 120000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(a)) ? a : '';
-const okWall = a => (typeof a === 'string' && a.length < 120000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(a)) ? a : '';
+const okWall = a => (typeof a === 'string' && PP_RE.test(a)) ? a : (typeof a === 'string' && a.length < 120000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(a)) ? a : '';
 const okAvatar = a => (typeof a === 'string' && PP_RE.test(a)) ? a : (typeof a === 'string' && (/^data:image\/gif;base64,/.test(a) ? a.length < 200000 : a.length < 40000) && /^data:image\/(jpeg|png|gif);base64,[A-Za-z0-9+/=]+$/.test(a)) ? a : '';
 function fromRow(r) {
   r = r && typeof r === 'object' ? r : {};
@@ -3124,7 +3124,7 @@ function readEditor() {
   if ($('eP1').dataset.on) { d.theme.p1 = $('eP1').value; d.theme.p2 = $('eP2').value; } else { delete d.theme.p1; delete d.theme.p2; }
   if ($('eNc').dataset.on) d.theme.nc = $('eNc').value; else delete d.theme.nc;
 }
-function pcPrev() { const el = $('ePcPrev'); if (!el) return; const on = !!$('eP1').dataset.on; el.style.background = on ? 'linear-gradient(180deg,' + $('eP1').value + ',' + $('eP2').value + ')' : ''; el.style.borderColor = on ? $('eP1').value : ''; el.querySelector('b').style.color = $('eNc').dataset.on ? $('eNc').value : ''; }
+function pcPrev() { const el = $('ePcPrev'); if (!el) return; const on = !!$('eP1').dataset.on; el.style.background = on ? 'linear-gradient(180deg,' + $('eP1').value + ',' + $('eP2').value + ')' : ''; el.style.borderColor = on ? $('eP1').value : ''; el.querySelector('b').style.color = $('eNc').dataset.on ? $('eNc').value : ''; try { const me = S.profiles.get(S.uid); if (me) { el.querySelector('b').textContent = me.sn; const av = (S.draft && S.draft.avatar) || me.avatar; const i = el.querySelector('i'); i.style.backgroundImage = av ? 'url("' + av + '")' : ''; i.style.backgroundSize = 'cover'; } } catch { } }
 function pcWire() { if (!$('eP1') || $('eP1').dataset.w) return; $('eP1').dataset.w = 1;
   ['eP1', 'eP2'].forEach(id => $(id).addEventListener('input', () => { $('eP1').dataset.on = $('eP2').dataset.on = '1'; pcPrev(); }));
   $('eNc').addEventListener('input', () => { $('eNc').dataset.on = '1'; pcPrev(); });
@@ -3239,7 +3239,21 @@ function pickBannerSmall(file) {
   fr.readAsDataURL(file);
 }
 function showWpPrev() { const el = $('eWpPrev'); if (!el || !S.draft) return; el.style.backgroundImage = S.draft.wallpaper ? 'url(' + S.draft.wallpaper + ')' : ''; el.style.setProperty('--wd', String((S.draft.wallDim == null ? 60 : S.draft.wallDim) / 100)); el.classList.toggle('has', !!S.draft.wallpaper); const w = $('eWd'); if (w) w.value = S.draft.wallDim == null ? 60 : S.draft.wallDim; }
-function pickWall(file) {
+/* wallpaper goes up as a real file (sharper, no size fights); the small saved copy is only the fallback */
+async function pickWall(file) {
+  if (!file) return;
+  eNote('eWpNote', 'Adding\u2026');
+  try {
+    let blob = file, ext = 'gif';
+    if (!/gif/.test(file.type) || file.size > 8 * 1024 * 1024) {
+      const bmp = await createImageBitmap(file), k = Math.min(1, 1920 / Math.max(bmp.width, bmp.height)), c = document.createElement('canvas');
+      c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k); c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+      blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .85)); ext = 'jpg'; if (!blob) throw 0;
+    }
+    S.draft.wallpaper = await ppUp(blob, ext); showWpPrev(); renderProfile(); eNote('eWpNote', 'Wallpaper added. Press Save to keep it.');
+  } catch { eNote('eWpNote', ''); pickWallSmall(file); }
+}
+function pickWallSmall(file) {
   if (!file) return;
   const fr = new FileReader();
   fr.onload = () => {
@@ -3250,8 +3264,8 @@ function pickWall(file) {
       c.getContext('2d').drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, 0, 0, W, H);
       let out = '';
       for (const q of [.6, .5, .4, .3]) { out = okWall(c.toDataURL('image/jpeg', q)); if (out) break; }
-      if (!out) { const e = $('eErr'); e.textContent = 'That wallpaper is too detailed. Try another picture.'; e.hidden = false; return; }
-      S.draft.wallpaper = out; showWpPrev(); renderProfile();
+      if (!out) { eNote('eWpNote', 'That picture didn\u2019t work. Try another one.'); return; }
+      S.draft.wallpaper = out; showWpPrev(); renderProfile(); eNote('eWpNote', 'Wallpaper added. Press Save to keep it.');
     };
     img.onerror = () => { const e = $('eErr'); e.textContent = 'That file could not be read as a picture.'; e.hidden = false; };
     img.src = fr.result;
