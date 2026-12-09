@@ -110,7 +110,7 @@
 - new palettes in the planner?
 
 
-## 12/9 10:50-12:42 burst (TO DO, in order)
+## 12/9 10:50-12:42 burst (ALL DONE 13:00 except: #6 waiting on her answer, #16 she should re-pick name colour)
 1. Edit Profile window edges look wonky (top-right corner near Save) - check live
 2. Blog: posting an entry gets stuck on loading; clicking pfp opens Picture viewer (awkward)
 3. BOARD Profile panel = the LEFT SIDE of the actual Discord profile (full, long is ok). (Earlier revert was wrong)
@@ -127,3 +127,6 @@
 14. Refreshing makes lounge (board window) blank - must restore
 15. Emotes saved in Edit Profile should work without refreshing
 16. 12:42 kimchi name colour is not the one she picked
+
+- 12:44 last.fm: keep it on the Spotify app for people who can't connect Spotify (read-only) -> DONE
+- Mail threads DONE (count badge + whole conversation in reader)
