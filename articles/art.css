@@ -374,3 +374,23 @@ svg.i{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-
 #pbox .pbf{display:flex;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--line);margin-top:12px}
 #pbox .pbf .sp{flex:1}
 #pbox .btn[disabled]{opacity:.5;cursor:default}
+
+/* reader pops out as a phone-size card (like the Substack app); expand for the big view */
+#rd{left:calc(var(--navw) + (100vw - var(--navw)) / 2);transform:translateX(-50%);width:min(440px,calc(100vw - var(--navw) - 24px));right:auto;border-radius:18px}
+#rd.big{left:calc(var(--navw) + 12px);right:12px;width:auto;transform:none;border-radius:12px}
+#rd .rbar{height:60px;padding:12px 14px}
+#rd .rbar .ib{width:36px;height:36px;border-radius:50%;background:#f2f2f2}
+#rd .rbar .mid img,#rd .rbar .mid span{border-radius:6px}
+#rd:not(.big) .toc{display:none}
+#rd:not(.big) .rcol{max-width:calc(100% - 40px);padding-top:8px}
+#rd:not(.big) .rtitle{font-size:26px;line-height:31px;letter-spacing:-.3px}
+#rd:not(.big) .rsub{font-size:15px;line-height:20px}
+#rd:not(.big) .abody h2{font-size:22px;line-height:28px}
+#rd:not(.big) .rbot .in{gap:8px}
+.rby2{justify-content:space-between;align-items:center}
+.rby2 .bn{font:600 11px/16px var(--cmp);letter-spacing:.3px;text-transform:uppercase}
+.rby2 .avs img,.rby2 .avs span{width:30px!important;height:30px!important}
+.solo #nav,.solo #main{display:none!important}
+.solo #rd{left:0!important;right:0!important;top:0!important;bottom:0!important;width:auto!important;transform:none!important;border-radius:0!important;border:0!important;box-shadow:none!important}
+.solo .toc{display:none!important}
+@media (max-width:700px){#rd{left:0;right:0;top:0;bottom:0;width:auto;transform:none;border-radius:0}}

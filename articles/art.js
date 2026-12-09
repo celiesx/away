@@ -32,10 +32,15 @@ const I = {
   trash: '<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/>',
   back: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
   fwd: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
+  pop: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  expand: '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
   hour: '<path d="M5 22h14M5 2h14M17 22v-4.2a2 2 0 0 0-.6-1.4L12 12l-4.4 4.4a2 2 0 0 0-.6 1.4V22M7 2v4.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V2"/>'
 };
 const ic = n => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + (I[n] || '') + '</svg>';
 const main = $('#main'), rd = $('#rd');
+const SOLO = /[?&]solo=1/.test(location.search);
+const INDESK = (() => { try { return !SOLO && window.top !== window && typeof window.top.openArtWin === 'function'; } catch (e) { return false; } })();
+if (SOLO) document.body.classList.add('solo');
 let ME = null, P = {}, PREF = {}, BASE = 'home';
 const A = {};   // article cache by id
 
@@ -95,7 +100,7 @@ function setNav(k) { $$('#nav a[data-go]').forEach(a => a.classList.toggle('on',
 async function route() {
   const h = decodeURIComponent(location.hash.slice(1)) || 'home';
   const m = h.match(/^p-(\d+)(?:-(\d+))?$/);
-  if (m) { if (!main.dataset.v) await show(BASE); openReader(+m[1], m[2] != null ? +m[2] : null); return; }
+  if (m) { if (!SOLO && !main.dataset.v) await show(BASE); openReader(+m[1], m[2] != null ? +m[2] : null); return; }
   if (h === 'new' || /^e-\d+$/.test(h)) { if (!main.dataset.v) await show(BASE); closeReader(true); if (window.openEditor) window.openEditor(h === 'new' ? null : +h.slice(2)); return; }
   closeReader(true); if (window.closeEditor) window.closeEditor(true);
   if (main.dataset.v === h && h !== 'search') return;
@@ -382,18 +387,18 @@ async function openReader(id, at) {
   const a = await getArticle(id);
   if (!a) { toast('That article is gone'); location.hash = BASE; return; }
   if (RA === id && !rd.hidden) { if (at != null) jump(at); return; }
-  RA = id; rd.hidden = false; document.body.style.overflow = 'hidden';
+  RA = id; rd.hidden = false; document.body.style.overflow = 'hidden'; try { rd.classList.toggle('big', !SOLO && localStorage.getItem('art.big') === '1'); } catch (e) {}
   if (CNT.lk[id] == null) mergeC(await counts([id]));
   const b = bodyOf(a), d = blocksEl(a), pr = PREF[a.uid] || {};
   const by = [a.uid].concat((a.byline || []).filter(u => u !== a.uid && P[u]));
   const heads = $$(':scope>h2,:scope>h3', d);
   rd.setAttribute('style', accVars(a.uid));
-  rd.innerHTML = '<div class="rscroll"><div class="rbar"><button class="ib" data-x title="Close">' + ic('x') + '</button><div class="mid">' + avs(a.uid, 36, '') + '</div><span class="sp"></span>' + (b.voice && mediaOK(b.voice.src) ? '<button class="ib" data-voice title="Listen">' + ic('play') + '</button>' : '') + '<button class="ib" data-more title="More">' + ic('more') + '</button></div>' +
+  rd.innerHTML = '<div class="rscroll"><div class="rbar"><button class="ib" data-x title="' + (SOLO ? 'Close' : 'Back') + '">' + ic(SOLO ? 'x' : 'chl') + '</button><div class="mid">' + avs(a.uid, 30, '') + '</div><span class="sp"></span>' + (b.voice && mediaOK(b.voice.src) ? '<button class="ib" data-voice title="Listen">' + ic('play') + '</button>' : '') + (INDESK ? '<button class="ib" data-pop title="Pop out on your desk">' + ic('pop') + '</button>' : '') + (SOLO ? '' : '<button class="ib" data-big title="Bigger">' + ic('expand') + '</button>') + '<button class="ib" data-more title="More">' + ic('more') + '</button></div>' +
     (heads.length > 1 ? '<div class="toc"><div class="dl">' + heads.map((h, i) => '<i class="' + (h.tagName === 'H3' ? 'l3' : '') + '" data-h="' + i + '"></i>').join('') + '</div><div class="tl"><b>Contents</b>' + heads.map((h, i) => '<a class="' + (h.tagName === 'H3' ? 'l3' : '') + '" data-h="' + i + '">' + esc(h.textContent) + '</a>').join('') + '</div></div>' : '') +
     '<div class="rcol">' + (pr.header && pr.header.img && mediaOK(pr.header.img) ? '<div class="rhead"><img src="' + esc(pr.header.img) + '" alt=""></div>' : '') +
     (a.kind === 'post' ? '<div class="rby npost">' + avs(a.uid, 40) + '<div><div class="bn" style="font:600 15px/20px var(--sans);text-transform:none;letter-spacing:0"><a href="#@' + esc(nm(a.uid)) + '">' + esc(nm(a.uid)) + '</a></div><div class="bd" style="text-transform:none;letter-spacing:0;font:13px/18px var(--sans)">' + esc(ago(a.published_at)) + '</div></div></div><div class="abody nbody">' + d.innerHTML + '</div></div><div class="cmts" id="cmts"></div></div>' : '') +
     (a.kind === 'post' ? '' : '<div class="rpub">' + esc(nm(a.uid)) + '</div><h1 class="rtitle">' + esc(a.title || 'Untitled') + '</h1>' + (a.subtitle ? '<p class="rsub">' + esc(a.subtitle) + '</p>' : '') +
-    '<div class="rby"><span class="avs">' + by.map(u => avs(u, 36)).join('') + '</span><div><div class="bn">' + by.map(u => '<a href="#@' + esc(nm(u)) + '">' + esc(nm(u)) + '</a>').join(', ') + '</div><div class="bd">' + esc(longDate(a.published_at || a.updated_at)) + (a.status !== 'live' ? ' · DRAFT' : '') + (a.expires_at ? '<span class="exp">' + ic('hour') + 'disappears ' + ago2(a.expires_at) + '</span>' : '') + '</div></div></div>' +
+    '<div class="rby rby2"><div><div class="bn">' + by.map(u => '<a href="#@' + esc(nm(u)) + '">' + esc(nm(u)) + '</a>').join(', ') + '</div><div class="bd">' + esc(longDate(a.published_at || a.updated_at)) + (a.status !== 'live' ? ' · DRAFT' : '') + (a.expires_at ? '<span class="exp">' + ic('hour') + 'disappears ' + ago2(a.expires_at) + '</span>' : '') + '</div></div><span class="avs">' + by.map(u => avs(u, 30)).join('') + '</span></div>' +
     '<hr class="rhr"><div class="abody">' + d.innerHTML + '</div>' +
     (b.notes && b.notes.length ? '<div class="fns"><ol>' + b.notes.map((n, i) => '<li id="fn' + (i + 1) + '">' + clean(n) + '</li>').join('') + '</ol></div>' : '') +
     (pr.footer && pr.footer.html ? '<div class="rfoot abody">' + clean(pr.footer.html) + '</div>' : '') +
@@ -402,6 +407,8 @@ async function openReader(id, at) {
     '<div class="rbot" data-id="' + id + '"><div class="in"><button data-like class="' + (CNT.myLk.has(id) ? 'on' : '') + '">' + ic('heart') + '<span>' + fmtN(CNT.lk[id] || 0) + '</span></button><button data-cm>' + ic('msg') + '<span>' + fmtN(CNT.cm[id] || 0) + '</span></button><button data-rs class="' + (CNT.myRs.has(id) ? 'rsd' : '') + '">' + ic('restack') + '<span>' + fmtN(CNT.rs[id] || 0) + '</span></button><button data-sh>' + ic('share') + '</button></div></div>';
   const sc = $('.rscroll', rd), bar = $('.rbar', rd), body = $('.abody', rd);
   $('[data-x]', rd).onclick = () => closeReader();
+  { const bg = $('[data-big]', rd); if (bg) bg.onclick = () => { rd.classList.toggle('big'); try { localStorage.setItem('art.big', rd.classList.contains('big') ? '1' : ''); } catch (e) {} }; }
+  { const pp = $('[data-pop]', rd); if (pp) pp.onclick = () => { try { window.top.openArtWin(id, a.title || nm(a.uid)); } catch (e) {} closeReader(); }; }
   $('[data-more]', rd).onclick = e => { const it = [{ i: 'link', t: 'Copy link', fn: () => share(id) }, { i: 'file', t: 'Open as PDF', fn: () => window.print() }]; if (a.uid === ME) it.push('-', { i: 'edit', t: 'Edit', fn: () => go('e-' + id) }, delItem(a)); menu(e.currentTarget, it); };
   const vb = $('[data-voice]', rd); if (vb) vb.onclick = () => playFloat(b.voice.src, a.title, nm(a.uid), P[a.uid] && P[a.uid].avatar);
   wireActs($('.rbot', rd), id);
@@ -433,6 +440,7 @@ function jump(at) {
 }
 function flash(el) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 2300); }
 function closeReader(silent) {
+  if (SOLO) { try { window.parent.postMessage({ t: 'artClose' }, location.origin); } catch (e) {} return; }
   if (rd.hidden) return; rd.hidden = true; rd.innerHTML = ''; RA = null; document.body.style.overflow = '';
   if (!silent) location.hash = BASE;
 }
@@ -560,6 +568,7 @@ async function boot() {
   const g = await sb.auth.getSession(); const ses = g && g.data && g.data.session;
   if (!ses) { gate('Sign in on Away first', 'Articles uses your Away account. Sign in there, then come back.'); return; }
   ME = ses.user.id;
+  if (SOLO) { document.title = 'Article'; }
   const [pr, pf] = await Promise.all([sb.from('profiles').select('id,sn,avatar,bio,banner').limit(1000), sb.from('article_prefs').select('uid,header,footer,accent')]);
   (pr.data || []).forEach(p => P[p.id] = p); (pf.data || []).forEach(x => PREF[x.uid] = x);
   if (!P[ME]) { gate('Members only', 'This is only for people on Away.'); return; }
