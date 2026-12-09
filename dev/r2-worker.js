@@ -27,7 +27,7 @@ async function total(env) {
 export default {
   async fetch(req, env) {
     const u = new URL(req.url), o = req.headers.get('Origin') || '';
-    const cors = { 'Access-Control-Allow-Origin': ORIG.includes(o) ? o : ORIG[0], 'Access-Control-Allow-Headers': 'authorization,content-type', 'Access-Control-Allow-Methods': 'GET,POST,OPTIONS', 'Access-Control-Max-Age': '86400', Vary: 'Origin' };
+    const cors = { 'Access-Control-Allow-Origin': ORIG.includes(o) ? o : ORIG[0], 'Access-Control-Allow-Headers': 'authorization,content-type,range', 'Access-Control-Allow-Methods': 'GET,POST,OPTIONS', 'Access-Control-Max-Age': '86400', Vary: 'Origin' };
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
     const J = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { ...cors, 'content-type': 'application/json' } });
     try {
@@ -45,10 +45,19 @@ export default {
       // profile pictures and banners (public, unguessable names, cached for a long time)
       if (req.method === 'GET' && u.pathname.startsWith('/pp/')) {
         const p = decodeURIComponent(u.pathname.slice(4));
-        if (!/^[0-9a-f-]{36}\/prof\/[A-Za-z0-9_-]{8,40}\.(gif|png|jpg|webp)$/.test(p)) return new Response('Not found', { status: 404, headers: cors });
-        const ob = await env.FILES.get('media/' + p);
+        if (!/^[0-9a-f-]{36}\/prof\/[A-Za-z0-9_-]{8,40}\.(gif|png|jpg|webp)$/.test(p) && !/^[0-9a-f-]{36}\/art\/[A-Za-z0-9_-]{8,40}\.(gif|png|jpg|webp|mp3|m4a|aac|wav|ogg|mp4|webm|mov)$/.test(p)) return new Response('Not found', { status: 404, headers: cors });
+        // articles: audio/video need byte ranges so they can seek (Safari needs this to play at all)
+        const rg = req.headers.get('range'), m = rg && /^bytes=(\d*)-(\d*)$/.exec(rg);
+        let ob, part = null;
+        if (m) {
+          const hd = await env.FILES.head('media/' + p); if (!hd) return new Response('Not found', { status: 404, headers: cors });
+          const sz = hd.size; let s = m[1] === '' ? Math.max(0, sz - (+m[2] || 0)) : +m[1], e = m[1] !== '' && m[2] !== '' ? Math.min(+m[2], sz - 1) : sz - 1;
+          if (s >= sz || s > e) return new Response(null, { status: 416, headers: { ...cors, 'Content-Range': 'bytes */' + sz } });
+          ob = await env.FILES.get('media/' + p, { range: { offset: s, length: e - s + 1 } }); part = { s, e, sz };
+        } else ob = await env.FILES.get('media/' + p);
         if (!ob) return new Response('Not found', { status: 404, headers: cors });
-        const h = new Headers(cors); ob.writeHttpMetadata(h); h.set('etag', ob.httpEtag); h.set('Access-Control-Allow-Origin', '*'); h.set('cache-control', 'public, max-age=31536000, immutable');
+        const h = new Headers(cors); ob.writeHttpMetadata(h); h.set('etag', ob.httpEtag); h.set('Access-Control-Allow-Origin', '*'); h.set('cache-control', 'public, max-age=31536000, immutable'); h.set('accept-ranges', 'bytes');
+        if (part) { h.set('content-range', 'bytes ' + part.s + '-' + part.e + '/' + part.sz); h.set('content-length', String(part.e - part.s + 1)); return new Response(ob.body, { status: 206, headers: h }); }
         return new Response(ob.body, { headers: h });
       }
       if (req.method === 'GET' && u.pathname === '/') return new Response('ok', { headers: cors });

@@ -8,6 +8,15 @@
   - vibe: chic Ferrante / Substack / SAPIENS, NOT scrapbook textures
   - square pfp on profile and blog (circles only in Mail)
 
+## Editor fixes (12/9, 00:46)
+- I mixed up blog profile vs real profile. Blog profile (FB-style Away Explorer page) is SEPARATE from the real profile (the one from boards / buddy list)
+- "My page" in the editor = the REAL profile, laid out like her pink Discord profile ref (d2fd6fad): left = banner, pic, name, status, bio, member since, links; right = tabs + widget boxes. About me, Social, Favorites, Pictures, Page look, Links edited right on it
+- "Blog profile" = its own tab; background/pattern lives there (only for blog)
+- Health + Emotes boxes too long -> normal size
+- emotes she uploaded didn't save (she's at 3/3 gifs) -> show the reason clearly
+- friends not showing in Favorites on her account -> check
+- idea: Social -> "accepting friend requests" on/off (asked if now or later)
+
 ## Articles (its own separate site, NOT in the feed, NOT in activity)
 - normal-size homepage/feed; an article opens as a pop-out page on top, Substack size
 - at most a small "X posted something" ping elsewhere
