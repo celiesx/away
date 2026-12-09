@@ -2779,7 +2779,7 @@ function friendly(e) {
 }
 const showSoErr = t => { const e = $('soErr'); e.textContent = t; e.hidden = !t; };
 
-const SYNC_KEYS = ['am.auto', 'am.bar', 'am.closed', 'am.dock', 'am.hand', 'am.hid', 'am.notif', 'am.sound', 'am.theme', 'am.tone'];
+const SYNC_KEYS = ['am.auto', 'am.bar', 'am.closed', 'am.dock', 'am.hand', 'am.hid', 'am.notif', 'am.sound', 'am.theme', 'am.tone', 'mm.prefs'];
 var syncOn = false, syncT = null;
 const syncKey = k => SYNC_KEYS.includes(k) || (!!S.uid && k === 'am.sp.' + S.uid);
 const syncList = () => S.uid ? SYNC_KEYS.concat(['am.sp.' + S.uid]) : SYNC_KEYS;

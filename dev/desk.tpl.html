@@ -1518,7 +1518,7 @@ html body .w.w.w.w.w.w.w.mmwin:not(.wskin)>.grip,html body .w.w.w.w.w.w.w.mmcomp
 @container (max-width:300px){.mmtr .mmpill:nth-of-type(4){display:none!important}.mmread .mmempty{font-size:16px}}
 .mmread .mmempty{white-space:nowrap}.mmrd{overflow-x:hidden!important}.mmcat span{white-space:nowrap}
 @container (max-width:300px){.mmcat{min-width:36px;padding:0 8px!important}.mmcat.on span{display:none}.mmcat.all.on span{display:inline}}.w.mmnoside .mmside{visibility:hidden}
-.w.mmnoside.mmwin>.wt{width:110px!important}
+.w.mmnoside.mmwin>.wt{width:74px!important}
 /* sidebar: a floating rounded panel */
 .mmside{margin:8px 0 8px 8px;border-radius:14px;background:var(--mmside);box-shadow:inset 0 0 0 .5px #0000000f;display:flex;flex-direction:column;min-height:0;overflow:hidden}
 .mmsideh{height:44px;flex:none;display:flex;justify-content:flex-end;align-items:center;padding:0 10px}
@@ -1884,14 +1884,37 @@ html body .w.mmcomp .awg2 button:hover{background:#0000000d;color:inherit}
 html body .w.mmcomp .awg2.ge img{width:28px;height:28px}
 .w.mmnoside .mmtl{padding-left:84px}
 .mmsbt2{flex:none;margin-right:6px}
-.mmthm{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px;max-width:420px}
-.mmthm button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px!important;border-radius:8px!important}
-.mmthm button.on .mmtp{box-shadow:0 0 0 2px var(--mmbg),0 0 0 4px var(--mmacc)}
-.mmthm small{font-size:10px;color:var(--mmsub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:76px}
-.mmtp{display:grid;grid-template-columns:30% 1fr;grid-template-rows:1fr 1fr;width:70px;height:46px;border-radius:7px;overflow:hidden;background:var(--a);box-shadow:0 0 0 .5px #0003}
-.mmtp i:nth-child(1){grid-row:1/3;background:var(--b)}
-.mmtp i:nth-child(2){margin:6px 6px 2px;border-radius:3px;background:var(--d)}
-.mmtp i:nth-child(3){margin:2px 6px 6px;border-radius:3px;background:var(--c)}
+.mmcw{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px 20px;align-items:start}
+.mmprev{grid-row:1;grid-column:1;display:grid;grid-template-columns:24% 34% 1fr;height:118px;border-radius:9px;overflow:hidden;background:var(--mmbg);box-shadow:0 2px 8px #0002,0 0 0 .5px #0003}
+.mmpv-s{background:var(--mmside);padding:16px 5px 0;display:flex;flex-direction:column;gap:5px}
+.mmpv-s i{height:6px;border-radius:3px;background:var(--mmdim);opacity:.5}
+.mmpv-s i.on{background:var(--mmacc);opacity:1}
+.mmpv-l{padding:14px 4px 0;display:flex;flex-direction:column;gap:3px;border-right:1px solid var(--mmline)}
+.mmpv-r{position:relative;padding:4px 4px 4px 8px;border-radius:4px;display:flex;flex-direction:column;gap:3px}
+.mmpv-r b{height:4px;width:70%;border-radius:2px;background:var(--mmfg)}
+.mmpv-r i{height:3px;width:90%;border-radius:2px;background:var(--mmsub)}
+.mmpv-r.sel{background:var(--mmacc)}.mmpv-r.sel b,.mmpv-r.sel i{background:var(--mmaccink,#fff)}
+.mmpv-r .dot{position:absolute;left:2px;top:5px;width:4px;height:4px;border-radius:50%;background:var(--mmacc)}
+.mmpv-m{padding:16px 8px 0;display:flex;flex-direction:column;gap:5px}
+.mmpv-m b{height:5px;width:55%;border-radius:3px;background:var(--mmfg)}
+.mmpv-m i{height:3px;border-radius:2px;background:var(--mmsub)}.mmpv-m i.s{width:60%}
+.mmslots{grid-row:2;grid-column:1;display:flex;flex-direction:column;gap:4px}
+.mmslot{display:flex!important;align-items:center;gap:10px;padding:6px 8px!important;border-radius:8px!important;text-align:left}
+.mmslot:hover{background:var(--mmhover)!important}.mmslot.on{background:var(--mmsel)!important}
+.mmslot b{display:block;font-size:13px;font-weight:600;color:var(--mmfg)}
+.mmslot small{display:block;font-size:10.5px;color:var(--mmsub);line-height:1.25}
+.mmsw2{flex:none;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002;display:grid;place-items:center;background-image:linear-gradient(135deg,#fff 50%,#e5e5ea 50%)}
+.mmsw2 em{font-style:normal;font-size:8px;color:#6e6e73}
+.mmpick{grid-row:1/3;grid-column:2;min-width:0}
+.mmpickh{font-size:12px;color:var(--mmsub);margin-bottom:8px}.mmpickh b{color:var(--mmfg)}
+.mmgrid{display:flex;flex-wrap:wrap;gap:6px}
+.mmgrid button{width:24px!important;height:24px!important;border-radius:50%!important;box-shadow:inset 0 0 0 1px #0002!important}
+.mmgrid button.on{box-shadow:0 0 0 2px var(--mmbg),0 0 0 4px var(--mmfg)!important}
+.mmgrid .mmc0{width:auto!important;padding:0 9px!important;border-radius:12px!important;font-size:11px!important;color:var(--mmsub)!important;background:var(--mmpill)!important}
+.mmcust{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;color:var(--mmsub)}
+.mmcust input{width:34px;height:24px;border:1px solid var(--mmline);border-radius:6px;padding:1px;background:#fff}
+.mmcwf{grid-column:1/3;display:flex;align-items:center;gap:12px;border-top:1px solid var(--mmline);padding-top:12px}
+.mmcwf small{font-size:11px;color:var(--mmsub)}
 .fpx .fpbd{display:flex;gap:6px}
 .fpx .fpbd select{border:1px solid var(--fpline);border-radius:8px;background:var(--fpcard);color:var(--fpfg);font:14px -apple-system,"Helvetica Neue",Arial,sans-serif;padding:4px 6px;cursor:pointer}
 .fpx .fploc{display:flex;flex-wrap:wrap;gap:2px}
@@ -8045,7 +8068,7 @@ function openDoco(){if(MAILOFF){ntOpen(true);return}if(!gateOk('mail')){awGate('
 /* ===== Mail: copies macOS Mail (sidebar, message list with category pills, reading pane, toolbar pills, compose window, settings) on top of the same letters + mail_notes data as My Mail ===== */
 const MM_PAL_X={'berry garden':['#E7BDE1','#CABEDA','#F1ECC3','#D17542','#E4C17E','#E3EB7C','#A7C2D1'],'lavender':['#C9BEDA','#C6C4DD','#B1A4C3','#E6DDF0','#D0BFDD','#5B506C','#E2D3F2'],'midnight sky':['#7589A2','#4E6188','#909BBB','#C0C6DE','#566288','#CAD1D9','#3A405B'],'sea sza':['#15253F','#354E6B','#889BB0','#ACBFD4','#405066','#263042','#566C86'],'vista white':['#F8F4F3','#DBCFCB','#E7DEDD','#F8EFEE','#FFFFFF'],'jungle mist':['#B7D0D4','#D6E3E9','#D9DCE1','#F0F1F5','#DCDCDA'],'pink flare':['#DABCC4','#7A5C64','#D9B1B4','#59484A','#DDC0C9'],'puce':['#CD8495','#B8AAA7','#D5B4BB','#ECE3E6','#A5BBD3']};
 let MMP={dark:false,acc:'#D0457F',lines:2,bold:false,tip:1};try{Object.assign(MMP,JSON.parse(localStorage.getItem('mm.prefs')||'{}'))}catch(e){}
-function mmSaveP(){try{localStorage.setItem('mm.prefs',JSON.stringify(MMP))}catch(e){}}
+function mmSaveP(){mmSync();try{localStorage.setItem('mm.prefs',JSON.stringify(MMP))}catch(e){}}
 Object.assign(DOCO,{cat:'all',uo:false,srch:false});
 const MI={
  tray:'<path d="M3 12.5l2.2-6.3c.2-.5.6-.8 1.1-.8h9.4c.5 0 .9.3 1.1.8L19 12.5v4.3c0 .7-.5 1.2-1.2 1.2H4.2c-.7 0-1.2-.5-1.2-1.2z"/><path d="M3 12.5h4.6l1 2h4.8l1-2H19"/>',
@@ -8094,10 +8117,18 @@ const MMU=new Set((()=>{try{return JSON.parse(localStorage.getItem('mm.unread')|
 function mmSaveU(){try{localStorage.setItem('mm.unread',JSON.stringify([...MMU].slice(-300)))}catch(e){}}
 {const _da=docoAll;docoAll=function(){const R=_da();R.forEach(x=>{if(x.out)x.unread=MMU.has(x.key)});return R}}
 function mmPalAll(){return Object.assign({},typeof PL_PAL!=='undefined'?PL_PAL:{},typeof MM_PAL_X!=='undefined'?MM_PAL_X:{})}
-function mmThemeVars(name,dark){const P=mmPalAll()[name];if(!P)return null;const s=P.slice().sort((a,b)=>fpLum(b)-fpLum(a)),hi=s[0],h2=s[1]||hi,mid=s[Math.floor(s.length/2)],lo=s[s.length-1],M=(c,p,w)=>'color-mix(in srgb,'+c+' '+p+'%,'+w+')';
- if(!dark)return {'--mmbg':M(hi,30,'#fff'),'--mmside':M(h2,42,'#fff'),'--mmline':M(mid,30,'#fff'),'--mmpill':M(hi,12,'#fff'),'--mmsel':M(mid,42,'#fff'),'--mmhover':M(lo,7,'transparent'),'--mmtip':M(h2,30,'#fff'),'--mmfg':M(lo,55,'#1d1d1f'),'--mmsub':M(lo,45,'#6e6e73'),'--mmav1':M(mid,70,'#fff'),'--mmav2':mid};
- return {'--mmbg':M(lo,35,'#161616'),'--mmside':M(lo,50,'#202020'),'--mmline':M(mid,22,'#2a2a2a'),'--mmpill':M(lo,45,'#333'),'--mmsel':M(mid,35,'#333'),'--mmhover':'#ffffff0d','--mmtip':M(lo,40,'#2a2a2a'),'--mmfg':M(hi,25,'#f2f2f7'),'--mmsub':M(hi,30,'#a1a1a6'),'--mmav1':M(mid,60,'#333'),'--mmav2':mid}}
-function mmTheme(w){const keys=['--mmbg','--mmside','--mmline','--mmpill','--mmsel','--mmhover','--mmtip','--mmfg','--mmsub','--mmav1','--mmav2'];keys.forEach(k=>w.style.removeProperty(k));const v=MMP.theme&&mmThemeVars(MMP.theme,!!MMP.dark);if(v)for(const k in v)w.style.setProperty(k,v[k])}
+function mmAllCols(){const seen=new Set(),R=[];Object.values(mmPalAll()).forEach(P=>P.forEach(c=>{const k=c.toLowerCase();if(!seen.has(k)){seen.add(k);R.push(c)}}));const hsl=h=>{const n=parseInt(h.slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;let hu=0;if(d){hu=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;hu*=60;if(hu<0)hu+=360}const s=d?d/(1-Math.abs(2*l-1)):0;return [s<.12?400:Math.round(hu/24),l]};return R.filter(c=>/^#[0-9a-f]{6}$/i.test(c)).sort((a,b)=>{const A=hsl(a),B=hsl(b);return A[0]-B[0]||B[1]-A[1]})}
+const MM_SLOTS=[['acc','Accent','selected mail, buttons, the blue dots'],['bg','Background','behind the mail list and the letter'],['side','Sidebar','the mailbox list on the left'],['fg','Text','words everywhere']];
+function mmColVars(c){const M=(a,p,b)=>'color-mix(in srgb,'+a+' '+p+'%,'+b+')',o={};if(!c)return o;const bg=c.bg,fg=c.fg,sd=c.side;
+ if(bg){o['--mmbg']=bg;o['--mmpill']=M(bg,70,'#fff');o['--mmtip']=M(bg,85,'#000');o['--mmsel']=M(bg,82,'#000')}
+ if(sd)o['--mmside']=sd;
+ if(fg){o['--mmfg']=fg;o['--mmsub']=M(fg,62,bg||'#fff');o['--mmdim']=M(fg,48,bg||'#fff');o['--mmline']=M(fg,13,bg||'#fff');o['--mmhover']=M(fg,6,'transparent')}
+ else if(bg)o['--mmline']=M(bg,86,'#000');
+ return o}
+function mmTheme(w){['--mmbg','--mmside','--mmline','--mmpill','--mmsel','--mmhover','--mmtip','--mmfg','--mmsub','--mmdim','--mmav1','--mmav2'].forEach(k=>w.style.removeProperty(k));const v=mmColVars(MMP.col);for(const k in v)w.style.setProperty(k,v[k])}
+
+let mmSyncT=null;function mmSync(){clearTimeout(mmSyncT);mmSyncT=setTimeout(async()=>{try{const sb=docoSB(),uid=window.deskUid;if(!sb||!uid)return;const r=await sb.from('user_settings').select('data').eq('owner',uid).maybeSingle();const d=Object.assign({},(r&&r.data&&r.data.data)||{});d['mm.prefs']=JSON.stringify(MMP);await sb.from('user_settings').upsert({owner:uid,data:d,updated_at:new Date().toISOString()})}catch(e){}},800)}
+async function mmPull(){try{const sb=docoSB(),uid=window.deskUid;if(!sb||!uid)return;const r=await sb.from('user_settings').select('data').eq('owner',uid).maybeSingle();const s=r&&r.data&&r.data.data&&r.data.data['mm.prefs'];if(s){const o=JSON.parse(s);Object.assign(MMP,o);try{localStorage.setItem('mm.prefs',s)}catch(e){}mmApply(wins.amail);mmDraw()}}catch(e){}}
 function mmFlag(it,on){if(!it||it.type!=='letter')return;it.l.starred=on;const sb=docoSB();try{sb.from('letters').update({starred:on}).eq('id',it.l.id).then(()=>{},()=>{})}catch(e){}mmDraw()}
 async function mmUnread(it){if(!it)return;if(it.out){it.unread=true;MMU.add(it.key);mmSaveU();mmDraw();return}const sb=docoSB();it.unread=true;try{if(it.type==='note'){it.n.read_at=null;await sb.from('mail_notes').update({read_at:null}).eq('id',it.n.id)}else if(!it.out){it.l.read_at=null;await sb.from('letters').update({read_at:null}).eq('id',it.l.id)}}catch(e){}docoCount();mmDraw()}
 function mmMoveMenu(x,y,it){if(!it)return;ctxMenu(x,y,[['Inbox','in'],['Archive','saved'],['Work','work'],['Private','priv']].concat(it.out?[['Sent','sent']]:[]).filter(m=>m[1]!==it.folder&&!(it.out&&m[1]==='in')).map(m=>[m[0],()=>{docoSet(it,m[1]);DOCO.sel=null;mmDraw()}]))}
@@ -8217,7 +8248,11 @@ function mmSettings(tab){tab=tab||DOCO.stab||'fonts';DOCO.stab=tab;const e=bEsc,
  const pals=Object.entries(Object.assign({},PL_PAL,MM_PAL_X));
  let body='';
  if(tab==='general')body='<div class="mmsr"><label>Appearance:</label><div class="mmseg"><button data-ap="0" class="'+(MMP.dark?'':'on')+'">Light</button><button data-ap="1" class="'+(MMP.dark?'on':'')+'">Dark</button></div></div><div class="mmsr"><label></label><label class="mmck"><input type="checkbox" data-pk="tip"'+(MMP.tip?' checked':'')+'> Show the "See All Messages" tip</label></div>';
- else if(tab==='fonts')body='<div class="mmsr top"><label>Window colours:</label><div class="mmthm"><button data-thm="" class="'+(MMP.theme?'':'on')+'"><span class="mmtp" style="--a:#fff;--b:#f2f2f4;--c:#e5e5ea;--d:'+MMP.acc+'"><i></i><i></i><i></i></span><small>Mac</small></button>'+pals.map(([nm])=>{const v=mmThemeVars(nm,!!MMP.dark);return '<button data-thm="'+e(nm)+'" class="'+(MMP.theme===nm?'on':'')+'"><span class="mmtp" style="--a:'+v['--mmbg']+';--b:'+v['--mmside']+';--c:'+v['--mmsel']+';--d:'+MMP.acc+'"><i></i><i></i><i></i></span><small>'+e(nm)+'</small></button>'}).join('')+'</div></div><div class="mmsr top"><label>Accent colour:</label><div class="mmpals">'+pals.map(([nm,cs])=>'<div class="mmpal"><small>'+e(nm)+'</small><div>'+cs.map(c=>'<button data-acc="'+c+'" style="background:'+c+'" class="'+(MMP.acc.toLowerCase()===c.toLowerCase()?'on':'')+'" title="'+c+'"></button>').join('')+'</div></div>').join('')+'</div></div><div class="mmsr"><label></label><button class="mmbtn" data-acc="#D0457F">Use the pink one</button></div>';
+ else if(tab==='fonts'){const sl=DOCO.cslot||'acc',col=MMP.col||{},cur=sl==='acc'?MMP.acc:(col[sl]||''),cols=mmAllCols();
+  body='<div class="mmcw"><div class="mmprev"><div class="mmpv-s"><i class="on"></i><i></i><i></i><i></i></div><div class="mmpv-l"><div class="mmpv-r sel"><b></b><i></i></div><div class="mmpv-r"><span class="dot"></span><b></b><i></i></div><div class="mmpv-r"><b></b><i></i></div></div><div class="mmpv-m"><b></b><i></i><i></i><i class="s"></i></div></div>'
+   +'<div class="mmslots">'+MM_SLOTS.map(s=>{const v=s[0]==='acc'?MMP.acc:(col[s[0]]||'');return '<button class="mmslot'+(s[0]===sl?' on':'')+'" data-slot="'+s[0]+'"><span class="mmsw2" style="background:'+(v||'transparent')+'">'+(v?'':'<em>Mac</em>')+'</span><span><b>'+s[1]+'</b><small>'+s[2]+'</small></span></button>'}).join('')+'</div>'
+   +'<div class="mmpick"><div class="mmpickh">Pick a colour for <b>'+e((MM_SLOTS.find(s=>s[0]===sl)||MM_SLOTS[0])[1])+'</b></div><div class="mmgrid">'+(sl==='acc'?'':'<button class="mmc0'+(cur?'':' on')+'" data-col="" title="Mac default">Mac</button>')+cols.map(c=>'<button data-col="'+c+'" style="background:'+c+'" title="'+c+'"'+(cur&&cur.toLowerCase()===c.toLowerCase()?' class="on"':'')+'></button>').join('')+'</div><label class="mmcust">Your own: <input type="color" value="'+(/^#[0-9a-f]{6}$/i.test(cur)?cur:'#d0457f')+'"></label></div>'
+   +'<div class="mmcwf"><button class="mmbtn" data-reset="1">Back to Mac colours</button><small>Saves by itself, on every computer you use.</small></div></div>'}
  else body='<div class="mmsr"><label>List preview:</label><select data-pk="lines">'+[[0,'None'],[1,'1 Line'],[2,'2 Lines'],[3,'3 Lines']].map(o=>'<option value="'+o[0]+'"'+(+MMP.lines===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></div><div class="mmsr"><label></label><label class="mmck"><input type="checkbox" data-pk="bold"'+(MMP.bold?' checked':'')+'> Display unread messages with bold font</label></div>';
  const html='<div class="mmsw"><div class="mmstabs">'+T.map(t=>'<button data-tab="'+t[0]+'" class="'+(t[0]===tab?'on':'')+'"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">'+t[2]+'</svg><span>'+t[1]+'</span></button>').join('')+'</div><div class="mmsbody">'+body+'</div></div>';
  if(!w){w=mkWin(id,'Fonts & Colors',APPICON,html,{w:560,h:420,x:Math.max(20,innerWidth/2-280),y:90});w.classList.add('mmsetw')}else{w.querySelector('.mmsw').outerHTML=html;show(id)}
@@ -8225,11 +8260,11 @@ function mmSettings(tab){tab=tab||DOCO.stab||'fonts';DOCO.stab=tab;const e=bEsc,
  const redraw=()=>{mmSaveP();mmApply(wins.amail);mmDraw();mmSettings(tab)};
  w.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>mmSettings(b.dataset.tab));
  w.querySelectorAll('[data-ap]').forEach(b=>b.onclick=()=>{MMP.dark=b.dataset.ap==='1';redraw()});
- w.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{MMP.acc=b.dataset.acc;redraw()});w.querySelectorAll('[data-thm]').forEach(b=>b.onclick=()=>{MMP.theme=b.dataset.thm;redraw()});
+ w.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>{DOCO.cslot=b.dataset.slot;mmSettings(tab)});const setC=v=>{const sl=DOCO.cslot||'acc';if(sl==='acc')MMP.acc=v||'#D0457F';else{MMP.col=Object.assign({},MMP.col||{});if(v)MMP.col[sl]=v;else delete MMP.col[sl]}redraw()};w.querySelectorAll('[data-col]').forEach(b=>b.onclick=()=>setC(b.dataset.col));const cu=w.querySelector('.mmcust input');if(cu){cu.onchange=()=>setC(cu.value)}const rs=w.querySelector('[data-reset]');if(rs)rs.onclick=()=>{MMP.acc='#D0457F';MMP.col={};delete MMP.theme;redraw()};
  w.querySelectorAll('[data-pk]').forEach(i=>i.onchange=()=>{const k=i.dataset.pk;MMP[k]=i.type==='checkbox'?(i.checked?1:0):+i.value;redraw()})}
 docoDraw=function(){mmDraw()};
 openDoco=function(){if(!gateOk('mail')){awGate('mail','Mail',openDoco);return}if(wins.amail){const w=wins.amail;if(!w.classList.contains('hide')&&w.style.display!=='none'&&w.classList.contains('top')){show('amail');docoLoad();return}show('amail');docoLoad();return}
- const W=Math.min(1040,innerWidth-40),H=Math.min(640,innerHeight-60);const w=mkWin('amail','Mail',APPICON,'<div class="mmw"></div>',{w:W,h:H,x:Math.max(10,innerWidth/2-W/2),y:24});w.classList.add('mmwin');DOCO.f='in';DOCO.sel=null;mmDraw();docoLoad()};
+ const W=Math.min(1040,innerWidth-40),H=Math.min(640,innerHeight-60);const w=mkWin('amail','Mail',APPICON,'<div class="mmw"></div>',{w:W,h:H,x:Math.max(10,innerWidth/2-W/2),y:24});w.classList.add('mmwin');DOCO.f='in';DOCO.sel=null;mmDraw();docoLoad();mmPull()};
 MAILOFF=false;
 
 const EPINCSS="html body.xpx,html body.xpx #app,html body.xpx #desk,html body.xpx #editWin,html body.xpx #editForm{background:#faf7f1!important;background-image:none!important;border:0!important;box-shadow:none!important}\nhtml body.xpx #editWin{padding:0!important;margin:0!important}\nhtml body.xpx .xptabs,html body.xpx #editForm>.actions,html body.xpx #editForm details.esec>summary{display:none!important}\nhtml body.xpx #editForm{padding:14px 18px 40px!important;font:15px/1.55 Gelasio,Georgia,serif!important;color:#2a211a!important;scrollbar-width:thin;scrollbar-color:#cfc5b5 transparent}\nhtml body.xpx #editForm details.esec{border:0!important;background:none!important;padding:0!important;margin:0!important;box-shadow:none!important}\nhtml body.xpx #editForm label,html body.xpx #editForm b{font:600 11px/1.4 -apple-system,\"Helvetica Neue\",Arial,sans-serif!important;letter-spacing:.08em!important;text-transform:uppercase!important;color:#7b7064!important;display:block;margin:16px 0 6px!important}\nhtml body.xpx #editForm label.chk{text-transform:none!important;letter-spacing:0!important;font:14px Gelasio,Georgia,serif!important;color:#2a211a!important;display:flex!important;align-items:center;gap:8px}\nhtml body.xpx #editForm label small{text-transform:none;letter-spacing:0;font-weight:400}\nhtml body.xpx #editForm p,html body.xpx #editForm .fine,html body.xpx #editForm .muted,html body.xpx #editForm small{font:italic 13px/1.5 Gelasio,Georgia,serif!important;color:#7b7064!important}\nhtml body.xpx #editForm input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),html body.xpx #editForm textarea,html body.xpx #editForm select{border:1px solid #ddd3c4!important;border-radius:8px!important;background:#fffdf9!important;padding:9px 11px!important;font:15px Gelasio,Georgia,serif!important;color:#2a211a!important;box-shadow:none!important;outline:0;box-sizing:border-box}\nhtml body.xpx #editForm input:focus,html body.xpx #editForm textarea:focus,html body.xpx #editForm select:focus{border-color:#2a211a!important}\nhtml body.xpx #editForm .btn,html body.xpx #editForm button{border:1px solid #ddd3c4!important;border-radius:8px!important;background:#fffdf9!important;background-image:none!important;color:#2a211a!important;font:500 12px -apple-system,\"Helvetica Neue\",Arial,sans-serif!important;box-shadow:none!important;padding:6px 12px!important;text-shadow:none!important}\nhtml body.xpx #editForm .btn:hover,html body.xpx #editForm button:hover{background:#f0eadf!important}\nhtml body.xpx #editForm input[type=color]{border:1px solid #ddd3c4!important;border-radius:6px!important;background:#fff!important}\nhtml body.xpx #editForm::-webkit-scrollbar{width:8px}html body.xpx #editForm::-webkit-scrollbar-thumb{background:#cfc5b5;border-radius:8px}\nhtml body.xpx #editForm>details.esec{max-width:460px}\nhtml body.xpx #editForm input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),html body.xpx #editForm select{padding:6px 10px!important;font-size:14px!important;height:34px!important}\nhtml body.xpx #editForm textarea{padding:7px 10px!important;font-size:14px!important;min-height:0!important}\nhtml body.xpx #editForm label:has(input[type=checkbox]),html body.xpx #editForm label:has(input[type=radio]){text-transform:none!important;letter-spacing:0!important;font:14px Gelasio,Georgia,serif!important;color:#2a211a!important;display:flex!important;align-items:center;gap:8px}\nhtml body.xpx #editForm input[type=file]{font:12px -apple-system,\"Helvetica Neue\",Arial,sans-serif!important;max-width:100%}\nhtml body.xpx #editForm .warn{display:block;margin:10px 0;padding:8px 12px;border-radius:8px;background:#fbe9e4!important;border:1px solid #efc6ba!important;color:#8a2f1c!important;font:13px -apple-system,\"Helvetica Neue\",Arial,sans-serif!important}\nhtml body.xpx #editForm .warn[hidden]{display:none!important}\n";
