@@ -2098,6 +2098,7 @@ textarea.mui{min-height:56px;resize:vertical}
 #w_vc .vcw .vc{overflow:hidden!important}#vcTiles{overflow:hidden!important}
 html body .bvprof.bvfp{padding:0!important;overflow:hidden}html body .bvfpcard{position:relative!important;z-index:auto!important;width:auto!important;box-shadow:none!important;border-radius:0!important;left:auto!important;top:auto!important}html body .bvfpcard .fpban{height:96px}html body .bvfpcard .fpbio{-webkit-line-clamp:unset;display:block}
 html body .w.w.w.w.epwin>.wt{margin:0!important;left:0!important;right:0!important;width:auto!important;border-radius:13px 13px 0 0!important;box-shadow:none!important;border:0!important;background:#faf7f1!important}html body .w.w.w.w.epwin{background-clip:padding-box}
+html body .mmtc{font:12px/1 -apple-system,'Helvetica Neue',Arial,sans-serif;color:#8e8e93;margin-left:6px;padding:2px 6px;border-radius:9px;background:#0000000d}html body .mmtcard{margin-top:12px;opacity:.96}html body .mmtlabel{font:600 11px -apple-system,'Helvetica Neue',Arial,sans-serif;color:#8e8e93;text-transform:uppercase;letter-spacing:.3px;margin:16px 4px 4px}
 /* Planner */
 html body #w_plan,html body #w_gate_plan{border:1px solid #cfcfcf!important;border-radius:10px!important;overflow:hidden!important;box-shadow:0 10px 30px #0002,0 0 0 .5px #0003!important;background:#fff!important;padding:0!important}
 html body #w_plan>.wt,html body #w_gate_plan>.wt{background:linear-gradient(#f6f6f6,#e8e8e8)!important;border:0!important;border-bottom:1px solid #d9d9d9!important;height:28px!important;padding:0 10px!important;display:flex!important;align-items:center!important;gap:8px;position:relative}
@@ -8325,7 +8326,7 @@ function mmDraw(){const w=wins.amail;if(!w)return;const B=w.querySelector('.mmw'
  const catBtn=c=>'<button class="mmcat'+(DOCO.cat===c[0]?' on':'')+(c[0]==='all'?' all':'')+'" data-cat="'+c[0]+'" title="'+c[2]+'">'+mmI(c[1])+(DOCO.cat===c[0]||c[0]==='all'?'<span>'+c[2]+'</span>':'')+'</button>';
  const sub=DOCO.f==='in'?(cats.find(c=>c[0]===DOCO.cat)||cats[3])[2]+(DOCO.uo?' - Filter by: Unread':'')+' - '+base.length+' message'+(base.length===1?'':'s')+', '+un+' unread':base.length+' message'+(base.length===1?'':'s')+(DOCO.f!=='sent'?', '+un+' unread':'');
  const dis=cur?'':' disabled';const canReply=cur&&((cur.type==='letter'&&!cur.out)||(cur.type==='note'&&/^(cmt|kin|dm|board)$/.test(cur.kind)&&cur.link&&cur.link.uid));
- const row=x=>'<div class="mmrow'+(x.unread?' u':'')+(x.key===DOCO.sel?' sel':'')+'" data-k="'+x.key+'"><span class="mmdot"></span>'+mmAv(x.who)+'<div class="mmrt"><div class="mmr1"><b>'+e(x.who)+'</b><span class="mmtm">'+(x.type==='letter'&&x.l.starred?'<span class="mmfl">'+mmI('flag')+'</span>':'')+mmTime(x.ts)+'</span></div><div class="mmsub">'+e(x.subject)+'</div>'+(MMP.lines?'<div class="mmpv">'+e(mmPrev(x))+'</div>':'')+'</div></div>';
+ const row=x=>'<div class="mmrow'+(x.unread?' u':'')+(x.key===DOCO.sel?' sel':'')+'" data-k="'+x.key+'"><span class="mmdot"></span>'+mmAv(x.who)+'<div class="mmrt"><div class="mmr1"><b>'+e(x.who)+'</b>'+(x._tn>1?'<span class="mmtc">'+x._tn+'</span>':'')+'<span class="mmtm">'+(x.type==='letter'&&x.l.starred?'<span class="mmfl">'+mmI('flag')+'</span>':'')+mmTime(x.ts)+'</span></div><div class="mmsub">'+e(x.subject)+'</div>'+(MMP.lines?'<div class="mmpv">'+e(mmPrev(x))+'</div>':'')+'</div></div>';
  const tipOn=MMP.tip&&DOCO.f==='in';
  let rd='<div class="mmempty">No Message Selected</div>';
  if(cur){const toN=cur.out?cur.to.replace(/ \(me\)$/,''):(mySn()||'you');
@@ -8333,7 +8334,7 @@ function mmDraw(){const w=wins.amail;if(!w)return;const B=w.querySelector('.mmw'
    +'<div class="mmhov"><button data-do="del" title="Trash">'+mmI('trash')+'</button>'+(canReply?'<button data-do="reply" title="Reply">'+mmI('reply')+'</button>':'')+(cur.type==='letter'?'<button data-do="fwd" title="Forward">'+mmI('fwd')+'</button>':'')+'</div></div>'
    +(DOCO.conf===cur.key?'<div class="mmconf">Delete this forever? It can\'t be undone. <button data-do="del2" class="red">Delete Forever</button><button data-do="nodel">Keep</button></div>':'')
    +(cur.folder==='trash'?'<div class="mmconf soft">This message is in the Trash. <button data-do="restore">Move back to '+(cur.out?'Sent':'Inbox')+'</button></div>':'')
-   +'<div class="mmbody">'+docoBody(cur)+'</div></div>'}
+   +'<div class="mmbody">'+docoBody(cur)+'</div></div>'+mmThreadCards(cur)}
  B.innerHTML='<div class="mmside"><div class="mmsideh"><button class="mmsbt" data-do="side" title="Hide Sidebar">'+mmI('side')+'</button></div><div class="mmsbs"><div class="mmsh">Favorites</div>'+side('in','tray')+side('flag','flag')+side('sent','sent')+'<div class="mmsh">Smart Mailboxes</div><div class="mmsh">Away</div>'+side('saved','arch')+side('work','folder')+side('priv','folder')+side('trash','trash')+'</div></div>'
   +'<div class="mmlist"><div class="mmtop mmtl">'+(DOCO.noside?'<button class="mmsbt mmsbt2" data-do="side" title="Show Sidebar">'+mmI('side')+'</button>':'')+'<div class="mmttl"><b>'+MM_FN[DOCO.f]+'</b><small>'+e(sub)+'</small></div><div class="mmpill"><button data-do="uo" class="'+(DOCO.uo?'on':'')+'" title="Filter">'+mmI('filter')+'</button><button data-do="more" title="More">'+mmI('more')+'</button></div><div class="mmpill"><button data-do="new" title="New Message">'+mmI('compose')+'</button></div></div>'
   +(DOCO.f==='in'?'<div class="mmcats">'+cats.map(catBtn).join('')+'</div>':'')
@@ -8384,6 +8385,16 @@ async function mmLegacy(d,cur){if(!cur)return;
  else if(d==='kin'){const qid=cur.link.qid;try{openAway();addTab('kin','知恵袋',APPICON);setTimeout(()=>{try{if(kinOk())kinOpen(qid);else KIN.view=qid}catch(z){}},300)}catch(z){}}}
 /* compose window: To / Subject / From lines, little centered toolbar, round Send arrow */
 let MMC=0;
+
+/* Mail threads (like real email): replies with the same subject between the same two people group into one conversation */
+function mmSubjN(t){return String(t||'').replace(/^\s*((re|fwd?|fw)\s*:\s*)+/i,'').trim().toLowerCase()}
+function mmTk(x){if(!x||x.type!=='letter'||!x.l)return x&&x.key;return 'T|'+mmSubjN(x.subject)+'|'+[x.l.sender,x.l.recipient].sort().join(',')}
+function mmThread(x){const k=mmTk(x);if(!k||!String(k).startsWith('T|'))return [x];return docoAll().filter(y=>y.folder!=='trash'&&mmTk(y)===k).sort((a,b)=>b.ts-a.ts)}
+{const _mi=mmItems;mmItems=function(){const R=_mmItemsRaw(_mi);const seen=new Set(),out=[];R.forEach(x=>{const k=mmTk(x);if(seen.has(k)){return}seen.add(k);const T=mmThread(x);x._tn=T.length;if(T.some(y=>y.unread))x.unread=true;out.push(x)});return out}}
+function _mmItemsRaw(f){return f()}
+function mmThreadCards(cur){const T=mmThread(cur).filter(m=>m.key!==cur.key);if(!T.length)return '';const e=bEsc;
+ setTimeout(()=>{T.filter(m=>m.unread&&!m.out).forEach(m=>{try{docoRead(m)}catch(z){}})},50);
+ return '<div class="mmtlabel">'+(T.length+1)+' messages</div>'+T.map(m=>{const nm=m.out?(mySn()||'me'):m.who,to=m.out?m.to.replace(/ \(me\)$/,''):(mySn()||'you');return '<div class="mmcard mmtcard"><div class="mmch">'+mmAv(nm,1)+'<div class="mmchw"><b>'+e(nm)+'</b><div>'+e(m.subject)+'</div><div class="mmto">To: <span>'+e(to)+'</span></div></div><span class="mmtm">'+mmTime(m.ts)+'</span></div><div class="mmbody">'+docoBody(m)+'</div></div>'}).join('')}
 function mmCompose(kind,it){const n=++MMC,id='mmc'+n,e=bEsc,F=docoFriends();let to='',toName='',sub='',body='',dq=null,rn=null;
  if(kind==='reply'&&it){if(it.type==='note'){rn=it;to=it.link.uid;toName=(docoWho(to)||{}).sn||''}else{to=it.fid;toName=it.who;sub='Re: '+it.subject.replace(/^Re:\s*/,'');dq={who:it.who,text:docoStrip(it.body).replace(/\s+/g,' ').trim().slice(0,200),ts:it.ts}}}
  if(kind==='fwd'&&it){sub='Fwd: '+it.subject;body='\n\nBegin forwarded message:\n\nFrom: '+(it.out?(mySn()||''):it.from)+'\nSubject: '+it.subject+'\nDate: '+new Date(it.ts).toLocaleString()+'\n\n'+docoStrip(it.body)}
