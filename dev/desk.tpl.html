@@ -1618,7 +1618,7 @@ html body .w.w.w.w.w.w.w.mmwin:not(.wskin)>.grip,html body .w.w.w.w.w.w.w.mmcomp
 .mmconf button.red{background:#ff3b30!important;color:#fff!important}
 /* compose window */
 .mmcw{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--mmbg);color:var(--mmfg)}
-.mmctb{height:52px;flex:none;display:flex;align-items:center;justify-content:center;position:relative;cursor:default}
+.mmctb{height:52px;flex:none;display:flex;align-items:center;justify-content:center;gap:8px;position:relative;cursor:default;padding:0 60px 0 90px}
 .mmctb .mmpill{height:34px}
 .mmsend{position:absolute!important;right:14px;top:9px;width:34px!important;height:34px!important;border-radius:50%!important;display:flex!important;align-items:center;justify-content:center;background:var(--mmacc)!important;color:var(--mmaccink)!important;border:0!important;box-shadow:0 1px 3px #0002!important;padding:0!important;cursor:pointer}
 .mmsend[disabled]{opacity:.5}
@@ -7827,7 +7827,11 @@ const MI={
  bell:'<path d="M6 15.5V10a5 5 0 0110 0v5.5l1.5 1.5h-13zM9.3 18.5a1.8 1.8 0 003.4 0"/>',
  mail:'<path d="M3.5 9.5L11 4l7.5 5.5V17c0 .6-.4 1-1 1h-13c-.6 0-1-.4-1-1z"/><path d="M3.5 9.5L11 14l7.5-4.5"/>',
  attach:'<path d="M16.5 10.5l-6 6a3.5 3.5 0 01-5-5l7-7a2.3 2.3 0 013.3 3.3l-6.8 6.8a1.1 1.1 0 01-1.6-1.6l6-6"/>',
- up:'<path d="M11 17V5.5M6 10.5l5-5 5 5"/>'};
+ up:'<path d="M11 17V5.5M6 10.5l5-5 5 5"/>',
+ aa:'<path d="M2.5 16.5l4-10.5h.8l4 10.5M4 13h5.8"/><path d="M13 12.6c.3-1.4 1.3-2.1 2.6-2.1 1.6 0 2.6.9 2.6 2.5v3.5M18.2 13.8c-2.7-.1-5 .3-5 1.6 0 1.6 3.3 1.6 5-.6"/>',
+ smile:'<circle cx="11" cy="11" r="7.5"/><path d="M8 12.8c1.6 1.8 4.4 1.8 6 0"/><circle cx="8.6" cy="9" r=".9" fill="currentColor" stroke="none"/><circle cx="13.4" cy="9" r=".9" fill="currentColor" stroke="none"/>',
+ hdr:'<rect x="3.5" y="5" width="15" height="12" rx="1.6"/><path d="M6.5 8.5h9M6.5 11h6"/>',
+ later:'<circle cx="11" cy="11.5" r="7"/><path d="M11 7.8v3.9l2.6 1.6M8.5 3.5h5"/>'};
 const mmI=(k,cls)=>'<svg class="mmic'+(cls?' '+cls:'')+'" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+MI[k]+'</svg>';
 const MM_FN={in:'Inbox',flag:'Flagged',sent:'Sent',saved:'Archive',work:'Work',priv:'Private',trash:'Trash'};
 function mmTime(ts){const d=new Date(ts),n=new Date();if(d.toDateString()===n.toDateString())return d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});const y=new Date(n);y.setDate(n.getDate()-1);if(d.toDateString()===y.toDateString())return 'Yesterday';return (d.getMonth()+1)+'/'+d.getDate()+'/'+String(d.getFullYear()).slice(2)}
@@ -7925,7 +7929,7 @@ function mmCompose(kind,it){const n=++MMC,id='mmc'+n,e=bEsc,F=docoFriends();let 
  if(kind==='fwd'&&it){sub='Fwd: '+it.subject;body='\n\nBegin forwarded message:\n\nFrom: '+(it.out?(mySn()||''):it.from)+'\nSubject: '+it.subject+'\nDate: '+new Date(it.ts).toLocaleString()+'\n\n'+docoStrip(it.body)}
  const title=rn?'Reply':kind==='reply'?sub:kind==='fwd'?sub:'New Message';
  const RNW={cmt:'on their post',kin:'in 知恵袋',dm:'in chat',board:'in the board'};
- const w=mkWin(id,title||'New Message',APPICON,'<div class="mmcw"><div class="mmctb"><div class="mmpill"><button data-c="att" title="Attach a picture">'+mmI('attach')+'</button></div><button class="mmsend" data-c="send" title="Send">'+mmI('up')+'</button></div>'
+ const w=mkWin(id,title||'New Message',APPICON,'<div class="mmcw"><div class="mmctb"><div class="mmpill"><button disabled title="Reply">'+mmI('reply')+'</button><button data-c="soon" title="Format">'+mmI('aa')+'</button><button data-c="emo" title="Emoji">'+mmI('smile')+'</button></div><div class="mmpill"><button data-c="soon" class="wide" title="Header Fields">'+mmI('hdr')+mmI('down','sm')+'</button></div><div class="mmpill"><button data-c="att" class="wide" title="Attach">'+mmI('attach')+mmI('down','sm')+'</button></div><div class="mmpill"><button data-c="soon" class="wide" title="Send Later">'+mmI('later')+mmI('down','sm')+'</button></div><button class="mmsend" data-c="send" title="Send">'+mmI('up')+'</button></div>'
   +'<div class="mmcf"><label>To:</label>'+(to?'<span class="mmtok">'+e(toName)+'</span><input type="hidden" class="mmto" value="'+e(to)+'">':'<input class="mmto" autocomplete="off" spellcheck="false"><div class="mmsug" hidden></div>')+'</div>'
   +(rn?'<div class="mmcf"><label></label><span class="mmhint">Your reply goes '+(RNW[rn.kind]||'to them')+'</span></div>':'<div class="mmcf"><label>Subject:</label><input class="mmsub" maxlength="80" value="'+e(sub)+'"></div>')
   +'<div class="mmcf"><label>From:</label><span class="mmfrom">'+e(mySn()||'me')+'</span></div>'
@@ -7939,6 +7943,8 @@ function mmCompose(kind,it){const n=++MMC,id='mmc'+n,e=bEsc,F=docoFriends();let 
   tin.oninput=()=>{hi=0;show()};tin.onfocus=show;tin.onblur=()=>setTimeout(()=>{sug.hidden=true},120);
   tin.onkeydown=ev=>{const L=sug._L||[];if(ev.key==='ArrowDown'){hi=Math.min(L.length-1,hi+1);show();ev.preventDefault()}else if(ev.key==='ArrowUp'){hi=Math.max(0,hi-1);show();ev.preventDefault()}else if((ev.key==='Enter'||ev.key==='Tab'||ev.key===',')&&L.length&&!sug.hidden){ev.preventDefault();pick(L[hi])}}}
  function rewire(){const ni=w.querySelector('input.mmto:not([type=hidden])'),ns=w.querySelector('.mmsug');if(!ni||!ns)return;let hi=0;const pick=f=>{const cf=ni.closest('.mmcf');ni.remove();ns.remove();cf.insertAdjacentHTML('beforeend','<span class="mmtok">'+e(f.sn)+'</span><input type="hidden" class="mmto" value="'+e(f.id)+'">')};const show=()=>{const q=ni.value.trim().toLowerCase();const L=F.filter(f=>!q||f.sn.toLowerCase().includes(q)).slice(0,6);if(!L.length){ns.hidden=true;return}ns.hidden=false;ns.innerHTML=L.map((f,i)=>'<a data-i="'+i+'">'+mmAv(f.sn)+'<span>'+e(f.sn)+'</span></a>').join('');ns.querySelectorAll('a').forEach(a=>a.onmousedown=ev=>{ev.preventDefault();pick(L[+a.dataset.i])});ns._L=L};ni.oninput=show;ni.onfocus=show;ni.onblur=()=>setTimeout(()=>{ns.hidden=true},120);ni.onkeydown=ev=>{if(ev.key==='Enter'&&ns._L&&ns._L.length){ev.preventDefault();pick(ns._L[0])}};ni.focus()}
+ w.querySelectorAll('[data-c="soon"]').forEach(b=>b.onclick=()=>tip(b.title+' isn\'t on Away Mail yet'));
+ w.querySelector('[data-c="emo"]').onclick=ev=>{const r=ev.currentTarget.getBoundingClientRect();const K=['(｡•ᴗ•｡)','(╥﹏╥)','(≧▽≦)','(´｡• ω •｡`)','ʕ•ᴥ•ʔ','(๑˃ᴗ˂)ﻭ','(￣▽￣)','(⁄ ⁄•⁄ω⁄•⁄ ⁄)','♡','☆','✿','(｡>﹏<｡)'];ctxMenu(r.left,r.bottom+4,K.map(k=>[k,()=>{const p=ta.selectionStart||ta.value.length;ta.value=ta.value.slice(0,p)+k+ta.value.slice(p);ta.focus();ta.selectionStart=ta.selectionEnd=p+k.length}]))};
  w.querySelector('[data-c="att"]').onclick=()=>{const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.onchange=async()=>{const f=inp.files&&inp.files[0];if(!f)return;try{const bmp=await createImageBitmap(f),k=Math.min(1,900/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));img={blob,url:URL.createObjectURL(blob)};const box=w.querySelector('.mmcimg');box.hidden=false;box.innerHTML='<img src="'+img.url+'"><button title="Remove picture">×</button>';box.querySelector('button').onclick=()=>{img=null;box.hidden=true;box.innerHTML=''}}catch(z){msg('couldn\'t read that picture')}};inp.click()};
  w.querySelector('[data-c="send"]').onclick=async ev=>{const a=ev.currentTarget,sb=docoSB();let toId=w.querySelector('.mmto').value.trim();if(!/^[0-9a-f-]{36}$/.test(toId)){const f=F.find(x=>x.sn.toLowerCase()===toId.toLowerCase());toId=f?f.id:''}
   const sbj=(w.querySelector('.mmsub')||{value:''}).value.trim(),bd=ta.value.trim();if(!toId){msg('pick who it\'s to');return}if(!bd&&!img){msg('write something first');return}a.disabled=true;
