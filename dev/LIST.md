@@ -15,6 +15,7 @@
 - audio snippets / tiny videos with voice-overs
 - in the reader: top bar hides on scroll, likes / comments / restacks / share pinned at bottom, Contents rail, scroll position lights up in the rail
 - article previews: swipeable text pages or pictures, ending in a "Keep reading · N min read" card
+- tap a snippet/picture in the preview -> article opens scrolled to that exact spot and briefly highlights it (like Substack did when she tapped an image)
 - comments at the end: count, Top / Newest / Oldest, reply box, threaded replies, "liked by the writer" tag
 - SAPIENS-style closed bio at the end ("Open Bio +"), name links to their page with a grid of their works
 - subscriptions on the side, random quote
