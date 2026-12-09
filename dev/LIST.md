@@ -152,3 +152,5 @@
 - 13:56 Spotify missing from HER Start menu (only showed if recently used) -> added under Away Tunes + All Programs
 - 13:56 Articles: opening/closing the reader (Keep reading) janky -> fades in/out like a slideshow, jumps to the spot before it shows, then highlights. DONE + tested
 - 14:03 Articles: images too big -> Small / Medium / Normal / Full picker when you click an image in the editor (like Substack). DONE + tested
+- 14:06-14:08 YES status = its own box (no 'Status:' label) w/ emote button; emoji tab in Edit Away Message = full set (154), no GIF tab. DONE + tested
+- 14:04 her video: VC alone, clicking yourself = you twice + skinny glitch -> fixed (alone click does nothing, no glitch, tidier strip)
