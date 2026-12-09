@@ -62,6 +62,9 @@
 - BOARDS: other people's profiles = Discord hover card + tiny button -> full Discord profile; My Profile (thin AIM one) stays for her. Envelope buttons go in the Discord button row under the name (envelope+Message, then blog/call/gift/add/star icons, thumbs down inside ⋯) -> she said build it and show her (09:14). BUILT: full profile window (Board / Wall comments / Activity / Favorites tabs), pixel buttons row (envelope+Message, blog, call, gift, star, heart-envelope = Favorites & boards, ⋯ has add friend / favorite / health / comment / thumbs down), hover card = short Discord card with tiny ⤢ to open full profile. Old thin window still exists as openPeerFrog, not used
 - 09:14: send sound softer (done, quiet two-note); swapping users in one tab must not mix Mail settings (done, per account)
 - send sound (soft one) + pink outline on open letter: KEEP both (she answered, don't ask again)
+- 10:11: "New Mail!" showed for her own sent letter -> fixed (only incoming counts)
+- 10:11 idea (waiting on yes): control panel = red dot after "inbox" / "friend requests", top line says "1 new letter", drop purple "New Mail!"
+- 10:12: couldn't find music player -> it's "Away Tunes" (asked if rename to Music)
 - NEXT UP (10:03): build the Articles site now. Stop pausing it.
 
 ## Music (09:46)
