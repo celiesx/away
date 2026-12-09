@@ -24,7 +24,7 @@
 
 ## Articles (its own separate site, NOT in the feed, NOT in activity)
 - 12/9 10:30 BUILT v1 at /away/articles/ : feed w/ swipe page previews + Keep reading, tap -> opens at spot + flash, pop-out reader (top bar hides, contents rail, bottom bar like/comment/restack/share), comments Top/Newest/Oldest threaded + Liked by writer, Open Bio +, archive (Latest/Top/Discussions), search, writer page grid, activity, editor (style, B/I/S, colour, highlight, sup, link, image/audio/video upload, quote/pull quote, lists, More: divider/footnote/collapsed/poetry/poll/code, byline +, header/footer, word count, version history, preview desktop/phone, publish sheet: cover, your colour, voiceover, disappear 1 day/1 week, unpublish). Save as PDF via print. Test post 'Test article (kimchi)' published on kimchi.
-- ASKED 10:40: where's the way in from the desk (icon / Start / both)? orange Substack colour or her colour?
+- 10:36 ANSWERS: keep the orange. Way in = a link on the WEBSITE homepage (not desk). Homepage still unfinished -> finish homepage, put Articles link there
 - NEXT: Spotify app (Apple look) once she reconnects
 - normal-size homepage/feed; an article opens as a pop-out page on top, Substack size
 - at most a small "X posted something" ping elsewhere
