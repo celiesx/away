@@ -1882,6 +1882,16 @@ html body .w.mmcomp .awg2{max-height:200px;padding:8px;gap:4px;background:#fff}
 html body .w.mmcomp .awg2 button{border-radius:6px;font:16px -apple-system,"Helvetica Neue",Arial,sans-serif;padding:3px 5px}
 html body .w.mmcomp .awg2 button:hover{background:#0000000d;color:inherit}
 html body .w.mmcomp .awg2.ge img{width:28px;height:28px}
+.w.mmnoside .mmtl{padding-left:84px}
+.mmsbt2{flex:none;margin-right:6px}
+.mmthm{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px;max-width:420px}
+.mmthm button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px!important;border-radius:8px!important}
+.mmthm button.on .mmtp{box-shadow:0 0 0 2px var(--mmbg),0 0 0 4px var(--mmacc)}
+.mmthm small{font-size:10px;color:var(--mmsub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:76px}
+.mmtp{display:grid;grid-template-columns:30% 1fr;grid-template-rows:1fr 1fr;width:70px;height:46px;border-radius:7px;overflow:hidden;background:var(--a);box-shadow:0 0 0 .5px #0003}
+.mmtp i:nth-child(1){grid-row:1/3;background:var(--b)}
+.mmtp i:nth-child(2){margin:6px 6px 2px;border-radius:3px;background:var(--d)}
+.mmtp i:nth-child(3){margin:2px 6px 6px;border-radius:3px;background:var(--c)}
 /* Planner */
 html body #w_plan,html body #w_gate_plan{border:1px solid #cfcfcf!important;border-radius:10px!important;overflow:hidden!important;box-shadow:0 10px 30px #0002,0 0 0 .5px #0003!important;background:#fff!important;padding:0!important}
 html body #w_plan>.wt,html body #w_gate_plan>.wt{background:linear-gradient(#f6f6f6,#e8e8e8)!important;border:0!important;border-bottom:1px solid #d9d9d9!important;height:28px!important;padding:0 10px!important;display:flex!important;align-items:center!important;gap:8px;position:relative}
@@ -7936,7 +7946,7 @@ function docoDate(ts,long){const d=new Date(ts),n=new Date(),t=d.toLocaleTimeStr
  return d.toDateString()===n.toDateString()?t:(d.getMonth()+1)+'/'+d.getDate()}
 async function docoSet(it,f){const sb=docoSB();if(!sb||!it)return;try{if(it.type==='note'){it.n.folder=f;await sb.from('mail_notes').update({folder:f}).eq('id',it.n.id)}else{const c=it.out?'folder_sender':'folder_recipient';const v=(f==='sent')?'in':f;it.l[c]=v;await sb.from('letters').update({[c]:v}).eq('id',it.l.id)}}catch(e){}docoCount();docoDraw()}
 async function docoGone(it){const sb=docoSB();if(!sb||!it)return;try{if(it.type==='note'){await sb.from('mail_notes').delete().eq('id',it.n.id);DOCO.N=DOCO.N.filter(x=>x!==it.n)}else{const c=it.out?'del_by_sender':'del_by_recipient';await sb.from('letters').update({[c]:true}).eq('id',it.l.id);DOCO.L=DOCO.L.filter(x=>x!==it.l)}}catch(e){}}
-async function docoRead(it){if(!it||!it.unread)return;const sb=docoSB(),t=new Date().toISOString();it.unread=false;try{if(it.type==='note'){it.n.read_at=t;await sb.from('mail_notes').update({read_at:t}).eq('id',it.n.id)}else{it.l.read_at=t;await sb.from('letters').update({read_at:t}).eq('id',it.l.id)}}catch(e){}docoCount()}
+async function docoRead(it){if(!it||!it.unread)return;if(it.out){it.unread=false;MMU.delete(it.key);mmSaveU();docoCount();return}const sb=docoSB(),t=new Date().toISOString();it.unread=false;try{if(it.type==='note'){it.n.read_at=t;await sb.from('mail_notes').update({read_at:t}).eq('id',it.n.id)}else{it.l.read_at=t;await sb.from('letters').update({read_at:t}).eq('id',it.l.id)}}catch(e){}docoCount()}
 function docoAct(it){if(it.type!=='note')return '';const L=it.link||{},b=(c,t,h)=>'<a class="amk'+(c?' '+c:'')+'" data-do="'+h+'">'+t+'</a>';
  if(it.kind==='fr'){let st='';try{const f=siteWin().AM.frOf(L.uid);st=f?f.st:''}catch(e){}const l=(c,t,h)=>'<a class="amln'+(c?' '+c:'')+'" data-do="'+h+'">'+t+'</a>';return '<div class="amfr">'+(st==='got'?l('hot','Accept','acc')+' &middot; '+l('','Decline','dec'):'<span class="amnote">'+(st==='friend'?'You\'re friends now.':'This request is closed.')+'</span>')+' &middot; '+l('','View profile','prof')+'</div>'}
  if(it.kind==='fra')return '<div class="amacts">'+b('','View profile','prof')+'</div>';
@@ -8061,12 +8071,22 @@ function mmCatOf(it){return it.type==='letter'?'friends':it.kind==='fr'?'req':'u
 function mmBase(){const all=docoAll();if(DOCO.f==='flag')return all.filter(x=>x.type==='letter'&&x.l.starred&&x.folder!=='trash');return all.filter(x=>x.folder===DOCO.f)}
 function mmItems(){let R=mmBase();if(DOCO.f==='in'&&DOCO.cat!=='all')R=R.filter(x=>mmCatOf(x)===DOCO.cat);if(DOCO.uo)R=R.filter(x=>x.unread||x.key===DOCO.sel);const q=(DOCO.q||'').toLowerCase();if(q)R=R.filter(x=>(x.subject+' '+x.body+' '+x.from+' '+x.to).toLowerCase().includes(q));return R}
 function mmAccInk(){try{return plInk(MMP.acc)}catch(e){return '#fff'}}
-function mmApply(w){if(!w)return;w.classList.toggle('mmdark',!!MMP.dark);w.style.setProperty('--mmacc',MMP.acc);w.style.setProperty('--mmaccink',mmAccInk());w.style.setProperty('--mmlines',String(MMP.lines||0));w.classList.toggle('mmbold',!!MMP.bold)}
+function mmApply(w){if(!w)return;mmTheme(w);w.classList.toggle('mmdark',!!MMP.dark);w.style.setProperty('--mmacc',MMP.acc);w.style.setProperty('--mmaccink',mmAccInk());w.style.setProperty('--mmlines',String(MMP.lines||0));w.classList.toggle('mmbold',!!MMP.bold)}
 function mmDrag(w,el){el.addEventListener('pointerdown',e=>{if(e.button||e.target.closest('button,input,a,select,textarea,.mmpill,.mmcats,.mmrow'))return;const d={x:e.clientX-w.offsetLeft,y:e.clientY-w.offsetTop};el.setPointerCapture(e.pointerId);try{cover(1)}catch(z){}
  const mv=ev=>{w.style.left=Math.max(-50,ev.clientX-d.x)+'px';w.style.top=Math.max(0,ev.clientY-d.y)+'px'};const up=()=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);try{cover(0)}catch(z){}};el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up)});
  el.addEventListener('dblclick',e=>{if(e.target.closest('button,input,a,.mmpill,.mmcats'))return;const mx=w.querySelector('[data-max]');mx&&mx.click()})}
+
+/* Mail: local unread marks for sent letters (only you see them), and page colours from her palettes */
+const MMU=new Set((()=>{try{return JSON.parse(localStorage.getItem('mm.unread')||'[]')}catch(e){return []}})());
+function mmSaveU(){try{localStorage.setItem('mm.unread',JSON.stringify([...MMU].slice(-300)))}catch(e){}}
+{const _da=docoAll;docoAll=function(){const R=_da();R.forEach(x=>{if(x.out)x.unread=MMU.has(x.key)});return R}}
+function mmPalAll(){return Object.assign({},typeof PL_PAL!=='undefined'?PL_PAL:{},typeof MM_PAL_X!=='undefined'?MM_PAL_X:{})}
+function mmThemeVars(name,dark){const P=mmPalAll()[name];if(!P)return null;const s=P.slice().sort((a,b)=>fpLum(b)-fpLum(a)),hi=s[0],h2=s[1]||hi,mid=s[Math.floor(s.length/2)],lo=s[s.length-1],M=(c,p,w)=>'color-mix(in srgb,'+c+' '+p+'%,'+w+')';
+ if(!dark)return {'--mmbg':M(hi,30,'#fff'),'--mmside':M(h2,42,'#fff'),'--mmline':M(mid,30,'#fff'),'--mmpill':M(hi,12,'#fff'),'--mmsel':M(mid,42,'#fff'),'--mmhover':M(lo,7,'transparent'),'--mmtip':M(h2,30,'#fff'),'--mmfg':M(lo,55,'#1d1d1f'),'--mmsub':M(lo,45,'#6e6e73'),'--mmav1':M(mid,70,'#fff'),'--mmav2':mid};
+ return {'--mmbg':M(lo,35,'#161616'),'--mmside':M(lo,50,'#202020'),'--mmline':M(mid,22,'#2a2a2a'),'--mmpill':M(lo,45,'#333'),'--mmsel':M(mid,35,'#333'),'--mmhover':'#ffffff0d','--mmtip':M(lo,40,'#2a2a2a'),'--mmfg':M(hi,25,'#f2f2f7'),'--mmsub':M(hi,30,'#a1a1a6'),'--mmav1':M(mid,60,'#333'),'--mmav2':mid}}
+function mmTheme(w){const keys=['--mmbg','--mmside','--mmline','--mmpill','--mmsel','--mmhover','--mmtip','--mmfg','--mmsub','--mmav1','--mmav2'];keys.forEach(k=>w.style.removeProperty(k));const v=MMP.theme&&mmThemeVars(MMP.theme,!!MMP.dark);if(v)for(const k in v)w.style.setProperty(k,v[k])}
 function mmFlag(it,on){if(!it||it.type!=='letter')return;it.l.starred=on;const sb=docoSB();try{sb.from('letters').update({starred:on}).eq('id',it.l.id).then(()=>{},()=>{})}catch(e){}mmDraw()}
-async function mmUnread(it){if(!it)return;const sb=docoSB();it.unread=true;try{if(it.type==='note'){it.n.read_at=null;await sb.from('mail_notes').update({read_at:null}).eq('id',it.n.id)}else if(!it.out){it.l.read_at=null;await sb.from('letters').update({read_at:null}).eq('id',it.l.id)}}catch(e){}docoCount();mmDraw()}
+async function mmUnread(it){if(!it)return;if(it.out){it.unread=true;MMU.add(it.key);mmSaveU();mmDraw();return}const sb=docoSB();it.unread=true;try{if(it.type==='note'){it.n.read_at=null;await sb.from('mail_notes').update({read_at:null}).eq('id',it.n.id)}else if(!it.out){it.l.read_at=null;await sb.from('letters').update({read_at:null}).eq('id',it.l.id)}}catch(e){}docoCount();mmDraw()}
 function mmMoveMenu(x,y,it){if(!it)return;ctxMenu(x,y,[['Inbox','in'],['Archive','saved'],['Work','work'],['Private','priv']].concat(it.out?[['Sent','sent']]:[]).filter(m=>m[1]!==it.folder&&!(it.out&&m[1]==='in')).map(m=>[m[0],()=>{docoSet(it,m[1]);DOCO.sel=null;mmDraw()}]))}
 function mmDel(it){if(!it)return;if(it.folder==='trash'){DOCO.conf=it.key;mmDraw();return}docoSet(it,'trash');DOCO.sel=null;mmDraw()}
 function mmCtx(ev,it){ev.preventDefault();const x=ev.clientX,y=ev.clientY;DOCO.sel=it.key;mmDraw();
@@ -8095,7 +8115,7 @@ function mmDraw(){const w=wins.amail;if(!w)return;const B=w.querySelector('.mmw'
    +(cur.folder==='trash'?'<div class="mmconf soft">This message is in the Trash. <button data-do="restore">Move back to '+(cur.out?'Sent':'Inbox')+'</button></div>':'')
    +'<div class="mmbody">'+docoBody(cur)+'</div></div>'}
  B.innerHTML='<div class="mmside"><div class="mmsideh"><button class="mmsbt" data-do="side" title="Hide Sidebar">'+mmI('side')+'</button></div><div class="mmsbs"><div class="mmsh">Favorites</div>'+side('in','tray')+side('flag','flag')+side('sent','sent')+'<div class="mmsh">Smart Mailboxes</div><div class="mmsh">Away</div>'+side('saved','arch')+side('work','folder')+side('priv','folder')+side('trash','trash')+'</div></div>'
-  +'<div class="mmlist"><div class="mmtop mmtl"><div class="mmttl"><b>'+MM_FN[DOCO.f]+'</b><small>'+e(sub)+'</small></div><div class="mmpill"><button data-do="uo" class="'+(DOCO.uo?'on':'')+'" title="Filter">'+mmI('filter')+'</button><button data-do="more" title="More">'+mmI('more')+'</button></div><div class="mmpill"><button data-do="new" title="New Message">'+mmI('compose')+'</button></div></div>'
+  +'<div class="mmlist"><div class="mmtop mmtl">'+(DOCO.noside?'<button class="mmsbt mmsbt2" data-do="side" title="Show Sidebar">'+mmI('side')+'</button>':'')+'<div class="mmttl"><b>'+MM_FN[DOCO.f]+'</b><small>'+e(sub)+'</small></div><div class="mmpill"><button data-do="uo" class="'+(DOCO.uo?'on':'')+'" title="Filter">'+mmI('filter')+'</button><button data-do="more" title="More">'+mmI('more')+'</button></div><div class="mmpill"><button data-do="new" title="New Message">'+mmI('compose')+'</button></div></div>'
   +(DOCO.f==='in'?'<div class="mmcats">'+cats.map(catBtn).join('')+'</div>':'')
   +(tipOn?'<div class="mmtip"><b>See All Messages</b><button data-do="tipx" title="Close">×</button><p>Show messages from every category listed together for a quick glance at your inbox.</p></div>':'')
   +(DOCO.conf==='empty'?'<div class="mmconf">Delete everything in Trash forever? It can\'t be undone. <button data-do="empty2" class="red">Empty Trash</button><button data-do="nodel">Keep</button></div>':'')
@@ -8184,7 +8204,7 @@ function mmSettings(tab){tab=tab||DOCO.stab||'fonts';DOCO.stab=tab;const e=bEsc,
  const pals=Object.entries(Object.assign({},PL_PAL,MM_PAL_X));
  let body='';
  if(tab==='general')body='<div class="mmsr"><label>Appearance:</label><div class="mmseg"><button data-ap="0" class="'+(MMP.dark?'':'on')+'">Light</button><button data-ap="1" class="'+(MMP.dark?'on':'')+'">Dark</button></div></div><div class="mmsr"><label></label><label class="mmck"><input type="checkbox" data-pk="tip"'+(MMP.tip?' checked':'')+'> Show the "See All Messages" tip</label></div>';
- else if(tab==='fonts')body='<div class="mmsr top"><label>Accent colour:</label><div class="mmpals">'+pals.map(([nm,cs])=>'<div class="mmpal"><small>'+e(nm)+'</small><div>'+cs.map(c=>'<button data-acc="'+c+'" style="background:'+c+'" class="'+(MMP.acc.toLowerCase()===c.toLowerCase()?'on':'')+'" title="'+c+'"></button>').join('')+'</div></div>').join('')+'</div></div><div class="mmsr"><label></label><button class="mmbtn" data-acc="#D0457F">Use the pink one</button></div>';
+ else if(tab==='fonts')body='<div class="mmsr top"><label>Window colours:</label><div class="mmthm"><button data-thm="" class="'+(MMP.theme?'':'on')+'"><span class="mmtp" style="--a:#fff;--b:#f2f2f4;--c:#e5e5ea;--d:'+MMP.acc+'"><i></i><i></i><i></i></span><small>Mac</small></button>'+pals.map(([nm])=>{const v=mmThemeVars(nm,!!MMP.dark);return '<button data-thm="'+e(nm)+'" class="'+(MMP.theme===nm?'on':'')+'"><span class="mmtp" style="--a:'+v['--mmbg']+';--b:'+v['--mmside']+';--c:'+v['--mmsel']+';--d:'+MMP.acc+'"><i></i><i></i><i></i></span><small>'+e(nm)+'</small></button>'}).join('')+'</div></div><div class="mmsr top"><label>Accent colour:</label><div class="mmpals">'+pals.map(([nm,cs])=>'<div class="mmpal"><small>'+e(nm)+'</small><div>'+cs.map(c=>'<button data-acc="'+c+'" style="background:'+c+'" class="'+(MMP.acc.toLowerCase()===c.toLowerCase()?'on':'')+'" title="'+c+'"></button>').join('')+'</div></div>').join('')+'</div></div><div class="mmsr"><label></label><button class="mmbtn" data-acc="#D0457F">Use the pink one</button></div>';
  else body='<div class="mmsr"><label>List preview:</label><select data-pk="lines">'+[[0,'None'],[1,'1 Line'],[2,'2 Lines'],[3,'3 Lines']].map(o=>'<option value="'+o[0]+'"'+(+MMP.lines===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></div><div class="mmsr"><label></label><label class="mmck"><input type="checkbox" data-pk="bold"'+(MMP.bold?' checked':'')+'> Display unread messages with bold font</label></div>';
  const html='<div class="mmsw"><div class="mmstabs">'+T.map(t=>'<button data-tab="'+t[0]+'" class="'+(t[0]===tab?'on':'')+'"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">'+t[2]+'</svg><span>'+t[1]+'</span></button>').join('')+'</div><div class="mmsbody">'+body+'</div></div>';
  if(!w){w=mkWin(id,'Fonts & Colors',APPICON,html,{w:560,h:420,x:Math.max(20,innerWidth/2-280),y:90});w.classList.add('mmsetw')}else{w.querySelector('.mmsw').outerHTML=html;show(id)}
@@ -8192,7 +8212,7 @@ function mmSettings(tab){tab=tab||DOCO.stab||'fonts';DOCO.stab=tab;const e=bEsc,
  const redraw=()=>{mmSaveP();mmApply(wins.amail);mmDraw();mmSettings(tab)};
  w.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>mmSettings(b.dataset.tab));
  w.querySelectorAll('[data-ap]').forEach(b=>b.onclick=()=>{MMP.dark=b.dataset.ap==='1';redraw()});
- w.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{MMP.acc=b.dataset.acc;redraw()});
+ w.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{MMP.acc=b.dataset.acc;redraw()});w.querySelectorAll('[data-thm]').forEach(b=>b.onclick=()=>{MMP.theme=b.dataset.thm;redraw()});
  w.querySelectorAll('[data-pk]').forEach(i=>i.onchange=()=>{const k=i.dataset.pk;MMP[k]=i.type==='checkbox'?(i.checked?1:0):+i.value;redraw()})}
 docoDraw=function(){mmDraw()};
 openDoco=function(){if(!gateOk('mail')){awGate('mail','Mail',openDoco);return}if(wins.amail){const w=wins.amail;if(!w.classList.contains('hide')&&w.style.display!=='none'&&w.classList.contains('top')){show('amail');docoLoad();return}show('amail');docoLoad();return}

@@ -55,6 +55,9 @@
 ## Mail
 - To: dropdown of friends while typing (done); make it cute, Carrd-style, once you send the Carrd you like
 - keep our reply quote bubble (Apple's is ugly)
+- 12/9 01:02: emoji button -> our actual emotes, keep the smiley icon (done); PNG background came out black (fixed, keeps transparency); "Re:" on replies (already there); "(no subject)" ok
+- asked: why the send sound / it's loud with a picture -> waiting on whether to keep, soften, or remove
+- asked: why the pink outline around the open letter -> it's copied from Mac Mail (shows the selected letter); waiting on keep/remove
 
 ## Later / waiting on you
 - follow / following on blogs
