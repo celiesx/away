@@ -151,3 +151,4 @@
 - she's checking Spotify (Start menu > Spotify, reconnect)
 - 13:56 Spotify missing from HER Start menu (only showed if recently used) -> added under Away Tunes + All Programs
 - 13:56 Articles: opening/closing the reader (Keep reading) janky -> fades in/out like a slideshow, jumps to the spot before it shows, then highlights. DONE + tested
+- 14:03 Articles: images too big -> Small / Medium / Normal / Full picker when you click an image in the editor (like Substack). DONE + tested

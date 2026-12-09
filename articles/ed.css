@@ -113,3 +113,12 @@
 .upl i::after{content:"";position:absolute;inset:0;width:40%;background:var(--org);animation:upl 1s linear infinite}
 @keyframes upl{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
 @media (max-width:700px){#ed{left:0;top:0;right:0;bottom:0;border-radius:0;border:0}.etool{justify-content:flex-start}.etitle{font-size:30px;line-height:36px}}
+
+/* image sizes (Small / Medium / Normal / Full) */
+.ebody figure .szb{position:absolute;top:8px;left:8px;z-index:2;display:none;gap:2px;padding:3px;background:#fff;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.2),0 0 0 1px rgba(0,0,0,.04)}
+.ebody figure.sel .szb{display:flex}
+.ebody figure .szb button{border:0;background:none;font:500 13px/1 var(--sans);color:#555;padding:6px 9px;border-radius:5px;cursor:pointer}
+.ebody figure .szb button:hover{background:#f2f2f2;color:#111}
+.ebody figure .szb button.on{background:#f2f2f2;color:#111;font-weight:600}
+.ebody figure img{height:auto}
+.ebody figure.sz-s img{max-width:38%}.ebody figure.sz-m img{max-width:64%}.ebody figure.sz-f img{width:100%}

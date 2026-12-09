@@ -97,6 +97,13 @@ function mediaFig(f) {
   const fc = $('figcaption', f); if (fc) fc.contentEditable = 'true';
   if (!$('.fx', f)) f.insertAdjacentHTML('afterbegin', '<button class="bx fx" title="Remove" contenteditable="false" style="position:absolute;top:8px;right:8px;z-index:2;background:#fff;border-radius:6px;width:28px;height:28px;display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.2)">' + ji('trash') + '</button>');
   $('.fx', f).onclick = e => { e.preventDefault(); f.remove(); dirty(); };
+  if ($('img', f) && !$('.szb', f)) {
+    f.insertAdjacentHTML('afterbegin', '<div class="szb" contenteditable="false">' + [['s', 'Small'], ['m', 'Medium'], ['', 'Normal'], ['f', 'Full']].map(z => '<button type="button" data-sz="' + z[0] + '">' + z[1] + '</button>').join('') + '</div>');
+    const cur = () => (f.className.match(/\bsz-(s|m|f)\b/) || [])[1] || '';
+    const mark = () => $$('.szb button', f).forEach(b => b.classList.toggle('on', b.dataset.sz === cur()));
+    $$('.szb button', f).forEach(b => b.onmousedown = e => { e.preventDefault(); e.stopPropagation(); f.classList.remove('sz-s', 'sz-m', 'sz-f'); if (b.dataset.sz) f.classList.add('sz-' + b.dataset.sz); mark(); dirty(); });
+    mark();
+  }
   $$('video', f).forEach(v => { v.controls = true; v.playsInline = true; });
   return f;
 }
@@ -127,7 +134,7 @@ function foldBlk(title, html) {
 }
 function serialize() {
   const A = R(), body = $('.ebody', ed), c = body.cloneNode(true);
-  $$('.fx', c).forEach(x => x.remove());
+  $$('.fx,.szb', c).forEach(x => x.remove());
   $$('[contenteditable]', c).forEach(x => x.removeAttribute('contenteditable'));
   $$('.sel', c).forEach(x => x.classList.remove('sel'));
   const live = $$('.poll-e', body);
@@ -426,7 +433,7 @@ function wireBody(body) {
   });
   body.addEventListener('dragover', e => { if ([...e.dataTransfer.types].includes('Files')) e.preventDefault(); });
   body.addEventListener('drop', e => { const fs = [...e.dataTransfer.files]; if (!fs.length) return; e.preventDefault(); const r = document.caretRangeFromPoint ? document.caretRangeFromPoint(e.clientX, e.clientY) : null; if (r) { const s = getSelection(); s.removeAllRanges(); s.addRange(r); keepSel(); } fs.forEach(f => addMedia('', f)); });
-  body.addEventListener('click', e => { $$('.sel', body).forEach(x => x.classList.remove('sel')); const f = e.target.closest('figure'); if (f && e.target.tagName === 'IMG') f.classList.add('sel'); });
+  body.addEventListener('click', e => { if (e.target.closest('.szb')) return; $$('.sel', body).forEach(x => x.classList.remove('sel')); const f = e.target.closest('figure'); if (f && e.target.tagName === 'IMG') f.classList.add('sel'); });
 }
 
 /* ---------- popovers ---------- */

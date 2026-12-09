@@ -401,3 +401,13 @@ svg.i{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-
 #rd.rout{opacity:0;translate:0 10px;transition:opacity .22s ease,translate .22s ease;pointer-events:none}
 .solo #rd{transition:none}
 @media (prefers-reduced-motion:reduce){#rd{transition:none}}
+
+/* image sizes picked in the editor */
+.abody figure img,.pgf figure img,.nbody figure img{height:auto}
+.abody figure.sz-s img,.pgf figure.sz-s img,.nbody figure.sz-s img{max-width:38%}
+.abody figure.sz-m img,.pgf figure.sz-m img,.nbody figure.sz-m img{max-width:64%}
+.abody figure.sz-f{margin-left:-60px;margin-right:-60px}
+.abody figure.sz-f img{width:100%;max-width:none;border-radius:0}
+#rd:not(.big) .abody figure.sz-f{margin-left:-20px;margin-right:-20px}
+@media (max-width:700px){.abody figure.sz-f,#rd:not(.big) .abody figure.sz-f{margin-left:-16px;margin-right:-16px}}
+.pgf figure.sz-f{margin-left:0;margin-right:0}
