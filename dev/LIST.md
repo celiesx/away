@@ -25,7 +25,8 @@
 ## Articles (its own separate site, NOT in the feed, NOT in activity)
 - 12/9 10:30 BUILT v1 at /away/articles/ : feed w/ swipe page previews + Keep reading, tap -> opens at spot + flash, pop-out reader (top bar hides, contents rail, bottom bar like/comment/restack/share), comments Top/Newest/Oldest threaded + Liked by writer, Open Bio +, archive (Latest/Top/Discussions), search, writer page grid, activity, editor (style, B/I/S, colour, highlight, sup, link, image/audio/video upload, quote/pull quote, lists, More: divider/footnote/collapsed/poetry/poll/code, byline +, header/footer, word count, version history, preview desktop/phone, publish sheet: cover, your colour, voiceover, disappear 1 day/1 week, unpublish). Save as PDF via print. Test post 'Test article (kimchi)' published on kimchi.
 - 10:36 ANSWERS: keep the orange. Way in = a link on the WEBSITE homepage (not desk). Homepage still unfinished -> finish homepage, put Articles link there
-- NEXT: Spotify app (Apple look) once she reconnects
+- 10:40 SPOTIFY APP BUILT (Start menu > Spotify): Apple look, playlists, Liked Songs, Recently Played, search, plays on her Spotify (needs Premium + Spotify open on a device), mini pink card, taskbar icon while playing. Needs her to RECONNECT (new scopes). Away Tunes restored to original
+- 10:41: REPOSITION BANNERS ANYWHERE -> drag up/down done for profile banner + blog banner (editor), position shows on full profile, hover card, board, blog, app profile. Articles covers/header not yet
 - normal-size homepage/feed; an article opens as a pop-out page on top, Substack size
 - at most a small "X posted something" ping elsewhere
 - writing: title, subtitle, author chip, headings (headings make the Contents rail), bold/italic, colour, highlight, link, image (our file folder), audio, video, pull quote, lists
