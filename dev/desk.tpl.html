@@ -11310,6 +11310,7 @@ peerCard=function(el,n){if(!el||!el.isConnected||!el.matches(':hover'))return;co
  const c=document.createElement('div');c.className='fpcard';c.id='pcard';
  const draw=tab=>{c.innerHTML='<button class="fpcx" title="Open full profile">'+EP_I.max+'</button>'+fpvHtml(n,'none');const x=c.querySelector('.fpx');x.classList.add('fpmini');x.querySelector('.fpr')&&x.querySelector('.fpr').remove();
   if(me){const br=x.querySelector('.fpbr');br.innerHTML='<button class="fpmsg" data-me="e"><img src="'+EXT.compact+'" alt="">Edit Profile</button>';br.querySelector('[data-me]').onclick=()=>{c.remove();openEditWin()}}else fpvWire(c,n,tb=>{c.remove();fpOpen(n);setTimeout(()=>{const w=wins['fp_'+n.replace(/\W/g,'')];if(w&&tb){w._fpt=tb;w.querySelector('.fpvw')&&(w.querySelector('.fpvw').innerHTML='');fpOpenRedraw(n,tb)}},30)},()=>c.remove());
+  x.querySelectorAll('.fpsec').forEach(s=>{const h=(s.querySelector('h5')||{}).textContent||'';if(/^(Birthday|Lives In|Before You Follow|Connections)$/.test(h))s.remove()});
   const L=likesOf({theme:(fpvProf(n).p||{}).theme||{}}),lk=[['food','food'],['music','music'],['drinks','drinks']].filter(r=>L[r[0]]);
   if(lk.length)x.querySelector('.fpl').insertAdjacentHTML('beforeend','<div class="fpsec"><h5>Likes</h5>'+lk.map(r=>'<p><span class="fpph">'+r[1]+'</span> '+bEsc(L[r[0]])+'</p>').join('')+'</div>');
   c.querySelector('.fpcx').onclick=()=>{c.remove();if(me)openProfile();else fpOpen(n)}};
