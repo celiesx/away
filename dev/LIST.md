@@ -61,8 +61,8 @@
 - 09:04: palette "window colours" grid was confusing/repeated -> replaced with ONE colours panel: Accent / Background / Sidebar / Text, all her colours once, tiny live preview; saves by itself to her account (done, tested on kimchi)
 - BOARDS: other people's profiles = Discord hover card + tiny button -> full Discord profile; My Profile (thin AIM one) stays for her. Envelope buttons go in the Discord button row under the name (envelope+Message, then blog/call/gift/add/star icons, thumbs down inside ⋯) -> she said build it and show her (09:14). BUILT: full profile window (Board / Wall comments / Activity / Favorites tabs), pixel buttons row (envelope+Message, blog, call, gift, star, heart-envelope = Favorites & boards, ⋯ has add friend / favorite / health / comment / thumbs down), hover card = short Discord card with tiny ⤢ to open full profile. Old thin window still exists as openPeerFrog, not used
 - 09:14: send sound softer (done, quiet two-note); swapping users in one tab must not mix Mail settings (done, per account)
-- asked: why the send sound / it's loud with a picture -> waiting on whether to keep, soften, or remove
-- asked: why the pink outline around the open letter -> it's copied from Mac Mail (shows the selected letter); waiting on keep/remove
+- send sound (soft one) + pink outline on open letter: KEEP both (she answered, don't ask again)
+- NEXT UP (10:03): build the Articles site now. Stop pausing it.
 
 ## Music (09:46)
 - Apple Music look, NOT full screen (size like her 4 refs). Sidebar, playlists grid w/ covers + names, player bar, pink now-playing card when small. Built 12/9
