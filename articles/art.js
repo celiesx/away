@@ -1,0 +1,541 @@
+/* Away Articles: feed, archive, writer pages, pop-out reader, comments */
+(() => {
+const C = window.AWAY_CONFIG;
+const amLock = async (name, t, fn) => { if (!navigator.locks || typeof AbortSignal === 'undefined' || !AbortSignal.timeout) return fn(); try { return await navigator.locks.request(name, { signal: AbortSignal.timeout(4000) }, async () => fn()); } catch (e) { if (e && (e.name === 'AbortError' || e.name === 'TimeoutError')) return fn(); throw e; } };
+const sb = supabase.createClient(C.url, C.key, { auth: { persistSession: true, autoRefreshToken: true, lock: amLock } });
+const W = 'https://away-files.celiesx.workers.dev';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const I = {
+  home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  lib: '<path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  exit: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
+  x: '<path d="M18 6 6 18M6 6l12 12"/>',
+  more: '<circle cx="5" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.3" fill="currentColor" stroke="none"/>',
+  heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+  msg: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+  restack: '<path d="m2 9 3-3 3 3"/><path d="M13 18H7a2 2 0 0 1-2-2V6"/><path d="m22 15-3 3-3-3"/><path d="M11 6h6a2 2 0 0 1 2 2v10"/>',
+  share: '<path d="M12 3v13"/><path d="m7 8 5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>',
+  play: '<path d="M7 4.5v15l12-7.5z"/>',
+  pause: '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
+  arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  chr: '<path d="m9 18 6-6-6-6"/>', chl: '<path d="m15 18-6-6 6-6"/>', chd: '<path d="m6 9 6 6 6-6"/>',
+  mark: '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+  file: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/>',
+  edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  trash: '<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/>',
+  back: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+  fwd: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
+  hour: '<path d="M5 22h14M5 2h14M17 22v-4.2a2 2 0 0 0-.6-1.4L12 12l-4.4 4.4a2 2 0 0 0-.6 1.4V22M7 2v4.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V2"/>'
+};
+const ic = n => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + (I[n] || '') + '</svg>';
+const main = $('#main'), rd = $('#rd');
+let ME = null, P = {}, PREF = {}, BASE = 'home';
+const A = {};   // article cache by id
+
+/* ---------- small helpers ---------- */
+function toast(t) { const e = $('#toast'); e.textContent = t; e.hidden = false; clearTimeout(e._t); e._t = setTimeout(() => e.hidden = true, 2200); }
+function ago(t) { const d = new Date(t), s = (Date.now() - d) / 1000; if (s < 60) return 'now'; if (s < 3600) return Math.floor(s / 60) + 'm'; if (s < 86400) return Math.floor(s / 3600) + 'h'; if (s < 604800) return Math.floor(s / 86400) + 'd'; const o = { month: 'short', day: 'numeric' }; if (d.getFullYear() !== new Date().getFullYear()) o.year = 'numeric'; return d.toLocaleDateString('en-US', o); }
+const longDate = t => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase();
+const mins = w => Math.max(1, Math.round((w || 0) / 238));
+const nm = u => (P[u] && P[u].sn) || 'someone';
+const avs = (u, sz = 40, cls = 'av') => { const p = P[u] || {}; return p.avatar ? '<img class="' + cls + '" src="' + esc(p.avatar) + '" width="' + sz + '" height="' + sz + '" style="width:' + sz + 'px;height:' + sz + 'px" alt="">' : '<span class="' + cls + '" style="width:' + sz + 'px;height:' + sz + 'px;display:grid;place-items:center;font:600 ' + Math.round(sz * .4) + 'px var(--sans);color:#8a8588">' + esc((nm(u)[0] || '?').toUpperCase()) + '</span>'; };
+const accOf = u => (PREF[u] && PREF[u].accent) || '#9b1c47';
+const accVars = u => { const a = accOf(u); return '--wacc:' + a + ';--accd:color-mix(in srgb,' + a + ' 55%,#000)'; };
+const fmtN = n => n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, '') + 'K' : String(n || 0);
+const mediaOK = u => typeof u === 'string' && (u.startsWith(W + '/') || u.startsWith(location.origin + '/') || /^data:image\//.test(u) || /^blob:/.test(u));
+
+/* ---------- article HTML: sanitize + number the blocks ---------- */
+DOMPurify.addHook('uponSanitizeAttribute', (n, d) => { if (d.attrName === 'style' && /url\(|expression|@import/i.test(d.attrValue)) d.keepAttr = false; });
+DOMPurify.addHook('afterSanitizeAttributes', n => {
+  if (n.hasAttribute('src') && !mediaOK(n.getAttribute('src'))) n.removeAttribute('src');
+  if (n.hasAttribute('data-src') && !mediaOK(n.getAttribute('data-src'))) n.removeAttribute('data-src');
+  if (n.tagName === 'A') { const h = n.getAttribute('href') || ''; if (!/^(https?:|mailto:|#)/i.test(h)) n.removeAttribute('href'); else if (/^https?:/i.test(h)) { n.setAttribute('target', '_blank'); n.setAttribute('rel', 'noopener'); } }
+});
+const PUR = { ADD_TAGS: ['details', 'summary', 'figure', 'figcaption', 'video', 'audio', 'source', 'mark', 'sup', 'sub'], ADD_ATTR: ['data-poll', 'data-q', 'data-o', 'data-src', 'data-title', 'data-fn', 'controls', 'playsinline', 'preload', 'open', 'target'], FORBID_TAGS: ['script', 'style', 'iframe', 'object', 'embed', 'form', 'input', 'button'] };
+function bodyOf(a) { const b = a.body || {}; return typeof b === 'string' ? { html: b } : b; }
+function clean(html) { return DOMPurify.sanitize(html || '', PUR); }
+function blocksEl(a, limit) {
+  const d = document.createElement('div'); d.innerHTML = clean(bodyOf(a).html);
+  let i = 0; [...d.children].forEach(c => { c.setAttribute('data-bi', i++); });
+  if (limit) [...d.children].slice(limit).forEach(c => c.remove());
+  return d;
+}
+
+/* ---------- data ---------- */
+const COLS = 'id,uid,title,subtitle,cover,body,byline,status,expires_at,words,created_at,updated_at,published_at';
+async function counts(ids) {
+  const o = { lk: {}, myLk: new Set(), cm: {}, rs: {}, myRs: new Set() }; if (!ids.length) return o;
+  const [l, c, r] = await Promise.all([
+    sb.from('article_likes').select('article_id,uid').in('article_id', ids),
+    sb.from('article_comments').select('article_id').in('article_id', ids),
+    sb.from('article_restacks').select('article_id,uid').in('article_id', ids)]);
+  (l.data || []).forEach(x => { o.lk[x.article_id] = (o.lk[x.article_id] || 0) + 1; if (x.uid === ME) o.myLk.add(x.article_id); });
+  (c.data || []).forEach(x => { o.cm[x.article_id] = (o.cm[x.article_id] || 0) + 1; });
+  (r.data || []).forEach(x => { o.rs[x.article_id] = (o.rs[x.article_id] || 0) + 1; if (x.uid === ME) o.myRs.add(x.article_id); });
+  return o;
+}
+let CNT = { lk: {}, myLk: new Set(), cm: {}, rs: {}, myRs: new Set() };
+const mergeC = o => { ['lk', 'cm', 'rs'].forEach(k => Object.assign(CNT[k], o[k])); o.myLk.forEach(x => CNT.myLk.add(x)); o.myRs.forEach(x => CNT.myRs.add(x)); };
+async function getArticle(id) {
+  if (A[id] && A[id].body) return A[id];
+  const r = await sb.from('articles').select(COLS).eq('id', id).maybeSingle();
+  if (r.data) A[id] = r.data; return r.data;
+}
+
+/* ---------- nav / router ---------- */
+$$('#nav i[data-i]').forEach(e => e.outerHTML = ic(e.dataset.i));
+function setNav(k) { $$('#nav a[data-go]').forEach(a => a.classList.toggle('on', a.dataset.go === k)); }
+async function route() {
+  const h = decodeURIComponent(location.hash.slice(1)) || 'home';
+  const m = h.match(/^p-(\d+)(?:-(\d+))?$/);
+  if (m) { if (!main.dataset.v) await show(BASE); openReader(+m[1], m[2] != null ? +m[2] : null); return; }
+  if (h === 'new' || /^e-\d+$/.test(h)) { if (!main.dataset.v) await show(BASE); closeReader(true); if (window.openEditor) window.openEditor(h === 'new' ? null : +h.slice(2)); return; }
+  closeReader(true); if (window.closeEditor) window.closeEditor(true);
+  if (main.dataset.v === h && h !== 'search') return;
+  BASE = h; await show(h);
+}
+async function show(h) {
+  main.dataset.v = h; window.scrollTo(0, 0);
+  if (h === 'home') return home();
+  if (h === 'archive') return archive();
+  if (h === 'activity') return activity();
+  if (h === 'search') return search();
+  if (h === 'me') return writer(ME);
+  if (h[0] === '@') { const u = Object.keys(P).find(k => (P[k].sn || '').toLowerCase() === h.slice(1).toLowerCase()); return u ? writer(u) : (main.innerHTML = '<div class="col"><div class="empty"><b>No one here</b>That name isn’t on Away.</div></div>'); }
+  return home();
+}
+const go = h => { if (location.hash.slice(1) === h) route(); else location.hash = h; };
+
+/* ---------- home feed ---------- */
+async function home() {
+  setNav('home');
+  main.innerHTML = '<div class="col"><div class="top"><div class="compose" data-new>' + avs(ME, 32) + '<span class="cph">Write an article…</span><button class="btn sm">Write</button></div><div class="lbl">For you</div></div><div id="feed"><div class="empty">Loading…</div></div></div><aside class="side" id="side"></aside>';
+  $('.compose', main).onclick = () => go('new');
+  const [a, r] = await Promise.all([
+    sb.from('articles').select(COLS).eq('status', 'live').order('published_at', { ascending: false }).limit(30),
+    sb.from('article_restacks').select('article_id,uid,created_at').order('created_at', { ascending: false }).limit(30)]);
+  const arts = a.data || []; arts.forEach(x => A[x.id] = x);
+  const rs = (r.data || []).filter(x => x.uid !== ME || true);
+  const miss = [...new Set(rs.map(x => x.article_id).filter(id => !A[id]))];
+  if (miss.length) { const m = await sb.from('articles').select(COLS).in('id', miss); (m.data || []).forEach(x => A[x.id] = x); }
+  const items = arts.map(x => ({ a: x, t: x.published_at }));
+  rs.forEach(x => { if (A[x.article_id]) items.push({ a: A[x.article_id], t: x.created_at, by: x.uid }); });
+  items.sort((p, q) => new Date(q.t) - new Date(p.t));
+  const ids = [...new Set(items.map(x => x.a.id))]; mergeC(await counts(ids));
+  const f = $('#feed'); if (!f) return;
+  if (!items.length) { f.innerHTML = '<div class="empty"><b>Nothing here yet</b>Articles people write show up here.</div>'; side(arts); return; }
+  f.innerHTML = items.map(postHtml).join('');
+  $$('.post', f).forEach(wirePost);
+  side(arts);
+}
+function postHtml(it) {
+  const a = it.a, old = Date.now() - new Date(a.published_at) > 30 * 864e5;
+  const lab = it.by ? '<div class="rs">' + ic('restack') + esc(it.by === ME ? 'You' : nm(it.by)) + ' restacked</div>' : old ? '<div class="rs">' + ic('clock') + 'From the archives</div>' : '';
+  return '<div class="postw" style="' + accVars(a.uid) + '">' + lab + '<article class="post" data-id="' + a.id + '" style="' + (lab ? 'padding-top:0;' : '') + '">' +
+    '<a class="pav" href="#@' + esc(nm(a.uid)) + '">' + avs(a.uid, 40) + '</a><div class="pb">' +
+    '<div class="ph"><a class="pn" href="#@' + esc(nm(a.uid)) + '">' + esc(nm(a.uid)) + '</a><span class="pd">' + ago(a.published_at) + '</span><span class="sp"></span><button class="pm" data-m title="More">' + ic('more') + '</button></div>' +
+    '<div class="car"><div class="trk">' + coverCard(a) + '</div><button class="carn prev" hidden>' + ic('chl') + '</button><button class="carn next">' + ic('chr') + '</button></div>' +
+    actsHtml(a) + '</div></article></div>';
+}
+function coverCard(a) {
+  const cv = a.cover && mediaOK(a.cover);
+  return '<a class="card cv' + (cv ? '' : ' plain') + '" data-at="top"' + (cv ? ' style="background-image:url(\'' + esc(a.cover) + '\')"' : '') + '><div class="cvi"><div class="cvp">' + avs(a.uid, 20, '') + '<span>' + esc(nm(a.uid)) + '</span></div><div class="cvt">' + esc(a.title || 'Untitled') + '</div>' + (a.subtitle ? '<div class="cvs">' + esc(a.subtitle) + '</div>' : '') + '</div><span class="cvb">' + ic('mark') + '</span></a>';
+}
+function actsHtml(a) {
+  const id = a.id;
+  return '<div class="acts"><button data-like class="' + (CNT.myLk.has(id) ? 'on' : '') + '">' + ic('heart') + '<span>' + fmtN(CNT.lk[id] || 0) + '</span></button>' +
+    '<a href="#p-' + id + '" data-cm>' + ic('msg') + '<span>' + fmtN(CNT.cm[id] || 0) + '</span></a>' +
+    '<button data-rs class="' + (CNT.myRs.has(id) ? 'rsd' : '') + '">' + ic('restack') + '<span>' + fmtN(CNT.rs[id] || 0) + '</span></button>' +
+    '<button data-sh>' + ic('share') + '</button></div>';
+}
+function wirePost(el) {
+  const id = +el.dataset.id, a = A[id];
+  buildPages(el, a);
+  wireActs(el, id);
+  $('[data-m]', el).onclick = e => { e.stopPropagation(); postMenu(e.currentTarget, a); };
+  const trk = $('.trk', el), nx = $('.carn.next', el), pv = $('.carn.prev', el);
+  const step = () => ($('.card', trk) || {}).offsetWidth + 10 || 340;
+  nx.onclick = () => trk.scrollBy({ left: step(), behavior: 'smooth' });
+  pv.onclick = () => trk.scrollBy({ left: -step(), behavior: 'smooth' });
+  trk.addEventListener('scroll', () => { pv.hidden = trk.scrollLeft < 8; nx.hidden = trk.scrollLeft + trk.clientWidth > trk.scrollWidth - 8; }, { passive: true });
+}
+/* text pages: the article flows into columns; each card shows one column (like Substack) */
+function buildPages(el, a) {
+  const trk = $('.trk', el), MAXP = 8;
+  const probe = document.createElement('a'); probe.className = 'card pg'; trk.appendChild(probe);
+  const stepW = probe.offsetWidth; probe.remove();
+  const src = blocksEl(a, 40);
+  const make = i => { const c = document.createElement('a'); c.className = 'card pg'; c.dataset.pi = i; const f = document.createElement('div'); f.className = 'pgf'; f.style.width = stepW * MAXP + 'px'; f.style.columnCount = MAXP; f.style.columnWidth = 'auto'; f.style.left = (-i * stepW) + 'px'; f.innerHTML = src.innerHTML; $$('figure.aud,.poll,details', f).forEach(x => { x.replaceWith(Object.assign(document.createElement('p'), { textContent: x.matches('.poll') ? 'Poll: ' + (x.dataset.q || '') : x.matches('details') ? ($('summary', x) || {}).textContent || '' : '♪ ' + (x.dataset.title || 'Audio') })); }); $$('video', f).forEach(v => v.remove()); c.appendChild(f); return c; };
+  const first = make(0); trk.appendChild(first);
+  const f0 = $('.pgf', first);
+  const go2 = () => {
+    let right = 0; const L = f0.getBoundingClientRect().left;
+    $$('[data-bi]', f0).forEach(b => { const rs = b.getClientRects(); for (const r of rs) if (r.width) right = Math.max(right, r.right - L); });
+    let n = Math.max(1, Math.min(MAXP, Math.ceil((right - 20) / stepW)));
+    if (!right) { first.remove(); n = 0; }
+    for (let i = 1; i < n; i++) trk.appendChild(make(i));
+    const left = bodyOf(a).html ? '' : ''; void left;
+    const kr = document.createElement('a'); kr.className = 'card kr'; kr.dataset.at = 'more';
+    kr.innerHTML = '<span class="krc">' + ic('arrow') + '</span><b>Keep reading</b><small>' + mins(a.words) + ' min read</small>'; trk.appendChild(kr);
+    $$('.card', trk).forEach(c => c.onclick = e => { e.preventDefault(); openAt(a, c); });
+    const nx = $('.carn.next', el); if (nx) nx.hidden = trk.scrollWidth <= trk.clientWidth + 4;
+  };
+  const imgs = $$('img', f0).filter(i => !i.complete);
+  if (imgs.length) { let k = imgs.length; const done = () => { if (--k <= 0) go2(); }; imgs.forEach(i => { i.onload = i.onerror = done; }); setTimeout(() => { if (k > 0) { k = 0; go2(); } }, 2500); } else requestAnimationFrame(go2);
+}
+function openAt(a, card) {
+  if (card.dataset.at === 'top') return go('p-' + a.id);
+  const trk = card.parentElement;
+  if (card.dataset.at === 'more') {
+    const pgs = $$('.card.pg', trk); const last = pgs[pgs.length - 1];
+    if (!last) return go('p-' + a.id);
+    const cr = last.getBoundingClientRect(); let at = null;
+    for (const b of $$('[data-bi]', $('.pgf', last))) { const rs = [...b.getClientRects()].filter(r => r.width); if (rs.length && rs[0].left >= cr.right - 2) { at = +b.dataset.bi; break; } }
+    return go('p-' + a.id + (at != null ? '-' + at : ''));
+  }
+  const cr = card.getBoundingClientRect(); let at = null;
+  for (const b of $$('[data-bi]', $('.pgf', card))) { const rs = [...b.getClientRects()].filter(r => r.width && r.right > cr.left + 4 && r.left < cr.right - 4); if (rs.length) { at = +b.dataset.bi; break; } }
+  go('p-' + a.id + (at != null ? '-' + at : ''));
+}
+function wireActs(root, id) {
+  const lk = $('[data-like]', root), rs = $('[data-rs]', root), sh = $('[data-sh]', root);
+  if (lk) lk.onclick = e => { e.stopPropagation(); toggleLike(id); };
+  if (rs) rs.onclick = e => { e.stopPropagation(); toggleRestack(id); };
+  if (sh) sh.onclick = e => { e.stopPropagation(); share(id); };
+}
+function refreshActs(id) {
+  $$('[data-id="' + id + '"] .acts, .rbot[data-id="' + id + '"]').forEach(box => {
+    const lk = $('[data-like]', box), rs = $('[data-rs]', box), cm = $('[data-cm] span', box);
+    if (lk) { lk.classList.toggle('on', CNT.myLk.has(id)); $('span', lk).textContent = fmtN(CNT.lk[id] || 0); }
+    if (rs) { rs.classList.toggle('rsd', CNT.myRs.has(id)); $('span', rs).textContent = fmtN(CNT.rs[id] || 0); }
+    if (cm) cm.textContent = fmtN(CNT.cm[id] || 0);
+  });
+}
+async function toggleLike(id) {
+  const on = CNT.myLk.has(id);
+  if (on) { CNT.myLk.delete(id); CNT.lk[id] = Math.max(0, (CNT.lk[id] || 1) - 1); } else { CNT.myLk.add(id); CNT.lk[id] = (CNT.lk[id] || 0) + 1; }
+  refreshActs(id);
+  const r = on ? await sb.from('article_likes').delete().eq('article_id', id).eq('uid', ME) : await sb.from('article_likes').insert({ article_id: id });
+  if (r.error) { toast('Couldn’t save that'); if (on) { CNT.myLk.add(id); CNT.lk[id]++; } else { CNT.myLk.delete(id); CNT.lk[id]--; } refreshActs(id); }
+}
+async function toggleRestack(id) {
+  const on = CNT.myRs.has(id);
+  if (on) { CNT.myRs.delete(id); CNT.rs[id] = Math.max(0, (CNT.rs[id] || 1) - 1); } else { CNT.myRs.add(id); CNT.rs[id] = (CNT.rs[id] || 0) + 1; }
+  refreshActs(id);
+  const r = on ? await sb.from('article_restacks').delete().eq('article_id', id).eq('uid', ME) : await sb.from('article_restacks').insert({ article_id: id });
+  if (r.error) { toast('Couldn’t save that'); return; }
+  toast(on ? 'Restack removed' : 'Restacked to the feed');
+}
+async function share(id) {
+  const u = location.origin + location.pathname + '#p-' + id, a = A[id] || {};
+  if (navigator.share && matchMedia('(max-width:700px)').matches) { try { await navigator.share({ title: a.title || 'Article', url: u }); return; } catch (e) { return; } }
+  try { await navigator.clipboard.writeText(u); toast('Link copied'); } catch (e) { prompt('Copy this link', u); }
+}
+
+/* ---------- menus ---------- */
+let MENU = null;
+function closeMenu() { if (MENU) { MENU.remove(); MENU = null; } }
+document.addEventListener('mousedown', e => { if (MENU && !MENU.contains(e.target) && !(MENU._t && MENU._t.contains(e.target))) closeMenu(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (MENU) closeMenu(); else if (!rd.hidden) closeReader(); } });
+function menu(btn, items) {
+  if (MENU && MENU._t === btn) { closeMenu(); return; }
+  closeMenu(); const m = document.createElement('div'); m.className = 'menu'; m._t = btn;
+  m.innerHTML = items.map((it, i) => it === '-' ? '<hr>' : '<button data-k="' + i + '" class="' + (it.red ? 'red' : '') + '">' + ic(it.i) + '<span>' + esc(it.t) + '</span></button>').join('');
+  document.body.appendChild(m); MENU = m;
+  const r = btn.getBoundingClientRect(); let x = r.right - m.offsetWidth, y = r.bottom + 6;
+  if (x < 8) x = 8; if (y + m.offsetHeight > innerHeight - 8) y = r.top - m.offsetHeight - 6;
+  m.style.left = x + 'px'; m.style.top = Math.max(8, y) + 'px';
+  $$('button', m).forEach(b => b.onclick = e => { const it = items[+b.dataset.k]; if (it.keep) { it.fn(b); return; } closeMenu(); it.fn(); });
+}
+function postMenu(btn, a) {
+  const it = [{ i: 'link', t: 'Copy link', fn: () => share(a.id) }, { i: 'file', t: 'Save as PDF', fn: () => { go('p-' + a.id); setTimeout(() => window.print(), 700); } }];
+  if (a.uid === ME) it.push('-', { i: 'edit', t: 'Edit', fn: () => go('e-' + a.id) }, delItem(a));
+  menu(btn, it);
+}
+function delItem(a) {
+  return { i: 'trash', t: 'Delete', red: 1, keep: 1, fn: async b => {
+    if (b.dataset.sure !== '1') { b.dataset.sure = '1'; $('span', b).textContent = 'Click again to delete for good'; return; }
+    closeMenu(); const r = await sb.from('articles').delete().eq('id', a.id);
+    if (r.error) { toast('Couldn’t delete'); return; }
+    delete A[a.id]; toast('Deleted'); closeReader(); main.dataset.v = ''; route();
+  } };
+}
+
+/* ---------- right column ---------- */
+async function side(arts) {
+  const s = $('#side'); if (!s) return;
+  const by = {}; arts.forEach(a => by[a.uid] = (by[a.uid] || 0) + 1);
+  const ws = Object.keys(by).sort((x, y) => by[y] - by[x]).slice(0, 8);
+  let q = '';
+  const pool = []; arts.forEach(a => { const d = blocksEl(a); $$('blockquote,.poem', d).forEach(b => { if (b.textContent.trim().length > 20 && b.parentElement === d) pool.push({ a, bi: +b.dataset.bi, t: b.textContent.trim() }); }); if (!pool.some(p => p.a === a)) { const p = $$(':scope>p', d).find(x => x.textContent.trim().length > 60); if (p) { const t = p.textContent.trim(); const m = t.match(/[^.!?]{40,220}[.!?]/); pool.push({ a, bi: +p.dataset.bi, t: m ? m[0].trim() : t.slice(0, 200) + '…' }); } } });
+  if (pool.length) { const p = pool[Math.floor(Math.random() * pool.length)]; q = '<div class="box" style="' + accVars(p.a.uid) + '"><h4>A line from</h4><div class="qt" data-go="p-' + p.a.id + '-' + p.bi + '"><p>“' + esc(p.t.length > 260 ? p.t.slice(0, 257) + '…' : p.t) + '”</p><small>' + esc(nm(p.a.uid)) + ' · ' + esc(p.a.title || 'Untitled') + '</small></div></div>'; }
+  s.innerHTML = (ws.length ? '<div class="box"><h4>Writers</h4>' + ws.map(u => '<a class="wr" href="#@' + esc(nm(u)) + '">' + avs(u, 40) + '<div><div class="wn">' + esc(nm(u)) + '</div><div class="wc">' + by[u] + ' article' + (by[u] > 1 ? 's' : '') + '</div></div></a>').join('') + '</div>' : '') + q;
+  $$('[data-go]', s).forEach(e => e.onclick = () => go(e.dataset.go));
+}
+
+/* ---------- archive ---------- */
+let ARCH = 'latest';
+async function archive() {
+  setNav('archive');
+  main.innerHTML = '<div class="col"><div class="top"><div class="htitle">Archive</div><div class="tabs"><button data-t="latest">Latest</button><button data-t="top">Top</button><button data-t="talk">Discussions</button></div></div><div id="arch"><div class="empty">Loading…</div></div></div><aside class="side"></aside>';
+  const r = await sb.from('articles').select('id,uid,title,subtitle,cover,words,published_at,expires_at').eq('status', 'live').order('published_at', { ascending: false }).limit(500);
+  const arts = r.data || []; arts.forEach(a => { A[a.id] = Object.assign(A[a.id] || {}, a); });
+  mergeC(await counts(arts.map(a => a.id)));
+  const draw = () => {
+    $$('.tabs button', main).forEach(b => b.classList.toggle('on', b.dataset.t === ARCH));
+    const l = arts.slice(); if (ARCH === 'top') l.sort((x, y) => (CNT.lk[y.id] || 0) - (CNT.lk[x.id] || 0)); if (ARCH === 'talk') l.sort((x, y) => (CNT.cm[y.id] || 0) - (CNT.cm[x.id] || 0));
+    $('#arch').innerHTML = l.length ? l.map(rowHtml).join('') : '<div class="empty"><b>No articles yet</b>Everything anyone posts stays here.</div>';
+    $$('#arch .arow').forEach(e => e.onclick = () => go('p-' + e.dataset.id));
+  };
+  $$('.tabs button', main).forEach(b => b.onclick = () => { ARCH = b.dataset.t; draw(); });
+  draw();
+}
+function rowHtml(a) {
+  return '<div class="arow" data-id="' + a.id + '" style="' + accVars(a.uid) + '"><div class="at"><div class="an">' + esc(nm(a.uid)) + '</div><h3>' + esc(a.title || 'Untitled') + '</h3>' + (a.subtitle ? '<p>' + esc(a.subtitle) + '</p>' : '') +
+    '<div class="am"><span>' + esc(longDate(a.published_at || a.created_at)) + '</span><span>' + ic('heart') + fmtN(CNT.lk[a.id] || 0) + '</span><span>' + ic('msg') + fmtN(CNT.cm[a.id] || 0) + '</span>' + (a.expires_at ? '<span>' + ic('hour') + 'disappears ' + ago2(a.expires_at) + '</span>' : '') + '</div></div>' +
+    (a.cover && mediaOK(a.cover) ? '<img class="ath" src="' + esc(a.cover) + '" alt="">' : '') + '</div>';
+}
+function ago2(t) { const s = (new Date(t) - Date.now()) / 1000; if (s < 3600) return 'in ' + Math.max(1, Math.round(s / 60)) + 'm'; if (s < 86400) return 'in ' + Math.round(s / 3600) + 'h'; return 'in ' + Math.round(s / 86400) + 'd'; }
+
+/* ---------- search ---------- */
+async function search() {
+  setNav('search');
+  main.innerHTML = '<div class="col"><div class="top"><div class="htitle">Search</div><label class="srch">' + ic('search') + '<input id="sq" placeholder="Search articles and writers" autocomplete="off"></label></div><div id="sres"></div></div><aside class="side"></aside>';
+  const r = await sb.from('articles').select('id,uid,title,subtitle,cover,words,published_at,expires_at').eq('status', 'live').order('published_at', { ascending: false }).limit(500);
+  const arts = r.data || []; const inp = $('#sq'); inp.focus();
+  const draw = () => {
+    const q = inp.value.trim().toLowerCase(), out = $('#sres');
+    if (!q) { out.innerHTML = '<div class="empty">Type a title, a word, or someone’s name.</div>'; return; }
+    const ws = Object.keys(P).filter(u => (P[u].sn || '').toLowerCase().includes(q) && arts.some(a => a.uid === u));
+    const l = arts.filter(a => (a.title + ' ' + a.subtitle + ' ' + nm(a.uid)).toLowerCase().includes(q));
+    out.innerHTML = (ws.length ? '<div class="lbl">Writers</div>' + ws.map(u => '<a class="wr" href="#@' + esc(nm(u)) + '">' + avs(u, 40) + '<div class="wn">' + esc(nm(u)) + '</div></a>').join('') : '') + (l.length ? '<div class="lbl">Articles</div>' + l.map(rowHtml).join('') : (ws.length ? '' : '<div class="empty">Nothing matches that.</div>'));
+    $$('.arow', out).forEach(e => e.onclick = () => go('p-' + e.dataset.id));
+  };
+  inp.oninput = draw; draw();
+}
+
+/* ---------- writer page (Story Club size cards) ---------- */
+async function writer(u) {
+  setNav(u === ME ? 'me' : '');
+  const p = P[u] || {};
+  main.innerHTML = '<div class="col wp" style="' + accVars(u) + '">' + (p.banner && mediaOK(p.banner) ? '<div class="wban" style="background-image:url(\'' + esc(p.banner) + '\')"></div>' : '') + avs(u, 80, 'av wav') + '<h1>' + esc(nm(u)) + '</h1>' + (p.bio ? '<div class="wbio">' + esc(String(p.bio).replace(/<[^>]+>/g, '')) + '</div>' : '') + (u === ME ? '<button class="btn sm" data-new>' + ic('edit') + 'Write</button>' : '') + '<div id="wl"><div class="empty">Loading…</div></div></div><aside class="side"></aside>';
+  const nb = $('[data-new]', main); if (nb) nb.onclick = () => go('new');
+  const r = await sb.from('articles').select('id,uid,title,subtitle,cover,words,status,published_at,created_at,updated_at,expires_at').eq('uid', u).order('updated_at', { ascending: false }).limit(300);
+  const all = r.data || []; all.forEach(a => { A[a.id] = Object.assign(A[a.id] || {}, a); });
+  const live = all.filter(a => a.status === 'live').sort((x, y) => new Date(y.published_at) - new Date(x.published_at)), dr = all.filter(a => a.status !== 'live');
+  const card = a => '<div class="gi" data-id="' + a.id + '" data-d="' + (a.status !== 'live' ? 1 : '') + '">' + (a.cover && mediaOK(a.cover) ? '<div class="gc" style="background-image:url(\'' + esc(a.cover) + '\')"></div>' : '<div class="gc txt">' + esc(a.title || 'Untitled') + '</div>') + '<h5>' + esc(a.title || 'Untitled') + '</h5><small>' + (a.status === 'live' ? esc(ago(a.published_at)) + ' · ' + mins(a.words) + ' min read' : 'Draft · edited ' + esc(ago(a.updated_at))) + '</small></div>';
+  $('#wl').innerHTML = (live.length ? '<div class="lbl">Articles</div><div class="grid">' + live.map(card).join('') + '</div>' : '<div class="empty"><b>No articles yet</b>' + (u === ME ? 'Your articles will show here.' : esc(nm(u)) + ' hasn’t posted one yet.') + '</div>') + (dr.length ? '<div class="lbl" style="margin-top:24px">Drafts (only you see these)</div><div class="grid">' + dr.map(card).join('') + '</div>' : '');
+  $$('#wl .gi').forEach(e => e.onclick = () => go((e.dataset.d ? 'e-' : 'p-') + e.dataset.id));
+}
+
+/* ---------- activity ---------- */
+async function activity() {
+  setNav('activity');
+  main.innerHTML = '<div class="col"><div class="top"><div class="htitle">Activity</div></div><div id="act"><div class="empty">Loading…</div></div></div><aside class="side"></aside>';
+  const mine = await sb.from('articles').select('id,title').eq('uid', ME).limit(500);
+  const ids = (mine.data || []).map(a => a.id), T = {}; (mine.data || []).forEach(a => T[a.id] = a.title);
+  const myC = await sb.from('article_comments').select('id,article_id').eq('uid', ME).limit(500);
+  const cids = (myC.data || []).map(c => c.id);
+  const [l, c, r, rep] = await Promise.all([
+    ids.length ? sb.from('article_likes').select('article_id,uid,created_at').in('article_id', ids).neq('uid', ME).order('created_at', { ascending: false }).limit(60) : { data: [] },
+    ids.length ? sb.from('article_comments').select('id,article_id,uid,body,created_at,parent_id').in('article_id', ids).neq('uid', ME).order('created_at', { ascending: false }).limit(60) : { data: [] },
+    ids.length ? sb.from('article_restacks').select('article_id,uid,created_at').in('article_id', ids).neq('uid', ME).order('created_at', { ascending: false }).limit(60) : { data: [] },
+    cids.length ? sb.from('article_comments').select('id,article_id,uid,body,created_at,parent_id').in('parent_id', cids).neq('uid', ME).order('created_at', { ascending: false }).limit(60) : { data: [] }]);
+  const ev = [];
+  (l.data || []).forEach(x => ev.push({ t: x.created_at, u: x.uid, a: x.article_id, s: 'liked <b>' + esc(T[x.article_id] || 'your article') + '</b>' }));
+  (r.data || []).forEach(x => ev.push({ t: x.created_at, u: x.uid, a: x.article_id, s: 'restacked <b>' + esc(T[x.article_id] || 'your article') + '</b>' }));
+  const seen = new Set();
+  (rep.data || []).forEach(x => { seen.add(x.id); ev.push({ t: x.created_at, u: x.uid, a: x.article_id, s: 'replied to your comment', q: x.body }); });
+  (c.data || []).forEach(x => { if (!seen.has(x.id)) ev.push({ t: x.created_at, u: x.uid, a: x.article_id, s: 'commented on <b>' + esc(T[x.article_id] || 'your article') + '</b>', q: x.body }); });
+  ev.sort((p, q) => new Date(q.t) - new Date(p.t));
+  try { localStorage.setItem('art.seen.' + ME, String(Date.now())); } catch (e) {}
+  const dot = $('#nav a[data-go="activity"] .dot'); if (dot) dot.remove();
+  $('#act').innerHTML = ev.length ? ev.map(e => '<div class="nrow" data-go="p-' + e.a + '">' + avs(e.u, 40) + '<div class="nt"><b>' + esc(nm(e.u)) + '</b> ' + e.s + (e.q ? '<span class="nq">' + esc(e.q.length > 160 ? e.q.slice(0, 157) + '…' : e.q) + '</span>' : '') + '<small>' + ago(e.t) + '</small></div></div>').join('') : '<div class="empty"><b>Nothing yet</b>Likes, comments and restacks on your articles show up here.</div>';
+  $$('#act [data-go]').forEach(e => e.onclick = () => go(e.dataset.go));
+}
+async function actDot() {
+  let s = 0; try { s = +localStorage.getItem('art.seen.' + ME) || 0; } catch (e) {}
+  const mine = await sb.from('articles').select('id').eq('uid', ME).limit(500); const ids = (mine.data || []).map(a => a.id); if (!ids.length) return;
+  const since = new Date(s || Date.now() - 7 * 864e5).toISOString();
+  const [l, c] = await Promise.all([sb.from('article_likes').select('article_id', { count: 'exact', head: true }).in('article_id', ids).neq('uid', ME).gt('created_at', since), sb.from('article_comments').select('id', { count: 'exact', head: true }).in('article_id', ids).neq('uid', ME).gt('created_at', since)]);
+  if ((l.count || 0) + (c.count || 0) > 0) { const a = $('#nav a[data-go="activity"]'); if (a && !$('.dot', a)) a.insertAdjacentHTML('beforeend', '<span class="dot"></span>'); }
+}
+
+/* ---------- pop-out reader ---------- */
+let RA = null;
+async function openReader(id, at) {
+  closeMenu();
+  if (window.closeEditor) window.closeEditor(true);
+  const a = await getArticle(id);
+  if (!a) { toast('That article is gone'); location.hash = BASE; return; }
+  if (RA === id && !rd.hidden) { if (at != null) jump(at); return; }
+  RA = id; rd.hidden = false; document.body.style.overflow = 'hidden';
+  if (CNT.lk[id] == null) mergeC(await counts([id]));
+  const b = bodyOf(a), d = blocksEl(a), pr = PREF[a.uid] || {};
+  const by = [a.uid].concat((a.byline || []).filter(u => u !== a.uid && P[u]));
+  const heads = $$(':scope>h2,:scope>h3', d);
+  rd.setAttribute('style', accVars(a.uid));
+  rd.innerHTML = '<div class="rscroll"><div class="rbar"><button class="ib" data-x title="Close">' + ic('x') + '</button><div class="mid">' + avs(a.uid, 36, '') + '</div><span class="sp"></span>' + (b.voice && mediaOK(b.voice.src) ? '<button class="ib" data-voice title="Listen">' + ic('play') + '</button>' : '') + '<button class="ib" data-more title="More">' + ic('more') + '</button></div>' +
+    (heads.length > 1 ? '<div class="toc"><div class="dl">' + heads.map((h, i) => '<i class="' + (h.tagName === 'H3' ? 'l3' : '') + '" data-h="' + i + '"></i>').join('') + '</div><div class="tl"><b>Contents</b>' + heads.map((h, i) => '<a class="' + (h.tagName === 'H3' ? 'l3' : '') + '" data-h="' + i + '">' + esc(h.textContent) + '</a>').join('') + '</div></div>' : '') +
+    '<div class="rcol">' + (pr.header && pr.header.img && mediaOK(pr.header.img) ? '<div class="rhead"><img src="' + esc(pr.header.img) + '" alt=""></div>' : '') +
+    '<div class="rpub">' + esc(nm(a.uid)) + '</div><h1 class="rtitle">' + esc(a.title || 'Untitled') + '</h1>' + (a.subtitle ? '<p class="rsub">' + esc(a.subtitle) + '</p>' : '') +
+    '<div class="rby"><span class="avs">' + by.map(u => avs(u, 36)).join('') + '</span><div><div class="bn">' + by.map(u => '<a href="#@' + esc(nm(u)) + '">' + esc(nm(u)) + '</a>').join(', ') + '</div><div class="bd">' + esc(longDate(a.published_at || a.updated_at)) + (a.status !== 'live' ? ' · DRAFT' : '') + (a.expires_at ? '<span class="exp">' + ic('hour') + 'disappears ' + ago2(a.expires_at) + '</span>' : '') + '</div></div></div>' +
+    '<hr class="rhr"><div class="abody">' + d.innerHTML + '</div>' +
+    (b.notes && b.notes.length ? '<div class="fns"><ol>' + b.notes.map((n, i) => '<li id="fn' + (i + 1) + '">' + clean(n) + '</li>').join('') + '</ol></div>' : '') +
+    (pr.footer && pr.footer.html ? '<div class="rfoot abody">' + clean(pr.footer.html) + '</div>' : '') +
+    '<div class="rbtns"><button class="btn g" data-sh2>' + ic('share') + 'Share</button><button class="btn g" data-gocm>' + ic('msg') + 'Leave a comment</button></div>' +
+    bioHtml(a) + '</div><div class="cmts" id="cmts"></div></div>' +
+    '<div class="rbot" data-id="' + id + '"><div class="in"><button data-like class="' + (CNT.myLk.has(id) ? 'on' : '') + '">' + ic('heart') + '<span>' + fmtN(CNT.lk[id] || 0) + '</span></button><button data-cm>' + ic('msg') + '<span>' + fmtN(CNT.cm[id] || 0) + '</span></button><button data-rs class="' + (CNT.myRs.has(id) ? 'rsd' : '') + '">' + ic('restack') + '<span>' + fmtN(CNT.rs[id] || 0) + '</span></button><button data-sh>' + ic('share') + '</button></div></div>';
+  const sc = $('.rscroll', rd), bar = $('.rbar', rd), body = $('.abody', rd);
+  $('[data-x]', rd).onclick = () => closeReader();
+  $('[data-more]', rd).onclick = e => { const it = [{ i: 'link', t: 'Copy link', fn: () => share(id) }, { i: 'file', t: 'Open as PDF', fn: () => window.print() }]; if (a.uid === ME) it.push('-', { i: 'edit', t: 'Edit', fn: () => go('e-' + id) }, delItem(a)); menu(e.currentTarget, it); };
+  const vb = $('[data-voice]', rd); if (vb) vb.onclick = () => playFloat(b.voice.src, a.title, nm(a.uid), P[a.uid] && P[a.uid].avatar);
+  wireActs($('.rbot', rd), id);
+  $('.rbot [data-cm]', rd).onclick = () => $('#cmts').scrollIntoView({ behavior: 'smooth' });
+  $('[data-sh2]', rd).onclick = () => share(id);
+  $('[data-gocm]', rd).onclick = () => { $('#cmts').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => { const t = $('#cmts textarea'); if (t) t.focus(); }, 500); };
+  const bt = $('.bio .bt', rd); if (bt) bt.onclick = () => { const x = $('.bio .bx', rd); x.hidden = !x.hidden; bt.innerHTML = x.hidden ? 'Open Bio +' : 'Close Bio −'; };
+  hydrate(body, a);
+  $$('sup.fn', body).forEach(s => s.onclick = () => { const n = $('#fn' + s.dataset.fn, rd); if (n) { n.scrollIntoView({ behavior: 'smooth', block: 'center' }); flash(n); } });
+  // contents rail + hide-on-scroll top bar
+  const hs = $$(':scope>h2,:scope>h3', body);
+  $$('.toc [data-h]', rd).forEach(x => { if (x.tagName === 'A') x.onclick = () => { const h = hs[+x.dataset.h]; if (h) sc.scrollTo({ top: h.offsetTop - 80 + $('.rcol', rd).offsetTop, behavior: 'smooth' }); }; });
+  let last = 0;
+  sc.onscroll = () => {
+    const y = sc.scrollTop; bar.classList.toggle('sh', y > 4); bar.classList.toggle('hide', y > last && y > 160); last = y;
+    if (hs.length) { let cur = -1; hs.forEach((h, i) => { if (h.getBoundingClientRect().top < innerHeight * .35) cur = i; }); $$('.toc [data-h]', rd).forEach(x => x.classList.toggle('on', +x.dataset.h === cur)); }
+  };
+  comments(a);
+  if (at != null) requestAnimationFrame(() => setTimeout(() => jump(at), 60)); else sc.scrollTop = 0;
+}
+function bioHtml(a) {
+  const p = P[a.uid] || {}, bio = String(p.bio || '').replace(/<[^>]+>/g, '').trim();
+  return '<div class="bio"><div class="bh">' + avs(a.uid, 40) + '<b>' + esc(nm(a.uid)) + '<small>Writer</small></b><button class="bt">Open Bio +</button></div><div class="bx" hidden>' + (bio ? esc(bio) + '<br>' : '') + '<a href="#@' + esc(nm(a.uid)) + '">See all of ' + esc(nm(a.uid)) + '’s writing</a></div></div>';
+}
+function jump(at) {
+  const el = $('.abody [data-bi="' + at + '"]', rd), sc = $('.rscroll', rd); if (!el || !sc) return;
+  const top = el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - 120;
+  sc.scrollTop = Math.max(0, top); flash(el);
+}
+function flash(el) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 2300); }
+function closeReader(silent) {
+  if (rd.hidden) return; rd.hidden = true; rd.innerHTML = ''; RA = null; document.body.style.overflow = '';
+  if (!silent) location.hash = BASE;
+}
+
+/* audio cards, video, polls inside the article */
+function hydrate(body, a) {
+  $$('figure.aud', body).forEach(f => {
+    const src = f.dataset.src; if (!src) { f.remove(); return; }
+    const t = f.dataset.title || 'Audio', au = new Audio(); au.preload = 'metadata'; au.src = src;
+    f.innerHTML = '<button class="ap">' + ic('play') + '</button><div class="ai"><div class="an">' + esc(t) + '</div><div class="abar"><i></i></div><div class="at"><span>0:00</span><span>--:--</span></div></div>';
+    const pb = $('.ap', f), bar = $('.abar', f), fill = $('.abar i', f), ts = $$('.at span', f);
+    pb.onclick = () => { if (au.paused) { stopOthers(au); au.play(); } else au.pause(); };
+    au.onplay = () => pb.innerHTML = ic('pause'); au.onpause = () => pb.innerHTML = ic('play');
+    au.onloadedmetadata = () => ts[1].textContent = tm(au.duration);
+    au.ontimeupdate = () => { fill.style.width = (au.currentTime / (au.duration || 1) * 100) + '%'; ts[0].textContent = tm(au.currentTime); };
+    bar.onclick = e => { const r = bar.getBoundingClientRect(); if (au.duration) au.currentTime = (e.clientX - r.left) / r.width * au.duration; };
+    AUDS.push(au);
+  });
+  $$('video', body).forEach(v => { v.controls = true; v.playsInline = true; v.preload = 'metadata'; if (!v.getAttribute('src')) { const s = v.dataset.src; if (s) v.src = s; else v.remove(); } });
+  const polls = $$('.poll', body);
+  if (polls.length) sb.from('article_votes').select('poll,uid,choice').eq('article_id', a.id).then(r => {
+    const V = r.data || [];
+    polls.forEach(p => {
+      let opts = []; try { opts = JSON.parse(p.dataset.o || '[]'); } catch (e) {}
+      const pid = p.dataset.poll || 'p', q = p.dataset.q || '';
+      const draw = () => {
+        const vs = V.filter(v => v.poll === pid), mine = vs.find(v => v.uid === ME), tot = vs.length;
+        p.innerHTML = '<div class="pq">' + esc(q) + '</div>' + opts.map((o, i) => { const n = vs.filter(v => v.choice === i).length, pc = tot ? Math.round(n / tot * 100) : 0; return '<button class="po' + (mine && mine.choice === i ? ' me' : '') + '" data-c="' + i + '"><i style="width:' + (mine ? pc : 0) + '%"></i><span><b style="font-weight:inherit">' + esc(o) + '</b>' + (mine ? '<em style="font-style:normal">' + pc + '%</em>' : '') + '</span></button>'; }).join('') + '<small>' + tot + ' vote' + (tot === 1 ? '' : 's') + (mine ? ' · tap another to change' : '') + '</small>';
+        $$('.po', p).forEach(bn => bn.onclick = async () => {
+          const c = +bn.dataset.c; const i = V.findIndex(v => v.poll === pid && v.uid === ME);
+          if (i >= 0) V[i].choice = c; else V.push({ poll: pid, uid: ME, choice: c }); draw();
+          const r2 = await sb.from('article_votes').upsert({ article_id: a.id, poll: pid, choice: c }, { onConflict: 'article_id,poll,uid' });
+          if (r2.error) toast('Couldn’t save your vote');
+        });
+      };
+      draw();
+    });
+  });
+}
+const AUDS = [];
+const tm = s => !isFinite(s) ? '--:--' : Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+function stopOthers(keep) { AUDS.forEach(x => { if (x !== keep && !x.paused) x.pause(); }); if (FP && FP !== keep && !FP.paused) FP.pause(); }
+
+/* floating player (voiceovers), like Substack's bottom-right one */
+let FP = null;
+function playFloat(src, title, who, pic) {
+  const box = $('#aplayer');
+  if (!FP) FP = new Audio();
+  if (FP.src !== src) { FP.src = src; }
+  stopOthers(FP); FP.play();
+  box.hidden = false;
+  box.innerHTML = '<div class="r1">' + (pic ? '<img src="' + esc(pic) + '" alt="">' : '') + '<div class="tx"><b>' + esc(title || 'Voiceover') + '</b><small>' + esc(who || '') + '</small></div><button data-r title="Speed">1×</button><button data-b title="Back 15s">' + ic('back') + '</button><button class="pp" data-p>' + ic('pause') + '</button><button data-f title="Forward 15s">' + ic('fwd') + '</button><button data-c title="Close">' + ic('x') + '</button></div><div class="r2"><span data-t0>0:00</span><div class="bar"><i></i></div><span data-t1>--:--</span></div>';
+  const pp = $('[data-p]', box), fill = $('.bar i', box), rates = [1, 1.25, 1.5, 2, .75];
+  pp.onclick = () => FP.paused ? FP.play() : FP.pause();
+  FP.onplay = () => pp.innerHTML = ic('pause'); FP.onpause = () => pp.innerHTML = ic('play');
+  FP.ontimeupdate = () => { fill.style.width = (FP.currentTime / (FP.duration || 1) * 100) + '%'; $('[data-t0]', box).textContent = tm(FP.currentTime); $('[data-t1]', box).textContent = tm(FP.duration); };
+  $('[data-b]', box).onclick = () => FP.currentTime = Math.max(0, FP.currentTime - 15);
+  $('[data-f]', box).onclick = () => FP.currentTime = Math.min(FP.duration || 0, FP.currentTime + 15);
+  $('[data-r]', box).onclick = e => { const i = (rates.indexOf(FP.playbackRate) + 1) % rates.length; FP.playbackRate = rates[i]; e.currentTarget.textContent = rates[i] + '×'; };
+  $('[data-c]', box).onclick = () => { FP.pause(); box.hidden = true; };
+  $('.bar', box).onclick = e => { const r = e.currentTarget.getBoundingClientRect(); if (FP.duration) FP.currentTime = (e.clientX - r.left) / r.width * FP.duration; };
+}
+
+/* ---------- comments ---------- */
+let CSORT = 'top';
+async function comments(a) {
+  const box = $('#cmts'); if (!box) return;
+  box.innerHTML = '<div class="empty">Loading comments…</div>';
+  const r = await sb.from('article_comments').select('id,uid,parent_id,body,created_at').eq('article_id', a.id).order('created_at');
+  const L = r.data || []; const ids = L.map(c => c.id);
+  const lk = ids.length ? (await sb.from('article_comment_likes').select('comment_id,uid').in('comment_id', ids)).data || [] : [];
+  const n = {}, mine = new Set(), byW = new Set();
+  lk.forEach(x => { n[x.comment_id] = (n[x.comment_id] || 0) + 1; if (x.uid === ME) mine.add(x.comment_id); if (x.uid === a.uid) byW.add(x.comment_id); });
+  CNT.cm[a.id] = L.length; refreshActs(a.id);
+  const kids = {}; L.forEach(c => { (kids[c.parent_id || 0] = kids[c.parent_id || 0] || []).push(c); });
+  const sortL = l => { const x = l.slice(); if (CSORT === 'new') x.sort((p, q) => new Date(q.created_at) - new Date(p.created_at)); else if (CSORT === 'top') x.sort((p, q) => (n[q.id] || 0) - (n[p.id] || 0) || new Date(p.created_at) - new Date(q.created_at)); return x; };
+  const one = c => '<div class="cm" data-c="' + c.id + '">' + avs(c.uid, 36) + '<div class="cb"><div class="cn"><a href="#@' + esc(nm(c.uid)) + '">' + esc(nm(c.uid)) + '</a>' + (c.uid === a.uid ? '<span class="wtag">Writer</span>' : '') + '<small>' + ago(c.created_at) + '</small>' + (byW.has(c.id) && c.uid !== a.uid ? '<span class="lw">' + avs(a.uid, 14, '') + 'Liked by ' + esc(nm(a.uid)) + '</span>' : '') + '</div><div class="ct">' + esc(c.body) + '</div><div class="ca"><button data-cl class="' + (mine.has(c.id) ? 'on' : '') + '">' + ic('heart') + '<span>' + (n[c.id] || '') + '</span></button><button data-rp>' + ic('msg') + 'Reply</button>' + (c.uid === ME || a.uid === ME ? '<button data-del>' + ic('trash') + '</button>' : '') + '</div>' + ((kids[c.id] || []).length ? '<div class="kids">' + sortL(kids[c.id]).map(one).join('') + '</div>' : '') + '</div></div>';
+  box.innerHTML = '<div class="ch"><h3>' + L.length + ' Comment' + (L.length === 1 ? '' : 's') + '</h3><select aria-label="Sort"><option value="top">Top</option><option value="new">Newest</option><option value="old">Oldest</option></select></div>' + form(null) + sortL(kids[0] || []).map(one).join('');
+  $('select', box).value = CSORT; $('select', box).onchange = e => { CSORT = e.target.value; comments(a); };
+  wireForm($('.cform', box), a, null);
+  $$('.cm', box).forEach(el => {
+    const id = +el.dataset.c, cb = $(':scope>.cb', el);
+    $(':scope>.ca [data-cl]', cb).onclick = async e => { const b = e.currentTarget, on = mine.has(id); on ? mine.delete(id) : mine.add(id); n[id] = (n[id] || 0) + (on ? -1 : 1); b.classList.toggle('on', !on); $('span', b).textContent = n[id] || ''; const r2 = on ? await sb.from('article_comment_likes').delete().eq('comment_id', id).eq('uid', ME) : await sb.from('article_comment_likes').insert({ comment_id: id }); if (r2.error) toast('Couldn’t save that'); else if (a.uid === ME) comments(a); };
+    $(':scope>.ca [data-rp]', cb).onclick = () => { const ex = $(':scope>.cform', cb); if (ex) { ex.remove(); return; } $(':scope>.ca', cb).insertAdjacentHTML('afterend', form(id)); const f = $(':scope>.cform', cb); wireForm(f, a, id); $('textarea', f).focus(); };
+    const del = $(':scope>.ca [data-del]', cb); if (del) del.onclick = async () => { if (del.dataset.sure !== '1') { del.dataset.sure = '1'; del.innerHTML = ic('trash') + 'Delete?'; return; } const r2 = await sb.from('article_comments').delete().eq('id', id); if (r2.error) toast('Couldn’t delete'); comments(a); };
+  });
+}
+const form = pid => '<div class="cform"' + (pid ? ' style="margin:12px 0 4px"' : '') + '>' + avs(ME, pid ? 28 : 36) + '<div class="cin"><textarea rows="' + (pid ? 2 : 1) + '" placeholder="' + (pid ? 'Write a reply…' : 'Write a comment…') + '"></textarea><button class="btn sm" disabled style="opacity:.5">Post</button></div></div>';
+function wireForm(f, a, pid) {
+  const t = $('textarea', f), b = $('button', f);
+  const up = () => { const ok = t.value.trim().length > 0; b.disabled = !ok; b.style.opacity = ok ? '' : '.5'; t.style.height = 'auto'; t.style.height = Math.min(240, t.scrollHeight + 2) + 'px'; };
+  t.oninput = up;
+  t.onkeydown = e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) b.click(); };
+  b.onclick = async () => { const v = t.value.trim(); if (!v) return; b.disabled = true; const r = await sb.from('article_comments').insert({ article_id: a.id, parent_id: pid, body: v.slice(0, 4000) }); if (r.error) { toast('Couldn’t post that'); b.disabled = false; return; } comments(a); };
+}
+
+/* ---------- start ---------- */
+function gate(t, s) { main.innerHTML = '<div class="gate"><h1>' + esc(t) + '</h1><p>' + s + '</p><a class="btn" href="../">Go to Away</a></div>'; }
+async function boot() {
+  const g = await sb.auth.getSession(); const ses = g && g.data && g.data.session;
+  if (!ses) { gate('Sign in on Away first', 'Articles uses your Away account. Sign in there, then come back.'); return; }
+  ME = ses.user.id;
+  const [pr, pf] = await Promise.all([sb.from('profiles').select('id,sn,avatar,bio,banner').limit(1000), sb.from('article_prefs').select('uid,header,footer,accent')]);
+  (pr.data || []).forEach(p => P[p.id] = p); (pf.data || []).forEach(x => PREF[x.uid] = x);
+  if (!P[ME]) { gate('Members only', 'This is only for people on Away.'); return; }
+  window.ART = { sb, W, ME, P, PREF, A, ic, esc, toast, go, clean, mediaOK, menu, closeMenu, avs, nm, accVars, accOf, bodyOf, route, refresh: () => { main.dataset.v = ''; route(); } };
+  addEventListener('hashchange', route);
+  await route();
+  if (window.edReady) window.edReady();
+  actDot();
+}
+boot();
+})();

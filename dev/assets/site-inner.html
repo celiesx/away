@@ -957,7 +957,7 @@ document.getElementById("xbPw").addEventListener("click",start);addEventListener
           <div class="lrow"><input id="eL2n" maxlength="24" placeholder="Label" aria-label="Link 3 label"><input id="eL2u" maxlength="300" inputmode="url" placeholder="https://" aria-label="Link 3 address"></div>
         </details>
         <details class="esec" id="emSet"><summary>My emotes</summary>
-          <p class="muted">Tiny pictures anyone can use by typing :name: or from the emoji button. Up to 10, and up to 3 of those can be animated gifs (under 2 MB).</p>
+          <p class="muted">Tiny pictures anyone can use by typing :name: or from the emoji button. Up to 10, and up to 5 of those can be animated gifs (under 2 MB).</p>
           <div id="emList"></div>
           <label for="emFile">Picture</label><input id="emFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
           <label for="emName">Name (letters, numbers, _)</label><input id="emName" maxlength="20" autocomplete="off" placeholder="catjam">
@@ -3345,7 +3345,7 @@ async function addEmote() {
   if (S.emotes.has(name) || /^mood\d+$/.test(name)) return emoErr('Someone already uses that name.');
   let data; try { data = await makeEmote(f); } catch (e) { return emoErr(e.message); }
   const { data: row, error } = await sb.from('emotes').insert({ name, data }).select('id,owner,name,data').single();
-  if (error) return emoErr(/gif emote limit/i.test(error.message || '') ? 'You can have 3 gif emotes.' : /limit/i.test(error.message || '') ? 'You are at 10 emotes.' : 'Could not save that one. Try a different name.');
+  if (error) return emoErr(/gif emote limit/i.test(error.message || '') ? 'You can have 5 gif emotes.' : /limit/i.test(error.message || '') ? 'You are at 10 emotes.' : 'Could not save that one. Try a different name.');
   S.emotes.set(name, { id: String(row.id), owner: S.uid, data }); $('emFile').value = ''; $('emName').value = ''; renderEmotes();
 }
 $('emAdd').addEventListener('click', addEmote);
