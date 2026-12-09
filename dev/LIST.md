@@ -33,7 +33,8 @@
 - preview: not sure about the phone-frame one; likes the phone-size look from her screenshot (Maria's Substack)
 - Archive section on the articles site (all past articles)
 - Open as PDF / download so people keep a copy
-- keep articles forever by default (writer can delete); maybe optional "disappear after a day/week"
+- keep articles forever by default (writer can delete) + optional "disappear after a day/week" switch, off unless turned on (she said yes 12/9)
+- COPY SUBSTACK FOR REAL: measure sizes/fonts/spacing off the live site in the browser, compare side by side before showing her. Not my own version
 - Story Club card size for articles vs smaller posts
 
 ## Mail
