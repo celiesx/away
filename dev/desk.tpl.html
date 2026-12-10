@@ -2451,6 +2451,7 @@ html body .sxT .sxq .sxqh{position:static;background:none}
 html:root body .tray>img#spTray.tri{padding:4px 5px!important}
 #bar .tray>.trdrag{opacity:.55;transform:scale(1.12)}body.trdragging,body.trdragging *{cursor:grabbing!important}
 html body .mubar .mubn .mucov{cursor:pointer}
+.bvrx{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}.bvrx button{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:12px;background:#eef2f5;border:1px solid transparent;font:600 12px -apple-system,"Helvetica Neue",Arial,sans-serif;color:#3f4a5e;cursor:pointer}.bvrx button.me{background:#e3eefb;border-color:#9cc3ee;color:#1e5c8e}.bvrx img{height:16px;width:auto}.bvrx span{font-size:14px;line-height:1}
 /* Planner */
 html body #w_plan,html body #w_gate_plan{border:1px solid #cfcfcf!important;border-radius:10px!important;overflow:hidden!important;box-shadow:0 10px 30px #0002,0 0 0 .5px #0003!important;background:#fff!important;padding:0!important}
 html body #w_plan>.wt,html body #w_gate_plan>.wt{background:linear-gradient(#f6f6f6,#e8e8e8)!important;border:0!important;border-bottom:1px solid #d9d9d9!important;height:28px!important;padding:0 10px!important;display:flex!important;align-items:center!important;gap:8px;position:relative}
@@ -10607,7 +10608,7 @@ function bvRedraw(k){try{if(curTab!==k)return;const ov=$('pageOv');if(!ov||ov.hi
 async function bvLoad(id,full){const sb=bvSB();if(!sb||!id)return;const me=bvMe();
  try{const c=await sb.from('channels').select('*').eq('id',id).maybeSingle();if(!c.data){BV.ch=null;bvRedraw('bv');return}BV.ch=c.data;
   const bm=await sb.from('board_members').select('member,status,created_at').eq('channel',id);BV.bm=bm.data||[];const [m,s,v,p]=await Promise.all([sb.from('messages').select('id,sender,body,created_at,image,file_name,transcript,style').eq('channel',id).order('created_at',{ascending:true}).limit(400),sb.from('board_subs').select('member,created_at').eq('channel',id),sb.from('board_seen').select('member,seen_at').eq('channel',id).order('seen_at',{ascending:false}),sb.from('pins').select('*').eq('channel',id).order('created_at',{ascending:false})]);
-  BV.msgs=m.data||[];BV.subs=s.data||[];BV.seen=v.data||[];BV.pins=p.data||[];
+  BV.msgs=m.data||[];try{const ids=BV.msgs.map(x=>x.id);const rx=ids.length?await sb.from('reactions').select('message_id,user_id,emoji').in('message_id',ids):{data:[]};BV.rx=rx.data||[]}catch(z){BV.rx=[]}BV.subs=s.data||[];BV.seen=v.data||[];BV.pins=p.data||[];
   await bvProfs([BV.ch.created_by,me].concat(BV.msgs.map(x=>x.sender),BV.subs.map(x=>x.member),BV.seen.map(x=>x.member),BV.bm.map(x=>x.member),BV.pins.map(x=>x.author),BV.msgs.map(x=>x.style&&x.style.re&&x.style.re.uid)));
   const urls=BV.msgs.filter(x=>x.image).map(x=>x.image);await Promise.all(urls.map(u=>Promise.resolve().then(()=>bUrl(u)).catch(()=>'')));
  }catch(e){}bvRedraw('bv')}
@@ -10626,13 +10627,16 @@ function bvMedia(m){if(!m.image)return '';const u=(bUrl.c&&bUrl.c[m.image]&&bUrl
  if(/\.(webm|m4a|ogg|mp3|aac)$/i.test(m.image))return '<div class="bvvo" data-au="'+e(u)+'"></div>'+(m.transcript?'<div class="bvtr">'+e(m.transcript)+'</div>':'');
  if(m.file_name)return '<a class="bvfile" href="'+e(u)+'" target="_blank" rel="noopener">'+e(m.file_name)+'</a>';
  return u?'<img class="bvimg" src="'+e(u)+'" alt="">':''}
+function bvRxHtml(id){const L=(BV.rx||[]).filter(r=>String(r.message_id)===String(id));if(!L.length)return '';const me=bvMe(),g=new Map();L.forEach(r=>{const x=g.get(r.emoji)||{n:0,me:false};x.n++;if(r.user_id===me)x.me=true;g.set(r.emoji,x)});const map=Object.fromEntries((EMOTES||[]).map(e=>[e.name,e.data]));
+ return '<div class="bvrx">'+[...g.entries()].map(([e,x])=>{const k=/^:([\w-]+):$/.exec(e);const face=k&&map[k[1]]?'<img src="'+bEsc(map[k[1]])+'" alt="'+bEsc(e)+'">':'<span>'+bEsc(e)+'</span>';return '<button class="'+(x.me?'me':'')+'" data-rx="'+bEsc(String(id))+'" data-e="'+bEsc(e)+'" title="'+bEsc(e)+'">'+face+'<b>'+x.n+'</b></button>'}).join('')+'</div>'}
+document.addEventListener('click',async ev=>{const b=ev.target.closest('.bvrx button');if(!b)return;ev.stopPropagation();const sb=bvSB(),me=bvMe(),id=b.dataset.rx,e=b.dataset.e;if(!sb||!me)return;const mine=(BV.rx||[]).some(r=>String(r.message_id)===id&&r.user_id===me&&r.emoji===e);const q=mine?sb.from('reactions').delete().eq('message_id',Number(id)).eq('user_id',me).eq('emoji',e):sb.from('reactions').insert({message_id:Number(id),emoji:e});const{error}=await q;if(error){tip('Couldn\'t react');return}if(BV.cur)bvLoad(BV.cur)},true);
 function bvMsg(m,prev){const e=bEsc,me=bvMe(),s=m.style||{},re=s.re,mine=m.sender===me,staff=(function(){try{return isStaffDesk()}catch(_){return false}})(),pinned=BV.pins.some(p=>p.body===m.body&&p.author===m.sender&&m.body);
  const grp=!re&&prev&&prev.sender===m.sender&&(new Date(m.created_at)-new Date(prev.created_at))<5*60e3,d=new Date(m.created_at),hm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
  return '<div class="bvmsg'+(grp?' grp':'')+(re?' hasre':'')+'" data-id="'+m.id+'">'
   +(re?'<div class="bvre" data-jump="'+e(re.id||'')+'"><b>@'+e(re.sn||'')+'</b> '+e(re.b||'')+'</div>':'')
   +'<div class="bvrow2">'+(grp?'<span class="bvgt">'+hm+'</span>':bvAv(m.sender))+'<div class="bvmb">'
   +(grp?'':'<div class="bvnm"><a class="bvwho" data-u="'+m.sender+'" style="color:'+e(bvCol(m.sender))+'">'+e(bvSn(m.sender))+'</a><span class="bvts">'+bvD(m.created_at,1)+'</span></div>')
-  +(m.body?'<div class="bvtx">'+bvText(m.body)+'</div>':'')+bvMedia(m)+'</div></div>'
+  +(m.body?'<div class="bvtx">'+bvText(m.body)+'</div>':'')+bvMedia(m)+bvRxHtml(m.id)+'</div></div>'
   +'<span class="bvact"><a data-re="'+m.id+'">reply</a>'+(pinned?'':'<a data-pin="'+m.id+'">pin</a>')+(mine||staff?'<a data-del="'+m.id+'">delete</a>':'')+'</span></div>'}
 function bvFiles(){return BV.msgs.filter(m=>m.image&&!/\.(webm|m4a|ogg|mp3|aac)$/i.test(m.image))}
 function bvLinks(){const L=[];BV.msgs.forEach(m=>{(String(m.body||'').match(/https?:\/\/[^\s]+/g)||[]).forEach(u=>L.push({u,m}))});return L}

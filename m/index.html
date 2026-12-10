@@ -182,6 +182,21 @@ input{font:inherit;color:inherit}
 .cmp textarea{flex:1;min-width:0;resize:none;border:1px solid #d1d1d6;border-radius:20px;padding:9px 14px;font:16px/1.3 -apple-system,sans-serif;max-height:120px;background:#fff;outline:0}
 .cmp .ib{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#636366;flex:none}.cmp .ib svg{width:24px;height:24px}
 .cmp .snd{background:#1e5c8e;color:#fff}.cmp .snd:disabled{opacity:.35}
+.tt{transition:background .2s}.tt.sel{background:#f5f8fa}
+.tt .ac{display:none}.tt.sel .ac{display:flex}
+.tt .ac button.on{color:#ca8f04}
+.tt .re{display:flex;align-items:center;gap:6px;font-size:13px;color:#606984;border:0;padding:0;margin:0 0 4px -2px;white-space:nowrap;overflow:hidden;min-width:0;cursor:pointer}
+.tt .re .cv{flex:none;width:22px;height:12px;margin-top:8px;border-left:2px solid #c0cdd9;border-top:2px solid #c0cdd9;border-top-left-radius:7px}
+.tt .re .ra{flex:none;width:18px;height:18px;border-radius:4px;background:#d9e1e8 center/cover}
+.tt .re b{flex:none;color:#3f4a5e;font-weight:600}
+.tt .re span{overflow:hidden;text-overflow:ellipsis;min-width:0;color:#8a95a8}
+.tt .re img.emo{height:16px;vertical-align:-3px}
+.tt.flash{animation:flash 1.2s ease}@keyframes flash{0%,40%{background:#fff4c7}}
+.rx{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rx button{display:flex;align-items:center;gap:4px;height:28px;padding:0 9px;border-radius:14px;background:#eef2f5;border:1px solid transparent;font-size:13px;color:#3f4a5e;font-weight:600}
+.rx button.me{background:#e3eefb;border-color:#9cc3ee;color:#1e5c8e}
+.rx img{height:18px;width:auto}.rx .em{font-size:16px;line-height:1}
+.pick .ej{display:flex;gap:4px;overflow-x:auto;padding:0 14px 6px}.pick .ej button{font-size:26px;width:44px;height:44px;flex:none;border-radius:10px}.pick .ej button:active{background:#f2f2f7}
 .pick{position:fixed;left:0;right:0;bottom:0;z-index:41;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.15);max-height:55%;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.9,.25,1);padding-bottom:var(--safe-b)}
 .pick.on{transform:none}
 .pick .pt{display:flex;align-items:center;gap:8px;padding:12px 14px 8px}.pick .pt b{flex:1;font-size:16px}.pick .pt button{color:#007aff;font-weight:600}
@@ -251,7 +266,7 @@ input{font:inherit;color:inherit}
   <textarea id="bIn" rows="1" placeholder="Message"></textarea>
   <button class="ib snd" id="bSend" aria-label="Send" disabled><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l7 7-1.4 1.4L13 7.8V20h-2V7.8l-4.6 4.6L5 11z"/></svg></button></div></div>
 </div>
-<div class="sheetbg" id="pkBg" hidden></div><div class="pick" id="pk" hidden><div class="pt"><b id="pkT">Emotes</b><button id="pkX">Done</button></div><input id="pkQ" placeholder="Search GIFs" hidden><div class="pg" id="pkG"></div><small id="pkBy" hidden>GIFs from GIPHY</small></div>
+<div class="sheetbg" id="pkBg" hidden></div><div class="pick" id="pk" hidden><div class="pt"><b id="pkT">Emotes</b><button id="pkX">Done</button></div><input id="pkQ" placeholder="Search GIFs" hidden><div class="ej" id="pkE" hidden></div><div class="pg" id="pkG"></div><small id="pkBy" hidden>GIFs from GIPHY</small></div>
 <div class="art" id="art" hidden><div class="ah"><button id="artX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button></div><iframe id="artF" title="Article"></iframe></div>
 <input type="file" id="bFile" accept="image/*" hidden>
 <nav class="tabs" id="tabs" hidden>
@@ -391,17 +406,27 @@ async function openBoard(id){BD.cur=id;BD.ch=BD.list.find(x=>x.id===id)||null;BD
  const c=BD.ch||{};$('board').style.setProperty('--bc',c.color||'#1e5c8e');$('bName').textContent=c.name||'board';$('bSub').textContent=(c.private?'private board':'board')+(Array.isArray(c.tags)&&c.tags.length?' \u00b7 '+c.tags.join(' \u00b7 '):'');
  try{sb.rpc('board_visit',{p_channel:id,p_view:true})}catch(e){}
  await emotes();await bLoad(true);
- try{if(BD.rt)sb.removeChannel(BD.rt)}catch(e){}BD.rt=sb.channel('mb-'+id).on('postgres_changes',{event:'*',schema:'public',table:'messages',filter:'channel=eq.'+id},()=>{clearTimeout(BD._t);BD._t=setTimeout(()=>{if(BD.cur===id)bLoad()},250)}).subscribe()}
-async function bLoad(first){const id=BD.cur;const{data}=await sb.from('messages').select('id,sender,body,created_at,image,file_name,transcript,style').eq('channel',id).order('created_at',{ascending:true}).limit(300);if(BD.cur!==id)return;BD.msgs=data||[];await profs(BD.msgs.map(m=>m.sender));
+ try{if(BD.rt)sb.removeChannel(BD.rt)}catch(e){}BD.rt=sb.channel('mb-'+id).on('postgres_changes',{event:'*',schema:'public',table:'messages',filter:'channel=eq.'+id},()=>{clearTimeout(BD._t);BD._t=setTimeout(()=>{if(BD.cur===id)bLoad()},250)}).on('postgres_changes',{event:'*',schema:'public',table:'reactions'},p=>{const mid=(p.new&&p.new.message_id)||(p.old&&p.old.message_id);if(BD.cur===id&&(!mid||BD.msgs.some(m=>String(m.id)===String(mid)))){clearTimeout(BD._r);BD._r=setTimeout(async()=>{await rxLoad();bPaint()},250)}}).subscribe()}
+async function bLoad(first){const id=BD.cur;const{data}=await sb.from('messages').select('id,sender,body,created_at,image,file_name,transcript,style').eq('channel',id).order('created_at',{ascending:true}).limit(300);if(BD.cur!==id)return;BD.msgs=data||[];await Promise.all([profs(BD.msgs.map(m=>m.sender).concat(BD.msgs.map(m=>m.style&&m.style.re&&m.style.re.uid).filter(Boolean))),rxLoad()]);bPaint(first)}
+function bPaint(first){
  const log=$('bLog'),atEnd=first||log.scrollHeight-log.scrollTop-log.clientHeight<80;
  log.innerHTML=BD.msgs.length?BD.msgs.map(tt).join(''):'<div class="bempty">No messages yet. Say hi!</div>';
- log.querySelectorAll('.av[data-u]').forEach(async e=>{const u=await picUrl((PROF.get(e.dataset.u)||{}).avatar);if(u)e.style.backgroundImage='url("'+u+'")'});
+ log.querySelectorAll('.av[data-u],.ra[data-u]').forEach(async e=>{const u=await picUrl((PROF.get(e.dataset.u)||{}).avatar);if(u)e.style.backgroundImage='url("'+u+'")'});
  log.querySelectorAll('[data-img]').forEach(async e=>{const u=await picUrl(e.dataset.img);if(!u)return;if(e.tagName==='AUDIO')e.src=u;else if(e.tagName==='A')e.href=u;else e.src=u});
- log.querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>{const m=BD.msgs.find(x=>String(x.id)===b.dataset.rp);if(!m)return;const p=PROF.get(m.sender)||{};BD.re={id:m.id,uid:m.sender,sn:p.sn||'',b:String(m.body||'').slice(0,80)};$('bReT').textContent='@'+(p.sn||'');$('bRe').hidden=false;$('bIn').focus()});
+ log.querySelectorAll('.tt').forEach(t=>t.onclick=ev=>{if(ev.target.closest('a,button,audio'))return;const on=!t.classList.contains('sel');log.querySelectorAll('.tt.sel').forEach(x=>x.classList.remove('sel'));if(on){t.classList.add('sel');BD.sel=t.dataset.m}else BD.sel=null});
+ if(BD.sel){const t=log.querySelector('.tt[data-m="'+BD.sel+'"]');if(t)t.classList.add('sel')}
+ log.querySelectorAll('[data-rx]').forEach(b=>b.onclick=()=>react(b.dataset.rx,b.dataset.e));
+ log.querySelectorAll('[data-rk]').forEach(b=>b.onclick=()=>{BD.rk=b.dataset.rk;pick(true,'react')});
+ log.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{const t=log.querySelector('.tt[data-m="'+b.dataset.jump+'"]');if(!t){toast('That message is gone now');return}t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')});
+ log.querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>{const m=BD.msgs.find(x=>String(x.id)===b.dataset.rp);if(!m)return;const p=PROF.get(m.sender)||{};BD.re={id:m.id,uid:m.sender,sn:p.sn||'',b:String(m.body||'').slice(0,80)};$('bReT').textContent='@'+(p.sn||'');$('bRe').hidden=false;BD.sel=null;log.querySelectorAll('.tt.sel').forEach(x=>x.classList.remove('sel'));$('bIn').focus()});
  if(atEnd)requestAnimationFrame(()=>log.scrollTop=log.scrollHeight)}
 function tt(m){const p=PROF.get(m.sender)||{},s=m.style||{},re=s.re,f=fmt(m.body);let md=f.md;
  if(m.image){if(/\.(webm|m4a|ogg|mp3|aac)$/i.test(m.image))md+='<audio controls preload="none" data-img="'+esc(m.image)+'"></audio>'+(m.transcript?'<div class="tr">'+esc(m.transcript)+'</div>':'');else if(m.file_name)md+='<a data-img="'+esc(m.image)+'" target="_blank" rel="noopener">'+esc(m.file_name)+'</a>';else md+='<img data-img="'+esc(m.image)+'" alt="">'}
- return '<div class="tt'+(m.sender===ME.id?' me':'')+'"><i class="av" data-u="'+esc(m.sender)+'"></i><div><div class="tp"><b>'+esc(p.sn||'someone')+'</b><span>@'+esc(String(p.sn||'').toLowerCase())+'</span><time>'+ago(m.created_at)+'</time></div>'+(re?'<div class="re">\u21aa @'+esc(re.sn||'')+' '+esc(re.b||'')+'</div>':'')+(f.tx?'<div class="tx">'+f.tx+'</div>':'')+(md?'<div class="md">'+md+'</div>':'')+'<div class="ac"><button data-rp="'+esc(m.id)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 7L4 12l6 5M4 12h10a6 6 0 016 6"/></svg></button></div></div></div>'}
+ return '<div class="tt'+(m.sender===ME.id?' me':'')+'" data-m="'+esc(m.id)+'"><i class="av" data-u="'+esc(m.sender)+'"></i><div><div class="tp"><b>'+esc(p.sn||'someone')+'</b><span>@'+esc(String(p.sn||'').toLowerCase())+'</span><time>'+ago(m.created_at)+'</time></div>'+(re?'<button class="re" data-jump="'+esc(re.id||'')+'"><i class="cv"></i><i class="ra" data-u="'+esc(re.uid||'')+'"></i><b>@'+esc(re.sn||'')+'</b><span>'+(fmt(re.b||'').tx||'photo')+'</span></button>':'')+(f.tx?'<div class="tx">'+f.tx+'</div>':'')+(md?'<div class="md">'+md+'</div>':'')+rxHtml(m.id)+'<div class="ac"><button data-rp="'+esc(m.id)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 7L4 12l6 5M4 12h10a6 6 0 016 6"/></svg>Reply</button><button data-rk="'+esc(m.id)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"/></svg>React</button></div></div></div>'}
+function rxHtml(id){const L=(BD.rx||[]).filter(r=>String(r.message_id)===String(id));if(!L.length)return '';const g=new Map();L.forEach(r=>{const x=g.get(r.emoji)||{n:0,me:false};x.n++;if(r.user_id===ME.id)x.me=true;g.set(r.emoji,x)});const map=Object.fromEntries((EMO||[]).map(e=>[e.name,e.data]));
+ return '<div class="rx">'+[...g.entries()].map(([e,x])=>{const k=/^:([\w-]+):$/.exec(e);const face=k&&map[k[1]]?'<img src="'+esc(map[k[1]])+'" alt="'+esc(e)+'">':'<span class="em">'+esc(e)+'</span>';return '<button class="'+(x.me?'me':'')+'" data-rx="'+esc(id)+'" data-e="'+esc(e)+'">'+face+x.n+'</button>'}).join('')+'</div>'}
+async function react(id,e){const mine=(BD.rx||[]).find(r=>String(r.message_id)===String(id)&&r.user_id===ME.id&&r.emoji===e);const q=mine?sb.from('reactions').delete().eq('message_id',Number(id)).eq('user_id',ME.id).eq('emoji',e):sb.from('reactions').insert({message_id:Number(id),emoji:e});const{error}=await q;if(error){toast('Couldn\u2019t react');return}await rxLoad();bPaint()}
+async function rxLoad(){const ids=BD.msgs.map(m=>m.id);if(!ids.length){BD.rx=[];return}const{data}=await sb.from('reactions').select('message_id,user_id,emoji').in('message_id',ids);BD.rx=data||[]}
 async function bSend(body){const id=BD.cur;if(!id||!body.trim())return;const row={channel:id,sender:ME.id,kind:'msg',body:body.slice(0,2000)};if(BD.re){row.style={re:BD.re};BD.re=null;$('bRe').hidden=true}
  const{error}=await sb.from('messages').insert(row);if(error){toast('Couldn\u2019t send that');return false}bLoad();return true}
 const bIn=$('bIn');bIn.oninput=()=>{bIn.style.height='auto';bIn.style.height=Math.min(120,bIn.scrollHeight)+'px';$('bSend').disabled=!bIn.value.trim()};
@@ -411,8 +436,8 @@ $('bBack').onclick=()=>{try{if(BD.rt)sb.removeChannel(BD.rt)}catch(e){}BD.rt=nul
 $('bGear').onclick=()=>toast('Board info is coming next');
 /* emote + GIF sheet */
 function pick(on,kind){const bg=$('pkBg'),pk=$('pk');if(!on){bg.classList.remove('on');pk.classList.remove('on');setTimeout(()=>{bg.hidden=pk.hidden=true},350);return}
- const g=$('pkG');$('pkT').textContent=kind==='gif'?'GIFs':'Emotes';$('pkQ').hidden=$('pkBy').hidden=kind!=='gif';g.className='pg'+(kind==='gif'?' gif':'');
- if(kind==='gif'){$('pkQ').value='';gifs('')}else{emotes().then(L=>{g.innerHTML=L.length?L.map(e=>'<button data-e="'+esc(e.name)+'"><img src="'+esc(e.data)+'" alt=":'+esc(e.name)+':"></button>').join(''):'<div class="none">No emotes yet</div>';g.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{bIn.value+=(bIn.value&&!/\s$/.test(bIn.value)?' ':'')+':'+b.dataset.e+': ';bIn.oninput()})})}
+ const g=$('pkG');$('pkT').textContent=kind==='gif'?'GIFs':kind==='react'?'React':'Emotes';const ej=$('pkE');ej.hidden=kind!=='react';if(kind==='react'){ej.innerHTML=['\u2764\ufe0f','\ud83d\ude02','\ud83d\ude2d','\ud83e\udd7a','\ud83d\ude2e','\ud83d\udd25','\ud83d\udc4d','\ud83d\udc80','\u2728','\ud83d\ude4f'].map(e=>'<button data-j="'+e+'">'+e+'</button>').join('');ej.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{pick(false);react(BD.rk,b.dataset.j)})}$('pkQ').hidden=$('pkBy').hidden=kind!=='gif';g.className='pg'+(kind==='gif'?' gif':'');
+ if(kind==='gif'){$('pkQ').value='';gifs('')}else{emotes().then(L=>{g.innerHTML=L.length?L.map(e=>'<button data-e="'+esc(e.name)+'"><img src="'+esc(e.data)+'" alt=":'+esc(e.name)+':"></button>').join(''):'<div class="none">No emotes yet</div>';g.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{if(kind==='react'){pick(false);react(BD.rk,':'+b.dataset.e+':');return}bIn.value+=(bIn.value&&!/\s$/.test(bIn.value)?' ':'')+':'+b.dataset.e+': ';bIn.oninput()})})}
  bg.hidden=pk.hidden=false;requestAnimationFrame(()=>{bg.classList.add('on');pk.classList.add('on')})}
 let gt=0,gtm=0;async function gifs(q){const my=++gt,g=$('pkG');g.innerHTML='<div class="none">looking\u2026</div>';let items=[];try{const r=await sb.functions.invoke('gif-search',{body:{q}});items=(r.data&&r.data.items)||[]}catch(e){}if(my!==gt)return;
  items=items.filter(x=>/^https:\/\/(media\d*|i)\.giphy\.com\//.test(x.thumb||'')&&/^https:\/\/(media\d*|i)\.giphy\.com\/.*\.gif$/i.test((x.url||'').split('?')[0]));
