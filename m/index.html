@@ -320,21 +320,38 @@ body.th-dark .wk .td{background:#2c2c2e}body.th-dark .wk b{color:#e5e5ea}body.th
 body.th-dark .steps i{background:rgba(255,255,255,.14);color:#e5e5ea}body.th-dark .steps .ok i{background:#34c759;color:#fff}body.th-dark .sact{background:var(--card)}body.th-dark .alb{background:#fff;color:#000}body.th-dark .alb.on{background:var(--card);color:#ff453a}
 .out{display:block;margin:26px auto 0;color:#ff3b30;font-size:15px}
 /* board info: pages you flip, copied from her page-curl reference */
-.bkbg{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(0,0,0,.3);opacity:0;transition:opacity .25s}.bkbg.on{opacity:1}
-.bkw{position:fixed;left:0;right:0;bottom:0;z-index:31;padding:18px 22px calc(var(--safe-b) + 20px);opacity:0;transform:translateY(12px);transition:opacity .25s,transform .35s cubic-bezier(.2,.9,.25,1);pointer-events:none}.bkw.on{opacity:1;transform:none}
-.bkst{position:relative;height:100%;max-width:400px;margin:0 auto;pointer-events:auto;--bkf:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
-.bkp{position:absolute;inset:0;background:#fdfdfd;border-radius:34px;box-shadow:0 18px 40px rgba(0,0,0,.16),0 1px 4px rgba(0,0,0,.08);padding:24px 28px 44px;display:flex;flex-direction:column;color:#1c1c1e;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.bkh{text-align:center;font:500 11px/14px -apple-system,BlinkMacSystemFont,sans-serif;color:#8e8e93;margin:0 0 34px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bkl,.bks{font:13px/19px var(--bkf);letter-spacing:1.6px;text-transform:uppercase}.bkl{color:#1c1c1e}.bks{color:#c9587a;margin-bottom:22px}
-.bkq{font:italic 15px/22px var(--bkf);color:#3a3a3c;margin:0 0 14px}
-.bkb{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;font:16px/23px var(--bkf);margin:0 -6px;padding:0 6px}
-.bkn{position:absolute;right:122px;bottom:18px;font:12px/16px -apple-system,BlinkMacSystemFont,sans-serif;color:#8e8e93}
-.bkr{display:flex;align-items:center;gap:12px;padding:7px 0;color:inherit;text-decoration:none}.bkr i{width:32px;height:32px;border-radius:50%;background:#e5e5ea center/cover;flex:none}.bkr i.sq{border-radius:7px}.bkr span{flex:1;min-width:0}.bkr b{display:block;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bkr small{display:block;font:12px/16px -apple-system,BlinkMacSystemFont,sans-serif;color:#8e8e93}
-.bkr i.doc{display:grid;place-items:center;color:#8e8e93}.bkr i.doc svg{width:18px;height:18px}
-.bkpin{padding:10px 0}.bkpin+.bkpin{border-top:.5px solid #e5e5ea}.bkpin small{display:block;font:12px/16px -apple-system,BlinkMacSystemFont,sans-serif;color:#8e8e93;margin-bottom:3px}.bkpin p{margin:0;word-wrap:break-word}.bkpin img.emo{height:1.3em;vertical-align:-.3em}
-.bke{font:italic 15px/22px var(--bkf);color:#8e8e93}
-.bkfx{position:absolute;inset:0;overflow:visible;pointer-events:none;z-index:5}
 .bh .bnm{cursor:pointer;display:flex;align-items:center;gap:4px;min-height:34px}.bh .bnm b{flex:0 1 auto;min-width:0}.bh .bnm .chv{width:17px;height:17px;flex:none;opacity:.6}
+.bxbg{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(0,0,0,.25);opacity:0;transition:opacity .2s}.bxbg.on{opacity:1}
+.bxw{position:fixed;left:0;right:0;z-index:31;max-height:calc(100% - var(--bxt,100px) - var(--safe-b) - 24px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--bg);padding:10px 10px 0;border-radius:0 0 18px 18px;box-shadow:0 10px 24px rgba(0,0,0,.15);opacity:0;transform:translateY(-10px);transition:opacity .2s,transform .2s;font:15px/1.45 -apple-system,BlinkMacSystemFont,sans-serif;color:#333}
+.bxw.on{opacity:1;transform:none}
+.bxbox{border-radius:8px;background:#ececec;margin-bottom:10px;overflow:hidden}
+.bxbh{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;color:#555;background:#fff;border-bottom:1px solid #e6e6e6}
+.bxbh a{font-size:13px;color:#999;text-decoration:underline}.bxbh a[data-unwho]{text-decoration:none}
+.bxrow{display:flex;align-items:center;gap:8px;padding:12px 14px;color:#555;border-top:1px solid #fff}
+.bxbox>.bxrow:first-child{border-top:0}.bxrow:active{background:#e2e2e2}
+.bxrow span{flex:1}.bxrow b{font-weight:normal;color:#777}.bxrow i{font-style:normal;color:#bbb;font-size:19px;line-height:1;transition:transform .2s ease}.bxrow.open i{transform:rotate(90deg)}
+.bxacts{display:flex;flex-wrap:wrap;gap:4px;padding:0 14px 12px}
+.bxsi{width:32px;height:32px;background:#e4e4e4 center/cover no-repeat;display:inline-block;flex:none}.bxsi.here{box-shadow:0 0 0 1px #fff,0 0 0 2px #57b947}
+.bxdrop{background:#fff;max-height:280px;overflow-y:auto;border-top:1px solid #fff}
+.bxpr{display:flex;align-items:center;gap:10px;padding:7px 14px}
+.bxpr small,.bxpp small,.bxpl2 small{color:#aaa;font-size:12px;margin-left:auto}
+.bxpp{padding:9px 14px;border-bottom:1px solid #f2f2f2}.bxpp>div{display:flex;gap:10px;align-items:baseline}.bxpp p{margin:3px 0 0;word-break:break-word}
+.bxun{color:#aaa;font-size:12px}
+.bxpl2{display:flex;flex-direction:column;padding:9px 14px;border-bottom:1px solid #f2f2f2}.bxpl2 a{color:#2a5db0;word-break:break-all;text-decoration:none}.bxpl2 small{margin:2px 0 0}
+.bxpe{padding:12px 14px;color:#aaa}
+.bxwho{color:#2a5db0;font-weight:bold;text-decoration:none}.bxyes{color:#2a5db0}.bxno{color:#c0392b}
+.bxav{flex:none;width:36px;height:36px;background:#e4e4e4 center/cover no-repeat;display:block}
+.bxann{display:flex;gap:10px;padding:10px 14px 2px;background:#fff}.bxann p{margin:0;word-break:break-word;white-space:pre-wrap}
+.bxannd{text-align:right;font-size:12px;color:#aaa;padding:2px 14px 8px;background:#fff}
+.bxanned{padding:10px 14px;background:#fff;border-top:1px solid #eee}.bxanned textarea{width:100%;box-sizing:border-box;height:80px;border:1px solid #dcdcdc;border-radius:6px;font:inherit;font-size:16px;padding:6px 8px;resize:none}.bxanned div{display:flex;gap:14px;font-size:14px;margin-top:6px}.bxanned a{color:#2a5db0}
+.bxprof.hasp{background:linear-gradient(180deg,var(--p1),var(--p2));border:2px solid var(--p1)}.bxprof.hasp .bxbh{background:transparent}.bxprof.hasp .bxpb{background:rgba(255,255,255,.86);border-radius:0 0 8px 8px}
+.bxpbn{height:90px;background:#ddd center/cover no-repeat;border-bottom:2px solid #222}
+.bxpb{background:#fff;padding:14px 14px 12px}.bxpb.hasbn .bxpav{margin-top:-40px}
+.bxpav{width:80px;height:80px;margin-bottom:8px;border:2px solid var(--pc);box-sizing:border-box;position:relative}
+.bxpn{font-weight:bold;font-size:17px}
+.bxpst{display:flex;align-items:center;gap:6px;font-size:13px;color:#888;margin-top:2px}.bxpst em{font-style:italic}
+.bxsq{width:8px;height:8px;display:inline-block;background:#9aa}.bxsq.on{background:#5bbf4b}.bxsq.idle{background:#d8b24a;border-radius:50%}.bxmoon{width:12px;height:12px}
+.bxpaw{margin-top:4px;font-style:italic;color:#777;word-break:break-word}.bxpbio{margin-top:8px;word-break:break-word;white-space:pre-wrap}.bxps{margin-top:8px;color:#aaa;font-size:12px}
 </style>
 </head>
 <body>
@@ -397,7 +414,7 @@ body.th-dark .steps i{background:rgba(255,255,255,.14);color:#e5e5ea}body.th-dar
   <button class="ib snd" id="bSend" aria-label="Send" disabled><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l7 7-1.4 1.4L13 7.8V20h-2V7.8l-4.6 4.6L5 11z"/></svg></button></div></div>
 </div>
 <div class="sheetbg" id="pkBg" hidden></div><div class="pick" id="pk" hidden><i class="hdl" id="pkH"></i><div class="pt"><b id="pkT">Emotes</b><button id="pkX">Done</button></div><div class="pbody"><div class="rail" id="pkR"><button data-r="emo" class="on" aria-label="Emotes"></button><button data-r="emj" aria-label="Emojis"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.2c.9 1.3 2.1 2 3.5 2s2.6-.7 3.5-2"/><circle cx="9.3" cy="10" r=".6" fill="currentColor"/><circle cx="14.7" cy="10" r=".6" fill="currentColor"/></svg></button><button data-r="gif" aria-label="GIFs"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5.5" width="18" height="13" rx="3"/><text x="12" y="15.2" text-anchor="middle" font-size="7" font-weight="700" fill="currentColor" stroke="none" font-family="-apple-system,sans-serif">GIF</text></svg></button></div><div class="pcol"><input id="pkQ" placeholder="Search GIFs" hidden><div class="pg" id="pkG"></div><small id="pkBy" hidden>GIFs from GIPHY</small></div></div></div>
-<div class="bkbg" id="bkBg" hidden></div><div class="bkw" id="bkW" hidden><div class="bkst" id="bkSt"><svg class="bkfx" id="bkFx" width="100%" height="100%"></svg></div></div>
+<div class="bxbg" id="bxBg" hidden></div><div class="bxw" id="bxW" hidden><div id="bxIn"></div></div>
 <div class="art" id="art" hidden><iframe id="artF" title="Article"></iframe></div>
 <input type="file" id="bFile" accept="image/*" hidden>
 <div id="set" class="scr">
@@ -626,62 +643,59 @@ async function bSend(body){const id=BD.cur;if(!id||!body.trim())return;const row
 const bIn=$('bIn');bIn.oninput=()=>{bIn.style.height='auto';bIn.style.height=Math.min(120,bIn.scrollHeight)+'px';$('bSend').disabled=!bIn.value.trim()};
 $('bSend').onclick=async()=>{const v=bIn.value;if(!v.trim())return;$('bSend').disabled=true;if(await bSend(v)){bIn.value='';bIn.oninput()}else $('bSend').disabled=false};
 $('bReX').onclick=()=>{BD.re=null;$('bRe').hidden=true};
-$('bBack').onclick=()=>{pick(false);bkOpen(false);clearInterval(BD.hb);try{if(BD.rt)sb.removeChannel(BD.rt)}catch(e){}BD.rt=null;BD.cur=null;show('boards');boardsLoad()};
-/* ---------- board info: pages you flip (tap the board name) ---------- */
-const BK={on:false,i:0,pages:[],busy:false,id:null};
-const BKN=['One','Two','Three','Four'];
-function bkAgo(t){const s=Math.max(0,(Date.now()-new Date(t))/1000);if(s<120)return 'just now';if(s<3600)return Math.round(s/60)+' minutes ago';if(s<7200)return 'an hour ago';if(s<86400)return Math.round(s/3600)+' hours ago';const d=Math.round(s/86400);return d===1?'yesterday':d+' days ago'}
-function bkDay(t){return new Date(t).toLocaleDateString([],{month:'short',day:'numeric'})}
-function bkPl(n,one,many){return n+' '+(n===1?one:many)}
-async function bkLoad(){const id=BD.cur;const[s,p]=await Promise.all([sb.from('board_seen').select('member,seen_at').eq('channel',id).order('seen_at',{ascending:false}).limit(80),sb.from('pins').select('*').eq('channel',id).order('created_at',{ascending:false}).limit(60)]);
- if(BD.cur!==id)return null;const seen=s.data||[],pins=p.data||[];await profs(seen.map(x=>x.member).concat(pins.map(x=>x.author)));
- const here=seen.filter(x=>Date.now()-new Date(x.seen_at)<5*60e3),gone=seen.filter(x=>!here.includes(x)),files=BD.msgs.filter(m=>m.image&&!/\.(webm|m4a|ogg|mp3|aac)$/i.test(m.image)).slice().reverse();
- const nm=u=>esc((PROF.get(u)||{}).sn||'someone'),who=(u,sm)=>'<div class="bkr"><i data-av="'+esc(u)+'"></i><span><b>'+nm(u)+'</b><small>'+sm+'</small></span></div>';
- const P=[];
- P.push({t:'Who’s here',q:here.length?bkPl(here.length,'person','people')+' here right now':'',b:here.map(x=>who(x.member,'here now')).join('')||'<div class="bke">Nobody else is here right now.</div>'});
- P.push({t:'Last seen',q:gone.length?bkPl(gone.length,'person','people')+' stopped by':'',b:gone.map(x=>who(x.member,bkAgo(x.seen_at))).join('')||'<div class="bke">No one yet.</div>'});
- P.push({t:'Pins',q:pins.length?bkPl(pins.length,'pinned message','pinned messages'):'',b:pins.map(x=>'<div class="bkpin"><small>'+nm(x.author)+' · '+bkDay(x.created_at)+'</small><p>'+fmt(x.body||'').tx+'</p></div>').join('')||'<div class="bke">Nothing pinned yet.</div>'});
- P.push({t:'Files',q:files.length?bkPl(files.length,'file','files'):'',b:files.map(m=>{const pic=!m.file_name||/\.(png|jpe?g|gif|webp|heic)$/i.test(m.file_name);return '<a class="bkr" data-file="'+esc(m.image)+'"><i class="sq'+(pic?'':' doc')+'"'+(pic?' data-th="'+esc(m.image)+'"':'')+'>'+(pic?'':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>')+'</i><span><b>'+esc(m.file_name||'Photo')+'</b><small>'+nm(m.sender)+' · '+bkDay(m.created_at)+'</small></span></a>'}).join('')||'<div class="bke">No files yet.</div>'});
- return P}
-function bkPage(k){const p=BK.pages[k],c=BD.ch||{},el=document.createElement('div');el.className='bkp';
- el.innerHTML='<div class="bkh">'+esc(bnm(c.name))+'</div><div class="bkl">Page '+BKN[k]+'</div><div class="bks">'+esc(p.t)+'</div>'+(p.q?'<p class="bkq">'+esc(p.q)+'</p>':'')+'<div class="bkb">'+p.b+'</div><div class="bkn">'+(k+1)+'</div>';
- el.querySelectorAll('[data-av]').forEach(async e=>{const u=await picUrl((PROF.get(e.dataset.av)||{}).avatar);if(u)e.style.backgroundImage='url("'+u+'")'});
- el.querySelectorAll('[data-th]').forEach(async e=>{const u=await picUrl(e.dataset.th);if(u)e.style.backgroundImage='url("'+u+'")'});
- el.querySelectorAll('[data-file]').forEach(a=>a.onclick=async()=>{if(BK.moved)return;const u=await picUrl(a.dataset.file);if(u)window.open(u,'_blank')});
- return el}
-/* the fold: everything past a line across the page lifts and lies back over it, like the corner in her reference */
-const BKT0=Math.atan2(60,200),BKT1=2*Math.PI/180;
-function bkGeo(){const st=$('bkSt');return{W:st.clientWidth,H:st.clientHeight}}
-function bkRest(){return 200*Math.sin(BKT0)}
-function bkFull(){const{W,H}=bkGeo();return W*Math.cos(BKT1)+H*Math.sin(BKT1)+30}
-function bkFold(el,d){const fx=$('bkFx'),{W,H}=bkGeo(),full=bkFull(),pr=Math.max(0,Math.min(1,d/full)),th=BKT1+(BKT0-BKT1)*Math.pow(1-pr,3),ux=Math.cos(th),uy=Math.sin(th),c=W*ux+H*uy-d;
- if(d<=0){el.style.clipPath='';fx.innerHTML='';return}
- const R=[[0,0],[W,0],[W,H],[0,H]],cut=keep=>{const o=[];for(let i=0;i<4;i++){const P=R[i],Q=R[(i+1)%4],fp=P[0]*ux+P[1]*uy-c,fq=Q[0]*ux+Q[1]*uy-c,iP=keep?fp<=0:fp>0,iQ=keep?fq<=0:fq>0;if(iP)o.push(P);if(iP!==iQ){const t=fp/(fp-fq);o.push([P[0]+(Q[0]-P[0])*t,P[1]+(Q[1]-P[1])*t])}}return o};
- const front=cut(true),back=cut(false).map(([x,y])=>{const f=x*ux+y*uy-c;return[x-2*f*ux,y-2*f*uy]});
- el.style.clipPath=front.length>2?'polygon('+front.map(p=>p[0].toFixed(1)+'px '+p[1].toFixed(1)+'px').join(',')+')':'polygon(0 0,0 0,0 0)';
- if(back.length<3){fx.innerHTML='';return}
- const cx=back.reduce((s,p)=>s+p[0],0)/back.length,cy=back.reduce((s,p)=>s+p[1],0)/back.length;let path='M'+back[0].join(' ');for(let i=1;i<=back.length;i++){const a=back[i-1],b=back[i%back.length],fa=Math.abs(a[0]*ux+a[1]*uy-c),fb=Math.abs(b[0]*ux+b[1]*uy-c);if(fa<.5&&fb<.5){path+='L'+b.join(' ');continue}const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,ex=b[0]-a[0],ey=b[1]-a[1],L=Math.hypot(ex,ey)||1,k=Math.min(10,L*.06),nx=-ey/L,ny=ex/L,sg=((mx-cx)*nx+(my-cy)*ny)>0?1:-1;path+='Q'+(mx+nx*k*sg).toFixed(1)+' '+(my+ny*k*sg).toFixed(1)+' '+b[0].toFixed(1)+' '+b[1].toFixed(1)}
- const tip=back.reduce((m,p)=>{const f=c-(p[0]*ux+p[1]*uy);return f>m.f?{f,p}:m},{f:-1,p:back[0]});
- fx.innerHTML='<defs><linearGradient id="bkG" gradientUnits="userSpaceOnUse" x1="'+(c*ux).toFixed(1)+'" y1="'+(c*uy).toFixed(1)+'" x2="'+((c-tip.f)*ux).toFixed(1)+'" y2="'+((c-tip.f)*uy).toFixed(1)+'"><stop offset="0" stop-color="#d9d9dc"/><stop offset=".22" stop-color="#efeff1"/><stop offset=".7" stop-color="#fafafa"/><stop offset="1" stop-color="#ffffff"/></linearGradient><filter id="bkS" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="-3" dy="3" stdDeviation="5" flood-opacity=".22"/></filter></defs><path d="'+path+'Z" fill="url(#bkG)" filter="url(#bkS)" opacity="'+(pr>.9?((1-pr)*10).toFixed(2):1)+'"/>'}
-function bkAnim(el,a,b,ms,done){BK.busy=true;const t0=performance.now(),go=now=>{const t=Math.min(1,(now-t0)/ms),e=1-Math.pow(1-t,3);bkFold(el,a+(b-a)*e);if(t<1)requestAnimationFrame(go);else{BK.busy=false;done&&done()}};requestAnimationFrame(go)}
-function bkShow(){const st=$('bkSt');st.querySelectorAll('.bkp').forEach(x=>x.remove());const el=bkPage(BK.i);st.prepend(el);BK.cur=el;bkFold(el,BK.i<BK.pages.length-1?bkRest():0)}
-function bkNext(){if(BK.busy||BK.i>=BK.pages.length-1)return;const st=$('bkSt'),un=bkPage(BK.i+1);st.prepend(un);bkAnim(BK.cur,bkRest(),bkFull(),520,()=>{BK.i++;bkShow()})}
-function bkPrev(){if(BK.busy||BK.i<=0)return;const st=$('bkSt'),top=bkPage(BK.i-1);st.insertBefore(top,$('bkFx'));BK.cur.style.clipPath='';$('bkFx').innerHTML='';bkAnim(top,bkFull(),bkRest(),520,()=>{BK.i--;bkShow()})}
-function bkWire(){const st=$('bkSt');let x0=0,y0=0,drag=0,dx=0,top=null;
- st.onpointerdown=e=>{if(BK.busy)return;x0=e.clientX;y0=e.clientY;drag=0;dx=0;BK.moved=false;top=null};
- st.onpointermove=e=>{if(BK.busy||e.buttons===0&&e.pointerType==='mouse')return;dx=e.clientX-x0;const dy=e.clientY-y0;
-  if(!drag){if(Math.abs(dx)<10||Math.abs(dx)<Math.abs(dy)*1.2)return;if(dx<0&&BK.i<BK.pages.length-1){drag=1;st.prepend(bkPage(BK.i+1))}else if(dx>0&&BK.i>0){drag=-1;top=bkPage(BK.i-1);st.insertBefore(top,$('bkFx'));BK.cur.style.clipPath=''}else return;BK.moved=true;try{st.setPointerCapture(e.pointerId)}catch(x){}}
-  if(drag===1)bkFold(BK.cur,Math.min(bkFull(),bkRest()+Math.max(0,-dx)*1.5));else bkFold(top,Math.max(bkRest(),bkFull()-Math.max(0,dx)*1.5))};
- st.onpointerup=st.onpointercancel=e=>{const W=st.clientWidth;if(drag===1){const d=Math.min(bkFull(),bkRest()+Math.max(0,-dx)*1.5);if(-dx>W*.22)bkAnim(BK.cur,d,bkFull(),300,()=>{BK.i++;bkShow()});else bkAnim(BK.cur,d,bkRest(),260,()=>bkShow())}
-  else if(drag===-1){const d=Math.max(bkRest(),bkFull()-Math.max(0,dx)*1.5);if(dx>W*.22)bkAnim(top,d,bkRest(),300,()=>{BK.i--;bkShow()});else bkAnim(top,d,bkFull(),260,()=>bkShow())}
-  else if(e.type==='pointerup'&&!BK.busy){const r=st.getBoundingClientRect();if(e.clientX>r.right-90&&e.clientY>r.bottom-150)bkNext()}
-  drag=0;setTimeout(()=>BK.moved=false,50)}}
-async function bkOpen(on){const w=$('bkW'),bg=$('bkBg');if(on===BK.on)return;BK.on=on;
- if(!on){w.classList.remove('on');bg.classList.remove('on');setTimeout(()=>{if(!BK.on){w.hidden=bg.hidden=true}},300);return}
- const top=$('bHead').getBoundingClientRect().bottom+'px';w.style.top=bg.style.top=top;
- BK.id=BD.cur;BK.pages=await bkLoad()||[];if(!BK.on||BK.id!==BD.cur||!BK.pages.length){BK.on=false;return}BK.i=0;
- w.hidden=bg.hidden=false;requestAnimationFrame(()=>{bkShow();w.classList.add('on');bg.classList.add('on')})}
-$('bHead').querySelector('.bnm').onclick=()=>bkOpen(!BK.on);$('bkBg').onclick=()=>bkOpen(false);bkWire();
+$('bBack').onclick=()=>{pick(false);bxOpen(false);clearInterval(BD.hb);try{if(BD.rt)sb.removeChannel(BD.rt)}catch(e){}BD.rt=null;BD.cur=null;show('boards');boardsLoad()};
+/* ---------- board info (copied from the desk's board info panel; tap the board name) ---------- */
+const BX={on:false,id:null,ch:null,seen:[],pins:[],bm:[],subs:[],prof:{},open:{},who:null};
+const bxP=u=>BX.prof[u]||{},bxSn=u=>bxP(u).sn||'someone',bxCol=u=>{const t=bxP(u).theme||{};return (/^#[0-9a-f]{6}$/i.test(t.nc||'')?t.nc:'')||t.ac||'#2a5db0'};
+function bxPc(u){const t=bxP(u).theme||{},h=v=>/^#[0-9a-f]{6}$/i.test(v||'');return h(t.p1)&&h(t.p2)?{p1:t.p1,p2:t.p2}:null}
+function bxD(t){const d=new Date(t),p=n=>String(n).padStart(2,'0');return String(d.getFullYear()).slice(2)+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())}
+function bxAgo(t){const s=(Date.now()-new Date(t).getTime())/1000;if(s<60)return 'just now';if(s<3600)return Math.floor(s/60)+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';return Math.floor(s/86400)+'d ago'}
+const bxHere=x=>Date.now()-new Date(x.seen_at).getTime()<5*60e3;
+function bxFiles(){return BD.msgs.filter(m=>m.image&&!/\.(webm|m4a|ogg|mp3|aac)$/i.test(m.image))}
+function bxLinks(){const L=[];BD.msgs.forEach(m=>{(String(m.body||'').match(/https?:\/\/[^\s]+/g)||[]).forEach(u=>L.push({u,m}))});return L}
+function bxAv(u,cls){return '<span class="'+cls+'" data-u="'+esc(u)+'" data-av="'+esc(bxP(u).avatar||'')+'"></span>'}
+const bxWho=u=>'<a class="bxwho" data-u="'+esc(u)+'" style="color:'+esc(bxCol(u))+'">'+esc(bxSn(u))+'</a>';
+async function bxLoad(){const id=BD.cur;if(!id)return false;
+ const[c,s,p,sub]=await Promise.all([sb.from('channels').select('*').eq('id',id).maybeSingle(),sb.from('board_seen').select('member,seen_at').eq('channel',id).order('seen_at',{ascending:false}),sb.from('pins').select('*').eq('channel',id).order('created_at',{ascending:false}),sb.from('board_subs').select('member,created_at').eq('channel',id)]);
+ if(BD.cur!==id)return false;BX.ch=c.data||BD.ch||{};BX.seen=s.data||[];BX.pins=p.data||[];BX.subs=sub.data||[];BX.bm=[];
+ if(BX.ch.created_by&&BX.ch.created_by===ME.id){try{const b=await sb.from('board_members').select('member,status,created_at').eq('channel',id);BX.bm=b.data||[]}catch(e){}}
+ const ids=[...new Set([BX.ch.created_by].concat(BX.seen.map(x=>x.member),BX.pins.map(x=>x.author),BX.bm.map(x=>x.member),BD.msgs.map(m=>m.sender)).filter(x=>x&&!BX.prof[x]))];
+ if(ids.length){try{const{data}=await sb.from('profiles').select('id,sn,avatar,theme,bio,mood,away,away_on,last_seen,banner').in('id',ids);(data||[]).forEach(x=>BX.prof[x.id]=x)}catch(e){}}
+ return BD.cur===id}
+function bxDrop(k){
+ if(k==='act')return BX.seen.map(x=>'<div class="bxpr">'+bxAv(x.member,'bxsi'+(bxHere(x)?' here':''))+bxWho(x.member)+'<small>'+(bxHere(x)?'here right now':'last seen '+bxAgo(x.seen_at))+'</small></div>').join('')||'<div class="bxpe">no one yet</div>';
+ if(k==='pins')return BX.pins.map(p=>'<div class="bxpp"><div>'+bxWho(p.author)+'<small>'+bxD(p.created_at)+'</small><a class="bxun" data-unpin="'+esc(p.id)+'">unpin</a></div><p>'+fmt(p.body||'').tx+'</p></div>').join('')||'<div class="bxpe">nothing pinned</div>';
+ if(k==='links')return bxLinks().map(x=>'<div class="bxpl2"><a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.u)+'</a><small>'+esc(bxSn(x.m.sender))+' · '+bxD(x.m.created_at)+'</small></div>').join('')||'<div class="bxpe">no links yet</div>';
+ if(k==='files')return bxFiles().map(m=>'<div class="bxpl2"><a data-file="'+esc(m.image)+'" target="_blank" rel="noopener">'+esc(m.file_name||'photo')+'</a><small>'+esc(bxSn(m.sender))+' · '+bxD(m.created_at)+'</small></div>').join('')||'<div class="bxpe">no files yet</div>';
+ if(k==='reqs')return BX.bm.filter(x=>x.status==='pending').map(x=>'<div class="bxpr">'+bxAv(x.member,'bxsi')+bxWho(x.member)+'<small><a class="bxyes" data-ok="'+esc(x.member)+'">yes</a> &nbsp;<a class="bxno" data-no="'+esc(x.member)+'">no</a></small></div>').join('');return ''}
+function bxProf(u){const P=bxP(u),seen=BX.seen.find(x=>x.member===u),sub=BX.subs.some(x=>x.member===u),ls=P.last_seen?Date.now()-new Date(P.last_seen).getTime():1e12,here=(seen&&bxHere(seen))||ls<5*60e3,st=P.away_on?'away':here?'on':ls<30*60e3?'idle':'off',col=bxCol(u),pc=bxPc(u);
+ const ico=st==='away'?'<svg viewBox="0 0 24 24" class="bxmoon"><path fill="#f2b84b" d="M21 14.2A9 9 0 0 1 9.8 3 9 9 0 1 0 21 14.2z"/></svg>':'<i class="bxsq '+st+'"></i>';
+ return '<div class="bxbox bxprof'+(pc?' hasp':'')+'" style="--pc:'+esc(col)+(pc?';--p1:'+pc.p1+';--p2:'+pc.p2:'')+'"><div class="bxbh"><span>Profile</span><a data-unwho="1">‹ board info</a></div>'+(P.banner?'<div class="bxpbn" data-bn="'+esc(P.banner)+'"></div>':'')+'<div class="bxpb'+(P.banner?' hasbn':'')+'">'+bxAv(u,'bxav bxpav')+'<div class="bxpn" style="color:'+esc(col)+'">'+esc(P.sn||'someone')+'</div><div class="bxpst">'+ico+'<em>'+({away:'away',on:'online',idle:'idle',off:'offline'})[st]+'</em>'+(st==='off'&&P.last_seen?'<small> · last seen '+bxAgo(P.last_seen)+'</small>':'')+'</div>'+(P.away_on&&P.away?'<div class="bxpaw">“'+esc(P.away)+'”</div>':'')+(P.bio?'<div class="bxpbio">'+esc(P.bio)+'</div>':'')+(sub?'<div class="bxps">subscribed to this board</div>':'')+'</div></div>'}
+function bxDraw(){const c=BX.ch||{},own=!!c.created_by&&c.created_by===ME.id,act=BX.seen,reqs=own?BX.bm.filter(x=>x.status==='pending'):[];
+ const row=(k,t,n)=>'<a class="bxrow'+(BX.open[k]?' open':'')+'" data-drop="'+k+'"><span>'+t+'</span><b>'+n+'</b><i>›</i></a>'+(BX.open[k]?'<div class="bxdrop">'+bxDrop(k)+'</div>':'');
+ let h='';if(BX.who)h=bxProf(BX.who);else{
+  if(c.announce||own)h+='<div class="bxbox"><div class="bxbh"><span>Announcements</span>'+(own?'<a data-ann="1">'+(c.announce?'edit':'post one')+'</a>':'')+'</div>'+(c.announce?'<div class="bxann">'+bxAv(c.created_by,'bxav')+'<p>'+fmt(c.announce).tx+'</p></div><div class="bxannd">'+bxWho(c.created_by)+' '+(c.announce_at?bxD(c.announce_at):'')+'</div>':'')+'</div>';
+  if(reqs.length)h+='<div class="bxbox">'+row('reqs','Asking to join',reqs.length)+'</div>';
+  h+='<div class="bxbox">'+row('act','Activity',act.length)+(act.length?'<div class="bxacts">'+act.slice(0,10).map(x=>bxAv(x.member,'bxsi'+(bxHere(x)?' here':''))).join('')+'</div>':'')+row('pins','Pins',BX.pins.length)+row('links','Links',bxLinks().length)+row('files','Files',bxFiles().length)+'</div>'}
+ const el=$('bxIn');el.innerHTML=h;bxWire(el)}
+function bxWire(el){
+ el.querySelectorAll('[data-av]').forEach(async a=>{const u=await picUrl(a.dataset.av);if(u)a.style.backgroundImage='url("'+u+'")'});
+ el.querySelectorAll('[data-bn]').forEach(async a=>{const u=await picUrl(a.dataset.bn);if(u)a.style.backgroundImage='url("'+u+'")'});
+ el.querySelectorAll('[data-file]').forEach(async a=>{const u=await picUrl(a.dataset.file);if(u)a.href=u});
+ el.querySelectorAll('[data-drop]').forEach(a=>a.onclick=()=>{BX.open[a.dataset.drop]=!BX.open[a.dataset.drop];bxDraw()});
+ el.querySelectorAll('.bxwho[data-u],.bxsi[data-u],.bxann .bxav[data-u]').forEach(a=>a.onclick=ev=>{ev.stopPropagation();BX.who=BX.who===a.dataset.u?null:a.dataset.u;bxDraw();$('bxW').scrollTop=0});
+ const uw=el.querySelector('[data-unwho]');if(uw)uw.onclick=()=>{BX.who=null;bxDraw()};
+ el.querySelectorAll('[data-unpin]').forEach(a=>a.onclick=async()=>{const{error}=await sb.rpc('unpin',{p_pin:a.dataset.unpin});if(error)toast('Couldn’t unpin that');if(await bxLoad())bxDraw()});
+ el.querySelectorAll('[data-ok],[data-no]').forEach(b=>b.onclick=async()=>{const{error}=await sb.rpc('answer_join',{p_channel:BX.ch.id,p_member:b.dataset.ok||b.dataset.no,p_ok:!!b.dataset.ok});if(error)toast('Couldn’t do that');if(await bxLoad())bxDraw()});
+ const an=el.querySelector('[data-ann]');if(an)an.onclick=()=>{const box=an.closest('.bxbox');if(box.querySelector('textarea'))return;const c=BX.ch,t=document.createElement('div');t.className='bxanned';t.innerHTML='<textarea maxlength="600"></textarea><div><a data-s="1">post</a><a data-c="1">cancel</a>'+(c.announce?'<a data-r="1">remove</a>':'')+'</div>';box.append(t);const ta=t.querySelector('textarea');ta.value=c.announce||'';ta.focus();
+  const save=async v=>{const{error}=await sb.from('channels').update({announce:v||null}).eq('id',c.id);if(error)toast('Couldn’t save that');if(await bxLoad())bxDraw()};t.querySelector('[data-s]').onclick=()=>save(ta.value.trim());t.querySelector('[data-c]').onclick=()=>t.remove();const rm=t.querySelector('[data-r]');if(rm)rm.onclick=()=>save('')}}
+async function bxOpen(on){const w=$('bxW'),bg=$('bxBg');if(on===BX.on)return;BX.on=on;
+ if(!on){w.classList.remove('on');bg.classList.remove('on');setTimeout(()=>{if(!BX.on)w.hidden=bg.hidden=true},220);return}
+ if(BX.id!==BD.cur){BX.id=BD.cur;BX.open={};BX.who=null;BX.ch=BD.ch||{};BX.seen=[];BX.pins=[];BX.bm=[];BX.subs=[]}
+ const top=$('bHead').getBoundingClientRect().bottom;w.style.top=bg.style.top=top+'px';w.style.setProperty('--bxt',top+'px');
+ bxDraw();w.hidden=bg.hidden=false;w.scrollTop=0;requestAnimationFrame(()=>{w.classList.add('on');bg.classList.add('on')});
+ if(await bxLoad()&&BX.on)bxDraw()}
+$('bHead').querySelector('.bnm').onclick=()=>bxOpen(!BX.on);$('bxBg').onclick=()=>bxOpen(false);
 
 /* emote + GIF sheet */
 const EMJ=['❤️','😂','😭','🥺','😍','🥰','😊','😎','😮','😳','🙄','😤','😩','😴','🤔','🙈','💀','🔥','✨','🌸','👍','👎','👏','🙏','💯','🎉','💖','💔','😬','🤣','😅','😫','🥲','😺','🐱','🍓','☕','🌙','⭐','🎀'];
