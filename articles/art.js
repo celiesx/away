@@ -44,7 +44,8 @@ if (PHONE) { try { const M = JSON.parse(localStorage.getItem('m.set') || '{}'), 
   // same reading background as the phone's boards: your Text & Background color, or (on "match") the theme you picked (black, dark blue, a dark own color)
   const lum = c => { c = String(c || '').replace('#', ''); if (c.length === 3) c = c.split('').map(x => x + x).join(''); const n = parseInt(c, 16) || 0; return (.299 * ((n >> 16) & 255) + .587 * ((n >> 8) & 255) + .114 * (n & 255)) / 255; };
   const thDark = M.th === 'dark' || M.th === 'black' || M.th === 'navy' || (M.th === 'pen' && M.abg && lum(M.abg) < .5);
-  const bg = M.bg || (M.th === 'navy' ? '#101a2e' : thDark ? '#000' : M.th === 'cream' ? '#fffaf1' : ''), dark = !!bg && lum(bg) < .5, ink = M.ink || (dark ? '#e5e5ea' : '');
+  const mixH = (c, p, b) => { const h = x => { x = String(x).replace('#', ''); if (x.length === 3) x = x.replace(/./g, '$&$&'); return [0, 2, 4].map(i => parseInt(x.substr(i, 2), 16) || 0); }, A = h(c), B = h(b); return '#' + A.map((v, i) => Math.round(v * p + B[i] * (1 - p)).toString(16).padStart(2, '0')).join(''); };
+  const bg = M.bg || (M.th === 'pen' && M.abg ? mixH(M.abg, thDark ? .35 : .14, thDark ? '#000000' : '#f7f7f9') : M.th === 'navy' ? '#101a2e' : thDark ? '#000' : M.th === 'cream' ? '#fffaf1' : ''), dark = !!bg && lum(bg) < .5, ink = M.ink || (dark ? '#e5e5ea' : '');
   const st = document.createElement('style'); st.textContent = '.abody{' + (M.font != null && F[M.font] ? 'font-family:' + F[M.font] + '!important;' : '') + (M.size ? 'font-size:' + (M.size + 2) + 'px!important;line-height:1.6!important;' : '') + (M.w ? 'font-weight:' + M.w + '!important;' : '') + (M.al ? 'text-align:' + M.al + '!important;' : '') + (M.lig === false ? 'font-variant-ligatures:none!important;' : '') + (ink ? 'color:' + ink + '!important;' : '') + '}' + (bg ? 'body,#rd,.rd,.col{background:' + bg + '!important}' : '') + (dark ? 'body,#rd h1,#rd h2,.rt,.rsub,.bn{color:#e5e5ea!important}' : '');
   document.head.append(st); } catch (e) {} }
 const INDESK = (() => { try { return !SOLO && window.top !== window && typeof window.top.openArtWin === 'function'; } catch (e) { return false; } })();
@@ -519,7 +520,7 @@ function playFloat(src, title, who, pic) {
 let CSORT = 'top';
 async function comments(a) {
   const box = $('#cmts'); if (!box) return;
-  box.innerHTML = '<div class="empty">Loading comments…</div>';
+  if (box.dataset.aid !== String(a.id)) box.innerHTML = '<div class="empty">Loading comments…</div>';
   const r = await sb.from('article_comments').select('id,uid,parent_id,body,created_at').eq('article_id', a.id).order('created_at');
   const L = r.data || []; const ids = L.map(c => c.id);
   const lk = ids.length ? (await sb.from('article_comment_likes').select('comment_id,uid').in('comment_id', ids)).data || [] : [];
@@ -531,6 +532,7 @@ async function comments(a) {
   const one = c => '<div class="cm" data-c="' + c.id + '">' + avs(c.uid, 36) + '<div class="cb"><div class="cn"><a href="#@' + esc(nm(c.uid)) + '">' + esc(nm(c.uid)) + '</a>' + (c.uid === a.uid ? '<span class="wtag">Writer</span>' : '') + '<small>' + ago(c.created_at) + '</small>' + (byW.has(c.id) && c.uid !== a.uid ? '<span class="lw">' + avs(a.uid, 14, '') + 'Liked by ' + esc(nm(a.uid)) + '</span>' : '') + '</div><div class="ct">' + esc(c.body) + '</div><div class="ca"><button data-cl class="' + (mine.has(c.id) ? 'on' : '') + '">' + ic('heart') + '<span>' + (n[c.id] || '') + '</span></button><button data-rp>' + ic('msg') + 'Reply</button>' + (c.uid === ME || a.uid === ME ? '<button data-del>' + ic('trash') + '</button>' : '') + '</div>' + ((kids[c.id] || []).length ? '<div class="kids">' + sortL(kids[c.id]).map(one).join('') + '</div>' : '') + '</div></div>';
   box.innerHTML = '<div class="ch"><h3>' + L.length + ' Comment' + (L.length === 1 ? '' : 's') + '</h3><select aria-label="Sort"><option value="top">Top</option><option value="new">Newest</option><option value="old">Oldest</option></select></div>' + form(null) + sortL(kids[0] || []).map(one).join('');
   $('select', box).value = CSORT; $('select', box).onchange = e => { CSORT = e.target.value; comments(a); };
+  box.dataset.aid = String(a.id);
   wireForm($('.cform', box), a, null);
   $$('.cm', box).forEach(el => {
     const id = +el.dataset.c, cb = $(':scope>.cb', el);
