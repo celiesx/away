@@ -2267,6 +2267,14 @@ html body .bvnew .bvtagx{font-size:10px;color:#999;cursor:pointer}
 .sxwin .mutx{display:flex;flex-direction:column;min-width:0}
 .sxwin .mutx b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sxwin .mutx small{font-size:12px;color:#8e8e93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* stars */
+.sxwin .mufv{cursor:pointer;display:grid;place-items:center;width:18px;height:18px;color:var(--mua);opacity:0;transition:opacity .12s}
+.sxwin .mufv svg{width:13px;height:13px}
+.sxwin .mutr:hover .mufv,.sxwin .mufv.on{opacity:1}
+.sxwin .mutr:hover .mufv:not(.on){opacity:.55}.sxwin .mutr .mufv:hover{opacity:1}
+.sxwin .sxstar{flex:none;width:26px;height:26px;display:grid!important;place-items:center;color:var(--mua)!important;margin-left:6px;border-radius:50%!important}
+.sxwin .sxstar svg{width:17px;height:17px}.sxwin .sxstar:hover{background:#0000000d!important}
+.sxwin .sxstar[hidden],.sxwin.sxlf .sxstar,.sxwin.sxlf .mufv{display:none!important}
 /* Planner */
 html body #w_plan,html body #w_gate_plan{border:1px solid #cfcfcf!important;border-radius:10px!important;overflow:hidden!important;box-shadow:0 10px 30px #0002,0 0 0 .5px #0003!important;background:#fff!important;padding:0!important}
 html body #w_plan>.wt,html body #w_gate_plan>.wt{background:linear-gradient(#f6f6f6,#e8e8e8)!important;border:0!important;border-bottom:1px solid #d9d9d9!important;height:28px!important;padding:0 10px!important;display:flex!important;align-items:center!important;gap:8px;position:relative}
@@ -11800,7 +11808,7 @@ function muCover(seed,img,label,cls){const st=img?'background-image:url(&quot;'+
 function muTime(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 const SX={view:'home',srch:'',pls:null,tr:{},more:{},liked:null,rec:null,res:null,need:'',now:{},iv:0,busy:{}};
 function sxSW(){try{return siteWin()||fr.contentWindow}catch(e){return null}}
-function sxScopeOk(){try{const W=sxSW();const sc=W&&W.spScope?W.spScope():'';return /playlist-read-private/.test(sc)&&/\bstreaming\b/.test(sc)}catch(e){return false}}
+function sxScopeOk(){try{const W=sxSW();const sc=W&&W.spScope?W.spScope():'';return /playlist-read-private/.test(sc)&&/\bstreaming\b/.test(sc)&&/user-library-modify/.test(sc)}catch(e){return false}}
 async function sxApi(path,opt){const t=await spTok();if(!t){SX.need='connect';return null}
  let r;try{r=await fetch('https://api.spotify.com/v1/'+path,Object.assign({headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'}},opt||{}))}catch(e){return {err:0}}
  if(r.status===204||r.status===202)return {};let j={};try{j=await r.json()}catch(e){}
@@ -11812,9 +11820,23 @@ async function sxLoadTracks(id,more){if(SX.busy[id])return;SX.busy[id]=1;const h
  SX.tr[id]=(more?have:[]).concat((j.items||[]).map(sxTrack).filter(Boolean));SX.more[id]=j.next?j.next.replace('https://api.spotify.com/v1/',''):''}
 async function sxLoadLiked(more){const path=more&&SX.more.liked?SX.more.liked:'me/tracks?limit=50';const j=await sxApi(path);if(!j||j.err)return;SX.liked=(more?SX.liked||[]:[]).concat((j.items||[]).map(sxTrack).filter(Boolean));SX.more.liked=j.next?j.next.replace('https://api.spotify.com/v1/',''):''}
 async function sxLoadRec(){const j=await sxApi('me/player/recently-played?limit=30');if(!j||j.err){SX.rec=SX.rec||[];return}const seen=new Set();SX.rec=(j.items||[]).map(sxTrack).filter(t=>t&&!seen.has(t.uri)&&seen.add(t.uri))}
-async function sxSearch(q){const j=await sxApi('search?type=track&limit=30&q='+encodeURIComponent(q));if(SX.srch!==q)return;SX.res=j&&!j.err?((j.tracks||{}).items||[]).map(sxTrack).filter(Boolean):[];sxDraw()}
+async function sxSearch(q){const j=await sxApi('search?type=track&limit=10&q='+encodeURIComponent(q));if(SX.srch!==q)return;SX.res=j&&!j.err?((j.tracks||{}).items||[]).map(sxTrack).filter(Boolean):[];sxDraw()}
 function sxList(v){if(v==='liked')return SX.liked||[];if(v==='recent')return SX.rec||[];if(v==='search')return SX.res||[];if(v.startsWith('pl:'))return SX.tr[v.slice(3)]||[];return []}
 addEventListener('message',e=>{if(e.origin!==location.origin)return;if(e.data==='spCode'){try{const W=sxSW();W&&W.spFinish&&W.spFinish()}catch(z){}}else if(e.data==='spDone'){SX.need='';SX._wi=null;if(wins.spot)sxBoot();}});
+/* stars: like Apple Music, starring a song saves it to your Spotify Liked Songs */
+SX.saved=new Set();SX.chk=new Set();
+const SXSTAR_F='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3.2l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L12 16.5l-5.4 2.9 1.2-5.9L3.4 9.4l6-.7z"/></svg>',SXSTAR_O='<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M12 3.2l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L12 16.5l-5.4 2.9 1.2-5.9L3.4 9.4l6-.7z"/></svg>';
+async function sxStarChk(uris){if(!sxScopeOk())return;const need=[...new Set(uris)].filter(u=>u&&/^spotify:track:/.test(u)&&!SX.chk.has(u));for(let i=0;i<need.length;i+=40){const part=need.slice(i,i+40);part.forEach(u=>SX.chk.add(u));const j=await sxApi('me/library/contains?uris='+encodeURIComponent(part.join(',')));if(Array.isArray(j))j.forEach((v,k)=>{if(v)SX.saved.add(part[k])})}sxStarPaint()}
+function sxStarPaint(){const w=wins.spot;if(!w)return;w.querySelectorAll('.mutr[data-u]').forEach(r=>{const f=r.querySelector('.mufv');if(!f)return;const on=SX.saved.has(r.dataset.u);f.classList.toggle('on',on);f.innerHTML=on?SXSTAR_F:SXSTAR_O;f.title=on?'Remove from Liked Songs':'Add to Liked Songs'});
+ const bs=w.querySelector('.sxstar');if(bs){const on=!!SX.now.uri&&SX.saved.has(SX.now.uri);bs.classList.toggle('on',on);bs.innerHTML=on?SXSTAR_F:SXSTAR_O;bs.title=on?'Remove from Liked Songs':'Add to Liked Songs';bs.hidden=!SX.now.uri}}
+async function sxStar(uri){if(!uri)return;if(!sxScopeOk()){tip('Reconnect Spotify first to star songs');return}const on=SX.saved.has(uri);on?SX.saved.delete(uri):SX.saved.add(uri);SX.chk.add(uri);sxStarPaint();
+ const j=await sxApi('me/library?uris='+encodeURIComponent(uri),{method:on?'DELETE':'PUT'});if(j&&j.err){on?SX.saved.add(uri):SX.saved.delete(uri);sxStarPaint();tip('Spotify didn’t answer, try again');return}
+ tip(on?'Removed from Liked Songs':'Added to Liked Songs');if(SX.view==='liked')sxLoadLiked().then(sxDraw);else SX.liked=null}
+{const _ll=sxLoadLiked;sxLoadLiked=async function(){const r=await _ll.apply(this,arguments);(SX.liked||[]).forEach(t=>{SX.saved.add(t.uri);SX.chk.add(t.uri)});return r}}
+{const _dr=sxDraw;sxDraw=function(){const r=_dr.apply(this,arguments);try{sxStarPaint();const w=wins.spot;if(w&&!w.classList.contains('sxlf')){const U=[...w.querySelectorAll('.mutr[data-u]')].map(x=>x.dataset.u);if(SX.now.uri)U.push(SX.now.uri);sxStarChk(U)}}catch(e){}return r}}
+{const _br=sxBar;sxBar=function(){const r=_br.apply(this,arguments);try{const w=wins.spot,bn=w&&w.querySelector('.mubar .mubn');if(bn&&!bn.querySelector('.sxstar')){const b=document.createElement('button');b.className='sxstar';bn.append(b)}sxStarPaint();if(SX.now.uri&&!SX.chk.has(SX.now.uri))sxStarChk([SX.now.uri])}catch(e){}return r}}
+document.addEventListener('click',e=>{const w=wins.spot;if(!w||!w.contains(e.target))return;const f=e.target.closest('.mufv'),s=e.target.closest('.sxstar');if(f){e.stopPropagation();e.preventDefault();const r=f.closest('.mutr');r&&sxStar(r.dataset.u)}else if(s){e.stopPropagation();e.preventDefault();sxStar(SX.now.uri)}},true);
+document.addEventListener('dblclick',e=>{if(e.target.closest&&e.target.closest('#w_spot .mufv'))e.stopPropagation()},true);
 /* Spotify can live in the tray next to the clock instead of the taskbar */
 function sxTrayMode(){try{return localStorage.getItem('sx.tray')==='1'}catch(e){return false}}
 function sxTrayApply(){const w=wins.spot;if(w&&w._tb)w._tb.style.display=sxTrayMode()?'none':'';sxTray()}

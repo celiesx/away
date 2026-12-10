@@ -196,3 +196,4 @@
 - Spotify reconnect reloaded the page -> sign-in now opens in a small popup, site stays put. DONE (tested handoff locally)
 - right-click Spotify tab -> "Keep in the tray" (icon by the clock, click to show/hide). DONE
 - Spotify app top-left awkward vs real Apple Music -> floating sidebar, lights in their own strip, playlist covers, your name at bottom, Play/Shuffle pills, album under song. DONE
+- 18:23 stars like Apple Music (star = save to Spotify Liked Songs), on each song + player bar. Asked for EVERY Spotify permission at once so no more reconnects. Search limit fixed to Spotify's new max (10). DONE, she reconnects once
