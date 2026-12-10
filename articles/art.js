@@ -1,8 +1,8 @@
 /* Away Articles: feed, archive, writer pages, pop-out reader, comments */
 (() => {
 const C = window.AWAY_CONFIG;
-const amLock = async (name, t, fn) => { if (!navigator.locks || typeof AbortSignal === 'undefined' || !AbortSignal.timeout) return fn(); try { return await navigator.locks.request(name, { signal: AbortSignal.timeout(4000) }, async () => fn()); } catch (e) { if (e && (e.name === 'AbortError' || e.name === 'TimeoutError')) return fn(); throw e; } };
-const sb = supabase.createClient(C.url, C.key, { auth: { persistSession: true, autoRefreshToken: true, lock: amLock } });
+const amLock = async (name, t, fn) => { if (!navigator.locks) return fn(); const busy = () => { const E = window.supabase && window.supabase.NavigatorLockAcquireTimeoutError; if (E) return new E('sign-in lock busy'); const x = new Error('sign-in lock busy'); x.isAcquireTimeout = true; return x; }; if (t === 0) return navigator.locks.request(name, { ifAvailable: true }, async l => { if (!l) throw busy(); return fn(); }); const o = typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? { signal: AbortSignal.timeout(t > 0 ? t : 15000) } : {}; try { return await navigator.locks.request(name, o, async () => fn()); } catch (e) { if (e && (e.name === 'AbortError' || e.name === 'TimeoutError')) throw busy(); throw e; } };
+const sb = supabase.createClient(C.url, C.key, { auth: { persistSession: true, autoRefreshToken: true, lockAcquireTimeout: 15000, lock: amLock } });
 const W = 'https://away-files.celiesx.workers.dev';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

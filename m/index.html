@@ -441,10 +441,10 @@ body.th-dark .steps i{background:rgba(255,255,255,.14);color:#e5e5ea}body.th-dar
 const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const C=window.AWAY_CONFIG||{};
-const sb=window.supabase.createClient(C.url,C.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,lock:function(n,t,fn){if(!navigator.locks||!window.AbortSignal||!AbortSignal.timeout)return fn();return navigator.locks.request(n,{signal:AbortSignal.timeout(4000)},function(){return fn()}).catch(function(e){if(e&&(e.name==='AbortError'||e.name==='TimeoutError'))return fn();throw e})}}});
+const sb=window.supabase.createClient(C.url,C.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,lockAcquireTimeout:15000,lock:function(n,t,fn){if(!navigator.locks)return fn();const busy=()=>{const E=window.supabase.NavigatorLockAcquireTimeoutError;if(E)return new E('sign-in lock busy');const x=new Error('sign-in lock busy');x.isAcquireTimeout=true;return x};if(t===0)return navigator.locks.request(n,{ifAvailable:true},function(l){if(!l)throw busy();return fn()});const o=(window.AbortSignal&&AbortSignal.timeout)?{signal:AbortSignal.timeout(t>0?t:15000)}:{};return navigator.locks.request(n,o,function(){return fn()}).catch(function(e){if(e&&(e.name==='AbortError'||e.name==='TimeoutError'))throw busy();throw e})}}});
 try{window.R2WRAP&&window.R2WRAP(sb)}catch(e){}
 let ME=null,toastT=0;
-function show(id){if(id==='set')setTimeout(()=>{try{pushState()}catch(e){}},50);document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('tabs').hidden=!(id==='home'||id==='boards');$('tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',(b.dataset.t==='home'&&id==='home')||(b.dataset.t==='boards'&&id==='boards')))}
+function show(id){try{if(LASTS.includes(id))keepLast({s:id,b:id==='board'?BD.cur:null})}catch(e){}if(id==='set')setTimeout(()=>{try{pushState()}catch(e){}},50);document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('tabs').hidden=!(id==='home'||id==='boards');$('tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',(b.dataset.t==='home'&&id==='home')||(b.dataset.t==='boards'&&id==='boards')))}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2200)}
 function friendly(e){const m=(e&&e.message)||'';
  if(m==='__sn')return 'Screen name needs 2 to 20 letters, numbers, dots, dashes or underscores.';
@@ -479,11 +479,20 @@ function help(on){const h=$('hs');if(on){h.hidden=false;requestAnimationFrame(()
 $('hlpBtn').onclick=()=>help(true);$('hsX').onclick=()=>help(false);
 $('clOut').onclick=async()=>{try{await sb.auth.signOut()}catch(e){}drawLogin('in');show('login')};
 /* ---------- who's signed in ---------- */
-async function route(){const{data:{session}}=await sb.auth.getSession();if(!session){drawLogin('in');show('login');return}
- const{data:p}=await sb.from('profiles').select('id,sn,avatar,theme,role,location').eq('id',session.user.id).maybeSingle();
+function hasSignIn(){try{return Object.keys(localStorage).some(k=>/^sb-.+-auth-token$/.test(k))}catch(e){return false}}
+async function route(n){n=n||0;const again=()=>{if(n<8){setTimeout(()=>route(n+1),n<3?1200:3000);return true}return false};let session=null,err=null;try{const r=await sb.auth.getSession();session=r.data&&r.data.session;err=r.error}catch(e){err=e}
+ if(!session){if((err||hasSignIn())&&again())return;drawLogin('in');show('login');return}
+ let p=null;try{const r=await sb.from('profiles').select('id,sn,avatar,theme,role,location').eq('id',session.user.id).maybeSingle();if(r.error)throw r.error;p=r.data}catch(e){if(again())return;toast('Couldn’t reach Away, check your connection');return}
  if(!p){drawLogin('new');show('login');return}
  ME=p;if(p.role!=='admin'){show('closed');return}
- setPull();home();show('home')}
+ setPull();home();reopen()}
+/* when the iPhone reloads the Home Screen app, come back to the screen you were on (if it was in the last half hour) */
+const LASTS=['home','boards','board','set','adv','tbg','alr'];
+function keepLast(o){if(!ME)return;try{const L=JSON.parse(LS.get('m.last')||'{}');Object.assign(L,o,{t:Date.now()});LS.set('m.last',JSON.stringify(L))}catch(e){}}
+function reopen(){let L={};try{L=JSON.parse(LS.get('m.last')||'{}')}catch(e){}
+ if(!L.t||Date.now()-L.t>30*60000||!LASTS.includes(L.s)){show('home');return}
+ if(L.s==='boards'){show('boards');boardsLoad()}else if(L.s==='board'&&L.b){boardsLoad();openBoard(L.b)}else if(L.s==='alr'){alDraw();show('alr')}else if(L.s==='tbg'){swatches();show('tbg')}else if(L.s==='board'){show('home')}else show(L.s);
+ if(L.a)openArt(L.a)}
 /* ---------- home ---------- */
 const pics=new Map();
 async function picUrl(path){if(!path)return '';if(/^(https?:|data:image\/)/.test(path))return path;if(pics.has(path))return pics.get(path);try{const{data}=await sb.storage.from('media').createSignedUrl(path,3600);const u=data&&data.signedUrl||'';pics.set(path,u);return u}catch(e){return ''}}
@@ -617,8 +626,8 @@ let gt=0,gtm=0;async function gifs(q){const my=++gt,g=$('pkG');g.innerHTML='<div
  g.querySelectorAll('[data-g]').forEach(b=>b.onclick=async()=>{await bSend(b.dataset.g)})}
 $('pkQ').oninput=()=>{clearTimeout(gtm);gtm=setTimeout(()=>gifs($('pkQ').value.trim()),350)};
 $('bEmo').onclick=()=>{if($('bEmo').dataset.k){pick(false);bIn.focus();return}pick(true,'emo')};$('pkH').onclick=()=>pick(false);bIn.addEventListener('focus',()=>{if($('pk').classList.contains('dock')&&$('pk').classList.contains('on'))pick(false)});$('pkX').onclick=$('pkBg').onclick=()=>pick(false);
-function openArt(id){const a=$('art');$('artF').src='../articles/?solo=1&m=1#p-'+String(id).replace(/\D/g,'');a.hidden=false;requestAnimationFrame(()=>a.classList.add('on'))}
-function closeArt(){const a=$('art');a.classList.remove('on');setTimeout(()=>{a.hidden=true;$('artF').src='about:blank'},420)}
+function openArt(id){keepLast({a:String(id).replace(/\D/g,'')});const a=$('art');$('artF').src='../articles/?solo=1&m=1#p-'+String(id).replace(/\D/g,'');a.hidden=false;requestAnimationFrame(()=>a.classList.add('on'))}
+function closeArt(){keepLast({a:null});const a=$('art');a.classList.remove('on');setTimeout(()=>{a.hidden=true;$('artF').src='about:blank'},420)}
 window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.t==='artClose')closeArt()});
 /* photos in boards: shrink big phone photos, upload, then post */
 function shrink(f){return new Promise(res=>{if(!/^image\/(jpeg|png|webp|heic|heif)/i.test(f.type)||f.size<350000)return res(f);const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b?new File([b],'photo.jpg',{type:'image/jpeg'}):f),'image/jpeg',.86)};im.onerror=()=>{URL.revokeObjectURL(u);res(f)};im.src=u})}
