@@ -256,3 +256,12 @@
 ## 23:25
 - Follow: bell on someone's profile (next to the star). On = you get a notification when they post a blog post or publish an article. No follower counts (Activity already shows everything). Saved in a follows table so it works on any device
 - she mentioned IG reference photos for it from before; not in this chat, asked her to resend if she wants it matched
+
+## 23:46 mobile plan (waiting on her yes to start)
+- mobile = its own thing, same account/data, own look + settings (mobile colours do not change PC)
+- phone has: home screen (pfp + profile colours, good morning/evening, weather, tiny clock, tiny week calendar, overview of new msgs/posts/board activity), boards + board chat (Mastodon column look from her pic, with emotes, GIFs, voice msgs + transcripts), IM (basic), articles (read + like + comment, writing on PC), quick blog posts ok, Activity
+- profiles: tap name/pfp -> slide-up left side of Discord profile; Substack-style page like the blonde Carrd ref, recent posts/articles instead of Recently Played, no follower counts
+- settings page like her reader-settings ref (font, size, background) for articles, boards, any text; edit profile there (not blog)
+- Notes app like iPhone Notes (her recordings) later for fun
+- order: home, boards, IM, profiles, articles, settings, notes. Her account only until she says
+- 23:49 deleted old mobile stuff: PIN app lock + home-screen phone layout. Kept the narrow-layout tab code because Away Explorer on the desk uses it, and kept the phone "under construction" screen until the new mobile is ready
