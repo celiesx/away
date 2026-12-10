@@ -197,3 +197,15 @@
 - right-click Spotify tab -> "Keep in the tray" (icon by the clock, click to show/hide). DONE
 - Spotify app top-left awkward vs real Apple Music -> floating sidebar, lights in their own strip, playlist covers, your name at bottom, Play/Shuffle pills, album under song. DONE
 - 18:23 stars like Apple Music (star = save to Spotify Liked Songs), on each song + player bar. Asked for EVERY Spotify permission at once so no more reconnects. Search limit fixed to Spotify's new max (10). DONE, she reconnects once
+
+## 18:28-18:30
+- reconnect still refreshed -> popup now opens right on the click (Safari blocked the late popup and fell back to the full-page redirect). DONE
+- right-click Spotify tab only showed "Pin to taskbar" -> "Keep in the tray" added to that menu. DONE
+- green on Spotify = zoom/maximize (was mini player). DONE
+- search looked faded -> removed fade. DONE
+- playlist toolbar copied from the real one: share, edit (own playlists), add to library (others'), ..., sort, Find in Playlist; removed the ... next to Play/Shuffle. DONE
+- star "shrinks it"? couldn't reproduce -> ASK
+- name at bottom = her Spotify name, only she sees it -> tell her
+- full-screen now playing view (her discovery) -> she's unsure, ASK
+- what can we do with all perms -> explain
+- corners: checked, resize works at all 4 corners in test; she says grab is above the lights -> test on her laptop

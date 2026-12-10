@@ -4044,15 +4044,15 @@ const spRedirect = () => location.origin + location.pathname.replace(/[^/]*\.htm
 const spGet = () => { try { return JSON.parse(LS.get('am.sp.' + S.uid) || 'null'); } catch { return null; } };
 const spSet = v => LS.set('am.sp.' + S.uid, v ? JSON.stringify(v) : '');
 const b64url = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-async function spConnect() {
-  if (!CFG.spotify) return;
+async function spConnect(pre) {
+  if (!CFG.spotify) { try { pre && pre.close(); } catch {} return; }
   const v = b64url(crypto.getRandomValues(new Uint8Array(48))), st = b64url(crypto.getRandomValues(new Uint8Array(12)));
   const ch = b64url(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)));
   LS.set('am.sp.v', v); LS.set('am.sp.state', st);
   let W = window; try { if (window.top !== window && window.top.location.origin === location.origin) { W = window.top; LS.set('am.sp.back', W.location.pathname); } } catch { W = window; }
   const au = 'https://accounts.spotify.com/authorize?' + new URLSearchParams({ client_id: CFG.spotify, response_type: 'code', redirect_uri: spRedirect(), scope: SP_SCOPE, code_challenge_method: 'S256', code_challenge: ch, state: st });
   /* sign in to Spotify in a little popup so the site doesn't reload */
-  let pw = null; try { LS.set('am.sp.pop', String(Date.now())); const T = window.top || window, w = 480, hh = 720; pw = T.open(au, 'awaysp', 'popup,width=' + w + ',height=' + hh + ',left=' + Math.max(0, (T.screenX || 0) + ((T.outerWidth || w) - w) / 2) + ',top=' + Math.max(0, (T.screenY || 0) + 60)); } catch { pw = null; }
+  let pw = null; try { LS.set('am.sp.pop', String(Date.now())); if (pre && !pre.closed) { pre.location.href = au; pw = pre; } else { const T = window.top || window, w = 480, hh = 720; pw = T.open(au, 'awaysp', 'popup,width=' + w + ',height=' + hh + ',left=' + Math.max(0, (T.screenX || 0) + ((T.outerWidth || w) - w) / 2) + ',top=' + Math.max(0, (T.screenY || 0) + 60)); } } catch { pw = null; }
   if (pw) return;
   LS.set('am.sp.pop', ''); W.location.href = au;
 }
