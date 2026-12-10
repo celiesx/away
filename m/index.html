@@ -454,7 +454,7 @@ let gt=0,gtm=0;async function gifs(q){const my=++gt,g=$('pkG');g.innerHTML='<div
  g.querySelectorAll('[data-g]').forEach(b=>b.onclick=async()=>{pick(false);await bSend(b.dataset.g)})}
 $('pkQ').oninput=()=>{clearTimeout(gtm);gtm=setTimeout(()=>gifs($('pkQ').value.trim()),350)};
 $('bEmo').onclick=()=>pick(true,'emo');$('bGif').onclick=()=>pick(true,'gif');$('pkX').onclick=$('pkBg').onclick=()=>pick(false);
-function openArt(id){const a=$('art');$('artF').src='../articles/?solo=1#p-'+String(id).replace(/\D/g,'');a.hidden=false;requestAnimationFrame(()=>a.classList.add('on'))}
+function openArt(id){const a=$('art');$('artF').src='../articles/?solo=1&m=1#p-'+String(id).replace(/\D/g,'');a.hidden=false;requestAnimationFrame(()=>a.classList.add('on'))}
 function closeArt(){const a=$('art');a.classList.remove('on');setTimeout(()=>{a.hidden=true;$('artF').src='about:blank'},420)}
 window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.t==='artClose')closeArt()});
 /* photos in boards: shrink big phone photos, upload, then post */

@@ -284,3 +284,4 @@
 - 00:24 phone board chat: replies redone (curved line, tiny pfp, @name, preview with emotes, tap to jump). Tap a message -> Reply / React row (like Mastodon star). React = your emotes + a row of emojis; reactions show as chips, tap to add/remove, live. PC boards show the same reactions (tap to toggle)
 - 00:27 phone sign in: dropped "Sign in options" (the ? covers help). Now: Sign In, Discord, Forgot password?, New here? + the ? in the corner
 - 00:34 phone: article reader X now closes it (my extra arrow bar removed); bios keep their line breaks; react/emote sheet has a tinted side rail with two tabs (your emotes / emojis), bigger emoji grid. Asked her about the Test article (kimchi) with the Gojo/Shoko picture. kimchi link in articles -> profiles not built yet
+- 00:37 phone article reader: the close button is a down arrow (she prefers it on phone). Keep the test article for now
