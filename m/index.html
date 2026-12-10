@@ -63,6 +63,7 @@ input{font:inherit;color:inherit}
 .hd{position:relative;display:flex;align-items:center;gap:10px;padding:calc(var(--safe-t) + 14px) 18px 6px}
 .hd .pfp{width:38px;height:38px;border-radius:50%;background:#d1d1d6 center/cover;flex:none;box-shadow:0 0 0 2px #fff}
 .hd b{font-size:17px;font-weight:600;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hgear{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.7);display:grid;place-items:center;color:#3a3a3c;flex:none}.hgear svg{width:20px;height:20px}body.th-dark .hgear{background:rgba(255,255,255,.12);color:#e5e5ea}
 .hd time{font-size:13px;font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums;background:rgba(255,255,255,.7);padding:4px 10px;border-radius:12px}
 .sec{position:relative;margin:14px 16px 0}
 .rise{opacity:0;transform:translateY(12px);animation:rise .6s cubic-bezier(.2,.8,.2,1) forwards}
@@ -216,6 +217,76 @@ input{font:inherit;color:inherit}
 .art .ah{flex:none;display:flex;align-items:center;justify-content:space-between;padding:calc(var(--safe-t) + 8px) 12px 6px}.art .ah button{width:36px;height:36px;border-radius:50%;background:#f2f2f7;display:grid;place-items:center}.art .ah svg{width:20px;height:20px}
 .art iframe{flex:1;border:0;width:100%;margin-top:var(--safe-t)}
 .tt .md img.up{opacity:.5}
+
+/* ---------- settings, copied from the reader-settings reference ---------- */
+#set,#adv,#tbg{background:#ececee;padding:calc(var(--safe-t) + 12px) 16px calc(var(--safe-b) + 40px)}
+.sprev{background:#fff;border-radius:30px;padding:22px 22px 24px;box-shadow:0 8px 30px rgba(0,0,0,.07),0 0 0 .5px rgba(0,0,0,.04)}
+.sprev p{margin:0;font-family:var(--rf);font-size:var(--rs);font-weight:var(--rw);text-align:var(--ra);line-height:1.6;color:var(--ri);font-variant-ligatures:var(--rl)}
+.sprev p+p{margin-top:12px}
+.sprev.tinted{background:var(--rb)}
+.shandle{display:block;width:26px;height:8px;margin:14px auto 2px;border-bottom:2px solid #b9b9be;border-radius:0 0 14px 14px}
+.slbl{display:block;text-align:center;font-size:13px;color:#8e8e93;margin-bottom:18px}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:64px;gap:10px 14px;max-width:360px;margin:0 auto}
+.sg .cell{display:flex;flex-direction:column;align-items:center;gap:5px}.sg .cell small{font-size:12px;color:#8e8e93}
+.sg .rb{width:52px;height:52px;border-radius:50%;background:#e1e1e6;display:grid;place-items:center;color:#3a3a3c}.sg .rb svg{width:24px;height:24px}
+.sg .rb.on{background:#d6e3f5;color:#2f6db5}
+.thp{grid-column:1/4;display:flex;align-items:center;justify-content:space-around;height:52px;border-radius:26px;background:#e1e1e6;padding:0 8px}
+.thp button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center}
+.thp i{display:block;width:16px;height:16px;border-radius:50%}
+.thp button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}.thp button.on i{box-shadow:0 0 0 1.5px #c7c7cc}
+.thp svg{width:22px;height:22px;color:#3a3a3c}
+.aat{grid-column:1/3;grid-row:span 2;border-radius:24px;background:#e1e1e6;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;text-align:left}
+.aat .aa{font-size:22px;text-decoration:underline;text-underline-offset:4px;font-weight:500}.aat b{font-size:16px;font-weight:600}.aat span{font-size:13px;color:#8e8e93}
+.vsl{grid-row:span 2;position:relative;width:52px;border-radius:26px;background:#e1e1e6;overflow:hidden;justify-self:center;touch-action:none}
+.vsl u{position:absolute;left:0;right:0;bottom:0;background:#c9c9ce}
+.vsl svg{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:24px;height:24px;color:#3a3a3c}
+.sg .cap{text-align:center;font-size:12px;color:#8e8e93;margin-top:-4px}
+.sg .r4{grid-row:4}
+.sact{max-width:360px;margin:26px auto 0;background:#fff;border-radius:16px;overflow:hidden}
+.sact button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:50px;padding:0 16px;font-size:16px;text-align:left}
+.sact button+button{border-top:.5px solid var(--line)}
+.sact .red{color:#ff3b30}
+.sact .tg{width:51px;height:31px;border-radius:16px;background:#e9e9eb;position:relative;flex:none;transition:background .2s}.sact .tg::after{content:'';position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .2s}
+.sact .tg.on{background:#34c759}.sact .tg.on::after{transform:translateX(20px)}
+.sact small{display:block;font-size:12px;color:#8e8e93;margin-top:2px}
+.shint{max-width:360px;margin:8px auto 0;font-size:13px;color:#8e8e93;line-height:1.45;padding:0 6px}
+/* advanced */
+.atop{text-align:center;font-size:14px;color:#8e8e93;margin:0 0 14px}
+.pvl{font-size:13px;color:#8e8e93;margin-bottom:8px}
+.tbrow{display:flex;align-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:.5px solid var(--line);width:100%;text-align:left}
+.tbrow .cw{width:18px;height:18px;border-radius:50%;background:conic-gradient(#ff6b8a,#ffd166,#6be3a1,#5aa9ff,#b67cff,#ff6b8a);flex:none}
+.tbrow b{font-size:16px;font-weight:600;display:block}.tbrow small{font-size:13px;color:#8e8e93}.tbrow em{margin-left:auto;font-style:normal;color:#c7c7cc;font-size:20px}
+.ah4{font-size:14px;color:#8e8e93;margin:22px 4px 8px}
+.fonts{display:grid;grid-auto-flow:column;grid-auto-columns:calc(25% - 7.5px);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.fonts::-webkit-scrollbar{display:none}
+.fonts button{scroll-snap-align:start;height:76px;border-radius:16px;background:#e1e1e6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:2px solid transparent}
+.fonts button b{font-size:26px;font-weight:400}.fonts button small{font-size:11px;color:#8e8e93}
+.fonts button.on{border-color:#3c5a73;background:#f4f4f6}
+.dots{display:flex;justify-content:center;gap:5px;margin-top:8px}.dots i{width:6px;height:6px;border-radius:50%;background:#c7c7cc}.dots i.on{background:#3a3a3c}
+.typo{background:#e1e1e6;border-radius:16px;overflow:hidden}
+.typo .tr{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:52px}.typo .tr+.tr{border-top:.5px solid rgba(0,0,0,.08)}
+.typo .ti{width:22px;color:#8e8e93;font-size:17px;text-align:center;flex:none}
+.typo .tr div{flex:1;min-width:0}.typo b{font-size:16px;font-weight:600;display:block}.typo small{font-size:12px;color:#8e8e93;display:block}
+.typo .stp{display:flex;align-items:center;gap:2px;background:#d4d4d9;border-radius:10px;padding:2px}
+.typo .stp button{width:28px;height:26px;border-radius:8px;font-size:17px;color:#3a3a3c}.typo .stp span{min-width:34px;text-align:center;font-size:14px;font-weight:600;background:#f2f2f7;border-radius:7px;padding:3px 4px}
+.typo .tg{width:51px;height:31px;border-radius:16px;background:#cfcfd4;position:relative;flex:none;transition:background .2s}.typo .tg::after{content:'';position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .2s}.typo .tg.on{background:#34c759}.typo .tg.on::after{transform:translateX(20px)}
+.aln{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.aln button{height:76px;border-radius:16px;background:#e1e1e6;padding:12px 14px;text-align:left;border:2px solid transparent;display:flex;flex-direction:column;justify-content:space-between}
+.aln button b{display:flex;justify-content:space-between;font-size:16px;font-weight:600}.aln button small{font-size:12px;color:#8e8e93}
+.aln button.on{border-color:#3c5a73;background:#f4f4f6}
+.bkp{position:fixed;left:50%;bottom:calc(var(--safe-b) + 18px);transform:translateX(-50%);display:flex;align-items:center;gap:4px;height:40px;padding:0 18px;border-radius:20px;background:rgba(255,255,255,.92);box-shadow:0 4px 18px rgba(0,0,0,.12);font-size:16px;font-weight:500;z-index:5}
+.bkp svg{width:16px;height:16px}
+.sw{display:flex;flex-wrap:wrap;gap:12px}.sw button{width:46px;height:46px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.1) inset}.sw button.on{box-shadow:0 0 0 3px #fff,0 0 0 5px #3c5a73}
+.sw label{width:46px;height:46px;border-radius:50%;background:conic-gradient(#ff6b8a,#ffd166,#6be3a1,#5aa9ff,#b67cff,#ff6b8a);position:relative;overflow:hidden}.sw label input{position:absolute;inset:0;opacity:0}
+#dim{position:fixed;inset:0;background:#000;pointer-events:none;z-index:999;opacity:0;transition:opacity .2s}
+/* the phone's own themes */
+body.th-cream{--bg:#f6efe2;--card:#fffaf1}
+body.th-dark{--bg:#000;--card:#1c1c1e;--fg:#f2f2f7;--sub:#98989d;--line:rgba(255,255,255,.12)}
+body.th-dark .tabs{background:rgba(30,30,32,.8)}body.th-dark .tabs button{color:#c7c7cc}body.th-dark .tabs button.on{color:#fff}
+body.th-dark .hd time{background:rgba(255,255,255,.12)}
+body.th-dark #board,body.th-dark .blog{background:#000}body.th-dark .tt{border-color:#222}body.th-dark .tt .tp b{color:#e5e5ea}body.th-dark .tt .tx{color:#e5e5ea}body.th-dark .tt.sel{background:#111}body.th-dark .cmp{background:rgba(20,20,22,.96)}body.th-dark .cmp textarea{background:#1c1c1e;border-color:#3a3a3c;color:#fff}body.th-dark .pick{background:#1c1c1e}body.th-dark .pick .rail{background:#2c2c2e}
+body.th-dark .wk .td{background:#2c2c2e}body.th-dark .wk b{color:#e5e5ea}body.th-dark .wk .td b,body.th-dark .wk .td small{color:#fff}body.th-dark .row:active,body.th-dark .bli:active{background:#2c2c2e}
+.blog{background:var(--rb,#fff)}.tt .tx{font-family:var(--rf);font-size:var(--rs);font-weight:var(--rw);text-align:var(--ra);color:var(--ri);font-variant-ligatures:var(--rl)}
+
 .out{display:block;margin:26px auto 0;color:#ff3b30;font-size:15px}
 </style>
 </head>
@@ -240,7 +311,7 @@ input{font:inherit;color:inherit}
 
 <div id="home" class="scr">
  <div class="tintbg"></div>
- <div class="hd rise"><i class="pfp" id="hPfp"></i><b id="hName"></b><time id="hTime"></time></div>
+ <div class="hd rise"><i class="pfp" id="hPfp"></i><b id="hName"></b><time id="hTime"></time><button class="hgear" id="hGear" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.7 7.7 0 000-2l2-1.6-2-3.4-2.4 1a7.5 7.5 0 00-1.7-1L15 3.5h-4l-.4 2.5a7.5 7.5 0 00-1.7 1l-2.4-1-2 3.4L4.6 11a7.7 7.7 0 000 2l-2 1.6 2 3.4 2.4-1a7.5 7.5 0 001.7 1l.4 2.5h4l.4-2.5a7.5 7.5 0 001.7-1l2.4 1 2-3.4z" stroke-linejoin="round"/></svg></button></div>
  <h1 class="gr rise" style="animation-delay:.04s" id="gr">Good Evening</h1>
  <div class="sec rise" style="animation-delay:.08s"><button class="wsm cloud" id="wsm"><span class="wl"><span class="pl" id="wsPl">Weather</span><span class="tb" id="wsT">--&deg;</span></span><span class="wr"><span id="wsI"></span><span class="cd" id="wsC"></span><span class="hl" id="wsHL"></span></span></button></div>
  <div class="sec rise" style="animation-delay:.12s"><div class="wk" id="wk"></div></div>
@@ -249,7 +320,7 @@ input{font:inherit;color:inherit}
  <div class="sec rise" style="animation-delay:.22s;margin-top:0"><div class="card"><div class="ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Messages<em id="ovMsgN" hidden></em></div><div id="ovMsg"></div></div></div>
  <div class="sec rise" style="animation-delay:.26s"><div class="card"><div class="ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5" stroke-linecap="round"/></svg>New posts</div><div id="ovPost"></div></div></div>
  <div class="sec rise" style="animation-delay:.3s"><div class="card"><div class="ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Boards right now</div><div id="ovBoard"></div></div></div>
- <button class="out" id="hOut">Sign out</button>
+ 
 </div>
 <div class="wxov" id="wxOv" hidden></div><div class="wxbig" id="wxBig" hidden><button class="wxx" id="wxX" aria-label="Close">&#x2715;</button><div class="wx cloud" id="wx">
   <div class="drops" id="wxDrops"></div>
@@ -273,6 +344,46 @@ input{font:inherit;color:inherit}
 <div class="sheetbg" id="pkBg" hidden></div><div class="pick" id="pk" hidden><div class="pt"><b id="pkT">Emotes</b><button id="pkX">Done</button></div><input id="pkQ" placeholder="Search GIFs" hidden><div class="pbody"><div class="rail" id="pkR"><button data-r="emo" class="on" aria-label="Emotes"></button><button data-r="emj" aria-label="Emojis">🙂</button></div><div class="pg" id="pkG"></div></div><small id="pkBy" hidden>GIFs from GIPHY</small></div>
 <div class="art" id="art" hidden><iframe id="artF" title="Article"></iframe></div>
 <input type="file" id="bFile" accept="image/*" hidden>
+<div id="set" class="scr">
+ <div class="sprev"><p id="spv">Your boards, IMs and articles will look like this. Pick a font, a size and a background you like reading.</p></div>
+ <i class="shandle"></i><span class="slbl">Settings</span>
+ <div class="sg">
+  <div class="thp" id="thp"><button data-th="white" aria-label="White"><i style="background:#fff;box-shadow:0 0 0 1px #c7c7cc"></i></button><button data-th="cream" aria-label="Cream"><i style="background:#e9cf96"></i></button><button data-th="dark" aria-label="Dark"><i style="background:#4a4a4c"></i></button><button data-th="pen" aria-label="Your own colors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15.3 4.7l4 4L9 19H5v-4z"/><path d="M13.3 6.7l4 4"/></svg></button></div>
+  <div class="cell"><button class="rb" id="sAlert" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 4a5 5 0 00-5 5v3.5L5 16h14l-2-3.5V9a5 5 0 00-5-5z"/><path d="M10 19a2 2 0 004 0" stroke-linecap="round"/></svg></button><small>Alerts</small></div>
+  <button class="aat" id="sAdv"><span class="aa">Aa</span><span><b>Text</b><br><span>Customize</span></span></button>
+  <div class="cell"><button class="rb" id="sProf" aria-label="Edit profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c.8-4 4-6 7.5-6s6.7 2 7.5 6" stroke-linecap="round"/></svg></button><small>Profile</small></div>
+  <div class="cell"><button class="rb" id="sSnd" aria-label="Sounds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/></svg></button><small>Sounds</small></div>
+  <div class="vsl" id="sSize" style="grid-column:3"><u></u><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h8M8 6v13M13 11h7M16.5 11v8"/></svg></div>
+  <div class="vsl" id="sDim" style="grid-column:4"><u></u><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg></div>
+  <div class="cell r4"><button class="rb" id="sHelp" aria-label="How this works">?</button><small>Help</small></div>
+  <div class="cell r4"><button class="rb" id="sOut" aria-label="Sign out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 012 2v12a2 2 0 01-2 2h-4M10 16l-4-4 4-4M6 12h10"/></svg></button><small>Sign out</small></div>
+  <div class="cap" style="grid-column:3;grid-row:5">Text Size</div><div class="cap" style="grid-column:4;grid-row:5">Brightness</div>
+ </div>
+ <div class="sact" id="sNotifBox"><button id="sNotif"><span>Phone alerts<small>New DMs and when someone @'s you</small></span><i class="tg" id="sNotifT"></i></button><button id="sSound2"><span>Message sounds<small>A little sound for new messages while Away is open</small></span><i class="tg" id="sSndT"></i></button></div>
+ <p class="shint" id="sNotifHint"></p>
+ <button class="bkp" data-back="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
+</div>
+<div id="adv" class="scr">
+ <p class="atop">Advanced Settings</p>
+ <div class="sprev"><div class="pvl">Preview</div><p id="apv">The bus was late again, so I sat on the bench and wrote this on my phone. The sky had that grey-pink thing going on.</p><button class="tbrow" id="aTB"><i class="cw"></i><span><b>Text &amp; Background</b><small>Create your perfect reading palette.</small></span><em>&rsaquo;</em></button></div>
+ <h4 class="ah4">Select Font</h4>
+ <div class="fonts" id="aF"></div><div class="dots" id="aFd"><i class="on"></i><i></i></div>
+ <h4 class="ah4">Typography</h4>
+ <div class="typo"><div class="tr"><span class="ti">T&#x2195;</span><div><b>Font Size</b></div><div class="stp"><button data-st="size" data-d="-1">&minus;</button><span id="aSz">15</span><button data-st="size" data-d="1">+</button></div></div>
+  <div class="tr"><span class="ti">A</span><div><b>Font Weight</b></div><div class="stp"><button data-st="w" data-d="-1">&minus;</button><span id="aWt">400</span><button data-st="w" data-d="1">+</button></div></div>
+  <div class="tr"><span class="ti">fi</span><div><b>Ligatures</b><small>Smooth, connected characters (if supported by the font)</small></div><button class="tg" id="aLig" aria-label="Ligatures"></button></div></div>
+ <h4 class="ah4">Text Alignment</h4>
+ <div class="aln" id="aAl"><button data-al="left"><b>Default <span>&#8801;</span></b><small>Text lines up on the left</small></button><button data-al="justify"><b>Justify <span>&#8801;</span></b><small>Text spreads evenly</small></button></div>
+ <button class="bkp" data-back="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
+</div>
+<div id="tbg" class="scr">
+ <p class="atop">Text &amp; Background</p>
+ <div class="sprev tinted"><div class="pvl">Preview</div><p>The bus was late again, so I sat on the bench and wrote this on my phone. The sky had that grey-pink thing going on.</p></div>
+ <h4 class="ah4">Background</h4><div class="sw" id="tBg"></div>
+ <h4 class="ah4">Text</h4><div class="sw" id="tInk"></div>
+ <button class="bkp" data-back="adv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
+</div>
+<div id="dim"></div>
 <nav class="tabs" id="tabs" hidden>
  <button class="on" data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 10.5L12 4l8 6.5V20h-5.5v-6h-5v6H4z"/></svg>Home</button>
  <button data-t="boards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg>Boards</button>
@@ -293,7 +404,7 @@ const C=window.AWAY_CONFIG||{};
 const sb=window.supabase.createClient(C.url,C.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,lock:function(n,t,fn){if(!navigator.locks||!window.AbortSignal||!AbortSignal.timeout)return fn();return navigator.locks.request(n,{signal:AbortSignal.timeout(4000)},function(){return fn()}).catch(function(e){if(e&&(e.name==='AbortError'||e.name==='TimeoutError'))return fn();throw e})}}});
 try{window.R2WRAP&&window.R2WRAP(sb)}catch(e){}
 let ME=null,toastT=0;
-function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('tabs').hidden=!(id==='home'||id==='boards');$('tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',(b.dataset.t==='home'&&id==='home')||(b.dataset.t==='boards'&&id==='boards')))}
+function show(id){if(id==='set')setTimeout(()=>{try{pushState()}catch(e){}},50);document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('tabs').hidden=!(id==='home'||id==='boards');$('tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',(b.dataset.t==='home'&&id==='home')||(b.dataset.t==='boards'&&id==='boards')))}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2200)}
 function friendly(e){const m=(e&&e.message)||'';
  if(m==='__sn')return 'Screen name needs 2 to 20 letters, numbers, dots, dashes or underscores.';
@@ -326,7 +437,7 @@ function drawLogin(m){mode=m||mode;const b=$('lgMode');
   }catch(e){er.textContent=friendly(e)}finally{go.disabled=false}}}
 function help(on){const h=$('hs');if(on){h.hidden=false;requestAnimationFrame(()=>h.classList.add('on'))}else{h.classList.remove('on');setTimeout(()=>h.hidden=true,420)}}
 $('hlpBtn').onclick=()=>help(true);$('hsX').onclick=()=>help(false);
-$('clOut').onclick=$('hOut').onclick=async()=>{try{await sb.auth.signOut()}catch(e){}drawLogin('in');show('login')};
+$('clOut').onclick=async()=>{try{await sb.auth.signOut()}catch(e){}drawLogin('in');show('login')};
 /* ---------- who's signed in ---------- */
 async function route(){const{data:{session}}=await sb.auth.getSession();if(!session){drawLogin('in');show('login');return}
  const{data:p}=await sb.from('profiles').select('id,sn,avatar,theme,role,location').eq('id',session.user.id).maybeSingle();
@@ -408,7 +519,7 @@ async function openBoard(id){BD.cur=id;BD.ch=BD.list.find(x=>x.id===id)||null;BD
  const c=BD.ch||{};$('board').style.setProperty('--bc',c.color||'#1e5c8e');$('bName').textContent=c.name||'board';$('bSub').textContent=(c.private?'private board':'board')+(Array.isArray(c.tags)&&c.tags.length?' \u00b7 '+c.tags.join(' \u00b7 '):'');
  try{sb.rpc('board_visit',{p_channel:id,p_view:true})}catch(e){}
  await emotes();await bLoad(true);
- try{if(BD.rt)sb.removeChannel(BD.rt)}catch(e){}BD.rt=sb.channel('mb-'+id).on('postgres_changes',{event:'*',schema:'public',table:'messages',filter:'channel=eq.'+id},()=>{clearTimeout(BD._t);BD._t=setTimeout(()=>{if(BD.cur===id)bLoad()},250)}).on('postgres_changes',{event:'*',schema:'public',table:'reactions'},p=>{const mid=(p.new&&p.new.message_id)||(p.old&&p.old.message_id);if(BD.cur===id&&(!mid||BD.msgs.some(m=>String(m.id)===String(mid)))){clearTimeout(BD._r);BD._r=setTimeout(async()=>{await rxLoad();bPaint()},250)}}).subscribe()}
+ try{if(BD.rt)sb.removeChannel(BD.rt)}catch(e){}BD.rt=sb.channel('mb-'+id).on('postgres_changes',{event:'*',schema:'public',table:'messages',filter:'channel=eq.'+id},pl=>{try{if(pl.eventType==='INSERT'&&pl.new&&pl.new.sender!==ME.id&&SET.snd)ding()}catch(e){}clearTimeout(BD._t);BD._t=setTimeout(()=>{if(BD.cur===id)bLoad()},250)}).on('postgres_changes',{event:'*',schema:'public',table:'reactions'},p=>{const mid=(p.new&&p.new.message_id)||(p.old&&p.old.message_id);if(BD.cur===id&&(!mid||BD.msgs.some(m=>String(m.id)===String(mid)))){clearTimeout(BD._r);BD._r=setTimeout(async()=>{await rxLoad();bPaint()},250)}}).subscribe()}
 async function bLoad(first){const id=BD.cur;const{data}=await sb.from('messages').select('id,sender,body,created_at,image,file_name,transcript,style').eq('channel',id).order('created_at',{ascending:true}).limit(300);if(BD.cur!==id)return;BD.msgs=data||[];await Promise.all([profs(BD.msgs.map(m=>m.sender).concat(BD.msgs.map(m=>m.style&&m.style.re&&m.style.re.uid).filter(Boolean))),rxLoad()]);bPaint(first)}
 function bPaint(first){
  const log=$('bLog'),atEnd=first||log.scrollHeight-log.scrollTop-log.clientHeight<80;
@@ -464,6 +575,55 @@ $('bFile').onchange=async e=>{const f0=e.target.files&&e.target.files[0];e.targe
  toast('Sending photo\u2026');const f=await shrink(f0);const ext=f.type==='image/png'?'png':f.type==='image/gif'?'gif':f.type==='image/webp'?'webp':'jpg';const path=ME.id+'/'+(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2))+'.'+ext;
  const up=await sb.storage.from('media').upload(path,f,{contentType:f.type||'image/jpeg'});if(up.error){toast('Upload didn\u2019t go through');return}
  const row={channel:BD.cur,sender:ME.id,kind:'msg',body:'',image:path};if(BD.re){row.style={re:BD.re};BD.re=null;$('bRe').hidden=true}const{error}=await sb.from('messages').insert(row);if(error){toast('Couldn\u2019t send that');return}bLoad()};
+
+/* ---------- settings: saved on this phone only, so the desk never changes ---------- */
+const FONTS=[['Georgia','Georgia,serif'],['SF','-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif'],['Iowan','"Iowan Old Style","Palatino Linotype",Palatino,serif'],['Avenir','Avenir,"Avenir Next","Helvetica Neue",sans-serif'],['Charter','Charter,"Bitstream Charter",Georgia,serif'],['Palatino','Palatino,"Palatino Linotype",serif'],['New York','ui-serif,"New York",Georgia,serif'],['Mono','ui-monospace,Menlo,monospace']];
+const BGS=['#ffffff','#f6efe2','#f2e6d0','#fde8ef','#e8f1ff','#eaf4ea','#2c2c2e','#000000'],INKS=['#1c1c1e','#3a3a3c','#5b4636','#6b2c45','#1f3a5f','#ffffff'];
+const SET=Object.assign({th:'white',font:1,size:15,w:400,lig:true,al:'left',bg:'',ink:'',dim:0,snd:true},(()=>{try{return JSON.parse(LS.get('m.set')||'{}')}catch(e){return {}}})());
+function setSave(){LS.set('m.set',JSON.stringify(SET));setApply()}
+function setApply(){const r=document.documentElement.style,dark=SET.th==='dark';document.body.classList.toggle('th-dark',dark);document.body.classList.toggle('th-cream',SET.th==='cream');
+ r.setProperty('--rf',FONTS[SET.font]?FONTS[SET.font][1]:FONTS[1][1]);r.setProperty('--rs',SET.size+'px');r.setProperty('--rw',SET.w);r.setProperty('--ra',SET.al);r.setProperty('--rl',SET.lig?'normal':'none');
+ r.setProperty('--rb',SET.bg||(dark?'#000':SET.th==='cream'?'#fffaf1':'#fff'));r.setProperty('--ri',SET.ink||(dark?'#e5e5ea':'#282c37'));
+ $('dim').style.opacity=(SET.dim*.55).toFixed(2);
+ $('thp').querySelectorAll('[data-th]').forEach(b=>b.classList.toggle('on',b.dataset.th===SET.th||(b.dataset.th==='pen'&&SET.th==='pen')));
+ $('aSz').textContent=SET.size;$('aWt').textContent=SET.w;$('aLig').classList.toggle('on',!!SET.lig);$('aAl').querySelectorAll('[data-al]').forEach(b=>b.classList.toggle('on',b.dataset.al===SET.al));
+ $('aF').querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',+b.dataset.f===SET.font));
+ $('sSndT').classList.toggle('on',!!SET.snd);$('sSnd').classList.toggle('on',!!SET.snd);
+ vsl($('sSize'),(SET.size-12)/12);vsl($('sDim'),1-SET.dim)}
+function vsl(el,f){el.querySelector('u').style.height=(Math.max(0,Math.min(1,f))*100)+'%'}
+function vslDrag(el,on){const go=e=>{const r=el.getBoundingClientRect(),f=Math.max(0,Math.min(1,(r.bottom-e.clientY)/r.height));on(f)};el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);go(e);el.onpointermove=go;el.onpointerup=()=>{el.onpointermove=null;setSave()}}}
+vslDrag($('sSize'),f=>{SET.size=Math.round(12+f*12);setApply()});vslDrag($('sDim'),f=>{SET.dim=Math.round((1-f)*20)/20;setApply()});
+$('aF').innerHTML=FONTS.map(([n,f],i)=>'<button data-f="'+i+'"><b style="font-family:'+esc(f)+'">Aa</b><small style="font-family:'+esc(f)+'">'+esc(n)+'</small></button>').join('');
+$('aF').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{SET.font=+b.dataset.f;setSave()});
+$('aF').addEventListener('scroll',()=>{const pg=$('aF').scrollLeft>$('aF').clientWidth/2?1:0;$('aFd').querySelectorAll('i').forEach((x,i)=>x.classList.toggle('on',i===pg))},{passive:true});
+document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{const d=+b.dataset.d;if(b.dataset.st==='size')SET.size=Math.max(12,Math.min(24,SET.size+d));else SET.w=Math.max(300,Math.min(700,SET.w+d*100));setSave()});
+$('aLig').onclick=()=>{SET.lig=!SET.lig;setSave()};$('aAl').querySelectorAll('[data-al]').forEach(b=>b.onclick=()=>{SET.al=b.dataset.al;setSave()});
+$('thp').querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{if(b.dataset.th==='pen'){SET.th='pen';setSave();show('tbg');return}SET.th=b.dataset.th;SET.bg='';SET.ink='';setSave()});
+function swatches(){$('tBg').innerHTML=BGS.map(c=>'<button data-c="'+c+'" style="background:'+c+'" class="'+(SET.bg===c?'on':'')+'"></button>').join('')+'<label aria-label="Pick any color"><input type="color" id="tBgC" value="'+(SET.bg||'#ffffff')+'"></label>';
+ $('tInk').innerHTML=INKS.map(c=>'<button data-c="'+c+'" style="background:'+c+'" class="'+(SET.ink===c?'on':'')+'"></button>').join('')+'<label aria-label="Pick any color"><input type="color" id="tInkC" value="'+(SET.ink||'#1c1c1e')+'"></label>';
+ $('tBg').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{SET.th='pen';SET.bg=b.dataset.c;setSave();swatches()});$('tInk').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{SET.th='pen';SET.ink=b.dataset.c;setSave();swatches()});
+ $('tBgC').oninput=e=>{SET.th='pen';SET.bg=e.target.value;setSave()};$('tInkC').oninput=e=>{SET.th='pen';SET.ink=e.target.value;setSave()}}
+$('aTB').onclick=()=>{swatches();show('tbg')};$('sAdv').onclick=()=>show('adv');
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>show(b.dataset.back));
+$('hGear').onclick=()=>show('set');$('sHelp').onclick=()=>help(true);$('sProf').onclick=()=>toast('Editing your profile is coming next');
+$('sOut').onclick=async()=>{try{await sb.auth.signOut()}catch(e){}drawLogin('in');show('login')};
+$('sSnd').onclick=$('sSound2').onclick=()=>{SET.snd=!SET.snd;setSave()};
+/* phone alerts: same push alerts as before (DMs + @mentions). iPhone only allows them from the Home Screen app */
+const VAPID_PUB='BLkJ92j3BQLcAS4N0HHVIAducLOpOxTi7bRHtBAV_zFU9g7ImxDQyq1kuOo-I_tvOK1hYDM4DIPsQgvfSRqbbvQ';
+const isIos=/iPhone|iPad|iPod/.test(navigator.userAgent),inApp=()=>!!navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+function b64u(s){const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))}
+async function swReg(){await navigator.serviceWorker.register('../sw.js',{scope:'../'});return navigator.serviceWorker.ready}
+async function pushState(){let on=false;try{if('serviceWorker' in navigator&&window.PushManager&&Notification.permission==='granted'){const r=await navigator.serviceWorker.getRegistration('../');const sub=r&&await r.pushManager.getSubscription();on=!!sub}}catch(e){}
+ $('sNotifT').classList.toggle('on',on);$('sAlert').classList.toggle('on',on);
+ $('sNotifHint').textContent=isIos&&!inApp()?'iPhone only allows alerts from the Home Screen app. In Safari tap Share, then Add to Home Screen, open Away from there, and turn this on.':(window.Notification&&Notification.permission==='denied'?'Alerts are blocked for Away in your phone settings.':'');return on}
+async function pushToggle(){if(isIos&&!inApp()){pushState();toast('Add Away to your Home Screen first');return}if(!('serviceWorker' in navigator)||!window.PushManager||!window.Notification){toast('This browser can’t do alerts');return}
+ const on=await pushState();
+ try{if(on){const r=await navigator.serviceWorker.getRegistration('../');const sub=r&&await r.pushManager.getSubscription();if(sub){await sb.from('push_subs').delete().eq('endpoint',sub.endpoint);await sub.unsubscribe()}toast('Alerts off')}
+ else{const perm=await Notification.requestPermission();if(perm!=='granted'){pushState();return}const reg=await swReg();let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID_PUB)});const j=sub.toJSON();const{error}=await sb.from('push_subs').upsert({owner:ME.id,endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth},{onConflict:'endpoint'});if(error)throw error;toast('Alerts on')}}catch(e){toast('Couldn’t change alerts')}pushState()}
+$('sNotif').onclick=$('sAlert').onclick=pushToggle;
+let ACX=null;function ding(){try{ACX=ACX||new (window.AudioContext||window.webkitAudioContext)();const t=ACX.currentTime;[880,1320].forEach((f,i)=>{const o=ACX.createOscillator(),g=ACX.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.09);g.gain.linearRampToValueAtTime(.12,t+i*.09+.01);g.gain.exponentialRampToValueAtTime(.001,t+i*.09+.25);o.connect(g).connect(ACX.destination);o.start(t+i*.09);o.stop(t+i*.09+.3)})}catch(e){}}
+document.addEventListener('pointerdown',()=>{try{ACX=ACX||new (window.AudioContext||window.webkitAudioContext)();ACX.resume()}catch(e){}},{once:true});
+setApply();
 /* tabs */
 $('hPfp').onclick=()=>toast('Your profile is coming next');
 $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.t==='home'){if($('home').classList.contains('on'))$('home').scrollTo({top:0,behavior:'smooth'});else show('home');return}if(b.dataset.t==='boards'){show('boards');boardsLoad();return}toast({boards:'Boards',read:'Reading',act:'Activity',im:'IM'}[b.dataset.t]+' is coming next')});
