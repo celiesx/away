@@ -189,3 +189,10 @@
 - share button on video/voice player -> "Save to my computer" + "Save to Shared stuff". DONE
 - confirm: posts fix works on everyone's page (it was the same code for all)
 - tags: her idea = each board has a tag, if you're on the board you can pick it in Edit Profile (like Discord). + pronouns. PLAN, confirm details
+
+## 18:09-18:15
+- sound bars: animate while playing (done earlier; decorative, Spotify doesn't give real levels)
+- TAGS + PRONOUNS built: board owner sets tag (<=5 letters) + uploads badge in board edit; only subscribers can wear; pick in Edit Profile ("+ tag"); no tag = nothing shows; pronouns next to handle like Discord, status on its own line. DONE, needs her to try (only admin = her, mods can't)
+- Spotify reconnect reloaded the page -> sign-in now opens in a small popup, site stays put. DONE (tested handoff locally)
+- right-click Spotify tab -> "Keep in the tray" (icon by the clock, click to show/hide). DONE
+- Spotify app top-left awkward vs real Apple Music -> floating sidebar, lights in their own strip, playlist covers, your name at bottom, Play/Shuffle pills, album under song. DONE

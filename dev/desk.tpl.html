@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><link rel="icon" href="favicon.ico?v=t2" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="icon-32.png?v=t2"><link rel="icon" type="image/png" sizes="64x64" href="icon-64.png?v=t2"><link rel="shortcut icon" href="favicon.ico?v=t2"><link rel="apple-touch-icon" href="icon-192.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><link rel="icon" href="favicon.ico?v=t2" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="icon-32.png?v=t2"><link rel="icon" type="image/png" sizes="64x64" href="icon-64.png?v=t2"><link rel="shortcut icon" href="favicon.ico?v=t2"><link rel="apple-touch-icon" href="icon-192.png"><meta charset="utf-8"><script>/* finishing a Spotify sign-in popup: hand the code back and close */try{(function(){var q=new URLSearchParams(location.search),pp=+(localStorage.getItem('am.sp.pop')||0);if(!q.get('state')||!pp||Date.now()-pp>900000)return;if(q.get('state')===localStorage.getItem('am.sp.state')){if(q.get('code'))localStorage.setItem('am.sp.code',q.get('code'));else localStorage.setItem('am.sp.err','1');localStorage.setItem('am.sp.state','')}localStorage.setItem('am.sp.pop','');try{window.opener&&window.opener.postMessage('spCode',location.origin)}catch(e){}window.__spDone=1;try{window.stop()}catch(e){}var H=document.documentElement;H.innerHTML='';var B=document.createElement('bo'+'dy');B.setAttribute('style','margin:0;display:grid;place-items:center;height:100vh;font:15px -apple-system,Helvetica,Arial,sans-serif;color:#333;background:#fbeaf2');B.textContent='Spotify is connected. You can close this window.';H.appendChild(B);document.title='Spotify';setTimeout(function(){window.close()},300)})()}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Away Message</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=VT323&family=Silkscreen&family=Doto:wght@900&family=DotGothic16&family=Fredoka:wght@400;500;600;700&family=Gelasio:ital,wght@0,400;0,600;1,400&family=Cousine:wght@400;700&display=swap">
 <style>
@@ -2235,6 +2235,38 @@ html body #w_vbooth.vbwin .vbbtn{height:22px;padding:0 10px;border-radius:5px;ba
 html body #w_vbooth.vbwin .vbbtn:hover{background:#f6f6f6}
 html body #w_vbooth.vbwin .vbbtn.blue{background:#0a84ff;border-color:#0a6fd8;color:#fff}html body #w_vbooth.vbwin .vbbtn.blue:hover{background:#2391ff}
 html body #w_vbooth.vbwin .vbstage{background:#000}
+.fpx .fppn{opacity:.85}
+.fpx .fptag{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 7px 0 5px;border-radius:6px;background:var(--fpbtn,#0000000f);font:600 12px -apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--fpfg,#2e2a26);vertical-align:middle;white-space:nowrap}
+.fpx .fptag img{width:14px;height:14px;object-fit:contain;image-rendering:pixelated}
+.fpx .fpsub{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.fpx .fpmoodl{margin-top:4px;font-size:13px;color:var(--fpsub,#6b625a);word-break:break-word}
+.fpx .fptagpick{border:0;background:none;padding:0;margin-left:2px;cursor:pointer;font:500 12px -apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--fpsub,#7a7068);height:20px}
+.fpx .fptagpick:not(:has(.fptag)){padding:0 7px;border:1px dashed currentColor;border-radius:6px;opacity:.7}
+.fpx .fppn[contenteditable]:empty::before{content:attr(data-ph);opacity:.5}
+html body .bvnew .bvtagr{display:flex;align-items:center;gap:8px}
+html body .bvnew .bvtagb{width:26px;height:26px;border:1px dashed #bbb;border-radius:6px;background:#fafafa;cursor:pointer;display:grid;place-items:center;padding:0;color:#999;font-size:14px}
+html body .bvnew .bvtagb img{width:20px;height:20px;object-fit:contain;image-rendering:pixelated}
+html body .bvnew input[name="ptag"]{width:80px}
+html body .bvnew .bvtagx{font-size:10px;color:#999;cursor:pointer}
+/* Spotify app: Apple Music layout (floating sidebar, lights in their own strip) */
+.sxwin .muw{background:#fff;grid-template-columns:232px minmax(0,1fr)}
+.sxwin .muside{--sbg:#f7f1f4;margin:8px 0 8px 8px;border:0;border-radius:14px;background:var(--sbg);box-shadow:0 0 0 .5px #0000001c,0 6px 18px #0000000d;padding:0 10px 0;position:relative;display:flex;flex-direction:column}
+.sxwin .muside .mutl{position:sticky;top:0;z-index:3;flex:none;height:46px;margin:0 -10px;background:var(--sbg);border-radius:14px 14px 0 0}
+.sxwin .muside .mutl::after{content:'';position:absolute;left:0;right:0;top:100%;height:12px;background:linear-gradient(var(--sbg),transparent);pointer-events:none}
+.sxwin .musi{height:36px;gap:10px;flex:none}
+.sxwin .musth{width:28px;height:28px;border-radius:5px;flex:none;background:#e7dfe3 center/cover;display:grid;place-items:center;box-shadow:inset 0 0 0 .5px #0000001a}
+.sxwin .musth svg{width:14px;height:14px}
+.sxwin .musi.on{color:var(--mua)}
+.sxwin .sxme{position:sticky;bottom:0;margin:auto -10px 0;flex:none;display:flex;align-items:center;gap:9px;padding:10px 14px 12px;background:var(--sbg);border-radius:0 0 14px 14px;font:600 14px -apple-system,"Helvetica Neue",Arial,sans-serif;z-index:3}
+.sxwin .sxme::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:14px;background:linear-gradient(transparent,var(--sbg));pointer-events:none}
+.sxwin .sxme span{width:30px;height:30px;border-radius:50%;flex:none;background:#ddd center/cover}
+.sxwin .sxme b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sxwin .mupill{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;height:36px;min-width:110px;padding:0 22px!important;border-radius:18px!important;background:#0000000d!important;color:var(--mua)!important;font:600 15px -apple-system,"Helvetica Neue",Arial,sans-serif!important}
+.sxwin .mupill:hover{background:#00000016!important}
+.sxwin .mupill svg{width:14px;height:14px;fill:currentColor}
+.sxwin .mutx{display:flex;flex-direction:column;min-width:0}
+.sxwin .mutx b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sxwin .mutx small{font-size:12px;color:#8e8e93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* Planner */
 html body #w_plan,html body #w_gate_plan{border:1px solid #cfcfcf!important;border-radius:10px!important;overflow:hidden!important;box-shadow:0 10px 30px #0002,0 0 0 .5px #0003!important;background:#fff!important;padding:0!important}
 html body #w_plan>.wt,html body #w_gate_plan>.wt{background:linear-gradient(#f6f6f6,#e8e8e8)!important;border:0!important;border-bottom:1px solid #d9d9d9!important;height:28px!important;padding:0 10px!important;display:flex!important;align-items:center!important;gap:8px;position:relative}
@@ -6461,7 +6493,7 @@ const PAGES={home:()=>{hpLoad();newsLoad();
   const row=b=>{const t=last(b);const en=t?'last post '+new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'no posts yet';
     return '<li><i>'+kt(t?md(t):'--月--日',en)+'</i><a data-bv="'+e(b.id)+'">'+e(b.name)+'</a></li>'};
   const T=BV.mk,v=x=>e((T&&T[x])||'');
-  const form=T?'<div class="bvnew"><div class="bvnh">'+(T.id?'Edit board':'New board')+'</div><label>Name<input name="name" maxlength="40" value="'+v('name')+'"></label><label>About<textarea name="about" maxlength="500">'+v('topic')+'</textarea></label><label>Rules<textarea name="rules" maxlength="500">'+v('rules')+'</textarea></label><label>Tags <small>up to 4, commas between</small><input name="tags" maxlength="80" value="'+e(((T&&T.tags)||[]).join(', '))+'"></label><label class="bvcl">Colour <span class="bvsw" title="Pick a colour"></span></label>'+(T.id?'':'<label class="bvck"><input type="checkbox" name="keep" checked> keep this board <small>(unticked, it closes itself after 3 days)</small></label>')+'<label class="bvck"><input type="checkbox" name="priv"'+(T.private?' checked':'')+'> private <small>(people ask to join and you say yes or no)</small></label>'+'<div class="bvnb"><a data-save="1">save</a><a data-cancel="1">cancel</a>'+(T.id&&!T.locked?'<a class="bvdel" data-delb="1">delete board</a>':'')+'</div></div>':'';
+  const form=T?'<div class="bvnew"><div class="bvnh">'+(T.id?'Edit board':'New board')+'</div><label>Name<input name="name" maxlength="40" value="'+v('name')+'"></label><label>About<textarea name="about" maxlength="500">'+v('topic')+'</textarea></label><label>Rules<textarea name="rules" maxlength="500">'+v('rules')+'</textarea></label><label>Tags <small>up to 4, commas between</small><input name="tags" maxlength="80" value="'+e(((T&&T.tags)||[]).join(', '))+'"></label><label class="bvcl">Colour <span class="bvsw" title="Pick a colour"></span></label><label>Profile tag <small>people who subscribe can wear it next to their name, up to 5 letters</small><span class="bvtagr"><button type="button" class="bvtagb" title="Upload a little badge">'+(T&&T.tag_badge?'<img src="'+e(T.tag_badge)+'" alt="">':'+')+'</button><input name="ptag" maxlength="5" placeholder="TAG" value="'+v('tag_text')+'"><a class="bvtagx"'+(T&&T.tag_badge?'':' hidden')+'>remove badge</a></span></label>'+(T.id?'':'<label class="bvck"><input type="checkbox" name="keep" checked> keep this board <small>(unticked, it closes itself after 3 days)</small></label>')+'<label class="bvck"><input type="checkbox" name="priv"'+(T.private?' checked':'')+'> private <small>(people ask to join and you say yes or no)</small></label>'+'<div class="bvnb"><a data-save="1">save</a><a data-cancel="1">cancel</a>'+(T.id&&!T.locked?'<a class="bvdel" data-delb="1">delete board</a>':'')+'</div></div>':'';
   return '<div class="nn2"><div class="nn2w">'
    +'<div class="nn2g"><span><i>▸</i>'+hi+(nm?', '+nm:'')+(hi==='Up late'?'?':'')+'</span><span><i>▸</i>'+nudge+'</span></div>'
    +'<div class="nn2h">'+kt('【ボード】','Boards')+'</div>'
@@ -8726,7 +8758,7 @@ function epGo(t){const w=wins.eprof;if(!w)return;EP.tab=t;const tb=EP_TABS.find(
  if(t==='emo'||t==='fav'){try{W.renderEmotes&&W.renderEmotes();W.fillTop&&W.fillTop()}catch(e){}}if(t==='health'){try{W.__hlTab(true)}catch(e){}}
  else{try{W.__hlTab&&W.__hlTab(false)}catch(e){}const b=[...d.querySelectorAll('.xptabs button')].find(x=>tb[2].test(x.textContent));b&&b.click()}
  try{d.getElementById('editForm').scrollTop=0}catch(e){}}
-function epSig(d){const t=d.theme||{};return [EP.view,JSON.stringify(t.blog||null),d.mood,t.byf,JSON.stringify(t.widgets||null),JSON.stringify(t.likes||null),JSON.stringify(d.top||[]),(d.song||{}).title,d.location,d.sn,d.bio,d.avatar,d.banner,d.wallpaper,d.wallDim,t.ac,t.pat,t.p1,t.p2,t.nc,t.likes,JSON.stringify(d.links||[]),d.birthday].join('|')}
+function epSig(d){const t=d.theme||{};return [EP.view,t.pn,t.tag,JSON.stringify(t.blog||null),d.mood,t.byf,JSON.stringify(t.widgets||null),JSON.stringify(t.likes||null),JSON.stringify(d.top||[]),(d.song||{}).title,d.location,d.sn,d.bio,d.avatar,d.banner,d.wallpaper,d.wallDim,t.ac,t.pat,t.p1,t.p2,t.nc,t.likes,JSON.stringify(d.links||[]),d.birthday].join('|')}
 function epTick(){const d=epDraft(),w=wins.eprof;if(!d||!w)return;
  try{const dc=epDoc();['eAvNote','eBnNote','eWpNote','eErr','emErr'].forEach(id=>{const n=dc.getElementById(id);const t=n&&!n.hidden?n.textContent.trim():'';if(t&&t!==EP.notes[id])epToast(t);EP.notes[id]=t})}catch(e){}
  const s=epSig(d);if(s!==EP.sig){const a=document.activeElement;if(a&&a.closest&&a.closest('#w_eprof .eppage')){EP.sig=s;return}epRender()}}
@@ -8835,7 +8867,7 @@ function fpRender(){const w=wins.eprof,d=epDraft();if(!w||!d)return;EP.sig=epSig
    +'<div class="fpban" style="'+(d.banner?'background-image:url(&quot;'+fpU(d.banner)+'&quot;);background-position:center '+bnY(d.theme)+'%':'')+'"><button class="epedit epbn" data-e="bn">'+EP_I.cam+'<span>'+(d.banner?'Change banner':'Add a banner')+'</span></button></div>'
    +'<div class="fpavw"><span class="fpav'+(d.avatar?'':' nop')+'" style="'+(d.avatar?'background-image:url(&quot;'+fpU(d.avatar)+'&quot;)':'')+'"><button class="epedit epav" data-e="av" title="Change picture">'+EP_I.cam+'</button></span><i class="fpdot '+(st==='off'?'off':st==='away'?'away':'on')+'"></i></div>'
    +'<div class="fpid"><b class="fpname" contenteditable="plaintext-only" data-k="sn" data-ph="your name" spellcheck="false">'+e(sn)+'</b>'
-   +'<div class="fpsub"><span>'+e(handle)+'</span><i>\u2022</i><span class="fpmood" contenteditable="plaintext-only" data-k="mood" data-ph="what are you up to?">'+e(d.mood||'')+'</span></div></div>'
+   +'<div class="fpsub"><span>'+e(handle)+'</span><i>\u2022</i><span class="fppn" contenteditable="plaintext-only" data-k="pn" data-ph="pronouns" spellcheck="false">'+e((d.theme||{}).pn||'')+'</span><button type="button" class="fptagpick" data-e="tag" title="Wear a board tag">'+(ptagHtml(ptagFor(window.deskUid,d.theme||{}))||'+ tag')+'</button></div><div class="fpmoodl"><span class="fpmood" contenteditable="plaintext-only" data-k="mood" data-ph="what are you up to?">'+e(d.mood||'')+'</span></div></div>'
    +'<div class="fpbio" contenteditable="plaintext-only" data-k="bio" data-ph="add something about you">'+e(d.bio||'')+'</div>'
    +'<div class="fpsec"><h5>Member Since</h5><p>'+e(sinceTx||'\u2014')+'</p></div>'
    +'<div class="fpsec"><h5>Birthday</h5><p class="fpbd"><select data-bd="eBdM"><option value="">Month</option>'+months.map((m,i)=>{const v=String(i+1).padStart(2,'0');return '<option value="'+v+'"'+(bd[0]===v?' selected':'')+'>'+m+'</option>'}).join('')+'</select><select data-bd="eBdD"><option value="">Day</option>'+Array.from({length:31},(_,i)=>{const v=String(i+1).padStart(2,'0');return '<option value="'+v+'"'+(bd[1]===v?' selected':'')+'>'+(i+1)+'</option>'}).join('')+'</select></p></div>'
@@ -8858,6 +8890,7 @@ function fpWire(box,d){const W=EP.f.contentWindow,dc=epDoc();
    if(k==='sn')setIn('eSn',v.trim().slice(0,20));
    else if(k==='bio')setIn('eBio',v.slice(0,400));
    else if(k==='mood')d.mood=v.slice(0,60);
+   else if(k==='pn'){d.theme=Object.assign({},d.theme||{});const x=v.replace(/\s+/g,' ').trim().slice(0,24);if(x)d.theme.pn=x;else delete d.theme.pn}
    else if(k==='byf')d.theme.byf=v.slice(0,300);
    else if(k==='song'){d.song=Object.assign({title:'',url:''},d.song||{});d.song.title=v.slice(0,100);setIn('eSongT',d.song.title)}
    else if(k==='like'){const L=likesOf({theme:d.theme});L[el.dataset.l]=v.slice(0,200);d.theme.likes=L}
@@ -8870,7 +8903,7 @@ function fpWire(box,d){const W=EP.f.contentWindow,dc=epDoc();
    else if(k==='wtext'){const w=fpWidgets(d);if(w[i]){w[i].text=v.slice(0,500);d.theme.widgets=w}}
    else if(k==='litem'){const [a,b]=i.split(':').map(Number),w=fpWidgets(d);if(w[a]&&w[a].items&&w[a].items[b]){w[a].items[b].name=v.slice(0,40);d.theme.widgets=w}}
    EP.sig=epSig(d)})});
- box.querySelectorAll('[data-e]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const k=b.dataset.e;if(k==='bn')epFile('eBn');else if(k==='av')epFile('eAv')});{const fb=box.querySelector('.fpban');if(fb&&d.banner)bnDrag(fb,()=>bnY(d.theme),v=>{d.theme=Object.assign({},d.theme||{},{bny:v});EP.sig=epSig(d)})}
+ box.querySelectorAll('[data-e]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const k=b.dataset.e;if(k==='tag'){ptagPick(b,d);return}if(k==='bn')epFile('eBn');else if(k==='av')epFile('eAv')});{const fb=box.querySelector('.fpban');if(fb&&d.banner)bnDrag(fb,()=>bnY(d.theme),v=>{d.theme=Object.assign({},d.theme||{},{bny:v});EP.sig=epSig(d)})}
  box.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>epGo(b.dataset.open));
  box.querySelectorAll('.fpfavpick').forEach(b=>b.onclick=ev=>{ev.stopPropagation();fpFavPick(b)});
  box.querySelectorAll('[data-fpt]').forEach(b=>b.onclick=()=>{EP.fpt=b.dataset.fpt;fpRender()});
@@ -10373,7 +10406,7 @@ function bvAv(u,cls){const a=bvP(u).avatar;return '<span class="'+(cls||'bvav')+
 function bvD(t,short){const d=new Date(t),p=n=>String(n).padStart(2,'0');const y=short?String(d.getFullYear()).slice(2):d.getFullYear();return y+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+(short?'':':'+p(d.getSeconds()))}
 function bvAgo(t){const s=(Date.now()-new Date(t).getTime())/1000;if(s<60)return 'just now';if(s<3600)return Math.floor(s/60)+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';return Math.floor(s/86400)+'d ago'}
 async function bvProfs(ids){ids=[...new Set(ids.filter(x=>x&&!BV.prof[x]))];if(!ids.length)return;const sb=bvSB();if(!sb)return;try{const {data}=await sb.from('profiles').select('id,sn,avatar,theme,bio,mood,away,away_on,last_seen,banner').in('id',ids);(data||[]).forEach(p=>BV.prof[p.id]=p)}catch(e){}}
-async function bvLoadList(){const sb=bvSB();if(!sb)return;try{const {data}=await sb.from('channels').select('id,name,created_at,created_by,color,tags,topic,private,keep,views,expires_at,locked').order('created_at',{ascending:false});BV.list=data||[];try{const sc=await sb.from('board_subs').select('channel');BV.subc={};(sc.data||[]).forEach(x=>BV.subc[x.channel]=(BV.subc[x.channel]||0)+1)}catch(z){}await bvProfs(BV.list.map(c=>c.created_by));const r=await sb.from('messages').select('channel,created_at').not('channel','is',null).order('created_at',{ascending:false}).limit(400);BV.last={};(r.data||[]).forEach(m=>{if(!BV.last[m.channel])BV.last[m.channel]=m.created_at})}catch(e){}bvRedraw('boards')}
+async function bvLoadList(){const sb=bvSB();if(!sb)return;try{const {data}=await sb.from('channels').select('id,name,created_at,created_by,color,tags,topic,private,keep,views,expires_at,locked,tag_text,tag_badge').order('created_at',{ascending:false});BV.list=data||[];try{const sc=await sb.from('board_subs').select('channel');BV.subc={};(sc.data||[]).forEach(x=>BV.subc[x.channel]=(BV.subc[x.channel]||0)+1)}catch(z){}await bvProfs(BV.list.map(c=>c.created_by));const r=await sb.from('messages').select('channel,created_at').not('channel','is',null).order('created_at',{ascending:false}).limit(400);BV.last={};(r.data||[]).forEach(m=>{if(!BV.last[m.channel])BV.last[m.channel]=m.created_at})}catch(e){}bvRedraw('boards')}
 function bvRedraw(k){try{if(curTab!==k)return;const ov=$('pageOv');if(!ov||ov.hidden)return;
  const inp=ov.querySelector('.bvin'),val=inp?inp.innerHTML:null,foc=inp&&document.activeElement===inp,st=ov.scrollTop,log=ov.querySelector('.bvlog');
  ov.innerHTML=PAGES[k]();if(k==='bv')bvWire();else bvWireList();
@@ -10510,9 +10543,10 @@ function bvWireList(){const ov=$('pageOv');const R=ov&&ov.querySelector('.nn2');
  const mk=R.querySelector('[data-mk]');if(mk)mk.onclick=()=>{BV.mk=BV.mk?null:{};bvRedraw('boards')};
  const F=R.querySelector('.bvnew');if(!F)return;const T=BV.mk||{};let col=T.color||BV_DEF;
  const sw=F.querySelector('.bvsw');sw.style.background=col;sw.onclick=ev=>{ev.stopPropagation();const e=bEsc;const p=bvPop(sw,'<div class="bvph">Board colour</div>'+Object.entries(PL_PAL).map(([n,L])=>'<div class="bvpal"><small>'+e(n)+'</small><span>'+L.map(h=>'<i data-c="'+h+'" style="background:'+h+'"'+(h.toLowerCase()===String(col).toLowerCase()?' class="on"':'')+'></i>').join('')+'</span></div>').join(''));if(p)p.querySelectorAll('[data-c]').forEach(i=>i.onclick=()=>{col=i.dataset.c;sw.style.background=col;bvPopClose()})};
+ {const bb=F.querySelector('.bvtagb'),bx=F.querySelector('.bvtagx');if(bb)bb.onclick=()=>{const fi=document.createElement('input');fi.type='file';fi.accept='image/*';fi.onchange=async()=>{const f=fi.files&&fi.files[0];if(!f)return;bb.textContent='…';try{const u=await ptagBadgeUp(f);F._badge=u;bb.innerHTML='<img src="'+bEsc(u)+'" alt="">';bx.hidden=false}catch(e){bb.textContent='+';tip('Couldn\'t upload that')}};fi.click()};if(bx)bx.onclick=()=>{F._badge=null;bb.textContent='+';bx.hidden=true}}
  F.querySelector('[data-cancel]').onclick=()=>{BV.mk=null;bvRedraw('boards')};
  F.querySelector('[data-save]').onclick=async()=>{const v=k=>F.querySelector('[name="'+k+'"]').value.trim();const name=v('name').slice(0,40);if(!name){F.querySelector('[name="name"]').focus();return}
-  const tags=v('tags').split(',').map(x=>x.trim().slice(0,16)).filter(Boolean).slice(0,4);const row={name,private:F.querySelector('[name="priv"]').checked,topic:v('about').slice(0,500)||'',rules:v('rules').slice(0,500)||null,tags,color:col};
+  const tags=v('tags').split(',').map(x=>x.trim().slice(0,16)).filter(Boolean).slice(0,4);const row={name,private:F.querySelector('[name="priv"]').checked,topic:v('about').slice(0,500)||'',rules:v('rules').slice(0,500)||null,tags,color:col,tag_text:v('ptag').slice(0,5)||null,tag_badge:F._badge===undefined?(T.tag_badge||null):(F._badge||null)};
   let r;if(T.id)r=await sb.from('channels').update(row).eq('id',T.id).select('id').maybeSingle();else{row.keep=F.querySelector('[name="keep"]').checked;r=await sb.from('channels').insert(row).select('id').maybeSingle()}
   if(r.error){tip(/12/.test(r.error.message||'')?'There can only be 12 boards right now.':'Couldn\'t save the board.');return}const id=T.id||(r.data&&r.data.id);BV.mk=null;await bvLoadList();if(id)openBoard(id)};
  const del=F.querySelector('[data-delb]');if(del)del.onclick=async()=>{if(del.dataset.sure!=='1'){del.dataset.sure='1';del.textContent='delete this board? click again';return}const {error}=await sb.from('channels').delete().eq('id',T.id);if(error){tip('Couldn\'t delete it.');return}BV.mk=null;if(BV.cur===T.id){BV.cur=null;BV.ch=null}bvLoadList()}}
@@ -11322,7 +11356,7 @@ new MutationObserver(thr(()=>{document.querySelectorAll('.impick .pkview:not(.pk
 /* :emote: in IMs and voice chats turns into the picture */
 function emoteify(el){if(!EMOTES||!EMOTES.length||el.dataset.emo)return;el.dataset.emo=1;const map=Object.fromEntries(EMOTES.map(e=>[e.name,e.data]));const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())ns.push(w.currentNode);
  ns.forEach(n=>{if(!/:[\w-]+:/.test(n.data))return;const f=document.createDocumentFragment();n.data.split(/(:[\w-]+:)/).forEach(p=>{const k=p.slice(1,-1);if(/^:[\w-]+:$/.test(p)&&map[k]){const im=document.createElement('img');im.src=map[k];im.className='emoimg';im.title=p;f.append(im)}else if(p)f.append(document.createTextNode(p))});n.replaceWith(f)})}
-new MutationObserver(thr(()=>{if(!EMOTES||!EMOTES.length){if(DSB()&&!window._emL){window._emL=1;loadEmotes().then(()=>window._emL=0)}return}document.querySelectorAll('#pStat,.bstat,.bmood,.fst,.pstat,.fstat,.vpbub,.vpbub2,#vcSub,.yjst,.yjhr,.mpr small,.imh small,.fpfi small,.fpsub span,.pcs').forEach(e=>{if(e.dataset.emo&&!e.querySelector('.emoimg')&&/:[\w-]+:/.test(e.textContent))delete e.dataset.emo;if(!e.querySelector('input'))emoteify(e)});document.querySelectorAll('.imlog>div:not([data-emo]),.vclog>div:not([data-emo])').forEach(emoteify)})).observe(document.body,{childList:true,subtree:true,characterData:true});
+new MutationObserver(thr(()=>{if(!EMOTES||!EMOTES.length){if(DSB()&&!window._emL){window._emL=1;loadEmotes().then(()=>window._emL=0)}return}document.querySelectorAll('#pStat,.bstat,.bmood,.fst,.pstat,.fstat,.vpbub,.vpbub2,#vcSub,.yjst,.yjhr,.mpr small,.imh small,.fpfi small,.fpsub span,.fpmoodl span,.pcs').forEach(e=>{if(e.dataset.emo&&!e.querySelector('.emoimg')&&/:[\w-]+:/.test(e.textContent))delete e.dataset.emo;if(!e.querySelector('input'))emoteify(e)});document.querySelectorAll('.imlog>div:not([data-emo]),.vclog>div:not([data-emo])').forEach(emoteify)})).observe(document.body,{childList:true,subtree:true,characterData:true});
 /* double-click a voice channel to hop in */
 document.addEventListener('dblclick',e=>{const r=e.target.closest('#w_vc .vcbd[data-b=""]');if(!r)return;const w=wins.vc;if(r.classList.contains('vcpriv'))return;if(w._priv){w.querySelector('#vcHang').click();setTimeout(()=>w.querySelector('#vcJoinB').click(),120);return}if(!inCall){vcView('voice');const j=w.querySelector('#vcJoinB');j&&j.click()}});
 
@@ -11651,6 +11685,17 @@ function playGame(x){const id='g_'+x[0];if(wins[id]){show(id);return}const go=()
 /* ===== Other people's profiles: Discord-style full profile + hover card ===== */
 function fpvS(){try{return siteWin().AM.S}catch(e){return null}}
 function fpvProf(n){const S=fpvS();let id=null;try{id=REALIDS[n]||(PEOPLE[n]||{}).id||null}catch(e){}let p=S&&id?S.profiles.get(id):null;if(!p&&S)S.profiles.forEach((q,k)=>{if(!p&&q.sn===n){p=q;id=k}});if(!p)p=profOfName(n)||null;return {p,id,S}}
+/* board tags: each board can have a little tag + badge; people subscribed can wear one by their name */
+const PTAG={ch:{},subs:{}};
+async function ptagLoad(){const sb=DSB();if(!sb)return;try{const a=await sb.from('channels').select('id,name,tag_text,tag_badge');const b=await sb.from('board_subs').select('channel,member');if(a.error)return;PTAG.ch={};(a.data||[]).forEach(c=>PTAG.ch[c.id]=c);PTAG.subs={};(b.data||[]).forEach(x=>{(PTAG.subs[x.channel]=PTAG.subs[x.channel]||new Set()).add(x.member)})}catch(e){}}
+setTimeout(ptagLoad,4000);setInterval(ptagLoad,60000);
+function ptagFor(uid,th){const id=th&&th.tag,c=id&&PTAG.ch[id];if(!c||!c.tag_text||!uid)return null;const S=PTAG.subs[id];return S&&S.has(uid)?c:null}
+function ptagHtml(c){return c?'<span class="fptag" title="'+bEsc(c.name)+'">'+(c.tag_badge?'<img src="'+bEsc(c.tag_badge)+'" alt="">':'')+'<b>'+bEsc(c.tag_text)+'</b></span>':''}
+function ptagMine(){const me=window.deskUid;return Object.values(PTAG.ch).filter(c=>c.tag_text&&PTAG.subs[c.id]&&PTAG.subs[c.id].has(me))}
+async function ptagPick(b,d){await ptagLoad();const L=ptagMine(),r=b.getBoundingClientRect();if(!L.length){tip('None of the boards you subscribe to have a tag yet');return}
+ const set=id=>{d.theme=Object.assign({},d.theme||{});if(id)d.theme.tag=id;else delete d.theme.tag;try{epRender()}catch(e){}};
+ ctxMenu(r.left,r.bottom+4,L.map(c=>[c.tag_text+'  #'+c.name+((d.theme||{}).tag===c.id?'  (wearing)':''),()=>set(c.id)]).concat([null,['No tag',()=>set('')]]))}
+async function ptagBadgeUp(f){const W=siteWin();if(!W||!W.ppUp)throw new Error('no');const bmp=await createImageBitmap(f);const c=document.createElement('canvas'),k=Math.min(1,64/Math.max(bmp.width,bmp.height));c.width=Math.max(1,Math.round(bmp.width*k));c.height=Math.max(1,Math.round(bmp.height*k));const x=c.getContext('2d');x.imageSmoothingEnabled=k<1;x.drawImage(bmp,0,0,c.width,c.height);const bl=await new Promise(r=>c.toBlob(r,'image/png'));return W.ppUp(bl,'png')}
 function fpvFriends(ids,S){return (ids||[]).map(i=>{const q=S&&S.profiles.get(i);return q?{sn:q.sn,pic:q.avatar||'',mood:q.mood||''}:null}).filter(Boolean)}
 function fpvHtml(n,tab){const {p,id,S}=fpvProf(n),e=bEsc;if(!p)return '<div class="fpx"><p class="fpph" style="padding:30px">loading '+e(n)+'…</p></div>';
  const t=p.theme||{},hx=v=>/^#[0-9a-f]{6}$/i.test(v||''),p1=hx(t.p1)?t.p1:'',p2=hx(t.p2)?t.p2:'',dark=p1?fpLum(p1)<.35:false;
@@ -11672,7 +11717,7 @@ function fpvHtml(n,tab){const {p,id,S}=fpvProf(n),e=bEsc;if(!p)return '<div clas
  return '<div class="fpx fpview'+(dark?' dark':'')+'" style="'+(p1?'--fp1:'+p1+';--fp2:'+(p2||p1)+';':'')+(hx(t.nc)?'--fpnc:'+t.nc+';':'')+'">'
   +'<div class="fpl"><div class="fpban" style="'+(p.banner?'background-image:url(&quot;'+fpU(p.banner)+'&quot;);background-position:center '+bnY(p.theme)+'%':'')+'"></div>'
   +'<div class="fpavw"><span class="fpav" style="'+(p.avatar?'background-image:url(&quot;'+fpU(p.avatar)+'&quot;)':'')+'"></span><i class="fpdot '+(st==='off'?'off':st==='away'?'away':'on')+'"></i></div>'
-  +'<div class="fpid"><b class="fpname">'+e(p.sn||n)+'</b><div class="fpsub"><span>'+e(String(p.sn||n).toLowerCase().replace(/\s+/g,''))+'</span>'+(p.mood?'<i>•</i><span>'+e(p.mood)+'</span>':'')+(fr==='friend'?'<span class="fpchip">friends</span>':'')+'</div></div>'
+  +'<div class="fpid"><b class="fpname">'+e(p.sn||n)+'</b><div class="fpsub"><span>'+e(String(p.sn||n).toLowerCase().replace(/\s+/g,''))+'</span>'+(t.pn?'<i>•</i><span class="fppn" title="Pronouns">'+e(t.pn)+'</span>':'')+ptagHtml(ptagFor(p.id||id,t))+(fr==='friend'?'<span class="fpchip">friends</span>':'')+'</div>'+(p.mood?'<div class="fpmoodl"><span>'+e(p.mood)+'</span></div>':'')+'</div>'
   +btns
   +(p.bio?'<div class="fpbio">'+e(p.bio)+'</div>':'')
   +(sinceTx?'<div class="fpsec"><h5>Member Since</h5><p>'+e(sinceTx)+'</p></div>':'')
@@ -11769,6 +11814,12 @@ async function sxLoadLiked(more){const path=more&&SX.more.liked?SX.more.liked:'m
 async function sxLoadRec(){const j=await sxApi('me/player/recently-played?limit=30');if(!j||j.err){SX.rec=SX.rec||[];return}const seen=new Set();SX.rec=(j.items||[]).map(sxTrack).filter(t=>t&&!seen.has(t.uri)&&seen.add(t.uri))}
 async function sxSearch(q){const j=await sxApi('search?type=track&limit=30&q='+encodeURIComponent(q));if(SX.srch!==q)return;SX.res=j&&!j.err?((j.tracks||{}).items||[]).map(sxTrack).filter(Boolean):[];sxDraw()}
 function sxList(v){if(v==='liked')return SX.liked||[];if(v==='recent')return SX.rec||[];if(v==='search')return SX.res||[];if(v.startsWith('pl:'))return SX.tr[v.slice(3)]||[];return []}
+addEventListener('message',e=>{if(e.origin!==location.origin)return;if(e.data==='spCode'){try{const W=sxSW();W&&W.spFinish&&W.spFinish()}catch(z){}}else if(e.data==='spDone'){SX.need='';SX._wi=null;if(wins.spot)sxBoot();}});
+/* Spotify can live in the tray next to the clock instead of the taskbar */
+function sxTrayMode(){try{return localStorage.getItem('sx.tray')==='1'}catch(e){return false}}
+function sxTrayApply(){const w=wins.spot;if(w&&w._tb)w._tb.style.display=sxTrayMode()?'none':'';sxTray()}
+function sxTrayMenu(e){const on=sxTrayMode();ctxMenu(e.clientX,e.clientY,[[on?'Show in the taskbar':'Keep in the tray',()=>{try{localStorage.setItem('sx.tray',on?'0':'1')}catch(z){}sxTrayApply()}],null,['Close Spotify',()=>{const w=wins.spot;const x=w&&w.querySelector('[data-x]');x&&x.click();setTimeout(sxTray,50)}]])}
+setInterval(()=>{if(sxTrayMode())sxTray()},1500);
 /* playing: right here in the website (Spotify Web Playback SDK), falls back to your phone/laptop */
 SX.web=null;SX.webId='';SX.webName='Away Message';
 function sxWebWake(){try{SX.web&&SX.web.activateElement&&SX.web.activateElement()}catch(e){}}
@@ -11799,34 +11850,34 @@ async function sxCmd(k,arg){const n=SX.now;
  else if(k==='seek'){n.pos=arg/1000;n.at=Date.now();await sxApi('me/player/seek?position_ms='+arg,{method:'PUT'})}
  setTimeout(sxPoll,450)}
 /* window */
-function openSpotify(){if(wins.spot){show('spot');sxDraw();sxPoll();return}
+function openSpotify(){setTimeout(()=>{const w=wins.spot;if(w&&w._tb&&!w._tb._sxm){w._tb._sxm=1;w._tb.oncontextmenu=e=>{e.preventDefault();e.stopPropagation();sxTrayMenu(e)}}sxTrayApply()},0);if(wins.spot){show('spot');sxDraw();sxPoll();return}
  const W=Math.min(860,innerWidth-60),H=Math.min(580,innerHeight-70);
  const w=mkWin('spot','Spotify',SPOTICO,'<div class="muw"><aside class="muside"></aside><main class="mumain"></main><div class="mubar"></div><div class="mumini" hidden></div></div>',{x:Math.max(10,(innerWidth-W)/2),y:Math.max(6,(innerHeight-30-H)/2),w:W,h:H});
  w.classList.add('mmwin','muwin','sxwin');try{mmDrag(w,w.querySelector('.muside'))}catch(e){}
  const mx=w.querySelector('[data-max]');if(mx){mx.onclick=e=>{e.stopPropagation();sxMini(!w.classList.contains('mumode'))};mx.title='Mini player'}
  SX.need='';sxDraw();sxBoot();clearInterval(SX.iv);let k=0;SX.iv=setInterval(()=>{if(!wins.spot||!wins.spot.isConnected){clearInterval(SX.iv);return}sxProg();if(++k%8===0&&!document.hidden)sxPoll()},500)}
-async function sxBoot(){if(!await spTok()){SX.need='connect';sxDraw();return}if(!sxScopeOk()){SX.need='scope';sxDraw();sxPoll();return}SX.need='';sxWebInit();await Promise.all([sxLoadPls(),sxLoadRec()]);sxDraw();sxPoll()}
+async function sxBoot(){if(!await spTok()){SX.need='connect';sxDraw();return}if(!sxScopeOk()){SX.need='scope';sxDraw();sxPoll();return}SX.need='';sxWebInit();if(!SX.me)sxApi('me').then(j=>{if(j&&!j.err&&j.display_name){SX.me={n:j.display_name,img:((j.images||[])[0]||{}).url||''};sxDraw()}}).catch(()=>{});await Promise.all([sxLoadPls(),sxLoadRec()]);sxDraw();sxPoll()}
 function sxMini(on){const w=wins.spot;if(!w)return;w.classList.toggle('mumode',on);if(on){w._big={w:w.style.width,h:w.style.height};w.style.width='380px';w.style.height='212px'}else{if(w._big){w.style.width=w._big.w;w.style.height=w._big.h}requestAnimationFrame(()=>{const W=w.offsetWidth,H=w.offsetHeight;w.style.left=Math.max(8,Math.round((innerWidth-W)/2))+'px';w.style.top=Math.max(8,Math.round((innerHeight-40-H)/2))+'px'})}sxBar()}
 function sxCov(seed,img,label,cls){return muCover(seed,img,label,cls)}
 function sxSideHtml(){const v=SX.view,e=bEsc,it=(k,ic,l)=>'<a class="musi'+(v===k?' on':'')+'" data-v="'+k+'">'+ic+'<span>'+e(l)+'</span></a>';
  return '<div class="musrch">'+MUI.search+'<input placeholder="Search" value="'+e(SX.srch)+'"></div>'+it('home',MUI.home,'Home')
   +'<div class="mush">Library</div>'+it('recent',MUI.clock,'Recently Played')+it('liked',MUI.star,'Liked Songs')
-  +'<div class="mush">Playlists</div>'+it('pls',MUI.grid,'All Playlists')+(SX.pls||[]).map(p=>it('pl:'+p.id,MUI.list,p.name)).join('')}
+  +'<div class="mush">Playlists</div>'+it('pls',MUI.grid,'All Playlists')+(SX.pls||[]).map(p=>it('pl:'+p.id,'<span class="musth"'+(p.img?' style="background-image:url(&quot;'+e(p.img)+'&quot;)"':'')+'>'+(p.img?'':MUI.list)+'</span>',p.name)).join('')}
 function sxTile(p){return '<button class="mutile" data-open="pl:'+p.id+'">'+sxCov(p.id+p.name,p.img,p.name)+'<span>'+bEsc(p.name)+'</span>'+(p.own?'<small>'+bEsc(p.own)+'</small>':'')+'</button>'}
 function sxRows(L,v){const e=bEsc,cur=SX.now.uri;if(!L.length)return '<div class="muempty">'+(SX.busy[v.slice(3)]||(v==='liked'&&SX.liked==null)||(v==='recent'&&SX.rec==null)?'Loading…':v==='search'?'Nothing found.':'No songs here yet.')+'</div>';
- return '<div class="mutbl"><div class="muth"><span></span><span>Song</span><span>Artist</span><span>Time</span><span></span></div>'+L.map((t,i)=>'<div class="mutr'+(t.uri===cur?' cur':'')+'" data-i="'+i+'" data-u="'+e(t.uri)+'"><i class="mufv"></i><span class="mutn">'+sxCov('t'+t.uri,t.img,'','sm')+'<b>'+e(t.name)+'</b>'+(t.uri===cur&&SX.now.on?'<em class="mueq">'+MUI.bars+'</em>':'')+'</span><span class="muta">'+e(t.art)+'</span><span class="mutt">'+muTime(t.ms/1000)+'</span><button class="mudot" data-m="'+i+'" title="More">'+MUI.dots+'</button></div>').join('')+'</div>'}
+ return '<div class="mutbl"><div class="muth"><span></span><span>Song</span><span>Artist</span><span>Time</span><span></span></div>'+L.map((t,i)=>'<div class="mutr'+(t.uri===cur?' cur':'')+'" data-i="'+i+'" data-u="'+e(t.uri)+'"><i class="mufv"></i><span class="mutn">'+sxCov('t'+t.uri,t.img,'','sm')+'<span class="mutx"><b>'+e(t.name)+'</b>'+(t.alb?'<small>'+e(t.alb)+'</small>':'')+'</span>'+(t.uri===cur&&SX.now.on?'<em class="mueq">'+MUI.bars+'</em>':'')+'</span><span class="muta">'+e(t.art)+'</span><span class="mutt">'+muTime(t.ms/1000)+'</span><button class="mudot" data-m="'+i+'" title="More">'+MUI.dots+'</button></div>').join('')+'</div>'}
 function sxMainHtml(){const v=SX.view,e=bEsc,P=SX.pls||[];
  if(SX.need)return '<div class="sxcon">'+'<img src="'+SPOTICO+'" alt="">'+'<h2>'+(SX.need==='scope'?'Reconnect Spotify':'Connect Spotify')+'</h2><p>'+(SX.need==='scope'?'Spotify needs one more yes so your music can play right here on Away, plus your playlists and liked songs. You’ll come right back here.':'Sign in to Spotify so this can show your playlists and play them.')+'</p><button class="muplay" data-a="conn">'+(SX.need==='scope'?'Reconnect':'Connect')+' Spotify</button><small>Playing from here needs Spotify Premium and Spotify open on one of your devices.</small></div>';
  if(v==='home'){const rec=(SX.rec||[]).slice(0,10);return '<h1>Home</h1>'+(rec.length?'<h2>Recently Played</h2><div class="murow">'+rec.map((t,i)=>'<button class="mutile" data-rp="'+i+'">'+sxCov('t'+t.uri,t.big||t.img,'')+'<span>'+e(t.name)+'</span><small>'+e(t.art)+'</small></button>').join('')+'</div>':'')+'<h2>Your Playlists</h2><div class="mugrid"><button class="mutile" data-open="liked">'+sxCov('liked','','Liked Songs')+'<span>Liked Songs</span></button>'+P.map(sxTile).join('')+'</div>'+(SX.pls==null?'<div class="muempty">Loading your playlists…</div>':'')}
  if(v==='pls')return '<h1>Playlists</h1><div class="mugrid"><button class="mutile" data-open="liked">'+sxCov('liked','','Liked Songs')+'<span>Liked Songs</span></button>'+P.map(sxTile).join('')+'</div>';
  const L=sxList(v);let head='',more='';
  if(v.startsWith('pl:')){const p=P.find(x=>x.id===v.slice(3));if(!p)return '<div class="muempty">This playlist is gone.</div>';
-  head='<div class="muhead">'+sxCov(p.id+p.name,p.img,p.name,'big')+'<div class="muhx"><h1>'+e(p.name)+'</h1>'+(p.desc?'<p>'+e(p.desc)+'</p>':'')+'<small>'+(p.own?e(p.own)+' · ':'')+p.n+' song'+(p.n===1?'':'s')+'</small><div class="mubtns"><button class="mucirc" data-a="shuf" title="Shuffle">'+MUI.shuf+'</button><button class="muplay" data-a="play">'+MUI.play+'Play</button><button class="mucirc" data-a="plm" title="More">'+MUI.dots+'</button></div></div></div>';
+  head='<div class="muhead">'+sxCov(p.id+p.name,p.img,p.name,'big')+'<div class="muhx"><h1>'+e(p.name)+'</h1>'+(p.desc?'<p>'+e(p.desc)+'</p>':'')+'<small>'+(p.own?e(p.own)+' · ':'')+p.n+' song'+(p.n===1?'':'s')+'</small><div class="mubtns"><button class="mupill" data-a="play">'+MUI.play+'Play</button><button class="mupill" data-a="shuf">'+MUI.shuf+'Shuffle</button><button class="mucirc" data-a="plm" title="More">'+MUI.dots+'</button></div></div></div>';
   if(SX.more[p.id])more='<button class="sxmore" data-a="more">Show more songs</button>'}
  else{const T={liked:'Liked Songs',recent:'Recently Played',search:'Search: '+SX.srch}[v]||'';head='<div class="muhead2"><h1>'+e(T)+'</h1>'+(L.length?'<div class="mubtns"><button class="mucirc" data-a="shuf" title="Shuffle">'+MUI.shuf+'</button><button class="muplay" data-a="play">'+MUI.play+'Play</button></div>':'')+'</div>';if(v==='liked'&&SX.more.liked)more='<button class="sxmore" data-a="more">Show more songs</button>'}
  return head+sxRows(L,v)+more}
 function sxDraw(){const w=wins.spot;if(!w)return;const side=w.querySelector('.muside'),main=w.querySelector('.mumain');const ae=document.activeElement,typing=ae&&ae.closest&&ae.closest('.spotwin .musrch,.sxwin .musrch');
- if(!typing){side.innerHTML='<div class="mutl"></div>'+sxSideHtml()}else side.querySelectorAll('.musi').forEach(a=>a.classList.toggle('on',a.dataset.v===SX.view));
+ if(!typing){const ss=side.scrollTop;const me=SX.me||{};const nm=me.n||vcOwnName()||'',pic=me.img||vcOwnPic()||'';side.innerHTML='<div class="mutl"></div>'+sxSideHtml()+(nm?'<div class="sxme"><span'+(pic?' style="background-image:url(&quot;'+bEsc(pic)+'&quot;)"':'')+'></span><b>'+bEsc(nm)+'</b></div>':'');side.scrollTop=ss}else side.querySelectorAll('.musi').forEach(a=>a.classList.toggle('on',a.dataset.v===SX.view));
  const st=main.scrollTop;main.innerHTML=sxMainHtml();main.scrollTop=st;sxWire(w);sxBar()}
 async function sxGo(v){SX.view=v;const w=wins.spot;if(w)w.querySelector('.mumain').scrollTop=0;sxDraw();
  if(v.startsWith('pl:')&&!SX.tr[v.slice(3)]){await sxLoadTracks(v.slice(3));sxDraw()}
@@ -11855,7 +11906,7 @@ function sxBar(){const w=wins.spot;if(!w)return;const b=w.querySelector('.mubar'
  w.querySelectorAll('.mupg').forEach(g=>{g.onpointerdown=ev=>{if(!SX.now.len)return;const r=g.getBoundingClientRect(),f=Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width));sxCmd('seek',Math.round(f*SX.now.len*1000))}})}
 function sxProg(){const w=wins.spot;if(!w)return;const n=SX.now,now=sxPos(),p=n.len?Math.min(100,now/n.len*100):0;w.querySelectorAll('.mupg u').forEach(u=>u.style.width=p+'%');const a=w.querySelector('.muct0'),b=w.querySelector('.muct1');if(a)a.textContent=muTime(now);if(b)b.textContent='-'+muTime((n.len||0)-now);if(n.on&&n.len&&now>=n.len-.3&&!SX._ed){SX._ed=1;setTimeout(()=>{SX._ed=0;sxPoll()},900)}}
 /* little Spotify icon in the taskbar while Spotify is playing */
-function sxTray(){const play=!!(SX.now&&SX.now.on);let b=$('spTray');if(!play){b&&b.remove();return}if(!b){const m=$('musBtn');if(!m)return;b=document.createElement('button');b.className='tbtn';b.id='spTray';m.after(b);b.onclick=()=>{openSpotify()}}b.title=SX.now.t?'Spotify: '+SX.now.t+' – '+SX.now.a:'Spotify';if(!b.querySelector('img'))b.innerHTML='<img src="'+SPOTICO+'" alt="">'}
+function sxTray(){const play=!!(SX.now&&SX.now.on),keep=sxTrayMode()&&!!wins.spot;let b=$('spTray');if(!play&&!keep){b&&b.remove();return}if(!b){const anc=$('trMsg')||$('ntWrap');if(!anc)return;b=document.createElement('img');b.className='tri';b.id='spTray';b.src=SPOTICO;anc.before(b);b.onclick=()=>{const w=wins.spot;if(w&&sxTrayMode()&&!w.classList.contains('hide')&&w.classList.contains('top')){w.classList.add('hide');return}openSpotify()};b.oncontextmenu=e=>{e.preventDefault();e.stopPropagation();sxTrayMenu(e)}}b.title=SX.now.t?'Spotify: '+SX.now.t+' – '+SX.now.a:'Spotify'}
 async function sxWatch(){if(document.hidden)return;if(wins.spot&&wins.spot.isConnected)return;if(!await spTok())return;const j=await sxApi('me/player/currently-playing');if(!j||j.err)return;if(!j.item){SX.now.on=false;sxTray();return}const t=sxTrack(j.item)||{};Object.assign(SX.now,{t:t.name,a:t.art,img:t.img,big:t.big,uri:t.uri,len:(t.ms||1)/1000,pos:(j.progress_ms||0)/1000,at:Date.now(),on:!!j.is_playing,none:false});sxTray()}
 setTimeout(sxWatch,9000);setInterval(sxWatch,60000);
 /* last.fm inside the Spotify app: for people without Spotify connected, show what they've been listening to (can't play from it) */
