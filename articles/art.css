@@ -245,6 +245,7 @@ svg.i{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-
 .bio .bname{font:20px/27px var(--serif);color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .bio .bx{height:0;overflow:hidden;transition:height .45s cubic-bezier(.4,0,.2,1);width:100%;max-width:460px;text-align:left}
 .bio .bx>div{padding-top:24px}
+.bio .bx p{white-space:pre-wrap;overflow-wrap:anywhere}
 .bio .bx p{font:17px/27px var(--serif);color:var(--ink);margin:0 0 14px}
 .bio .bx a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
 .bio .bt{margin-top:24px;height:38px;padding:0 20px;border-radius:25px;background:#f1f1f1;font:15px/27px var(--sans);color:var(--ink);display:inline-flex;align-items:center;gap:8px;transition:background .2s}

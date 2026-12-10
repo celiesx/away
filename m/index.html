@@ -196,6 +196,12 @@ input{font:inherit;color:inherit}
 .rx button{display:flex;align-items:center;gap:4px;height:28px;padding:0 9px;border-radius:14px;background:#eef2f5;border:1px solid transparent;font-size:13px;color:#3f4a5e;font-weight:600}
 .rx button.me{background:#e3eefb;border-color:#9cc3ee;color:#1e5c8e}
 .rx img{height:18px;width:auto}.rx .em{font-size:16px;line-height:1}
+.pick .pbody{display:flex;min-height:0;flex:1}
+.pick:not(.gifm){height:52%}
+.pick .rail{flex:none;width:58px;background:#f2f2f7;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0;border-radius:0 14px 14px 0}
+.pick .rail button{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:24px;opacity:.55}.pick .rail button.on{background:#fff;opacity:1;box-shadow:0 1px 3px rgba(0,0,0,.08)}.pick .rail img{width:28px;height:28px;object-fit:contain}
+.pick .pbody .pg{flex:1;grid-template-columns:repeat(5,1fr)}.pick .pg.emj button{font-size:30px}
+.pick.gifm .rail{display:none}.pick.gifm .pbody .pg{grid-template-columns:repeat(2,1fr)}
 .pick .ej{display:flex;gap:4px;overflow-x:auto;padding:0 14px 6px}.pick .ej button{font-size:26px;width:44px;height:44px;flex:none;border-radius:10px}.pick .ej button:active{background:#f2f2f7}
 .pick{position:fixed;left:0;right:0;bottom:0;z-index:41;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.15);max-height:55%;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.9,.25,1);padding-bottom:var(--safe-b)}
 .pick.on{transform:none}
@@ -208,7 +214,7 @@ input{font:inherit;color:inherit}
 
 .art{position:fixed;inset:0;z-index:45;background:#fff;transform:translateY(100%);transition:transform .42s cubic-bezier(.2,.9,.25,1);display:flex;flex-direction:column}.art.on{transform:none}
 .art .ah{flex:none;display:flex;align-items:center;justify-content:space-between;padding:calc(var(--safe-t) + 8px) 12px 6px}.art .ah button{width:36px;height:36px;border-radius:50%;background:#f2f2f7;display:grid;place-items:center}.art .ah svg{width:20px;height:20px}
-.art iframe{flex:1;border:0;width:100%}
+.art iframe{flex:1;border:0;width:100%;margin-top:var(--safe-t)}
 .tt .md img.up{opacity:.5}
 .out{display:block;margin:26px auto 0;color:#ff3b30;font-size:15px}
 </style>
@@ -264,8 +270,8 @@ input{font:inherit;color:inherit}
   <textarea id="bIn" rows="1" placeholder="Message"></textarea>
   <button class="ib snd" id="bSend" aria-label="Send" disabled><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l7 7-1.4 1.4L13 7.8V20h-2V7.8l-4.6 4.6L5 11z"/></svg></button></div></div>
 </div>
-<div class="sheetbg" id="pkBg" hidden></div><div class="pick" id="pk" hidden><div class="pt"><b id="pkT">Emotes</b><button id="pkX">Done</button></div><input id="pkQ" placeholder="Search GIFs" hidden><div class="ej" id="pkE" hidden></div><div class="pg" id="pkG"></div><small id="pkBy" hidden>GIFs from GIPHY</small></div>
-<div class="art" id="art" hidden><div class="ah"><button id="artX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button></div><iframe id="artF" title="Article"></iframe></div>
+<div class="sheetbg" id="pkBg" hidden></div><div class="pick" id="pk" hidden><div class="pt"><b id="pkT">Emotes</b><button id="pkX">Done</button></div><input id="pkQ" placeholder="Search GIFs" hidden><div class="pbody"><div class="rail" id="pkR"><button data-r="emo" class="on" aria-label="Emotes"></button><button data-r="emj" aria-label="Emojis">🙂</button></div><div class="pg" id="pkG"></div></div><small id="pkBy" hidden>GIFs from GIPHY</small></div>
+<div class="art" id="art" hidden><iframe id="artF" title="Article"></iframe></div>
 <input type="file" id="bFile" accept="image/*" hidden>
 <nav class="tabs" id="tabs" hidden>
  <button class="on" data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 10.5L12 4l8 6.5V20h-5.5v-6h-5v6H4z"/></svg>Home</button>
@@ -431,10 +437,17 @@ $('bReX').onclick=()=>{BD.re=null;$('bRe').hidden=true};
 $('bBack').onclick=()=>{try{if(BD.rt)sb.removeChannel(BD.rt)}catch(e){}BD.rt=null;BD.cur=null;show('boards');boardsLoad()};
 $('bGear').onclick=()=>toast('Board info is coming next');
 /* emote + GIF sheet */
+const EMJ=['❤️','😂','😭','🥺','😍','🥰','😊','😎','😮','😳','🙄','😤','😩','😴','🤔','🙈','💀','🔥','✨','🌸','👍','👎','👏','🙏','💯','🎉','💖','💔','😬','🤣','😅','😫','🥲','😺','🐱','🍓','☕','🌙','⭐','🎀'];
+let PKK='emo',PKR='emo';
 function pick(on,kind){const bg=$('pkBg'),pk=$('pk');if(!on){bg.classList.remove('on');pk.classList.remove('on');setTimeout(()=>{bg.hidden=pk.hidden=true},350);return}
- const g=$('pkG');$('pkT').textContent=kind==='gif'?'GIFs':kind==='react'?'React':'Emotes';const ej=$('pkE');ej.hidden=kind!=='react';if(kind==='react'){ej.innerHTML=['\u2764\ufe0f','\ud83d\ude02','\ud83d\ude2d','\ud83e\udd7a','\ud83d\ude2e','\ud83d\udd25','\ud83d\udc4d','\ud83d\udc80','\u2728','\ud83d\ude4f'].map(e=>'<button data-j="'+e+'">'+e+'</button>').join('');ej.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{pick(false);react(BD.rk,b.dataset.j)})}$('pkQ').hidden=$('pkBy').hidden=kind!=='gif';g.className='pg'+(kind==='gif'?' gif':'');
- if(kind==='gif'){$('pkQ').value='';gifs('')}else{emotes().then(L=>{g.innerHTML=L.length?L.map(e=>'<button data-e="'+esc(e.name)+'"><img src="'+esc(e.data)+'" alt=":'+esc(e.name)+':"></button>').join(''):'<div class="none">No emotes yet</div>';g.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{if(kind==='react'){pick(false);react(BD.rk,':'+b.dataset.e+':');return}bIn.value+=(bIn.value&&!/\s$/.test(bIn.value)?' ':'')+':'+b.dataset.e+': ';bIn.oninput()})})}
+ PKK=kind;$('pkT').textContent=kind==='gif'?'GIFs':kind==='react'?'React':'Emotes';$('pkQ').hidden=$('pkBy').hidden=kind!=='gif';pk.classList.toggle('gifm',kind==='gif');
+ if(kind==='gif'){$('pkG').className='pg gif';$('pkQ').value='';gifs('')}else{PKR='emo';pkTab()}
  bg.hidden=pk.hidden=false;requestAnimationFrame(()=>{bg.classList.add('on');pk.classList.add('on')})}
+function pkPut(v){if(PKK==='react'){pick(false);react(BD.rk,v);return}bIn.value+=(bIn.value&&!/\s$/.test(bIn.value)?' ':'')+v+' ';bIn.oninput()}
+async function pkTab(){const g=$('pkG');$('pkR').querySelectorAll('[data-r]').forEach(b=>b.classList.toggle('on',b.dataset.r===PKR));const L=await emotes();const eb=$('pkR').querySelector('[data-r=emo]');if(!eb.innerHTML)eb.innerHTML=L.length?'<img src="'+esc(L[0].data)+'" alt="">':'😺';
+ if(PKR==='emj'){g.className='pg emj';g.innerHTML=EMJ.map(e=>'<button data-j="'+e+'">'+e+'</button>').join('');g.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>pkPut(b.dataset.j))}
+ else{g.className='pg';g.innerHTML=L.length?L.map(e=>'<button data-e="'+esc(e.name)+'"><img src="'+esc(e.data)+'" alt=":'+esc(e.name)+':"></button>').join(''):'<div class="none">No emotes yet</div>';g.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>pkPut(':'+b.dataset.e+':'))}}
+$('pkR').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{PKR=b.dataset.r;pkTab()});
 let gt=0,gtm=0;async function gifs(q){const my=++gt,g=$('pkG');g.innerHTML='<div class="none">looking\u2026</div>';let items=[];try{const r=await sb.functions.invoke('gif-search',{body:{q}});items=(r.data&&r.data.items)||[]}catch(e){}if(my!==gt)return;
  items=items.filter(x=>/^https:\/\/(media\d*|i)\.giphy\.com\//.test(x.thumb||'')&&/^https:\/\/(media\d*|i)\.giphy\.com\/.*\.gif$/i.test((x.url||'').split('?')[0]));
  g.innerHTML=items.length?items.map(x=>'<button data-g="'+esc(x.url.split('?')[0])+'"><img src="'+esc(x.thumb)+'" loading="lazy" alt="GIF"></button>').join(''):'<div class="none">nothing found</div>';
@@ -442,7 +455,8 @@ let gt=0,gtm=0;async function gifs(q){const my=++gt,g=$('pkG');g.innerHTML='<div
 $('pkQ').oninput=()=>{clearTimeout(gtm);gtm=setTimeout(()=>gifs($('pkQ').value.trim()),350)};
 $('bEmo').onclick=()=>pick(true,'emo');$('bGif').onclick=()=>pick(true,'gif');$('pkX').onclick=$('pkBg').onclick=()=>pick(false);
 function openArt(id){const a=$('art');$('artF').src='../articles/?solo=1#p-'+String(id).replace(/\D/g,'');a.hidden=false;requestAnimationFrame(()=>a.classList.add('on'))}
-$('artX').onclick=()=>{const a=$('art');a.classList.remove('on');setTimeout(()=>{a.hidden=true;$('artF').src='about:blank'},420)};
+function closeArt(){const a=$('art');a.classList.remove('on');setTimeout(()=>{a.hidden=true;$('artF').src='about:blank'},420)}
+window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.t==='artClose')closeArt()});
 /* photos in boards: shrink big phone photos, upload, then post */
 function shrink(f){return new Promise(res=>{if(!/^image\/(jpeg|png|webp|heic|heif)/i.test(f.type)||f.size<350000)return res(f);const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b?new File([b],'photo.jpg',{type:'image/jpeg'}):f),'image/jpeg',.86)};im.onerror=()=>{URL.revokeObjectURL(u);res(f)};im.src=u})}
 $('bPic').onclick=()=>$('bFile').click();
