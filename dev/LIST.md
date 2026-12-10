@@ -279,3 +279,4 @@
 - 00:08 asked: message times. DB: texts 24h, photos/files 24h, voice msgs 2h, video msgs (.vid) 30 days (desk only shows 24h) -> asked her whether to make video 24h
 - 00:14 she loves the long week strip (Mon..Sun, today boxed) -> back; weather is one wide tiny widget above it (tap opens the big one)
 - 00:16 video messages now expire at 24h (database), "How this works" says voice msgs 2h + video msgs 24h (desktop + phone). Activity tab icon = stacked cards
+- 00:18 "How this works": save video msgs/files to Shared stuff to keep them; blog posts + articles stay unless the writer sets an article to disappear
