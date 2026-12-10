@@ -2194,7 +2194,7 @@ html body #awPop .awstbox{position:relative;margin-top:6px}
 html body #awPop .awstbox .awstat{display:block;width:100%;box-sizing:border-box;height:30px;margin:0;border:2px solid;border-color:#808080 #fff #fff #808080;border-radius:0;padding:3px 30px 3px 6px;font:13px 'Comic Sans MS',Tahoma,sans-serif;color:#333;background:#fff;outline:none;box-shadow:none}
 html body #awPop .awstbox .awemo2{position:absolute;right:4px;top:50%;transform:translateY(-50%);margin:0;background:none!important;border:0!important;box-shadow:none!important;padding:2px!important}
 html body #awPop .awstbox .awim2{top:auto;bottom:calc(100% + 2px);right:0}
-.w>.rzc{position:absolute;width:16px;height:16px;z-index:30;touch-action:none;background:none!important}
+.w>.rzc{position:absolute;width:22px;height:22px;z-index:30;touch-action:none;background:none!important}
 .w>.rznw{left:0;top:0;cursor:nwse-resize!important}.w>.rzne{right:0;top:0;cursor:nesw-resize!important}.w>.rzsw{left:0;bottom:0;cursor:nesw-resize!important}.w>.rzse{right:0;bottom:0;cursor:nwse-resize!important}
 .w.ismax>.rzc,.w.hide>.rzc{display:none}
 html body .w.w.w.w.w.w.w.w.muwin.mumode>.wt{height:34px!important}
@@ -2296,6 +2296,26 @@ html body .bvnew .bvtagx{font-size:10px;color:#999;cursor:pointer}
 .sxwin .sxebt{display:flex;justify-content:flex-end;gap:8px}
 .sxwin .sxebt button{height:30px;padding:0 14px!important;border-radius:8px!important;background:#e8e8ed!important;font-weight:600!important}
 .sxwin .sxebt button.on{background:var(--mua)!important;color:#fff!important}
+/* Spotify mini player: Apple-sized, scales with the window */
+html body .sxwin.mumode .mumini{zoom:var(--mz,1)}
+html body .sxwin.mumode .mucard{padding:30px 16px 11px;grid-template-columns:64px minmax(0,1fr) auto;grid-template-rows:64px auto auto;column-gap:12px;row-gap:9px;border-radius:18px}
+html body .sxwin.mumode .mucard .mucov{width:64px;height:64px;border-radius:8px}
+html body .sxwin.mumode .mucx b{font-size:16px}
+html body .sxwin.mumode .mucx small{font-size:13.5px}
+html body .sxwin.mumode .mubars{grid-column:3;grid-row:1;align-self:start;margin:4px 0 0}
+html body .sxwin.mumode .mubars svg{width:20px;height:20px}
+html body .sxwin.mumode .sxmbig{position:absolute;top:8px;right:12px;width:22px!important;height:22px!important;display:grid!important;place-items:center;opacity:0;transition:opacity .15s;color:color-mix(in srgb,var(--muc) 50%,#7a6570)!important}
+html body .sxwin.mumode:hover .sxmbig{opacity:1}
+html body .sxwin.mumode .sxmbig svg{width:16px;height:16px}
+html body .sxwin.mumode .mucpr{gap:8px;font-size:10.5px}
+html body .sxwin.mumode .mucpr .mupg{height:5px}
+html body .sxwin.mumode .sxmcc{grid-column:1/-1;display:flex!important;justify-content:center;align-items:center;gap:20px}
+html body .sxwin.mumode .sxmcc button{width:26px!important;height:26px!important;display:grid!important;place-items:center;position:relative;color:#1d1d1f!important}
+html body .sxwin.mumode .sxmcc button svg{width:19px;height:19px}
+html body .sxwin.mumode .sxmcc .mupb svg{width:24px;height:24px}
+html body .sxwin.mumode .sxmcc .sxms{color:color-mix(in srgb,var(--muc) 45%,#8a6f7c)!important;opacity:.75}
+html body .sxwin.mumode .sxmcc .sxms svg{width:15px;height:15px}
+html body .sxwin.mumode .sxmcc .sxms.on{color:var(--mua,#fa2d48)!important;opacity:1}
 /* Planner */
 html body #w_plan,html body #w_gate_plan{border:1px solid #cfcfcf!important;border-radius:10px!important;overflow:hidden!important;box-shadow:0 10px 30px #0002,0 0 0 .5px #0003!important;background:#fff!important;padding:0!important}
 html body #w_plan>.wt,html body #w_gate_plan>.wt{background:linear-gradient(#f6f6f6,#e8e8e8)!important;border:0!important;border-bottom:1px solid #d9d9d9!important;height:28px!important;padding:0 10px!important;display:flex!important;align-items:center!important;gap:8px;position:relative}
@@ -11847,7 +11867,7 @@ function sxList(v){const L=sxList0(v),k=v.startsWith('pl:')&&SX.sort&&SX.sort[v]
 addEventListener('message',e=>{if(e.origin!==location.origin)return;if(e.data==='spCode'){try{const W=sxSW();W&&W.spFinish&&W.spFinish()}catch(z){}}else if(e.data==='spDone'){SX.need='';SX._wi=null;if(wins.spot)sxBoot();}});
 /* stars: like Apple Music, starring a song saves it to your Spotify Liked Songs */
 SX.saved=new Set();SX.chk=new Set();
-const SXSTAR_F='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3.2l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L12 16.5l-5.4 2.9 1.2-5.9L3.4 9.4l6-.7z"/></svg>',SXSTAR_O='<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M12 3.2l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L12 16.5l-5.4 2.9 1.2-5.9L3.4 9.4l6-.7z"/></svg>';
+const SXSTAR_F='<svg viewBox="0 0 24 24"><path fill="currentColor" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M12 3.2l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L12 16.5l-5.4 2.9 1.2-5.9L3.4 9.4l6-.7z"/></svg>',SXSTAR_O='<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M12 3.2l2.6 5.5 6 .7-4.4 4.1 1.2 5.9L12 16.5l-5.4 2.9 1.2-5.9L3.4 9.4l6-.7z"/></svg>';
 async function sxStarChk(uris){if(!sxScopeOk())return;const need=[...new Set(uris)].filter(u=>u&&/^spotify:track:/.test(u)&&!SX.chk.has(u));for(let i=0;i<need.length;i+=40){const part=need.slice(i,i+40);part.forEach(u=>SX.chk.add(u));const j=await sxApi('me/library/contains?uris='+encodeURIComponent(part.join(',')));if(Array.isArray(j))j.forEach((v,k)=>{if(v)SX.saved.add(part[k])})}sxStarPaint()}
 function sxStarPaint(){const w=wins.spot;if(!w)return;w.querySelectorAll('.mutr[data-u]').forEach(r=>{const f=r.querySelector('.mufv');if(!f)return;const on=SX.saved.has(r.dataset.u);f.classList.toggle('on',on);f.innerHTML=on?SXSTAR_F:SXSTAR_O;f.title=on?'Remove from Liked Songs':'Add to Liked Songs'});
  const bs=w.querySelector('.sxstar');if(bs){const on=!!SX.now.uri&&SX.saved.has(SX.now.uri);bs.classList.toggle('on',on);bs.innerHTML=on?SXSTAR_F:SXSTAR_O;bs.title=on?'Remove from Liked Songs':'Add to Liked Songs';bs.hidden=!SX.now.uri}}
@@ -11876,6 +11896,8 @@ function sxEditPl(p){const old=document.querySelector('.sxedit');old&&old.remove
   if(q('save'))q('save').onclick=async ev=>{ev.stopPropagation();const j=await sxApi('me/library?uris='+encodeURIComponent('spotify:playlist:'+v.slice(3)),{method:'PUT'});tip(j&&j.err?'Spotify didn’t answer, try again':'Added to your library')};
   if(q('sort'))q('sort').onclick=ev=>{ev.stopPropagation();SX.sort=SX.sort||{};const cur=SX.sort[v]||'';const o=(k,l)=>[(cur===k?'✓ ':'')+l,()=>{SX.sort[v]=k;sxDraw()}];fpMenu(q('sort'),[o('','Playlist Order'),o('name','Title'),o('art','Artist'),o('alb','Album'),o('ms','Time')])};
   const fi=tb.querySelector('.sxfind input'),flt=()=>{const t=fi.value.trim().toLowerCase();SX.find=SX.find||{};SX.find[v]=fi.value;main.querySelectorAll('.mutr').forEach(r=>{r.hidden=!!t&&!r.textContent.toLowerCase().includes(t)})};if(fi){fi.oninput=flt;if(fi.value)flt()}}}catch(e){}return r}}
+/* mini player keeps its shape and scales when you resize it (like Apple's) */
+setInterval(()=>{const w=wins.spot;if(!w||!w.classList.contains('mumode')||w._mzo)return;w._mzo=1;try{new ResizeObserver(()=>{if(!w.classList.contains('mumode'))return;let W=w.offsetWidth;const cl=Math.max(255,Math.min(560,W));if(cl!==W){w.style.width=cl+'px';W=cl}const H=Math.round(W*170/300);if(Math.abs(w.offsetHeight-H)>1)w.style.height=H+'px';w.style.setProperty('--mz',(W/300).toFixed(3))}).observe(w)}catch(e){}},800);
 /* Spotify can live in the tray next to the clock instead of the taskbar */
 function sxTrayMode(){try{return localStorage.getItem('sx.tray')==='1'}catch(e){return false}}
 function sxTrayApply(){const w=wins.spot;if(w&&w._tb)w._tb.style.display=sxTrayMode()?'none':'';sxTray()}
@@ -11918,7 +11940,7 @@ function openSpotify(){setTimeout(()=>{const w=wins.spot;if(w&&w._tb&&!w._tb._sx
  const mx=w.querySelector('[data-max]');if(mx){mx.onclick=e=>{e.stopPropagation();if(w.classList.contains('mumode')){sxMini(false);return}if(w._max){Object.assign(w.style,w._max);w._max=null;w.classList.remove('ismax')}else{w._max={left:w.style.left,top:w.style.top,width:w.style.width,height:w.style.height};w.classList.add('ismax');Object.assign(w.style,{left:'0px',top:'0px',width:innerWidth+'px',height:winFloor()+'px'})}};mx.title='Zoom'}
  SX.need='';sxDraw();sxBoot();clearInterval(SX.iv);let k=0;SX.iv=setInterval(()=>{if(!wins.spot||!wins.spot.isConnected){clearInterval(SX.iv);return}sxProg();if(++k%8===0&&!document.hidden)sxPoll()},500)}
 async function sxBoot(){if(!await spTok()){SX.need='connect';sxDraw();return}if(!sxScopeOk()){SX.need='scope';sxDraw();sxPoll();return}SX.need='';sxWebInit();if(!SX.me)sxApi('me').then(j=>{if(j&&!j.err&&j.display_name){SX.me={id:j.id||'',n:j.display_name,img:((j.images||[])[0]||{}).url||''};sxDraw()}}).catch(()=>{});await Promise.all([sxLoadPls(),sxLoadRec()]);sxDraw();sxPoll()}
-function sxMini(on){const w=wins.spot;if(!w)return;w.classList.toggle('mumode',on);if(on){w._big={w:w.style.width,h:w.style.height};w.style.width='380px';w.style.height='212px'}else{if(w._big){w.style.width=w._big.w;w.style.height=w._big.h}requestAnimationFrame(()=>{const W=w.offsetWidth,H=w.offsetHeight;w.style.left=Math.max(8,Math.round((innerWidth-W)/2))+'px';w.style.top=Math.max(8,Math.round((innerHeight-40-H)/2))+'px'})}sxBar()}
+function sxMini(on){const w=wins.spot;if(!w)return;w.classList.toggle('mumode',on);if(on){w._big={w:w.style.width,h:w.style.height};w.style.width='300px';w.style.height='170px';w.style.setProperty('--mz','1')}else{if(w._big){w.style.width=w._big.w;w.style.height=w._big.h}requestAnimationFrame(()=>{const W=w.offsetWidth,H=w.offsetHeight;w.style.left=Math.max(8,Math.round((innerWidth-W)/2))+'px';w.style.top=Math.max(8,Math.round((innerHeight-40-H)/2))+'px'})}sxBar()}
 function sxCov(seed,img,label,cls){return muCover(seed,img,label,cls)}
 function sxSideHtml(){const v=SX.view,e=bEsc,it=(k,ic,l)=>'<a class="musi'+(v===k?' on':'')+'" data-v="'+k+'">'+ic+'<span>'+e(l)+'</span></a>';
  return '<div class="musrch">'+MUI.search+'<input placeholder="Search" value="'+e(SX.srch)+'"></div>'+it('home',MUI.home,'Home')
@@ -11962,7 +11984,7 @@ function sxBar(){const w=wins.spot;if(!w)return;const b=w.querySelector('.mubar'
  const ctl='<button data-p="shuf" class="'+(n.shuf?'on':'')+'" title="Shuffle">'+MUI.shuf+'</button><button data-p="previous" title="Previous">'+MUI.prev+'</button><button data-p="play" class="mupb" title="'+(n.on?'Pause':'Play')+'">'+(n.on?MUI.pause:MUI.play)+'</button><button data-p="next" title="Next">'+MUI.next+'</button><button data-p="rep" class="'+(n.rep&&n.rep!=='off'?'on':'')+'" title="Repeat'+(n.rep==='track'?' one':'')+'">'+MUI.rep+(n.rep==='track'?'<i class="sxr1">1</i>':'')+'</button>';
  b.innerHTML='<div class="mubc">'+ctl+'</div><div class="mubn">'+sxCov('t'+(n.uri||''),n.img,'','xs')+'<div class="mubt"><b>'+e(none?'Not Playing':n.t)+'</b><small>'+e(none?'':n.a+(n.dev?' · on '+n.dev:''))+'</small><i class="mupg"><u style="width:'+(len?Math.min(100,now/len*100):0)+'%"></u></i></div></div><div class="mubr"><button data-p="mini" title="Mini player">'+MUI.mini+'</button></div>';
  const [ca]=muCols('t'+(n.uri||''));
- m.innerHTML='<div class="mucard" style="--muc:'+(n.img?'#f6d3e3':ca)+'">'+sxCov('t'+(n.uri||''),n.big||n.img,'','md')+'<div class="mucx"><b>'+e(none?'Not Playing':n.t)+'</b><small>'+e(none?'Spotify':n.a)+'</small></div><span class="mubars'+(n.on?' on':'')+'">'+MUI.bars+'</span><div class="mucpr"><span class="muct0">'+muTime(now)+'</span><i class="mupg"><u style="width:'+(len?Math.min(100,now/len*100):0)+'%"></u></i><span class="muct1">-'+muTime(len-now)+'</span></div><div class="mucc"><span></span><button data-p="previous">'+MUI.prev+'</button><button data-p="play" class="mupb">'+(n.on?MUI.pause:MUI.play)+'</button><button data-p="next">'+MUI.next+'</button><button data-p="big" class="muph" title="Big player">'+MUI.phones+'</button></div></div>';
+ m.innerHTML='<div class="mucard" style="--muc:'+(n.img?'#f6d3e3':ca)+'">'+sxCov('t'+(n.uri||''),n.big||n.img,'','md')+'<div class="mucx"><b>'+e(none?'Not Playing':n.t)+'</b><small>'+e(none?'Spotify':n.a)+'</small></div><span class="mubars'+(n.on?' on':'')+'">'+MUI.bars+'</span><button data-p="big" class="muph sxmbig" title="Big player">'+MUI.phones+'</button><div class="mucpr"><span class="muct0">'+muTime(now)+'</span><i class="mupg"><u style="width:'+(len?Math.min(100,now/len*100):0)+'%"></u></i><span class="muct1">-'+muTime(len-now)+'</span></div><div class="mucc sxmcc"><button data-p="shuf" class="sxms'+(n.shuf?' on':'')+'" title="Shuffle">'+MUI.shuf+'</button><button data-p="previous" title="Previous">'+MUI.prev+'</button><button data-p="play" class="mupb" title="'+(n.on?'Pause':'Play')+'">'+(n.on?MUI.pause:MUI.play)+'</button><button data-p="next" title="Next">'+MUI.next+'</button><button data-p="rep" class="sxms'+(n.rep&&n.rep!=='off'?' on':'')+'" title="Repeat'+(n.rep==='track'?' one':'')+'">'+MUI.rep+(n.rep==='track'?'<i class="sxr1">1</i>':'')+'</button></div></div>';
  m.hidden=!w.classList.contains('mumode');
  w.querySelectorAll('.mubar [data-p],.mumini [data-p]').forEach(x=>x.onclick=ev=>{ev.stopPropagation();const k=x.dataset.p;if(k==='mini')sxMini(true);else if(k==='big')sxMini(false);else sxCmd(k)});
  w.querySelectorAll('.mupg').forEach(g=>{g.onpointerdown=ev=>{if(!SX.now.len)return;const r=g.getBoundingClientRect(),f=Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width));sxCmd('seek',Math.round(f*SX.now.len*1000))}})}

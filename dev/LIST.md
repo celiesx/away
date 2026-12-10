@@ -209,3 +209,9 @@
 - full-screen now playing view (her discovery) -> she's unsure, ASK
 - what can we do with all perms -> explain
 - corners: checked, resize works at all 4 corners in test; she says grab is above the lights -> test on her laptop
+
+## 18:40-18:43
+- mini player: awkward resize + huge -> Apple size (300x170), keeps its shape and scales when you resize, shuffle + repeat added, big-player headphones moved to top corner. pink look kept. DONE
+- star shrank when filled -> same size now. DONE
+- corners on rounded windows were partly clipped by the curve -> bigger grab areas. DONE
+- she offered her password: I can't type passwords; used the sign-in card instead (she types it)
