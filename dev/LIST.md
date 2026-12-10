@@ -174,3 +174,12 @@
 - Profile comments: posted a comment on kimchi's profile, doesn't show up -> BUG
 - Discord idea: pronouns + people can decorate the tag thing -> she thinks cute. ASK
 - DONE 17:50: status full box w/ toolbar; mail newest->oldest; video window + red button smaller; New Messages notif opens the DM + clears, opening an IM clears its notifs; emotes in Messages list / IM header / favorite friends / profile status / hover card; IM View = just profile card; Favorites tab = favorite friends only (Boards section removed); profile comment box tighter; comments now listed under the composer on the profile page; windows can't be resized under the taskbar and open above it
+
+## 17:58
+- Boards: she LIKES seeing which boards someone's on, just not under Favorites -> moved to its own "Boards" section on the left side of the profile. DONE
+- Spotify: YES play through the website itself -> site is its own Spotify speaker (Web Playback SDK, 'streaming' scope), she has to Reconnect once. DONE, needs her reconnect to test
+- kimchi's page empty: posts never got added to the page (code bug) -> fixed, posts + comments show. DONE + tested
+- pronouns + decorated tag: YES, cute -> NEXT (one thing at a time)
+- explain Webcam vs video message
+- resize under taskbar: fixed earlier today, she should check after refresh
+- Daily reads: later

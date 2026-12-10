@@ -4321,7 +4321,7 @@ async function pvRender() {
   } catch { /* links are optional */ }
 }
 /* ---------- spotify ---------- */
-const SP_SCOPE = 'user-read-currently-playing user-read-playback-state user-modify-playback-state playlist-read-private playlist-read-collaborative user-library-read user-read-recently-played';
+const SP_SCOPE = 'user-read-currently-playing user-read-playback-state user-modify-playback-state playlist-read-private playlist-read-collaborative user-library-read user-read-recently-played streaming user-read-email user-read-private';
 const spRedirect = () => location.origin + location.pathname.replace(/[^/]*\.html$/, '');
 const spGet = () => { try { return JSON.parse(LS.get('am.sp.' + S.uid) || 'null'); } catch { return null; } };
 const spSet = v => LS.set('am.sp.' + S.uid, v ? JSON.stringify(v) : '');

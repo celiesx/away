@@ -2212,6 +2212,7 @@ html body #awPop.aw98 .awstbox textarea.awstat{height:44px!important}
 .fpx .fcm textarea{min-height:42px;height:42px;flex:1}
 .fpx .fcm .fcm0{display:block;padding:4px 2px 0}
 .fpx .fcml{margin-top:0}
+.fpx .fpbds{display:flex;flex-wrap:wrap;gap:6px}.fpx .fpbds .fpbd2{margin:0}
 /* Planner */
 html body #w_plan,html body #w_gate_plan{border:1px solid #cfcfcf!important;border-radius:10px!important;overflow:hidden!important;box-shadow:0 10px 30px #0002,0 0 0 .5px #0003!important;background:#fff!important;padding:0!important}
 html body #w_plan>.wt,html body #w_gate_plan>.wt{background:linear-gradient(#f6f6f6,#e8e8e8)!important;border:0!important;border-bottom:1px solid #d9d9d9!important;height:28px!important;padding:0 10px!important;display:flex!important;align-items:center!important;gap:8px;position:relative}
@@ -6517,8 +6518,7 @@ function personPage(n){const isMe=(n===((window.MEPROF&&MEPROF.sn)||((window.AWM
     +row('food','food')+row('music','music')+row('drinks','drinks')+row('places','places')
     +'<div class="lkrow lkother"><i>and</i><div class="fbtxt lkv" data-f="likes">'+(LK.other?emoBio(String(LK.other)):'<small class="non">'+(isMe?'anything else you\'re into':e(n)+' hasn\'t listed any likes yet')+'</small>')+'</div>'+(isMe?'<a class="fbed" onclick="fbEdit(\'likes\')">edit</a>':'')+'</div>'
    +'</div></div>'}
- else{main=isMe?'<div class="fbcomp"><div class="fbcl"><b class="act" onclick="fbStatus(this)">Status</b><b class="act" onclick="blogNew(1)">Photo</b></div><div class="fbci" onclick="blogNew()">Write a new entry&hellip;</div></div>':'<div class="fbcomp fbcm" data-n="'+e(n)+'"><div class="fbcl"><b>Comments</b></div><div class="fcm fbfcm"><div class="fcmc"><textarea class="fbci" maxlength="500" placeholder="Leave a comment for '+e(n)+'&hellip;"></textarea><button>Post</button></div><div class="fcml"></div></div></div>';if(!isMe)setTimeout(()=>document.querySelectorAll('.fbcomp.fbcm:not([data-l])').forEach(b=>{b.dataset.l=1;pcmLoad(b,b.dataset.n)}),0)}
-   +'<div class="bposts" data-u="'+(P.id||pr.id||'')+'"><div class="bpost"><small>loading&hellip;</small></div></div>';
+ else{main=isMe?'<div class="fbcomp"><div class="fbcl"><b class="act" onclick="fbStatus(this)">Status</b><b class="act" onclick="blogNew(1)">Photo</b></div><div class="fbci" onclick="blogNew()">Write a new entry&hellip;</div></div>':'<div class="fbcomp fbcm" data-n="'+e(n)+'"><div class="fbcl"><b>Comments</b></div><div class="fcm fbfcm"><div class="fcmc"><textarea class="fbci" maxlength="500" placeholder="Leave a comment for '+e(n)+'&hellip;"></textarea><button>Post</button></div><div class="fcml"></div></div></div>';main+='<div class="bposts" data-u="'+(P.id||pr.id||'')+'"><div class="bpost"><small>loading&hellip;</small></div></div>';if(!isMe)setTimeout(()=>document.querySelectorAll('.fbcomp.fbcm:not([data-l])').forEach(b=>{b.dataset.l=1;pcmLoad(b,b.dataset.n)}),0)}
  const wpSt=(()=>{try{const th=pr.theme||{},ac=/^#[0-9a-f]{3,8}$/i.test(th.ac||'')?th.ac:'#888888';const pat=/^[a-z]+$/.test(th.pat||'')?th.pat:'none';
   if(pr.wallpaper&&/^(data:image\/|https:\/\/)/.test(pr.wallpaper)){const d=(pr.wallDim==null?60:pr.wallDim)/100;return ' style="--ac:'+ac+';background-image:linear-gradient(rgba(0,0,0,'+d+'),rgba(0,0,0,'+d+')),url('+String(pr.wallpaper).replace(/["()\\]/g,encodeURIComponent)+');background-size:cover;background-position:center;background-attachment:local"'}
   return pat!=='none'?' data-pat="'+pat+'" style="--ac:'+ac+'"':''}catch(z){return ''}})();
@@ -11658,6 +11658,7 @@ function fpvHtml(n,tab){const {p,id,S}=fpvProf(n),e=bEsc;if(!p)return '<div clas
   +(p.location?'<div class="fpsec"><h5>Lives In</h5><p>'+e(p.location)+'</p></div>':'')
   +(t.byf?'<div class="fpsec"><h5>Before You Follow</h5><div class="fpbyf">'+e(t.byf)+'</div></div>':'')
   +(links.length?'<div class="fpsec"><h5>Connections</h5>'+links.map(l=>'<a class="fpcn" href="'+e(/^https?:\/\//i.test(l.url)?l.url:'https://'+l.url)+'" target="_blank" rel="noopener"><span class="fpcni">'+FP_I.link+'</span><span class="fpcnt"><b>'+e(l.label||l.url)+' <span class="fpout">'+FP_I.out+'</span></b><small>'+e(l.url)+'</small></span></a>').join('')+'</div>':'')
+  +(boards.length?'<div class="fpsec"><h5>Boards</h5><div class="fpbds">'+boards.map(c=>'<button class="fpbd2" data-board="'+e(c)+'">#'+e(c)+'</button>').join('')+'</div></div>':'')
   +'</div>'
   +'<div class="fpr"><nav class="fptabs">'+[['board','Board'],['wall','Wall'],['act','Activity'],['favs','Favorites']].map(x=>'<a data-fpt="'+x[0]+'"'+(tab===x[0]?' class="on"':'')+'>'+x[1]+'</a>').join('')+'</nav>'+right+'</div></div>'}
 function fpvWire(root,n,redraw,close){const {p,id}=fpvProf(n);
@@ -11732,7 +11733,7 @@ function muCover(seed,img,label,cls){const st=img?'background-image:url(&quot;'+
 function muTime(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 const SX={view:'home',srch:'',pls:null,tr:{},more:{},liked:null,rec:null,res:null,need:'',now:{},iv:0,busy:{}};
 function sxSW(){try{return siteWin()||fr.contentWindow}catch(e){return null}}
-function sxScopeOk(){try{const W=sxSW();const sc=W&&W.spScope?W.spScope():'';return /playlist-read-private/.test(sc)}catch(e){return false}}
+function sxScopeOk(){try{const W=sxSW();const sc=W&&W.spScope?W.spScope():'';return /playlist-read-private/.test(sc)&&/\bstreaming\b/.test(sc)}catch(e){return false}}
 async function sxApi(path,opt){const t=await spTok();if(!t){SX.need='connect';return null}
  let r;try{r=await fetch('https://api.spotify.com/v1/'+path,Object.assign({headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'}},opt||{}))}catch(e){return {err:0}}
  if(r.status===204||r.status===202)return {};let j={};try{j=await r.json()}catch(e){}
@@ -11746,11 +11747,22 @@ async function sxLoadLiked(more){const path=more&&SX.more.liked?SX.more.liked:'m
 async function sxLoadRec(){const j=await sxApi('me/player/recently-played?limit=30');if(!j||j.err){SX.rec=SX.rec||[];return}const seen=new Set();SX.rec=(j.items||[]).map(sxTrack).filter(t=>t&&!seen.has(t.uri)&&seen.add(t.uri))}
 async function sxSearch(q){const j=await sxApi('search?type=track&limit=30&q='+encodeURIComponent(q));if(SX.srch!==q)return;SX.res=j&&!j.err?((j.tracks||{}).items||[]).map(sxTrack).filter(Boolean):[];sxDraw()}
 function sxList(v){if(v==='liked')return SX.liked||[];if(v==='recent')return SX.rec||[];if(v==='search')return SX.res||[];if(v.startsWith('pl:'))return SX.tr[v.slice(3)]||[];return []}
-/* playing: always on your own Spotify (phone, laptop or speaker) */
-async function sxPlay(body){let j=await sxApi('me/player/play',{method:'PUT',body:JSON.stringify(body)});
+/* playing: right here in the website (Spotify Web Playback SDK), falls back to your phone/laptop */
+SX.web=null;SX.webId='';SX.webName='Away Message';
+function sxWebWake(){try{SX.web&&SX.web.activateElement&&SX.web.activateElement()}catch(e){}}
+function sxWebInit(){if(SX._wi)return SX._wi;if(!sxScopeOk())return Promise.resolve();
+ SX._wi=new Promise(res=>{const done=()=>res();setTimeout(done,6000);
+  const mk=()=>{try{const pl=new Spotify.Player({name:SX.webName,getOAuthToken:cb=>{spTok().then(t=>cb(t||''))},volume:0.8});SX.web=pl;
+   pl.addListener('ready',({device_id})=>{SX.webId=device_id;done()});pl.addListener('not_ready',()=>{SX.webId=''});
+   pl.addListener('authentication_error',()=>{SX.webId='';SX._wi=null;done()});pl.addListener('account_error',()=>{SX.webId='';tip('Playing on Away needs Spotify Premium');done()});
+   pl.addListener('player_state_changed',st=>{if(!st)return;const n=SX.now,t=sxTrack(st.track_window&&st.track_window.current_track)||{};Object.assign(n,{t:t.name,a:t.art,img:t.img,big:t.big,uri:t.uri,len:(st.duration||t.ms||1)/1000,pos:(st.position||0)/1000,at:Date.now(),on:!st.paused,shuf:!!st.shuffle,dev:SX.webName,none:false});try{sxBar();sxTray();sxMarkCur()}catch(e){}});
+   pl.connect()}catch(e){done()}};
+  if(window.Spotify&&window.Spotify.Player)mk();else{window.onSpotifyWebPlaybackSDKReady=mk;const sc=document.createElement('script');sc.src='https://sdk.scdn.co/spotify-player.js';sc.onerror=done;document.head.append(sc)}});
+ return SX._wi}
+async function sxPlay(body){sxWebWake();if(!SX.webId)await sxWebInit();let j=await sxApi('me/player/play'+(SX.webId?'?device_id='+encodeURIComponent(SX.webId):''),{method:'PUT',body:JSON.stringify(body)});
  if(j&&j.err===404){const d=await sxApi('me/player/devices');const dv=(d&&d.devices||[]).find(x=>!x.is_restricted);if(dv)j=await sxApi('me/player/play?device_id='+encodeURIComponent(dv.id),{method:'PUT',body:JSON.stringify(body)});else{tip('Open Spotify on your phone or laptop first, then press play here');return}}
  if(j&&j.err===403){tip('Playing from here needs Spotify Premium');return}if(j&&j.err){tip('Spotify didn’t answer, try again');return}setTimeout(sxPoll,500);setTimeout(sxPoll,1500)}
-function sxPlayFrom(v,i,shuf){const L=sxList(v);if(!L.length)return;const go=async()=>{await sxApi('me/player/shuffle?state='+(shuf?'true':'false'),{method:'PUT'});SX.now.shuf=!!shuf;
+function sxPlayFrom(v,i,shuf){sxWebWake();const L=sxList(v);if(!L.length)return;const go=async()=>{await sxApi('me/player/shuffle?state='+(shuf?'true':'false'),{method:'PUT'});SX.now.shuf=!!shuf;
   if(v.startsWith('pl:')){const p=(SX.pls||[]).find(x=>x.id===v.slice(3));const b={context_uri:p?p.uri:'spotify:playlist:'+v.slice(3)};if(i!=null&&L[i])b.offset={uri:L[i].uri};sxPlay(b)}
   else sxPlay({uris:L.slice(0,200).map(t=>t.uri),offset:{position:Math.max(0,Math.min(i||0,199))}})};
  if(shuf&&i==null)i=Math.floor(Math.random()*L.length);go()}
@@ -11758,7 +11770,7 @@ async function sxPoll(){const j=await sxApi('me/player');if(j==null)return;const
  if(!j.item){n.on=false;n.none=!n.t;sxBar();sxTray();return}const t=sxTrack(j.item)||{};Object.assign(n,{t:t.name,a:t.art,img:t.img,big:t.big,uri:t.uri,len:(t.ms||1)/1000,pos:(j.progress_ms||0)/1000,at:Date.now(),on:!!j.is_playing,shuf:!!j.shuffle_state,rep:j.repeat_state||'off',dev:(j.device||{}).name||'',none:false});sxBar();sxTray();sxMarkCur()}
 function sxPos(){const n=SX.now;if(!n.len)return 0;return Math.min(n.len,(n.pos||0)+(n.on?(Date.now()-(n.at||Date.now()))/1000:0))}
 async function sxCmd(k,arg){const n=SX.now;
- if(k==='play'){if(n.on){n.pos=sxPos();n.at=Date.now();n.on=false;sxBar();await sxApi('me/player/pause',{method:'PUT'})}else{n.at=Date.now();n.on=true;sxBar();const j=await sxApi('me/player/play',{method:'PUT'});if(j&&j.err===404){n.on=false;sxBar();await sxPlay({})}else if(j&&j.err===403){n.on=false;sxBar();tip('Playing from here needs Spotify Premium')}}}
+ sxWebWake();if(k==='play'){if(!n.on&&SX.webId&&n.dev&&n.dev!==SX.webName){n.at=Date.now();n.on=true;sxBar();await sxApi('me/player',{method:'PUT',body:JSON.stringify({device_ids:[SX.webId],play:true})});setTimeout(sxPoll,700);return}if(n.on){n.pos=sxPos();n.at=Date.now();n.on=false;sxBar();await sxApi('me/player/pause',{method:'PUT'})}else{n.at=Date.now();n.on=true;sxBar();const j=await sxApi('me/player/play',{method:'PUT'});if(j&&j.err===404){n.on=false;sxBar();await sxPlay({})}else if(j&&j.err===403){n.on=false;sxBar();tip('Playing from here needs Spotify Premium')}}}
  else if(k==='next'||k==='previous')await sxApi('me/player/'+k,{method:'POST'});
  else if(k==='shuf'){n.shuf=!n.shuf;sxBar();await sxApi('me/player/shuffle?state='+n.shuf,{method:'PUT'})}
  else if(k==='rep'){n.rep=n.rep==='off'?'context':n.rep==='context'?'track':'off';sxBar();await sxApi('me/player/repeat?state='+n.rep,{method:'PUT'})}
@@ -11771,7 +11783,7 @@ function openSpotify(){if(wins.spot){show('spot');sxDraw();sxPoll();return}
  w.classList.add('mmwin','muwin','sxwin');try{mmDrag(w,w.querySelector('.muside'))}catch(e){}
  const mx=w.querySelector('[data-max]');if(mx){mx.onclick=e=>{e.stopPropagation();sxMini(!w.classList.contains('mumode'))};mx.title='Mini player'}
  SX.need='';sxDraw();sxBoot();clearInterval(SX.iv);let k=0;SX.iv=setInterval(()=>{if(!wins.spot||!wins.spot.isConnected){clearInterval(SX.iv);return}sxProg();if(++k%8===0&&!document.hidden)sxPoll()},500)}
-async function sxBoot(){if(!await spTok()){SX.need='connect';sxDraw();return}if(!sxScopeOk()){SX.need='scope';sxDraw();sxPoll();return}SX.need='';await Promise.all([sxLoadPls(),sxLoadRec()]);sxDraw();sxPoll()}
+async function sxBoot(){if(!await spTok()){SX.need='connect';sxDraw();return}if(!sxScopeOk()){SX.need='scope';sxDraw();sxPoll();return}SX.need='';sxWebInit();await Promise.all([sxLoadPls(),sxLoadRec()]);sxDraw();sxPoll()}
 function sxMini(on){const w=wins.spot;if(!w)return;w.classList.toggle('mumode',on);if(on){w._big={w:w.style.width,h:w.style.height};w.style.width='380px';w.style.height='212px'}else{if(w._big){w.style.width=w._big.w;w.style.height=w._big.h}requestAnimationFrame(()=>{const W=w.offsetWidth,H=w.offsetHeight;w.style.left=Math.max(8,Math.round((innerWidth-W)/2))+'px';w.style.top=Math.max(8,Math.round((innerHeight-40-H)/2))+'px'})}sxBar()}
 function sxCov(seed,img,label,cls){return muCover(seed,img,label,cls)}
 function sxSideHtml(){const v=SX.view,e=bEsc,it=(k,ic,l)=>'<a class="musi'+(v===k?' on':'')+'" data-v="'+k+'">'+ic+'<span>'+e(l)+'</span></a>';
@@ -11782,7 +11794,7 @@ function sxTile(p){return '<button class="mutile" data-open="pl:'+p.id+'">'+sxCo
 function sxRows(L,v){const e=bEsc,cur=SX.now.uri;if(!L.length)return '<div class="muempty">'+(SX.busy[v.slice(3)]||(v==='liked'&&SX.liked==null)||(v==='recent'&&SX.rec==null)?'Loading…':v==='search'?'Nothing found.':'No songs here yet.')+'</div>';
  return '<div class="mutbl"><div class="muth"><span></span><span>Song</span><span>Artist</span><span>Time</span><span></span></div>'+L.map((t,i)=>'<div class="mutr'+(t.uri===cur?' cur':'')+'" data-i="'+i+'" data-u="'+e(t.uri)+'"><i class="mufv"></i><span class="mutn">'+sxCov('t'+t.uri,t.img,'','sm')+'<b>'+e(t.name)+'</b>'+(t.uri===cur&&SX.now.on?'<em class="mueq">'+MUI.bars+'</em>':'')+'</span><span class="muta">'+e(t.art)+'</span><span class="mutt">'+muTime(t.ms/1000)+'</span><button class="mudot" data-m="'+i+'" title="More">'+MUI.dots+'</button></div>').join('')+'</div>'}
 function sxMainHtml(){const v=SX.view,e=bEsc,P=SX.pls||[];
- if(SX.need)return '<div class="sxcon">'+'<img src="'+SPOTICO+'" alt="">'+'<h2>'+(SX.need==='scope'?'Reconnect Spotify':'Connect Spotify')+'</h2><p>'+(SX.need==='scope'?'Spotify needs one more yes so this can show your playlists and liked songs. You’ll come right back here.':'Sign in to Spotify so this can show your playlists and play them.')+'</p><button class="muplay" data-a="conn">'+(SX.need==='scope'?'Reconnect':'Connect')+' Spotify</button><small>Playing from here needs Spotify Premium and Spotify open on one of your devices.</small></div>';
+ if(SX.need)return '<div class="sxcon">'+'<img src="'+SPOTICO+'" alt="">'+'<h2>'+(SX.need==='scope'?'Reconnect Spotify':'Connect Spotify')+'</h2><p>'+(SX.need==='scope'?'Spotify needs one more yes so your music can play right here on Away, plus your playlists and liked songs. You’ll come right back here.':'Sign in to Spotify so this can show your playlists and play them.')+'</p><button class="muplay" data-a="conn">'+(SX.need==='scope'?'Reconnect':'Connect')+' Spotify</button><small>Playing from here needs Spotify Premium and Spotify open on one of your devices.</small></div>';
  if(v==='home'){const rec=(SX.rec||[]).slice(0,10);return '<h1>Home</h1>'+(rec.length?'<h2>Recently Played</h2><div class="murow">'+rec.map((t,i)=>'<button class="mutile" data-rp="'+i+'">'+sxCov('t'+t.uri,t.big||t.img,'')+'<span>'+e(t.name)+'</span><small>'+e(t.art)+'</small></button>').join('')+'</div>':'')+'<h2>Your Playlists</h2><div class="mugrid"><button class="mutile" data-open="liked">'+sxCov('liked','','Liked Songs')+'<span>Liked Songs</span></button>'+P.map(sxTile).join('')+'</div>'+(SX.pls==null?'<div class="muempty">Loading your playlists…</div>':'')}
  if(v==='pls')return '<h1>Playlists</h1><div class="mugrid"><button class="mutile" data-open="liked">'+sxCov('liked','','Liked Songs')+'<span>Liked Songs</span></button>'+P.map(sxTile).join('')+'</div>';
  const L=sxList(v);let head='',more='';
