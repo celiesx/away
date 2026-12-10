@@ -41,7 +41,10 @@ const main = $('#main'), rd = $('#rd');
 const SOLO = /[?&]solo=1/.test(location.search);
 const PHONE = /[?&]m=1/.test(location.search);
 if (PHONE) { try { const M = JSON.parse(localStorage.getItem('m.set') || '{}'), F = ['Georgia,serif', '-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif', '"Iowan Old Style","Palatino Linotype",Palatino,serif', 'Avenir,"Avenir Next","Helvetica Neue",sans-serif', 'Charter,"Bitstream Charter",Georgia,serif', 'Palatino,"Palatino Linotype",serif', 'ui-serif,"New York",Georgia,serif', 'ui-monospace,Menlo,monospace'];
-  const dark = M.th === 'dark', bg = M.bg || (dark ? '#000' : M.th === 'cream' ? '#fffaf1' : ''), ink = M.ink || (dark ? '#e5e5ea' : '');
+  // same reading background as the phone's boards: your Text & Background color, or (on "match") the theme you picked (black, dark blue, a dark own color)
+  const lum = c => { c = String(c || '').replace('#', ''); if (c.length === 3) c = c.split('').map(x => x + x).join(''); const n = parseInt(c, 16) || 0; return (.299 * ((n >> 16) & 255) + .587 * ((n >> 8) & 255) + .114 * (n & 255)) / 255; };
+  const thDark = M.th === 'dark' || M.th === 'black' || M.th === 'navy' || (M.th === 'pen' && M.abg && lum(M.abg) < .5);
+  const bg = M.bg || (M.th === 'navy' ? '#101a2e' : thDark ? '#000' : M.th === 'cream' ? '#fffaf1' : ''), dark = !!bg && lum(bg) < .5, ink = M.ink || (dark ? '#e5e5ea' : '');
   const st = document.createElement('style'); st.textContent = '.abody{' + (M.font != null && F[M.font] ? 'font-family:' + F[M.font] + '!important;' : '') + (M.size ? 'font-size:' + (M.size + 2) + 'px!important;line-height:1.6!important;' : '') + (M.w ? 'font-weight:' + M.w + '!important;' : '') + (M.al ? 'text-align:' + M.al + '!important;' : '') + (M.lig === false ? 'font-variant-ligatures:none!important;' : '') + (ink ? 'color:' + ink + '!important;' : '') + '}' + (bg ? 'body,#rd,.rd,.col{background:' + bg + '!important}' : '') + (dark ? 'body,#rd h1,#rd h2,.rt,.rsub,.bn{color:#e5e5ea!important}' : '');
   document.head.append(st); } catch (e) {} }
 const INDESK = (() => { try { return !SOLO && window.top !== window && typeof window.top.openArtWin === 'function'; } catch (e) { return false; } })();
