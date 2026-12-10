@@ -271,3 +271,4 @@
 - phone lives at /m (phones get sent there). Same login as desktop. Apple-style sign in: Welcome back!, Discord, Forgot password, New here? room code + screen name signup. Only her account gets in; others see under construction
 - home: pfp + name + tiny time, Good Morning/Evening + weather sentence + big temp (copied from her iPhone pic), 7-day forecast card copied, tiny week, Overview (messages, new posts, boards right now), Substack-style tab bar: Home, Boards, Read, IM, Activity (she said boards/feed/reading are separate). Profile = tap your pfp
 - refs saved for later: Substack home feed (notes, People to follow, + composer with poll), article reader dark mode with floating like/comment/restack bar and comments
+- 00:02 phone sign in: ? help button (same "How this works" text as desktop) + Sign in options sheet (reset password, Discord, new with room code, how it works)
