@@ -191,6 +191,10 @@ input{font:inherit;color:inherit}
 .pick .pg.gif{grid-template-columns:repeat(2,1fr)}.pick .pg.gif button{aspect-ratio:auto}.pick .pg.gif img{width:100%;max-width:none;max-height:none;border-radius:8px}
 .pick small{display:block;text-align:center;font-size:11px;color:#8e8e93;padding:0 0 8px}
 
+.art{position:fixed;inset:0;z-index:45;background:#fff;transform:translateY(100%);transition:transform .42s cubic-bezier(.2,.9,.25,1);display:flex;flex-direction:column}.art.on{transform:none}
+.art .ah{flex:none;display:flex;align-items:center;justify-content:space-between;padding:calc(var(--safe-t) + 8px) 12px 6px}.art .ah button{width:36px;height:36px;border-radius:50%;background:#f2f2f7;display:grid;place-items:center}.art .ah svg{width:20px;height:20px}
+.art iframe{flex:1;border:0;width:100%}
+.tt .md img.up{opacity:.5}
 .out{display:block;margin:26px auto 0;color:#ff3b30;font-size:15px}
 </style>
 </head>
@@ -242,11 +246,14 @@ input{font:inherit;color:inherit}
  <div class="blog" id="bLog"></div>
  <div class="cmp"><div class="rpl" id="bRe" hidden><span>Replying to</span><b id="bReT"></b><button id="bReX" aria-label="Cancel reply">&#x2715;</button></div><div class="ln">
   <button class="ib" id="bEmo" aria-label="Emotes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="1.1" fill="currentColor" stroke="none"/><path d="M8.3 14.2a4.4 4.4 0 007.4 0" stroke-linecap="round"/></svg></button>
+  <button class="ib" id="bPic" aria-label="Photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 17l5-4.5 3.5 3 3-2.5L20 17"/></svg></button>
   <button class="ib" id="bGif" aria-label="GIFs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5.5" width="18" height="13" rx="3"/><text x="12" y="15.2" text-anchor="middle" font-size="7" font-weight="700" fill="currentColor" stroke="none" font-family="-apple-system,sans-serif">GIF</text></svg></button>
   <textarea id="bIn" rows="1" placeholder="Message"></textarea>
   <button class="ib snd" id="bSend" aria-label="Send" disabled><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l7 7-1.4 1.4L13 7.8V20h-2V7.8l-4.6 4.6L5 11z"/></svg></button></div></div>
 </div>
 <div class="sheetbg" id="pkBg" hidden></div><div class="pick" id="pk" hidden><div class="pt"><b id="pkT">Emotes</b><button id="pkX">Done</button></div><input id="pkQ" placeholder="Search GIFs" hidden><div class="pg" id="pkG"></div><small id="pkBy" hidden>GIFs from GIPHY</small></div>
+<div class="art" id="art" hidden><div class="ah"><button id="artX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button></div><iframe id="artF" title="Article"></iframe></div>
+<input type="file" id="bFile" accept="image/*" hidden>
 <nav class="tabs" id="tabs" hidden>
  <button class="on" data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 10.5L12 4l8 6.5V20h-5.5v-6h-5v6H4z"/></svg>Home</button>
  <button data-t="boards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg>Boards</button>
@@ -311,7 +318,7 @@ async function route(){const{data:{session}}=await sb.auth.getSession();if(!sess
  home();show('home')}
 /* ---------- home ---------- */
 const pics=new Map();
-async function picUrl(path){if(!path)return '';if(/^https?:/.test(path))return path;if(pics.has(path))return pics.get(path);try{const{data}=await sb.storage.from('media').createSignedUrl(path,3600);const u=data&&data.signedUrl||'';pics.set(path,u);return u}catch(e){return ''}}
+async function picUrl(path){if(!path)return '';if(/^(https?:|data:image\/)/.test(path))return path;if(pics.has(path))return pics.get(path);try{const{data}=await sb.storage.from('media').createSignedUrl(path,3600);const u=data&&data.signedUrl||'';pics.set(path,u);return u}catch(e){return ''}}
 function ago(t){const s=(Date.now()-new Date(t))/1000;if(s<60)return 'now';if(s<3600)return Math.floor(s/60)+'m';if(s<86400)return Math.floor(s/3600)+'h';return Math.floor(s/86400)+'d'}
 function greet(){const h=new Date().getHours();return h<5?'Good Night':h<12?'Good Morning':h<17?'Good Afternoon':h<22?'Good Evening':'Good Night'}
 function tick(){$('hTime').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});$('gm').textContent=greet();$('gr').textContent=greet()}
@@ -331,7 +338,12 @@ const W_I={
  storm:'<svg viewBox="0 0 24 24"><path fill="#fff" d="M7 14h10.5a4.5 4.5 0 00.4-9A6 6 0 006.4 6 4 4 0 007 14z"/><path fill="#ffd84a" d="M12.5 13l-3 5h2.5l-1 4 4-6h-2.6l1.4-3z"/></svg>'};
 function wcode(c,day){if(c===0)return {i:day?'sun':'moon',t:'Clear',k:day?'clear':'night'};if(c<=2)return {i:day?'psun':'cloud',t:'Partly cloudy',k:day?'clear':'night'};if(c===3)return {i:'cloud',t:'Cloudy',k:'cloud'};if(c<=48)return {i:'fog',t:'Fog',k:'cloud'};if(c<=67||(c>=80&&c<=82))return {i:'rain',t:'Rain',k:'rain'};if(c<=77||c===85||c===86)return {i:'snow',t:'Snow',k:'snow'};return {i:'storm',t:'Thunderstorms',k:'rain'}}
 let WXPL='Sacramento';
-async function weather(){let lat=38.58,lon=-121.49;if(ME.location)WXPL=String(ME.location).split(',')[0].trim()||WXPL;try{const sv=JSON.parse(LS.get('m.wxloc')||'null');if(sv){lat=sv.lat;lon=sv.lon}else if(ME.location){const g=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&name='+encodeURIComponent(String(ME.location).split(',')[0])).then(r=>r.json());const x=g&&g.results&&g.results[0];if(x){lat=x.latitude;lon=x.longitude;LS.set('m.wxloc',JSON.stringify({lat,lon}))}}}catch(e){}
+const STATES=/^(alabama|alaska|arizona|arkansas|california|colorado|connecticut|delaware|florida|georgia|hawaii|idaho|illinois|indiana|iowa|kansas|kentucky|louisiana|maine|maryland|massachusetts|michigan|minnesota|mississippi|missouri|montana|nebraska|nevada|new hampshire|new jersey|new mexico|new york|north carolina|north dakota|ohio|oklahoma|oregon|pennsylvania|rhode island|south carolina|south dakota|tennessee|texas|utah|vermont|virginia|washington|west virginia|wisconsin|wyoming|usa|us|united states)$/i;
+function geoHere(){return new Promise(res=>{if(!navigator.geolocation)return res(null);navigator.geolocation.getCurrentPosition(p=>res({lat:+p.coords.latitude.toFixed(3),lon:+p.coords.longitude.toFixed(3),pl:'My Location'}),()=>res(null),{timeout:8000,maximumAge:1800000})})}
+async function wxWhere(){let sv=null;try{sv=JSON.parse(LS.get('m.wxloc2')||'null')}catch(e){}if(sv&&Date.now()-(sv.at||0)<6*3600e3)return sv;
+ let w=await geoHere();if(!w&&ME.location){const city=String(ME.location).split(',')[0].trim();if(city&&!STATES.test(city)){try{const g=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&name='+encodeURIComponent(city)).then(r=>r.json());const x=g&&g.results&&g.results[0];if(x)w={lat:x.latitude,lon:x.longitude,pl:x.name}}catch(e){}}}
+ if(!w)w=sv||{lat:38.58,lon:-121.49,pl:'Sacramento'};w.at=Date.now();LS.set('m.wxloc2',JSON.stringify(w));return w}
+async function weather(){const W0=await wxWhere();const lat=W0.lat,lon=W0.lon;WXPL=W0.pl||'Sacramento';
  try{const j=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=auto&forecast_days=7').then(r=>r.json());
   const cur=j.current,dl=j.daily,w=wcode(cur.weather_code,cur.is_day),t=Math.round(cur.temperature_2m),hi=Math.round(dl.temperature_2m_max[0]);
   const today=wcode(dl.weather_code[0],1).t;$('wx').className='wx '+w.k;
@@ -356,12 +368,12 @@ async function overview(){const since=new Date(Date.now()-48*3600e3).toISOString
  const fill=(box,rows,empty)=>{box.innerHTML=rows.length?rows.map(r=>r.h).join(''):'<div class="none">'+empty+'</div>';box.querySelectorAll('.av[data-u]').forEach(e=>av(e,prof.get(e.dataset.u)))};
  // messages: one row per person, newest first
  const per=new Map();(msg.data||[]).forEach(m=>{if(!per.has(m.sender))per.set(m.sender,{m,n:0});per.get(m.sender).n++});
- const mr=[...per.values()].slice(0,4).map(({m,n})=>{const p=prof.get(m.sender)||{};const txt=m.kind==='msg'?(m.body==='(voicemail)'?'Voice message':m.body):(m.body||'Sent something');return {h:'<div class="row"><i class="av" data-u="'+esc(m.sender)+'"></i><div><b>'+esc(p.sn||'someone')+(n>1?' <span style="color:#8e8e93;font-weight:400">· '+n+'</span>':'')+'</b><p>'+esc(txt||'')+'</p></div><time>'+ago(m.created_at)+'</time></div>'}});
+ const mr=[...per.values()].slice(0,4).map(({m,n})=>{const p=prof.get(m.sender)||{};const txt=m.kind==='msg'?(m.body==='(voicemail)'?'Voice message':m.body):(m.body||'Sent something');return {h:'<div class="row tap" data-im="1"><i class="av" data-u="'+esc(m.sender)+'"></i><div><b>'+esc(p.sn||'someone')+(n>1?' <span style="color:#8e8e93;font-weight:400">· '+n+'</span>':'')+'</b><p>'+esc(txt||'')+'</p></div><time>'+ago(m.created_at)+'</time></div>'}});
  fill($('ovMsg'),mr,'No new messages');const nm=(msg.data||[]).length;$('ovMsgN').hidden=!nm;$('ovMsgN').textContent=nm;
- const posts=[...(bp.data||[]).map(r=>({u:r.uid,t:r.title||'New blog post',k:'blog',at:r.created_at})),...(ar.data||[]).map(r=>({u:r.uid,t:r.title||'New article',k:'article',at:r.published_at}))].sort((a,b)=>new Date(b.at)-new Date(a.at)).slice(0,4);
- fill($('ovPost'),posts.map(x=>({h:'<div class="row"><i class="av" data-u="'+esc(x.u)+'"></i><div><b>'+esc(x.t)+'</b><p>'+esc((prof.get(x.u)||{}).sn||'someone')+' · '+(x.k==='blog'?'blog post':'article')+'</p></div><time>'+ago(x.at)+'</time></div>'})),'Nothing new yet');
+ const posts=[...(bp.data||[]).map(r=>({id:r.id,u:r.uid,t:r.title||'New blog post',k:'blog',at:r.created_at})),...(ar.data||[]).map(r=>({id:r.id,u:r.uid,t:r.title||'New article',k:'article',at:r.published_at}))].sort((a,b)=>new Date(b.at)-new Date(a.at)).slice(0,4);
+ fill($('ovPost'),posts.map(x=>({h:'<div class="row tap" data-k="'+x.k+'" data-id="'+esc(x.id)+'"><i class="av" data-u="'+esc(x.u)+'"></i><div><b>'+esc(x.t)+'</b><p>'+esc((prof.get(x.u)||{}).sn||'someone')+' · '+(x.k==='blog'?'blog post':'article')+'</p></div><time>'+ago(x.at)+'</time></div>'})),'Nothing new yet');
  const cn=new Map((ch.data||[]).map(c=>[c.id,c])),busy=new Map();(bd.data||[]).forEach(m=>{const b=busy.get(m.channel)||{n:0,who:new Set(),at:m.created_at};b.n++;b.who.add(m.sender);busy.set(m.channel,b)});
- fill($('ovBoard'),[...busy.entries()].filter(([id])=>cn.has(id)).slice(0,4).map(([id,b])=>{const c=cn.get(id);return {h:'<div class="row tap" data-b="'+esc(id)+'"><i class="av sq" style="background:'+esc(c.color||'#8e8e93')+'">'+esc((c.name||'#')[0].toUpperCase())+'</i><div><b>'+esc(c.name||'board')+'</b><p>'+b.n+' message'+(b.n===1?'':'s')+' · '+b.who.size+' '+(b.who.size===1?'person':'people')+' talking</p></div><time>'+ago(b.at)+'</time></div>'}}),'It\u2019s quiet right now');$('ovBoard').querySelectorAll('[data-b]').forEach(r=>r.onclick=async()=>{if(!BD.list.length)await boardsLoad();openBoard(r.dataset.b)})}
+ fill($('ovBoard'),[...busy.entries()].filter(([id])=>cn.has(id)).slice(0,4).map(([id,b])=>{const c=cn.get(id);return {h:'<div class="row tap" data-b="'+esc(id)+'"><i class="av sq" style="background:'+esc(c.color||'#8e8e93')+'">'+esc((c.name||'#')[0].toUpperCase())+'</i><div><b>'+esc(c.name||'board')+'</b><p>'+b.n+' message'+(b.n===1?'':'s')+' · '+b.who.size+' '+(b.who.size===1?'person':'people')+' talking</p></div><time>'+ago(b.at)+'</time></div>'}}),'It\u2019s quiet right now');$('ovMsg').querySelectorAll('[data-im]').forEach(r=>r.onclick=()=>toast('IM is coming next'));$('ovPost').querySelectorAll('[data-k]').forEach(r=>r.onclick=()=>{if(r.dataset.k==='article')openArt(r.dataset.id);else toast('Reading blogs is coming next')});$('ovBoard').querySelectorAll('[data-b]').forEach(r=>r.onclick=async()=>{if(!BD.list.length)await boardsLoad();openBoard(r.dataset.b)})}
 function wxOpen(on){const o=$('wxOv'),b=$('wxBig');if(on){const r=$('wsm').getBoundingClientRect();b.style.setProperty('--ox',(r.left+r.width/2-12)+'px');b.style.setProperty('--oy',(r.top+r.height/2-14)+'px');o.hidden=b.hidden=false;requestAnimationFrame(()=>{o.classList.add('on');b.classList.add('on')})}else{o.classList.remove('on');b.classList.remove('on');setTimeout(()=>{o.hidden=b.hidden=true},420)}}
 $('wsm').onclick=()=>wxOpen(true);$('wxX').onclick=$('wxOv').onclick=()=>wxOpen(false);
 /* ---------- boards ---------- */
@@ -408,6 +420,15 @@ let gt=0,gtm=0;async function gifs(q){const my=++gt,g=$('pkG');g.innerHTML='<div
  g.querySelectorAll('[data-g]').forEach(b=>b.onclick=async()=>{pick(false);await bSend(b.dataset.g)})}
 $('pkQ').oninput=()=>{clearTimeout(gtm);gtm=setTimeout(()=>gifs($('pkQ').value.trim()),350)};
 $('bEmo').onclick=()=>pick(true,'emo');$('bGif').onclick=()=>pick(true,'gif');$('pkX').onclick=$('pkBg').onclick=()=>pick(false);
+function openArt(id){const a=$('art');$('artF').src='../articles/?solo=1#p-'+String(id).replace(/\D/g,'');a.hidden=false;requestAnimationFrame(()=>a.classList.add('on'))}
+$('artX').onclick=()=>{const a=$('art');a.classList.remove('on');setTimeout(()=>{a.hidden=true;$('artF').src='about:blank'},420)};
+/* photos in boards: shrink big phone photos, upload, then post */
+function shrink(f){return new Promise(res=>{if(!/^image\/(jpeg|png|webp|heic|heif)/i.test(f.type)||f.size<350000)return res(f);const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b?new File([b],'photo.jpg',{type:'image/jpeg'}):f),'image/jpeg',.86)};im.onerror=()=>{URL.revokeObjectURL(u);res(f)};im.src=u})}
+$('bPic').onclick=()=>$('bFile').click();
+$('bFile').onchange=async e=>{const f0=e.target.files&&e.target.files[0];e.target.value='';if(!f0||!BD.cur)return;if(!/^image\//.test(f0.type)){toast('Only photos for now');return}if(f0.size>15*1024*1024){toast('That photo is too big');return}
+ toast('Sending photo\u2026');const f=await shrink(f0);const ext=f.type==='image/png'?'png':f.type==='image/gif'?'gif':f.type==='image/webp'?'webp':'jpg';const path=ME.id+'/'+(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2))+'.'+ext;
+ const up=await sb.storage.from('media').upload(path,f,{contentType:f.type||'image/jpeg'});if(up.error){toast('Upload didn\u2019t go through');return}
+ const row={channel:BD.cur,sender:ME.id,kind:'msg',body:'',image:path};if(BD.re){row.style={re:BD.re};BD.re=null;$('bRe').hidden=true}const{error}=await sb.from('messages').insert(row);if(error){toast('Couldn\u2019t send that');return}bLoad()};
 /* tabs */
 $('hPfp').onclick=()=>toast('Your profile is coming next');
 $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.t==='home'){if($('home').classList.contains('on'))$('home').scrollTo({top:0,behavior:'smooth'});else show('home');return}if(b.dataset.t==='boards'){show('boards');boardsLoad();return}toast({boards:'Boards',read:'Reading',act:'Activity',im:'IM'}[b.dataset.t]+' is coming next')});

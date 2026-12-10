@@ -280,3 +280,4 @@
 - 00:14 she loves the long week strip (Mon..Sun, today boxed) -> back; weather is one wide tiny widget above it (tap opens the big one)
 - 00:16 video messages now expire at 24h (database), "How this works" says voice msgs 2h + video msgs 24h (desktop + phone). Activity tab icon = stacked cards
 - 00:18 "How this works": save video msgs/files to Shared stuff to keep them; blog posts + articles stay unless the writer sets an article to disappear
+- 00:21 phone: her pfp didn't load (stored as data: picture) -> fixed. Weather was guessing "California" (somewhere snowy) -> now uses the phone location if she allows it, else a real city from the profile, else Sacramento. Overview rows tap: articles open in the reader, messages/blogs say coming next. Boards: photo button (shrinks big phone photos, then posts)
