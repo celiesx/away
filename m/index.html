@@ -154,6 +154,8 @@ input{font:inherit;color:inherit}
 .bli .bi{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:16px;flex:none}
 .bli div{flex:1;min-width:0}.bli b{display:block;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bli p{margin:2px 0 0;font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@font-face{font-family:"Jacquard 12";src:url(Jacquard12.woff2) format("woff2");font-display:swap}
+.bli b.pxg{font-family:"Jacquard 12",var(--rf),serif;font-size:24px;font-weight:400;line-height:26px;letter-spacing:.2px}.bli b.pxg .lk{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:11px;line-height:1;vertical-align:middle}
 .bli time{font-size:13px;font-weight:700;color:#c9a227;flex:none}
 .bli .lk{font-size:12px;color:var(--sub)}
 /* board chat, like the Mastodon column */
@@ -332,7 +334,7 @@ body.th-dark .steps i{background:rgba(255,255,255,.14);color:#e5e5ea}body.th-dar
 .bkpin{padding:10px 0}.bkpin+.bkpin{border-top:.5px solid #e5e5ea}.bkpin small{display:block;font:12px/16px -apple-system,BlinkMacSystemFont,sans-serif;color:#8e8e93;margin-bottom:3px}.bkpin p{margin:0;word-wrap:break-word}.bkpin img.emo{height:1.3em;vertical-align:-.3em}
 .bke{font:italic 15px/22px var(--bkf);color:#8e8e93}
 .bkfx{position:absolute;inset:0;overflow:visible;pointer-events:none;z-index:5}
-.bh .bnm{cursor:pointer}
+.bh .bnm{cursor:pointer;display:flex;align-items:center;gap:4px;min-height:34px}.bh .bnm b{flex:0 1 auto;min-width:0}.bh .bnm .chv{width:17px;height:17px;flex:none;opacity:.6}
 </style>
 </head>
 <body>
@@ -386,7 +388,7 @@ body.th-dark .steps i{background:rgba(255,255,255,.14);color:#e5e5ea}body.th-dar
 
 
 <div id="boards" class="scr"><h1 class="lt">Boards</h1><div class="bl" id="bList"><div class="none" style="padding:16px">Loading&hellip;</div></div></div>
-<div id="board" class="scr"><div class="bh" id="bHead"><button class="bk" id="bBack" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div><small id="bSub">board</small><b id="bName"></b></div><button class="gear" id="bGear" aria-label="Board info"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.4 13a7.7 7.7 0 000-2l2-1.6-2-3.4-2.4 1a7.5 7.5 0 00-1.7-1L15 3.5h-4l-.4 2.5a7.5 7.5 0 00-1.7 1l-2.4-1-2 3.4L6.6 11a7.7 7.7 0 000 2l-2 1.6 2 3.4 2.4-1a7.5 7.5 0 001.7 1l.4 2.5h4l.4-2.5a7.5 7.5 0 001.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 110-7 3.5 3.5 0 010 7z" transform="translate(-1 0)"/></svg></button></div>
+<div id="board" class="scr"><div class="bh" id="bHead"><button class="bk" id="bBack" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="bnm" role="button" aria-label="Board info"><b id="bName"></b><svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg></div></div>
  <div class="blog" id="bLog"></div>
  <div class="cmp"><div class="rpl" id="bRe" hidden><span>Replying to</span><b id="bReT"></b><button id="bReX" aria-label="Cancel reply">&#x2715;</button></div><div class="ln">
   <button class="ib" id="bEmo" aria-label="Emotes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="1.1" fill="currentColor" stroke="none"/><path d="M8.3 14.2a4.4 4.4 0 007.4 0" stroke-linecap="round"/></svg></button>
@@ -574,7 +576,7 @@ async function busyNow(){const since=new Date(Date.now()-NOWMIN*60e3).toISOStrin
  const[bd,ch]=await Promise.all([sb.from('messages').select('channel,sender,created_at').not('channel','is',null).gt('created_at',since).order('created_at',{ascending:false}).limit(200),sb.from('channels').select('id,name,color')]);
  const cn=new Map((ch.data||[]).map(c=>[c.id,c])),busy=new Map();(bd.data||[]).forEach(m=>{const b=busy.get(m.channel)||{n:0,who:new Set(),at:m.created_at};b.n++;b.who.add(m.sender);busy.set(m.channel,b)});
  const rows=[];if(VOX.n)rows.push('<div class="row tap" data-vc="1"><i class="av sq" style="background:#34c759"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/></svg></i><div><b>Hangout</b><p>'+VOX.n+' '+(VOX.n===1?'person':'people')+' in voice right now</p></div><time>now</time></div>');
- [...busy.entries()].filter(([id])=>cn.has(id)).slice(0,4).forEach(([id,b])=>{const c=cn.get(id);rows.push('<div class="row tap" data-b="'+esc(id)+'"><i class="av sq" style="background:'+esc(c.color||'#8e8e93')+'">'+esc((c.name||'#')[0].toUpperCase())+'</i><div><b>'+esc(c.name||'board')+'</b><p>'+b.who.size+' '+(b.who.size===1?'person':'people')+' talking now</p></div><time>'+ago(b.at)+'</time></div>')});
+ [...busy.entries()].filter(([id])=>cn.has(id)).slice(0,4).forEach(([id,b])=>{const c=cn.get(id);rows.push('<div class="row tap" data-b="'+esc(id)+'"><i class="av sq" style="background:'+esc(c.color||'#8e8e93')+'">'+esc((c.name||'#')[0].toUpperCase())+'</i><div><b>'+esc(bnm(c.name))+'</b><p>'+b.who.size+' '+(b.who.size===1?'person':'people')+' talking now</p></div><time>'+ago(b.at)+'</time></div>')});
  const box=$('ovBoard');box.innerHTML=rows.length?rows.join(''):'<div class="none">It\u2019s quiet right now</div>';
  box.querySelectorAll('[data-b]').forEach(r=>r.onclick=async()=>{if(!BD.list.length)await boardsLoad();openBoard(r.dataset.b)});box.querySelectorAll('[data-vc]').forEach(r=>r.onclick=()=>toast('Voice is on the computer for now'))}
 function voiceWatch(){if(VOX.ch)return;try{const c=sb.channel('vc-hangout',{config:{presence:{key:'m-'+ME.id}}});VOX.ch=c;
@@ -588,13 +590,14 @@ async function profs(ids){const need=[...new Set(ids)].filter(x=>x&&!PROF.has(x)
 async function emotes(){if(EMO)return EMO;try{const{data}=await sb.from('emotes').select('name,data').order('name');EMO=(data||[]).filter(x=>/^data:image\//.test(x.data)||/^https:\/\/away-files\.celiesx\.workers\.dev\/pp\/[0-9a-f-]{36}\/prof\/[A-Za-z0-9_-]{8,40}\.(gif|png|jpg|webp)$/.test(x.data))}catch(e){EMO=[]}return EMO}
 function fmt(t){const map=Object.fromEntries((EMO||[]).map(e=>[e.name,e.data]));let h=esc(t||'');const gif=/^\s*(https:\/\/(?:media\d*|i)\.giphy\.com\/\S+?\.gif)\s*$/i.exec(t||'');if(gif)return {tx:'',md:'<img src="'+esc(gif[1])+'" alt="GIF">'};
  h=h.replace(/https?:\/\/[^\s<]+/g,u=>'<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>').replace(/(^|\s)@([A-Za-z0-9_.\-]+)/g,'$1<span class="at">@$2</span>').replace(/:([\w-]+):/g,(m,k)=>map[k]?'<img class="emo" src="'+esc(map[k])+'" alt="'+m+'">':m);return {tx:h,md:''}}
+function bnm(n){return '/a/'+String(n||'board').replace(/^[#\/]+/,'')}
 async function boardsLoad(){const[c,r]=await Promise.all([sb.from('channels').select('id,name,color,tags,topic,private,created_at').order('created_at',{ascending:false}),sb.from('messages').select('channel,created_at').not('channel','is',null).order('created_at',{ascending:false}).limit(400)]);
  const last={};(r.data||[]).forEach(m=>{if(!last[m.channel])last[m.channel]=m.created_at});BD.list=(c.data||[]).sort((a,b)=>new Date(last[b.id]||b.created_at)-new Date(last[a.id]||a.created_at));
- $('bList').innerHTML=BD.list.length?BD.list.map(c=>'<button class="bli" data-id="'+esc(c.id)+'"><i class="bi" style="background:'+esc(c.color||'#8e8e93')+'">'+esc((c.name||'#')[0].toUpperCase())+'</i><div><b>'+esc(c.name||'board')+(c.private?' <span class="lk">private</span>':'')+'</b><p>'+esc(c.topic||(Array.isArray(c.tags)?c.tags.join(' \u00b7 '):'')||' ')+'</p></div><time>'+(last[c.id]?ago(last[c.id]):'')+'</time></button>').join(''):'<div class="none" style="padding:16px">No boards yet</div>';
+ $('bList').innerHTML=BD.list.length?BD.list.map(c=>'<button class="bli" data-id="'+esc(c.id)+'"><i class="bi" style="background:'+esc(c.color||'#8e8e93')+'">'+esc((c.name||'#')[0].toUpperCase())+'</i><div><b class="pxg">'+esc(bnm(c.name))+(c.private?' <span class="lk">private</span>':'')+'</b><p>'+esc(c.topic||(Array.isArray(c.tags)?c.tags.join(' \u00b7 '):'')||' ')+'</p></div><time>'+(last[c.id]?ago(last[c.id]):'')+'</time></button>').join(''):'<div class="none" style="padding:16px">No boards yet</div>';
  $('bList').querySelectorAll('.bli').forEach(b=>b.onclick=()=>openBoard(b.dataset.id))}
 async function openBoard(id){BD.cur=id;BD.ch=BD.list.find(x=>x.id===id)||null;BD.re=null;$('bRe').hidden=true;$('bLog').innerHTML='';show('board');
  if(!BD.ch){const{data}=await sb.from('channels').select('id,name,color,tags,topic,private').eq('id',id).maybeSingle();BD.ch=data}
- const c=BD.ch||{};$('board').style.setProperty('--bc',c.color||'#1e5c8e');$('bName').textContent=c.name||'board';$('bSub').textContent=(c.private?'private board':'board')+(Array.isArray(c.tags)&&c.tags.length?' \u00b7 '+c.tags.join(' \u00b7 '):'');
+ const c=BD.ch||{};$('board').style.setProperty('--bc',c.color||'#1e5c8e');$('bName').textContent=bnm(c.name);
  try{sb.rpc('board_visit',{p_channel:id,p_view:true})}catch(e){}clearInterval(BD.hb);BD.hb=setInterval(()=>{if(BD.cur===id&&!document.hidden)try{sb.rpc('board_visit',{p_channel:id,p_view:false})}catch(e){}},120000);
  await emotes();await bLoad(true);
  try{if(BD.rt)sb.removeChannel(BD.rt)}catch(e){}BD.rt=sb.channel('mb-'+id).on('postgres_changes',{event:'*',schema:'public',table:'messages',filter:'channel=eq.'+id},pl=>{try{if(pl.eventType==='INSERT'&&pl.new&&pl.new.sender!==ME.id)ding(new RegExp('(^|\\s)@'+String(ME.sn||'').replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').test(pl.new.body||'')?'at':'bd')}catch(e){}clearTimeout(BD._t);BD._t=setTimeout(()=>{if(BD.cur===id)bLoad()},250)}).on('postgres_changes',{event:'*',schema:'public',table:'reactions'},p=>{const mid=(p.new&&p.new.message_id)||(p.old&&p.old.message_id);if(BD.cur===id&&(!mid||BD.msgs.some(m=>String(m.id)===String(mid)))){clearTimeout(BD._r);BD._r=setTimeout(async()=>{await rxLoad();bPaint()},250)}}).subscribe()}
@@ -624,7 +627,6 @@ const bIn=$('bIn');bIn.oninput=()=>{bIn.style.height='auto';bIn.style.height=Mat
 $('bSend').onclick=async()=>{const v=bIn.value;if(!v.trim())return;$('bSend').disabled=true;if(await bSend(v)){bIn.value='';bIn.oninput()}else $('bSend').disabled=false};
 $('bReX').onclick=()=>{BD.re=null;$('bRe').hidden=true};
 $('bBack').onclick=()=>{pick(false);bkOpen(false);clearInterval(BD.hb);try{if(BD.rt)sb.removeChannel(BD.rt)}catch(e){}BD.rt=null;BD.cur=null;show('boards');boardsLoad()};
-$('bGear').onclick=()=>toast('Board info is coming next');
 /* ---------- board info: pages you flip (tap the board name) ---------- */
 const BK={on:false,i:0,pages:[],busy:false,id:null};
 const BKN=['One','Two','Three','Four'];
@@ -642,7 +644,7 @@ async function bkLoad(){const id=BD.cur;const[s,p]=await Promise.all([sb.from('b
  P.push({t:'Files',q:files.length?bkPl(files.length,'file','files'):'',b:files.map(m=>{const pic=!m.file_name||/\.(png|jpe?g|gif|webp|heic)$/i.test(m.file_name);return '<a class="bkr" data-file="'+esc(m.image)+'"><i class="sq'+(pic?'':' doc')+'"'+(pic?' data-th="'+esc(m.image)+'"':'')+'>'+(pic?'':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>')+'</i><span><b>'+esc(m.file_name||'Photo')+'</b><small>'+nm(m.sender)+' · '+bkDay(m.created_at)+'</small></span></a>'}).join('')||'<div class="bke">No files yet.</div>'});
  return P}
 function bkPage(k){const p=BK.pages[k],c=BD.ch||{},el=document.createElement('div');el.className='bkp';
- el.innerHTML='<div class="bkh">'+esc(c.name||'board')+'</div><div class="bkl">Page '+BKN[k]+'</div><div class="bks">'+esc(p.t)+'</div>'+(p.q?'<p class="bkq">'+esc(p.q)+'</p>':'')+'<div class="bkb">'+p.b+'</div><div class="bkn">'+(k+1)+'</div>';
+ el.innerHTML='<div class="bkh">'+esc(bnm(c.name))+'</div><div class="bkl">Page '+BKN[k]+'</div><div class="bks">'+esc(p.t)+'</div>'+(p.q?'<p class="bkq">'+esc(p.q)+'</p>':'')+'<div class="bkb">'+p.b+'</div><div class="bkn">'+(k+1)+'</div>';
  el.querySelectorAll('[data-av]').forEach(async e=>{const u=await picUrl((PROF.get(e.dataset.av)||{}).avatar);if(u)e.style.backgroundImage='url("'+u+'")'});
  el.querySelectorAll('[data-th]').forEach(async e=>{const u=await picUrl(e.dataset.th);if(u)e.style.backgroundImage='url("'+u+'")'});
  el.querySelectorAll('[data-file]').forEach(a=>a.onclick=async()=>{if(BK.moved)return;const u=await picUrl(a.dataset.file);if(u)window.open(u,'_blank')});
@@ -679,7 +681,7 @@ async function bkOpen(on){const w=$('bkW'),bg=$('bkBg');if(on===BK.on)return;BK.
  const top=$('bHead').getBoundingClientRect().bottom+'px';w.style.top=bg.style.top=top;
  BK.id=BD.cur;BK.pages=await bkLoad()||[];if(!BK.on||BK.id!==BD.cur||!BK.pages.length){BK.on=false;return}BK.i=0;
  w.hidden=bg.hidden=false;requestAnimationFrame(()=>{bkShow();w.classList.add('on');bg.classList.add('on')})}
-$('bHead').querySelector('div').classList.add('bnm');$('bHead').querySelector('div').onclick=()=>bkOpen(!BK.on);$('bkBg').onclick=()=>bkOpen(false);bkWire();
+$('bHead').querySelector('.bnm').onclick=()=>bkOpen(!BK.on);$('bkBg').onclick=()=>bkOpen(false);bkWire();
 
 /* emote + GIF sheet */
 const EMJ=['❤️','😂','😭','🥺','😍','🥰','😊','😎','😮','😳','🙄','😤','😩','😴','🤔','🙈','💀','🔥','✨','🌸','👍','👎','👏','🙏','💯','🎉','💖','💔','😬','🤣','😅','😫','🥲','😺','🐱','🍓','☕','🌙','⭐','🎀'];
