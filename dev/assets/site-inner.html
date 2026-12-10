@@ -4593,7 +4593,7 @@ async function boot() {
   S.booting = false; renderAll();
 }
 boot();
-try { window.spToken = spToken; window.AM = { get S() { return S; }, spToken, mediaUrl, openConv, selectProfile, setMood, setAway, convOf, callStart, callAccept, callDecline, callHang, callMute }; } catch {}
+try { window.spToken = spToken; window.AM = { get S() { return S; }, poke: () => { if (!S.signedOn) return; const was = S.lastAct; S.lastAct = Date.now(); if (Date.now() - was > 120000) trackMe(); }, spToken, mediaUrl, openConv, selectProfile, setMood, setAway, convOf, callStart, callAccept, callDecline, callHang, callMute }; } catch {}
 })();
 </script>
 <script>addEventListener('load',()=>{const q=s=>document.querySelector(s);setTimeout(()=>{try{q('#soOpts').click();setTimeout(()=>{q('#soSwap').click();const f=(s,v)=>{const e=q(s);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))};f('#emIn','a@b.co');f('#pwIn','hunter22');f('#snIn','monica');f('#cdIn','pink moon');q('#soBtn').click();},300)}catch(e){}},200)});</script></body>

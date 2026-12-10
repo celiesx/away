@@ -235,3 +235,9 @@
 - DND showed as online -> shows red DND everywhere; DND from the voice channel menu now saves too
 - away/idle show the moon on profile pictures too (was a yellow dot)
 - deleted 37 extra Notion picture copies (she said yes)
+
+## 19:22
+- white corners under the mini player -> gone
+- status: one source (the app). DND/away/invisible set anywhere (buddy window, voice menus) shows the same everywhere; nothing flips it back to online
+- said idle while she was using the desk: desk activity now counts as active (also stops auto sign-off while on the desk)
+- clicking yourself: Start/desktop still opens your buddy profile; the expand button on your card opens your full Discord-style profile with Edit Profile
