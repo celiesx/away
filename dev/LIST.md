@@ -282,3 +282,4 @@
 - 00:18 "How this works": save video msgs/files to Shared stuff to keep them; blog posts + articles stay unless the writer sets an article to disappear
 - 00:21 phone: her pfp didn't load (stored as data: picture) -> fixed. Weather was guessing "California" (somewhere snowy) -> now uses the phone location if she allows it, else a real city from the profile, else Sacramento. Overview rows tap: articles open in the reader, messages/blogs say coming next. Boards: photo button (shrinks big phone photos, then posts)
 - 00:24 phone board chat: replies redone (curved line, tiny pfp, @name, preview with emotes, tap to jump). Tap a message -> Reply / React row (like Mastodon star). React = your emotes + a row of emojis; reactions show as chips, tap to add/remove, live. PC boards show the same reactions (tap to toggle)
+- 00:27 phone sign in: dropped "Sign in options" (the ? covers help). Now: Sign In, Discord, Forgot password?, New here? + the ? in the corner
