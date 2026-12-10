@@ -241,3 +241,14 @@
 - status: one source (the app). DND/away/invisible set anywhere (buddy window, voice menus) shows the same everywhere; nothing flips it back to online
 - said idle while she was using the desk: desk activity now counts as active (also stops auto sign-off while on the desk)
 - clicking yourself: Start/desktop still opens your buddy profile; the expand button on your card opens your full Discord-style profile with Edit Profile
+
+## 19:36
+- full now-playing screen (click album art in the bar): big art, star, ..., volume slider, Playing Next on the right, mini player button
+- tall mini copied from Apple: art to the edges, list + volume buttons, star + ..., Continue Playing / From
+- ... menu: Add to Playlist, Favorite, Show in Spotify, Share, Hide Large Artwork, Hide Playing Next
+- playlist toolbar: down + ... share one pill like Apple, filled icons
+- mac scrollbars on all Apple-style windows
+- drag Spotify from its top area, mini from anywhere
+- double-click no longer makes windows full screen
+- Spotify tray icon: stays after reload, next to Away Tunes, smaller; tray icons can be dragged to reorder (saved)
+- lyrics: no scraping; offered Genius link button, she was unhappy about it
