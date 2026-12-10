@@ -2346,6 +2346,7 @@ html body .fpx .fpdot.away::after{content:'';position:absolute;left:-8%;top:-8%;
 html body .fpx .fpdot.dnd{background:#f23f43}
 html body .fpx .fpdot.dnd::after{content:'';position:absolute;left:24%;top:39%;width:52%;height:22%;border-radius:3px;background:var(--fp1)}
 .bon.dn i{background:#e5484d!important}
+html body .fpx .fpib[data-a=fol]{background:none!important;box-shadow:none!important;width:30px}html body .fpx .fpib[data-a=fol] img{width:20px;height:20px;filter:grayscale(1);opacity:.45;transition:filter .15s,opacity .15s}html body .fpx .fpib[data-a=fol]:hover img{opacity:.75}html body .fpx .fpib[data-a=fol].on img{filter:none;opacity:1}
 html body .fpx .fpib[data-a=call],html body .fpx .fpib[data-a=star]{background:none!important;box-shadow:none!important;width:30px}
 html body .fpx .fpib[data-a=call] img,html body .fpx .fpib[data-a=star] img{width:22px;height:22px}
 html body .bvfpcard>.fpx{zoom:.84}
@@ -11895,7 +11896,7 @@ function fpvHtml(n,tab){const {p,id,S}=fpvProf(n),e=bEsc;if(!p)return '<div clas
  const L=likesOf({theme:t}),links=(p.links||[]).filter(l=>l&&l.url),st=(()=>{try{return modeOf(n)}catch(z){return 'off'}})();
  const fr=(()=>{try{return frState(n)}catch(z){return ''}})();
  const ib=(k,img,ttl)=>'<button class="fpib" data-a="'+k+'" title="'+ttl+'"><img src="'+img+'" alt=""></button>';
- const btns='<div class="fpbr"><button class="fpmsg" data-a="msg"><img src="'+FCHAT+'" alt="">Message</button>'+ib('blog',EXT.blogwin,n+'’s blog')+ib('call',FPHONE,'Call '+n)+ib('star',STARI,'Give a star (once a day)')+'<button class="fpib" data-a="more" title="More">'+FP_I.dots+'</button></div>';
+ const btns='<div class="fpbr"><button class="fpmsg" data-a="msg"><img src="'+FCHAT+'" alt="">Message</button>'+ib('blog',EXT.blogwin,n+'’s blog')+ib('call',FPHONE,'Call '+n)+ib('star',STARI,'Give a star (once a day)')+ib('fol',NBELL,'Follow')+'<button class="fpib" data-a="more" title="More">'+FP_I.dots+'</button></div>';
  const wid=fpWidgets(p).map(x=>{const head=(ttl)=>'<div class="fpwh2"><span class="fpwt"><b>'+e(ttl)+'</b></span></div>';
   if(x.t==='fav'){const F=fpvFriends(p.top,S);return F.length?'<section class="fpw">'+head('Favorite friends')+'<div class="fpfav">'+F.map(f=>'<button class="fpfi" data-peer="'+e(f.sn)+'"><span class="fpfrp" style="'+(f.pic?'background-image:url(&quot;'+fpU(f.pic)+'&quot;)':'')+'"></span><div><b>'+e(f.sn)+'</b><small>'+e(f.mood)+'</small></div></button>').join('')+'</div></section>':''}
   if(x.t==='likes'){const R=[['food','food'],['music','music'],['drinks','drinks'],['places','places'],['other','and']].filter(r=>L[r[0]]);return R.length?'<section class="fpw">'+head('Likes')+R.map(r=>'<div class="fplk"><i>'+r[1]+'</i><span>'+e(L[r[0]])+'</span></div>').join('')+'</section>':''}
@@ -11923,9 +11924,10 @@ function fpvWire(root,n,redraw,close){const {p,id}=fpvProf(n);
  root.querySelectorAll('[data-fpt]').forEach(a=>a.onclick=()=>redraw(a.dataset.fpt));
  root.querySelectorAll('[data-peer]').forEach(b=>b.onclick=()=>{close&&close();openPeer(b.dataset.peer)});
  root.querySelectorAll('[data-board]').forEach(b=>b.onclick=()=>{close&&close();try{openBoardByName(b.dataset.board.replace(/[^\w-]/g,''))}catch(z){}});
+ root.querySelectorAll('.fpib[data-a=fol]').forEach(b=>{b.dataset.id=id||''});try{folPaint()}catch(z){}
  root.querySelectorAll('.fpbr [data-a]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const a=b.dataset.a;
   if(a==='msg'){close&&close();openDM(n)}else if(a==='blog'){close&&close();openAway();addTab('p_'+n,n,picOf(n))}else if(a==='call'){close&&close();callOut(n)}
-  else if(a==='gift')peerInfo(n,'bday',b);else if(a==='star')starGive(n,b);else if(a==='env')redraw('favs');
+  else if(a==='fol')folToggle(n,id,b);else if(a==='gift')peerInfo(n,'bday',b);else if(a==='star')starGive(n,b);else if(a==='env')redraw('favs');
   else if(a==='more'){const f=(()=>{try{return frState(n)}catch(z){return ''}})();fpMenu(b,[[f==='friend'?'Friends ✓':f==='sent'?'Friend request sent':f==='got'?'Accept friend request':'Add Friend',()=>{if(f==='friend')tip('You and '+n+' are friends');else if(f==='sent')tip('Waiting on '+n);else frAdd(n)}],[FAVS.includes(n)?'Remove from Favorites':'Add to Favorites',()=>favToggle(n)],['Health stuff',()=>peerInfo(n,'health',b)],['Leave a comment',()=>redraw('wall')],['<span class="fpdanger">Thumbs down</span>',()=>downForm(n,b)]])}});
  if(root.querySelector('.fpact')&&id){(async()=>{const host=root.querySelector('.fpact');const sb=(typeof ASB==='function'?ASB():DSB());let posts=[];try{const r=await sb.from('blog_posts').select('id,title,body,image,mood,created_at').eq('uid',id).order('created_at',{ascending:false}).limit(20);posts=r.data||[]}catch(e){}if(!host.isConnected)return;host.innerHTML=posts.length?posts.map(q=>'<div class="fpw fpent"><small class="fpdt">'+new Date(q.created_at).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})+'</small>'+(q.title?'<b class="fpet">'+bEsc(q.title)+'</b>':'')+(q.image?'<img class="fpei" data-path="'+bEsc(q.image)+'" alt="">':'')+'<p>'+bEsc(String(q.body||'').slice(0,280))+(String(q.body||'').length>280?'…':'')+'</p></div>').join(''):'<small class="fpph">no entries yet</small>';host.querySelectorAll('img[data-path]').forEach(async im=>{try{const {data}=await sb.storage.from('media').createSignedUrl(im.dataset.path,3600);if(data&&data.signedUrl)im.src=data.signedUrl;else im.remove()}catch(e){im.remove()}})})()}}
 function fpOpen(n,full){const me=isMeSn(n);if(me&&!full){openProfile();return}const id='fp_'+n.replace(/\W/g,'');if(wins[id]){show(id);return}
@@ -12214,6 +12216,20 @@ function sxDragWire(w){if(w._sxd)return;w._sxd=1;const ok=e=>{if(e.button||e.tar
   const up=()=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);if(moved)try{cover(0)}catch(z){}};el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)})}
 setInterval(()=>{const w=wins.spot;if(w){sxDragWire(w);w.classList.toggle('sxnoart',!!SX.ui.noart);w.classList.toggle('sxnoq',!!SX.ui.noq);w.classList.toggle('sxfq',!!SX.ui.fq)}},700);
 
+/* Follow = you get a notification when they post a blog post or an article (no follower counts) */
+const FOL={ids:new Set(),ok:false};
+async function folLoad(){try{const {data,error}=await DSB().from('follows').select('followee');if(error)return;FOL.ids=new Set((data||[]).map(r=>r.followee));FOL.ok=true;folPaint()}catch(e){}}
+function folPaint(){document.querySelectorAll('.fpib[data-a=fol]').forEach(b=>{const on=!!b.dataset.id&&FOL.ids.has(b.dataset.id);b.classList.toggle('on',on);b.title=on?'Following \u2014 you get a notification when they post':'Follow \u2014 get a notification when they post'})}
+async function folToggle(n,id,b){if(!id){tip('Couldn\u2019t find '+n+' yet, try again in a sec');return}const sb=DSB(),on=FOL.ids.has(id);
+ if(on){FOL.ids.delete(id);folPaint();const {error}=await sb.from('follows').delete().eq('followee',id);if(error){FOL.ids.add(id);folPaint();tip('Couldn\u2019t unfollow, try again');return}tip('Unfollowed '+n)}
+ else{FOL.ids.add(id);folPaint();const {error}=await sb.from('follows').insert({followee:id});if(error){FOL.ids.delete(id);folPaint();tip('Couldn\u2019t follow, try again');return}try{if(!localStorage.getItem('fol.since'))localStorage.setItem('fol.since',new Date().toISOString())}catch(z){}tip('You\u2019ll get a notification when '+n+' posts')}}
+async function folCheck(){if(document.hidden||!FOL.ok||!FOL.ids.size)return;let since='';try{since=localStorage.getItem('fol.since')||''}catch(z){}const now=new Date().toISOString();if(!since){try{localStorage.setItem('fol.since',now)}catch(z){}return}
+ const sb=DSB(),ids=[...FOL.ids];const [bp,ar]=await Promise.all([sb.from('blog_posts').select('id,uid,title,created_at').in('uid',ids).gt('created_at',since).order('created_at').limit(20),sb.from('articles').select('id,uid,title,published_at').in('uid',ids).eq('status','live').gt('published_at',since).order('published_at').limit(20)]);
+ if(bp.error&&ar.error)return;const snOf=id=>{for(const k in REALIDS)if(REALIDS[k]===id)return k;return ''};
+ (bp.data||[]).forEach(r=>{const n=snOf(r.uid);if(!n)return;ntAdd({kind:'post',who:n,title:n+' posted on their blog',text:r.title||'new post',pic:picOf(n),open:()=>{openAway();addTab('p_'+n,n,picOf(n))}})});
+ (ar.data||[]).forEach(r=>{const n=snOf(r.uid);if(!n)return;ntAdd({kind:'post',who:n,title:n+' published an article',text:r.title||'',pic:picOf(n),open:()=>openArtWin(r.id,r.title)})});
+ try{localStorage.setItem('fol.since',now)}catch(z){}}
+setTimeout(async()=>{await folLoad();folCheck()},15000);setInterval(folCheck,300000);
 /* little Spotify icon in the taskbar while Spotify is playing */
 function sxTray(){const play=!!(SX.now&&SX.now.on),keep=sxTrayMode();let b=$('spTray');if(!play&&!keep){b&&b.remove();return}if(!b){const mb=$('musBtn'),anc=$('trMsg')||$('ntWrap');if(!anc&&!mb)return;b=document.createElement('img');b.className='tri';b.id='spTray';b.src=SPOTICO;if(mb&&mb.parentElement&&mb.parentElement.classList.contains('tray'))mb.after(b);else anc.before(b);b.onclick=()=>{const w=wins.spot;if(w&&sxTrayMode()&&!w.classList.contains('hide')&&w.classList.contains('top')){w.classList.add('hide');return}openSpotify()};b.oncontextmenu=e=>{e.preventDefault();e.stopPropagation();sxTrayMenu(e)}}b.title=SX.now.t?'Spotify: '+SX.now.t+' – '+SX.now.a:'Spotify'}
 async function sxWatch(){if(document.hidden)return;if(wins.spot&&wins.spot.isConnected)return;if(!await spTok())return;const j=await sxApi('me/player/currently-playing');if(!j||j.err)return;if(!j.item){SX.now.on=false;sxTray();return}const t=sxTrack(j.item)||{};Object.assign(SX.now,{t:t.name,a:t.art,img:t.img,big:t.big,uri:t.uri,len:(t.ms||1)/1000,pos:(j.progress_ms||0)/1000,at:Date.now(),on:sxLk('on',!!j.is_playing),none:false});sxTray()}

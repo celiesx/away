@@ -252,3 +252,7 @@
 - double-click no longer makes windows full screen
 - Spotify tray icon: stays after reload, next to Away Tunes, smaller; tray icons can be dragged to reorder (saved)
 - lyrics: no scraping; offered Genius link button, she was unhappy about it
+
+## 23:25
+- Follow: bell on someone's profile (next to the star). On = you get a notification when they post a blog post or publish an article. No follower counts (Activity already shows everything). Saved in a follows table so it works on any device
+- she mentioned IG reference photos for it from before; not in this chat, asked her to resend if she wants it matched
