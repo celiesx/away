@@ -273,3 +273,7 @@
 - refs saved for later: Substack home feed (notes, People to follow, + composer with poll), article reader dark mode with floating like/comment/restack bar and comments
 - 00:02 phone sign in: ? help button (same "How this works" text as desktop) + Sign in options sheet (reset password, Discord, new with room code, how it works)
 - 00:04 phone profile editor = same look as the desktop editor (edit right on the profile). Profile itself syncs everywhere; only phone appearance (background colour, text size) is separate. She said okie
+- 00:06 phone home: tiny weather widget (place, temp, icon, condition, H/L) + tiny calendar widget (day, date, week); tap weather -> big Good Morning + 7-day view opens
+- phone Boards tab: list (board names + gold last-post times), board chat like the Mastodon column (square avatars, name @handle, time, reply), emotes + GIF sheet, replies, live updates. Same messages as PC. GIFs sent from phone show as pictures on PC too. NEXT: voice messages, board info (gear), photos
+- refs saved in private page "Away phone references" (artifact) + memory
+- 00:08 asked: message times. DB: texts 24h, photos/files 24h, voice msgs 2h, video msgs (.vid) 30 days (desk only shows 24h) -> asked her whether to make video 24h

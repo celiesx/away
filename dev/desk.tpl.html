@@ -10619,7 +10619,7 @@ function openBoard(key){clearTimeout(BV._ht);bvHovOff();try{if(!$('pageOv'))open
  const sb=bvSB();if(sb&&!BV.viewed[BV.cur]){BV.viewed[BV.cur]=1;sb.rpc('board_visit',{p_channel:BV.cur,p_view:true}).then(()=>bvLoad(BV.cur),()=>bvLoad(BV.cur))}else bvLoad(BV.cur);bvLive(BV.cur)}
 function openBoardByName(n){const b=BV.list.find(x=>x.name===n);if(b)openBoard(b.id);else tip('can\'t find #'+n)}
 function realBoards(){return BV.list.map(c=>[c.id,c.name])}
-function bvText(s){const e=bEsc(s||'');return e.replace(/https?:\/\/[^\s<]+/g,u=>{const raw=u.replace(/&amp;/g,'&');const sp=/^https:\/\/open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist|episode|artist)\/([A-Za-z0-9]+)/.exec(raw);
+function bvText(s){const gf=/^\s*(https:\/\/(?:media\d*|i)\.giphy\.com\/\S+?\.gif)\s*$/i.exec(s||'');if(gf)return '<img class="bvimg" src="'+bEsc(gf[1])+'" alt="GIF">';const e=bEsc(s||'');return e.replace(/https?:\/\/[^\s<]+/g,u=>{const raw=u.replace(/&amp;/g,'&');const sp=/^https:\/\/open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album|playlist|episode|artist)\/([A-Za-z0-9]+)/.exec(raw);
   if(sp)return '<iframe class="bvsp" src="https://open.spotify.com/embed/'+sp[1]+'/'+sp[2]+'" height="'+(sp[1]==='track'||sp[1]==='episode'?80:152)+'" frameborder="0" allow="encrypted-media" loading="lazy"></iframe>';
   return '<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>'}).replace(/(^|\s)@([A-Za-z0-9_.\-]+)/g,'$1<b class="bvat">@$2</b>')}
 function bvMedia(m){if(!m.image)return '';const u=(bUrl.c&&bUrl.c[m.image]&&bUrl.c[m.image].u)||'';const e=bEsc;
