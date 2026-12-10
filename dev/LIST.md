@@ -183,3 +183,9 @@
 - explain Webcam vs video message
 - resize under taskbar: fixed earlier today, she should check after refresh
 - Daily reads: later
+
+## 18:05
+- video window: button was huge vs her Photo Booth pics -> light Photo Booth look, small red button. DONE
+- share button on video/voice player -> "Save to my computer" + "Save to Shared stuff". DONE
+- confirm: posts fix works on everyone's page (it was the same code for all)
+- tags: her idea = each board has a tag, if you're on the board you can pick it in Edit Profile (like Discord). + pronouns. PLAN, confirm details
