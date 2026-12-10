@@ -154,3 +154,23 @@
 - 14:03 Articles: images too big -> Small / Medium / Normal / Full picker when you click an image in the editor (like Substack). DONE + tested
 - 14:06-14:08 YES status = its own box (no 'Status:' label) w/ emote button; emoji tab in Edit Away Message = full set (154), no GIF tab. DONE + tested
 - 14:04 her video: VC alone, clicking yourself = you twice + skinny glitch -> fixed (alone click does nothing, no glitch, tidier strip)
+
+## 14:12-17:45 burst
+- [DONE] every window resizable from all 4 corners (she could only grab 1 corner on mini player)
+- [DONE] Spotify mini: traffic lights moved up off the cover ("fire should be more up" = guessed lights), playing bars animate
+- [DONE] Spotify mini -> big opens centered (was off to the side)
+- explain: bars = now-playing animation; headphones = back to big player; owner of the Spotify app doesn't need adding
+- Spotify plays on phone/laptop, not in the website; "before it played on the website" -> propose site as its own Spotify speaker (Web Playback SDK). ASK
+- Status in Edit Away Message = full second box WITH toolbar (colors, fonts, sizes, B/I/U, link, emote) under the away box, tall narrow window
+- Mail thread order: newest to oldest (clicked card shouldn't be stuck on top)
+- Video message window: "we didn't agree on this", red button too huge -> shrink; ask what she didn't agree on
+- New message notif click opens Messages list instead of the DM; notif doesn't clear unless you clear it there too
+- Emotes not showing in status: Messages list (":mlem:"), IM header, favorite friends card ("Hiiiii" missing :stare:)
+- Profile: "Board" tab shows favorite friends, then a Favorites tab -> confusing
+- Profile comment box: too much empty space at bottom
+- Windows can go below the taskbar -> shouldn't
+- IM View menu: just "X's profile" (opens the hover card, expand for full)
+- Daily reads page needs a revamp (later, needs direction)
+- Profile comments: posted a comment on kimchi's profile, doesn't show up -> BUG
+- Discord idea: pronouns + people can decorate the tag thing -> she thinks cute. ASK
+- DONE 17:50: status full box w/ toolbar; mail newest->oldest; video window + red button smaller; New Messages notif opens the DM + clears, opening an IM clears its notifs; emotes in Messages list / IM header / favorite friends / profile status / hover card; IM View = just profile card; Favorites tab = favorite friends only (Boards section removed); profile comment box tighter; comments now listed under the composer on the profile page; windows can't be resized under the taskbar and open above it
