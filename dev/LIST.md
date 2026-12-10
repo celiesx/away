@@ -215,3 +215,4 @@
 - star shrank when filled -> same size now. DONE
 - corners on rounded windows were partly clipped by the curve -> bigger grab areas. DONE
 - she offered her password: I can't type passwords; used the sign-in card instead (she types it)
+- 18:45 shuffle/repeat needed double clicks (bar rebuilt under the mouse + Spotify's slow status flipped it back) -> one click works now. DONE + tested
