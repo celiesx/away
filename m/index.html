@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="theme-color" content="#f2f2f7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Away Message</title>
+<link rel="icon" href="../icon-64.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+:root{--bg:#f2f2f7;--card:#fff;--fg:#1c1c1e;--sub:#8e8e93;--line:rgba(60,60,67,.14);--ac:#1c1c1e;--tint:#f2f2f7;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+input{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.scr{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.scr.on{opacity:1;transform:none;pointer-events:auto}
+/* boot */
+#boot{display:grid;place-items:center}
+#boot img{width:64px;height:64px;border-radius:15px;box-shadow:0 8px 24px rgba(0,0,0,.12);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(.94);opacity:.7}}
+/* sign in */
+#login{padding:calc(var(--safe-t) + 56px) 20px calc(var(--safe-b) + 30px)}
+.lgwrap{max-width:420px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
+.lgicon{width:84px;height:84px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.13);margin-bottom:22px}
+.lgt{font-size:30px;font-weight:700;letter-spacing:-.4px;margin:0 0 6px;text-align:center}
+.lgs{font-size:15px;color:var(--sub);margin:0 0 26px;text-align:center}
+.grp{width:100%;background:var(--card);border-radius:14px;overflow:hidden;margin-bottom:14px}
+.grp label{display:flex;align-items:center;min-height:50px;padding:0 16px;gap:12px}
+.grp label+label{border-top:.5px solid var(--line)}
+.grp label span{width:106px;flex:none;font-size:16px;white-space:nowrap}
+.grp input{flex:1;min-width:0;border:0;outline:0;background:none;font-size:16px;height:48px}
+.grp input::placeholder{color:#c7c7cc}
+.pbtn{width:100%;height:52px;border-radius:26px;background:#1c1c1e;color:#fff;font-size:17px;font-weight:600;transition:transform .15s,opacity .2s}
+.pbtn:active{transform:scale(.97)}.pbtn:disabled{opacity:.45}
+.sbtn{width:100%;height:52px;border-radius:26px;background:var(--card);font-size:16px;font-weight:600;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:9px}
+.sbtn svg{width:22px;height:22px}
+.lnk{color:#007aff;font-size:15px;margin-top:16px}
+.orl{display:flex;align-items:center;gap:12px;width:100%;color:var(--sub);font-size:13px;margin:18px 0 4px}.orl::before,.orl::after{content:'';flex:1;height:.5px;background:var(--line)}
+.err{width:100%;color:#ff3b30;font-size:14px;text-align:center;min-height:20px;margin:0 0 8px}
+.ok{color:#34c759}
+.hint{font-size:13px;color:var(--sub);text-align:center;margin:10px 4px 0;line-height:1.45}
+.mode{width:100%;display:flex;flex-direction:column;align-items:center;animation:mfade .4s ease}
+@keyframes mfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* closed */
+#closed{display:grid;place-items:center;padding:30px;text-align:center}
+#closed h2{font-size:24px;margin:18px 0 6px}#closed p{color:var(--sub);margin:0 0 22px}
+/* home */
+#home{padding-bottom:calc(var(--safe-b) + 110px);background:var(--bg)}
+.tintbg{position:absolute;left:0;right:0;top:0;height:420px;background:linear-gradient(180deg,var(--tint),var(--bg));pointer-events:none}
+.hd{position:relative;display:flex;align-items:center;gap:10px;padding:calc(var(--safe-t) + 14px) 18px 6px}
+.hd .pfp{width:38px;height:38px;border-radius:50%;background:#d1d1d6 center/cover;flex:none;box-shadow:0 0 0 2px #fff}
+.hd b{font-size:17px;font-weight:600;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd time{font-size:13px;font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums;background:rgba(255,255,255,.7);padding:4px 10px;border-radius:12px}
+.sec{position:relative;margin:14px 16px 0}
+.rise{opacity:0;transform:translateY(12px);animation:rise .6s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+/* weather, copied from the iPhone greeting + 7-day forecast */
+.wx{border-radius:26px;overflow:hidden;position:relative;color:#fff;padding:30px 18px 18px;background:linear-gradient(180deg,#8e939b,#6e737b);box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.wx.clear{background:linear-gradient(180deg,#4a90d9,#7cb4ea)}.wx.night{background:linear-gradient(180deg,#1d2b4a,#34466c)}.wx.cloud{background:linear-gradient(180deg,#8e939b,#6e737b)}.wx.rain{background:linear-gradient(180deg,#7d828a,#5f646c)}.wx.snow{background:linear-gradient(180deg,#a3abb6,#828a96)}
+.wx .drops{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.wx .drops i{position:absolute;top:-30px;width:1.5px;height:22px;border-radius:2px;background:linear-gradient(transparent,rgba(255,255,255,.8));animation:drop 1.1s linear infinite}
+@keyframes drop{to{transform:translateY(560px)}}
+.gm{position:relative;text-align:center;font-size:40px;font-weight:400;letter-spacing:-.3px;margin:0}
+.gms{position:relative;text-align:center;font-size:17px;color:rgba(255,255,255,.72);margin:8px auto 0;max-width:330px;line-height:1.35}
+.gmt{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0 18px}
+.gmt svg{width:68px;height:68px}
+.gmt b{font-size:64px;font-weight:300;letter-spacing:-2px;line-height:1}
+.fc{position:relative;border-radius:20px;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:2px 14px 4px}
+.fch{display:flex;align-items:center;gap:9px;font-size:13px;letter-spacing:.3px;color:rgba(255,255,255,.75);padding:11px 0 9px;border-bottom:.5px solid rgba(255,255,255,.3)}
+.fch svg{width:17px;height:17px}
+.fr{display:grid;grid-template-columns:62px 52px 34px 1fr 34px;align-items:center;gap:6px;height:52px;border-bottom:.5px solid rgba(255,255,255,.3)}
+.fr:last-child{border-bottom:0}
+.fr .d{font-size:18px}
+.fr .ic{display:flex;flex-direction:column;align-items:center;line-height:1}
+.fr .ic svg{width:24px;height:24px}
+.fr .ic small{font-size:11px;color:#9fd2ff;margin-top:2px;font-weight:600}
+.fr .lo{text-align:right;font-size:18px;color:rgba(255,255,255,.6)}.fr .hi{font-size:18px}
+.fr .bar{height:5px;border-radius:3px;background:rgba(0,0,0,.28);position:relative}
+.fr .bar u{position:absolute;top:0;bottom:0;border-radius:3px;background:#b7e8a8}
+.fr .bar s{position:absolute;top:-1.5px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.3);margin-left:-4px}
+/* tiny week */
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;background:var(--card);border-radius:20px;padding:8px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.wk div{display:flex;flex-direction:column;align-items:center;padding:6px 0;border-radius:13px;color:#aeaeb2}
+.wk small{font-size:12px}.wk b{font-size:17px;font-weight:500;color:#3a3a3c;margin-top:2px}
+.wk .td{background:#f2f2f7}.wk .td small{color:#3a3a3c}.wk .td b{font-weight:700;color:#1c1c1e}
+/* overview */
+.ovt{display:flex;align-items:baseline;justify-content:space-between;margin:26px 20px 8px}
+.ovt h3{font-size:22px;font-weight:700;margin:0;letter-spacing:-.3px}.ovt span{font-size:14px;color:var(--sub)}
+.card{background:var(--card);border-radius:20px;padding:4px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.ch{display:flex;align-items:center;gap:8px;padding:12px 16px 6px;font-size:14px;font-weight:600;color:#3a3a3c}
+.ch svg{width:17px;height:17px;color:#636366}
+.ch em{margin-left:auto;font-style:normal;font-size:13px;font-weight:600;color:#fff;background:#ff3b30;border-radius:10px;padding:1px 8px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 16px;position:relative}
+.row+.row::before{content:'';position:absolute;left:66px;right:0;top:0;height:.5px;background:var(--line)}
+.row .av{width:40px;height:40px;border-radius:50%;background:#e5e5ea center/cover;flex:none}
+.row .av.sq{border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:700}
+.row div{flex:1;min-width:0}
+.row b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row p{margin:1px 0 0;font-size:14px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row time{font-size:12px;color:var(--sub);flex:none;align-self:flex-start;margin-top:3px}
+.none{padding:8px 16px 14px;font-size:14px;color:var(--sub)}
+/* tab bar, like Substack's */
+.tabs{position:fixed;left:14px;right:14px;bottom:calc(var(--safe-b) + 10px);display:flex;justify-content:space-around;padding:6px;border-radius:34px;background:rgba(250,250,252,.78);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);box-shadow:0 8px 30px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.08);z-index:20}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 5px;border-radius:26px;font-size:10.5px;font-weight:500;color:#3a3a3c;transition:background .2s}
+.tabs button svg{width:25px;height:25px}
+.tabs button.on{background:rgba(120,120,128,.14);color:#1c1c1e}
+.toast{position:fixed;left:50%;bottom:calc(var(--safe-b) + 92px);transform:translate(-50%,10px);background:rgba(30,30,32,.9);color:#fff;font-size:14px;padding:9px 16px;border-radius:18px;opacity:0;transition:all .3s;z-index:30;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.out{display:block;margin:26px auto 0;color:#ff3b30;font-size:15px}
+</style>
+</head>
+<body>
+<div id="boot" class="scr on"><img src="../icon-192.png" alt=""></div>
+
+<div id="login" class="scr"><div class="lgwrap">
+ <img class="lgicon" src="../icon-192.png" alt="">
+ <div id="lgMode" class="mode"></div>
+</div></div>
+
+<div id="closed" class="scr"><div><img class="lgicon" src="../icon-192.png" alt=""><h2>Away is under construction</h2><p>The phone version is still being built. Check back soon!</p><button class="pbtn" id="clOut" style="width:220px">Sign out</button></div></div>
+
+<div id="home" class="scr">
+ <div class="tintbg"></div>
+ <div class="hd rise"><i class="pfp" id="hPfp"></i><b id="hName"></b><time id="hTime"></time></div>
+ <div class="sec rise" style="animation-delay:.06s"><div class="wx cloud" id="wx">
+  <div class="drops" id="wxDrops"></div>
+  <h1 class="gm" id="gm">Good Evening</h1>
+  <p class="gms" id="gms">Checking the weather&hellip;</p>
+  <div class="gmt"><span id="gmIco"></span><b id="gmT">--&deg;</b></div>
+  <div class="fc"><div class="fch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><path d="M3.5 9h17M8 3v3M16 3v3"/><path d="M7 12.5h2M11 12.5h2M15 12.5h2M7 16h2M11 16h2" stroke-linecap="round"/></svg>7-DAY FORECAST</div><div id="fcRows"></div></div>
+ </div></div>
+ <div class="sec rise" style="animation-delay:.12s"><div class="wk" id="wk"></div></div>
+ <div class="ovt rise" style="animation-delay:.18s"><h3>Overview</h3><span id="ovWhen"></span></div>
+ <div class="sec rise" style="animation-delay:.22s;margin-top:0"><div class="card"><div class="ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Messages<em id="ovMsgN" hidden></em></div><div id="ovMsg"></div></div></div>
+ <div class="sec rise" style="animation-delay:.26s"><div class="card"><div class="ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5" stroke-linecap="round"/></svg>New posts</div><div id="ovPost"></div></div></div>
+ <div class="sec rise" style="animation-delay:.3s"><div class="card"><div class="ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Boards right now</div><div id="ovBoard"></div></div></div>
+ <button class="out" id="hOut">Sign out</button>
+</div>
+
+<nav class="tabs" id="tabs" hidden>
+ <button class="on" data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 10.5L12 4l8 6.5V20h-5.5v-6h-5v6H4z"/></svg>Home</button>
+ <button data-t="boards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg>Boards</button>
+ <button data-t="read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1V19c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6.5V20"/></svg>Read</button>
+ <button data-t="im"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>IM</button>
+ <button data-t="act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 4a5 5 0 00-5 5v3.5L5 16h14l-2-3.5V9a5 5 0 00-5-5z"/><path d="M10 19a2 2 0 004 0" stroke-linecap="round"/></svg>Activity</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script src="../config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js"></script>
+<script src="../r2.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const C=window.AWAY_CONFIG||{};
+const sb=window.supabase.createClient(C.url,C.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,lock:function(n,t,fn){if(!navigator.locks||!window.AbortSignal||!AbortSignal.timeout)return fn();return navigator.locks.request(n,{signal:AbortSignal.timeout(4000)},function(){return fn()}).catch(function(e){if(e&&(e.name==='AbortError'||e.name==='TimeoutError'))return fn();throw e})}}});
+try{window.R2WRAP&&window.R2WRAP(sb)}catch(e){}
+let ME=null,toastT=0;
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('tabs').hidden=id!=='home'}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2200)}
+function friendly(e){const m=(e&&e.message)||'';
+ if(m==='__sn')return 'Screen name needs 2 to 20 letters, numbers, dots, dashes or underscores.';
+ if(m==='__email')return 'Enter your email and a password of at least 6 characters.';
+ if(m==='__code')return 'Type the room code you were given.';
+ if(/bad_code/.test(m))return 'That room code is not right.';if(/room_full/.test(m))return 'This room is full right now. Ask Monica to open a spot.';
+ if(/name_taken/.test(m))return 'Somebody already has that screen name.';if(/Invalid login/i.test(m))return 'Wrong email or password.';
+ if(/already registered|already been registered/i.test(m))return 'That email already has an account. Try signing in instead.';
+ if(/rate limit|too many/i.test(m))return 'Too many tries. Wait a minute and try again.';if(/Failed to fetch|NetworkError|Load failed/i.test(m))return 'Can’t reach Away. Check your connection.';
+ return 'Something went wrong'+(m?' ('+m.slice(0,80)+')':'')+'.'}
+const DISC='<svg viewBox="0 0 24 24" fill="#5865f2"><path d="M19.6 5.6A16.4 16.4 0 0015.5 4.3l-.5 1a15 15 0 00-6 0l-.5-1a16.4 16.4 0 00-4.1 1.3C1.8 9.5 1.1 13.3 1.5 17a16.5 16.5 0 005 2.5l1.1-1.7c-.6-.2-1.2-.5-1.7-.9l.4-.3a11.8 11.8 0 0011.4 0l.4.3c-.5.4-1.1.7-1.7.9l1.1 1.7a16.5 16.5 0 005-2.5c.5-4.3-.7-8.1-2.9-11.4zM8.7 14.8c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg>';
+/* ---------- sign in / new here ---------- */
+let mode='in';
+function drawLogin(m){mode=m||mode;const b=$('lgMode');
+ if(mode==='in')b.innerHTML='<h1 class="lgt">Welcome back!</h1><p class="lgs">Sign in to Away Message</p><form id="lf" style="width:100%"><div class="grp"><label><span>Email</span><input id="em" type="email" autocomplete="username" placeholder="you@email.com" required></label><label><span>Password</span><input id="pw" type="password" autocomplete="current-password" placeholder="Required" required></label></div><p class="err" id="er"></p><button class="pbtn" id="go">Sign In</button></form><button class="lnk" id="fg">Forgot password?</button><div class="orl">or</div><button class="sbtn" id="dc">'+DISC+'Continue with Discord</button><button class="lnk" id="nw">New here? Use your room code</button>';
+ else if(mode==='new')b.innerHTML='<h1 class="lgt">Hi, welcome!</h1><p class="lgs">You need the room code a friend gave you.</p><form id="lf" style="width:100%"><div class="grp"><label><span>Room code</span><input id="cd" autocomplete="off" autocapitalize="off" placeholder="from your friend" required></label><label><span>Screen name</span><input id="sn" autocomplete="off" autocapitalize="off" maxlength="20" placeholder="what friends see" required></label></div><div class="grp"><label><span>Email</span><input id="em" type="email" autocomplete="username" placeholder="you@email.com" required></label><label><span>Password</span><input id="pw" type="password" autocomplete="new-password" placeholder="6+ characters" required></label></div><p class="err" id="er"></p><button class="pbtn" id="go">Create account</button></form><p class="hint">Your screen name is what everyone sees. You can change how your profile looks later.</p><button class="lnk" id="bk">I already have an account</button>';
+ else b.innerHTML='<h1 class="lgt">Forgot password?</h1><p class="lgs">We’ll email you a link to make a new one.</p><form id="lf" style="width:100%"><div class="grp"><label><span>Email</span><input id="em" type="email" autocomplete="username" placeholder="you@email.com" required></label></div><p class="err" id="er"></p><button class="pbtn" id="go">Send link</button></form><button class="lnk" id="bk">Back to sign in</button>';
+ b.style.animation='none';void b.offsetWidth;b.style.animation='';
+ const q=id=>b.querySelector('#'+id);
+ if(q('fg'))q('fg').onclick=()=>drawLogin('forgot');if(q('nw'))q('nw').onclick=()=>drawLogin('new');if(q('bk'))q('bk').onclick=()=>drawLogin('in');
+ if(q('dc'))q('dc').onclick=async()=>{const{error}=await sb.auth.signInWithOAuth({provider:'discord',options:{redirectTo:location.origin+location.pathname}});if(error)q('er').textContent=friendly(error)};
+ q('lf').onsubmit=async ev=>{ev.preventDefault();const er=q('er'),go=q('go');er.textContent='';er.classList.remove('ok');go.disabled=true;
+  try{const email=q('em').value.trim().toLowerCase(),pw=q('pw')?q('pw').value:'';
+   if(mode==='in'){const{error}=await sb.auth.signInWithPassword({email,password:pw});if(error)throw error;await route()}
+   else if(mode==='forgot'){if(!email.includes('@'))throw{message:'__email'};await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname.replace(/m\/?$/,'')});er.textContent='Sent! Check your email.';er.classList.add('ok')}
+   else{const sn=q('sn').value.trim(),code=q('cd').value.trim();if(!code)throw{message:'__code'};if(!/^[A-Za-z0-9._-]{2,20}$/.test(sn))throw{message:'__sn'};if(!email.includes('@')||pw.length<6)throw{message:'__email'};
+    const{data,error}=await sb.auth.signUp({email,password:pw});if(error)throw error;if(!data.session)throw{message:'This room still asks for email confirmation.'};
+    let x=7;for(const c of sn)x=(x*31+c.charCodeAt(0))>>>0;
+    const{error:e2}=await sb.rpc('claim_profile',{p_sn:sn,p_code:code,p_theme:{preset:'dollars',ac:'hsl('+(x%360)+',85%,60%)',bg:'#0b0b0c',fg:'#ecebe3',font:'mono',pat:'none'}});if(e2)throw e2;await route()}
+  }catch(e){er.textContent=friendly(e)}finally{go.disabled=false}}}
+$('clOut').onclick=$('hOut').onclick=async()=>{try{await sb.auth.signOut()}catch(e){}drawLogin('in');show('login')};
+/* ---------- who's signed in ---------- */
+async function route(){const{data:{session}}=await sb.auth.getSession();if(!session){drawLogin('in');show('login');return}
+ const{data:p}=await sb.from('profiles').select('id,sn,avatar,theme,role,location').eq('id',session.user.id).maybeSingle();
+ if(!p){drawLogin('new');show('login');return}
+ ME=p;if(p.role!=='admin'){show('closed');return}
+ home();show('home')}
+/* ---------- home ---------- */
+const pics=new Map();
+async function picUrl(path){if(!path)return '';if(/^https?:/.test(path))return path;if(pics.has(path))return pics.get(path);try{const{data}=await sb.storage.from('media').createSignedUrl(path,3600);const u=data&&data.signedUrl||'';pics.set(path,u);return u}catch(e){return ''}}
+function ago(t){const s=(Date.now()-new Date(t))/1000;if(s<60)return 'now';if(s<3600)return Math.floor(s/60)+'m';if(s<86400)return Math.floor(s/3600)+'h';return Math.floor(s/86400)+'d'}
+function greet(){const h=new Date().getHours();return h<5?'Good Night':h<12?'Good Morning':h<17?'Good Afternoon':h<22?'Good Evening':'Good Night'}
+function tick(){$('hTime').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});$('gm').textContent=greet()}
+function week(){const d=new Date(),dow=(d.getDay()+6)%7,mon=new Date(d);mon.setDate(d.getDate()-dow);let h='';for(let i=0;i<7;i++){const x=new Date(mon);x.setDate(mon.getDate()+i);h+='<div class="'+(i===dow?'td':'')+'"><small>'+x.toLocaleDateString([],{weekday:'short'})+'</small><b>'+x.getDate()+'</b></div>'}$('wk').innerHTML=h}
+async function home(){const th=ME.theme||{};const ac=th.ac||'';document.documentElement.style.setProperty('--tint',ac?'color-mix(in srgb,'+ac+' 28%,#f2f2f7)':'#e9e9ee');
+ $('hName').textContent=ME.sn||'';picUrl(ME.avatar).then(u=>{if(u)$('hPfp').style.backgroundImage='url("'+u+'")'});
+ tick();week();setInterval(tick,15000);weather();overview()}
+/* weather */
+const W_I={
+ sun:'<svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="12" r="4.6"/><g stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>',
+ moon:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M15.5 3.5a8.5 8.5 0 105 13.6A7 7 0 0115.5 3.5z"/></svg>',
+ cloud:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M7 19h10.5a4.5 4.5 0 00.4-9A6 6 0 006.4 11 4 4 0 007 19z"/></svg>',
+ psun:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.6" fill="#ffd84a"/><g stroke="#ffd84a" stroke-width="1.5" stroke-linecap="round"><path d="M9 2.4v1.4M3 8.5h1.4M4.7 4.2l1 1M13.3 4.2l-1 1"/></g><path fill="#fff" d="M8 20h9.5a4 4 0 00.3-8 5.4 5.4 0 00-10.3 1.6A3.3 3.3 0 008 20z"/></svg>',
+ rain:'<svg viewBox="0 0 24 24"><path fill="#fff" d="M7 15h10.5a4.5 4.5 0 00.4-9A6 6 0 006.4 7 4 4 0 007 15z"/><g stroke="#6fc3ff" stroke-width="1.7" stroke-linecap="round"><path d="M8 17.5l-1 3M12 17.5l-1 3M16 17.5l-1 3"/></g></svg>',
+ snow:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M10 4.5l2 1.5 2-1.5M10 19.5l2-1.5 2 1.5M4.5 10.2l2.4-.3-.9-2.3M19.5 13.8l-2.4.3.9 2.3M4.5 13.8l2.4.3-.9 2.3M19.5 10.2l-2.4-.3.9-2.3"/></svg>',
+ fog:'<svg viewBox="0 0 24 24" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h16M3 13h14M6 17h14"/></svg>',
+ storm:'<svg viewBox="0 0 24 24"><path fill="#fff" d="M7 14h10.5a4.5 4.5 0 00.4-9A6 6 0 006.4 6 4 4 0 007 14z"/><path fill="#ffd84a" d="M12.5 13l-3 5h2.5l-1 4 4-6h-2.6l1.4-3z"/></svg>'};
+function wcode(c,day){if(c===0)return {i:day?'sun':'moon',t:'Clear',k:day?'clear':'night'};if(c<=2)return {i:day?'psun':'cloud',t:'Partly cloudy',k:day?'clear':'night'};if(c===3)return {i:'cloud',t:'Cloudy',k:'cloud'};if(c<=48)return {i:'fog',t:'Fog',k:'cloud'};if(c<=67||(c>=80&&c<=82))return {i:'rain',t:'Rain',k:'rain'};if(c<=77||c===85||c===86)return {i:'snow',t:'Snow',k:'snow'};return {i:'storm',t:'Thunderstorms',k:'rain'}}
+async function weather(){let lat=38.58,lon=-121.49;try{const sv=JSON.parse(LS.get('m.wxloc')||'null');if(sv){lat=sv.lat;lon=sv.lon}else if(ME.location){const g=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&name='+encodeURIComponent(String(ME.location).split(',')[0])).then(r=>r.json());const x=g&&g.results&&g.results[0];if(x){lat=x.latitude;lon=x.longitude;LS.set('m.wxloc',JSON.stringify({lat,lon}))}}}catch(e){}
+ try{const j=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=auto&forecast_days=7').then(r=>r.json());
+  const cur=j.current,dl=j.daily,w=wcode(cur.weather_code,cur.is_day),t=Math.round(cur.temperature_2m),hi=Math.round(dl.temperature_2m_max[0]);
+  const today=wcode(dl.weather_code[0],1).t;$('wx').className='wx '+w.k;
+  $('gms').textContent=(today==='Clear'?'Clear skies today':today==='Partly cloudy'?'Partly cloudy today':today==='Cloudy'?'Cloudy today':today+' today')+'. It’s currently '+t+'°; the high will be '+hi+'°.';
+  $('gmIco').innerHTML=W_I[w.i];$('gmT').textContent=t+'°';
+  if(w.k==='rain'){let d='';for(let i=0;i<26;i++)d+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;animation-delay:'+(-Math.random()*1.1).toFixed(2)+'s;animation-duration:'+(0.8+Math.random()*.6).toFixed(2)+'s"></i>';$('wxDrops').innerHTML=d}else $('wxDrops').innerHTML='';
+  const lo=Math.min(...dl.temperature_2m_min),hiA=Math.max(...dl.temperature_2m_max),sp=Math.max(1,hiA-lo);let h='';
+  for(let i=0;i<7;i++){const a=dl.temperature_2m_min[i],b=dl.temperature_2m_max[i],c=wcode(dl.weather_code[i],1),pp=dl.precipitation_probability_max[i];const day=i===0?'Today':new Date(dl.time[i]+'T12:00').toLocaleDateString([],{weekday:'short'});
+   h+='<div class="fr"><span class="d">'+day+'</span><span class="ic">'+W_I[c.i]+(pp>=10?'<small>'+pp+'%</small>':'')+'</span><span class="lo">'+Math.round(a)+'°</span><span class="bar"><u style="left:'+((a-lo)/sp*100).toFixed(1)+'%;right:'+((hiA-b)/sp*100).toFixed(1)+'%"></u>'+(i===0?'<s style="left:'+(Math.max(0,Math.min(1,(cur.temperature_2m-lo)/sp))*100).toFixed(1)+'%"></s>':'')+'</span><span class="hi">'+Math.round(b)+'°</span></div>'}
+  $('fcRows').innerHTML=h}catch(e){$('gms').textContent='Couldn’t get the weather right now.'}}
+/* overview: new messages, new posts, boards that are busy */
+async function overview(){const since=new Date(Date.now()-48*3600e3).toISOString(),hour=new Date(Date.now()-3600e3).toISOString();$('ovWhen').textContent='last 2 days';
+ const [msg,bp,ar,bd,ch]=await Promise.all([
+  sb.from('messages').select('id,sender,body,kind,created_at').eq('recipient',ME.id).is('channel',null).gt('created_at',since).order('created_at',{ascending:false}).limit(30),
+  sb.from('blog_posts').select('id,uid,title,created_at').gt('created_at',since).order('created_at',{ascending:false}).limit(6),
+  sb.from('articles').select('id,uid,title,published_at').eq('status','live').gt('published_at',since).order('published_at',{ascending:false}).limit(6),
+  sb.from('messages').select('channel,sender,created_at').not('channel','is',null).gt('created_at',hour).order('created_at',{ascending:false}).limit(200),
+  sb.from('channels').select('id,name,color')]);
+ const ids=new Set();(msg.data||[]).forEach(m=>ids.add(m.sender));(bp.data||[]).forEach(m=>ids.add(m.uid));(ar.data||[]).forEach(m=>ids.add(m.uid));
+ const prof=new Map();if(ids.size){const{data}=await sb.from('profiles').select('id,sn,avatar').in('id',[...ids]);(data||[]).forEach(p=>prof.set(p.id,p))}
+ const av=async(el,p)=>{const u=p&&await picUrl(p.avatar);if(u)el.style.backgroundImage='url("'+u+'")'};
+ const fill=(box,rows,empty)=>{box.innerHTML=rows.length?rows.map(r=>r.h).join(''):'<div class="none">'+empty+'</div>';box.querySelectorAll('.av[data-u]').forEach(e=>av(e,prof.get(e.dataset.u)))};
+ // messages: one row per person, newest first
+ const per=new Map();(msg.data||[]).forEach(m=>{if(!per.has(m.sender))per.set(m.sender,{m,n:0});per.get(m.sender).n++});
+ const mr=[...per.values()].slice(0,4).map(({m,n})=>{const p=prof.get(m.sender)||{};const txt=m.kind==='msg'?(m.body==='(voicemail)'?'Voice message':m.body):(m.body||'Sent something');return {h:'<div class="row"><i class="av" data-u="'+esc(m.sender)+'"></i><div><b>'+esc(p.sn||'someone')+(n>1?' <span style="color:#8e8e93;font-weight:400">· '+n+'</span>':'')+'</b><p>'+esc(txt||'')+'</p></div><time>'+ago(m.created_at)+'</time></div>'}});
+ fill($('ovMsg'),mr,'No new messages');const nm=(msg.data||[]).length;$('ovMsgN').hidden=!nm;$('ovMsgN').textContent=nm;
+ const posts=[...(bp.data||[]).map(r=>({u:r.uid,t:r.title||'New blog post',k:'blog',at:r.created_at})),...(ar.data||[]).map(r=>({u:r.uid,t:r.title||'New article',k:'article',at:r.published_at}))].sort((a,b)=>new Date(b.at)-new Date(a.at)).slice(0,4);
+ fill($('ovPost'),posts.map(x=>({h:'<div class="row"><i class="av" data-u="'+esc(x.u)+'"></i><div><b>'+esc(x.t)+'</b><p>'+esc((prof.get(x.u)||{}).sn||'someone')+' · '+(x.k==='blog'?'blog post':'article')+'</p></div><time>'+ago(x.at)+'</time></div>'})),'Nothing new yet');
+ const cn=new Map((ch.data||[]).map(c=>[c.id,c])),busy=new Map();(bd.data||[]).forEach(m=>{const b=busy.get(m.channel)||{n:0,who:new Set(),at:m.created_at};b.n++;b.who.add(m.sender);busy.set(m.channel,b)});
+ fill($('ovBoard'),[...busy.entries()].filter(([id])=>cn.has(id)).slice(0,4).map(([id,b])=>{const c=cn.get(id);return {h:'<div class="row"><i class="av sq" style="background:'+esc(c.color||'#8e8e93')+'">'+esc((c.name||'#')[0].toUpperCase())+'</i><div><b>'+esc(c.name||'board')+'</b><p>'+b.n+' message'+(b.n===1?'':'s')+' · '+b.who.size+' '+(b.who.size===1?'person':'people')+' talking</p></div><time>'+ago(b.at)+'</time></div>'}}),'It’s quiet right now')}
+/* tabs */
+$('hPfp').onclick=()=>toast('Your profile is coming next');
+$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.t==='home'){$('home').scrollTo({top:0,behavior:'smooth'});return}toast({boards:'Boards',read:'Reading',act:'Activity',im:'IM'}[b.dataset.t]+' is coming next')});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ME&&ME.role==='admin'){tick();week()}});
+sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN'&&!ME)route()});
+setTimeout(route,350);
+})();
+</script>
+</body>
+</html>

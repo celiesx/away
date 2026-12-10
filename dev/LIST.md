@@ -265,3 +265,9 @@
 - Notes app like iPhone Notes (her recordings) later for fun
 - order: home, boards, IM, profiles, articles, settings, notes. Her account only until she says
 - 23:49 deleted old mobile stuff: PIN app lock + home-screen phone layout. Kept the narrow-layout tab code because Away Explorer on the desk uses it, and kept the phone "under construction" screen until the new mobile is ready
+
+## 23:53 phone
+- counts back: followers + following on profiles (she likes counts)
+- phone lives at /m (phones get sent there). Same login as desktop. Apple-style sign in: Welcome back!, Discord, Forgot password, New here? room code + screen name signup. Only her account gets in; others see under construction
+- home: pfp + name + tiny time, Good Morning/Evening + weather sentence + big temp (copied from her iPhone pic), 7-day forecast card copied, tiny week, Overview (messages, new posts, boards right now), Substack-style tab bar: Home, Boards, Read, IM, Activity (she said boards/feed/reading are separate). Profile = tap your pfp
+- refs saved for later: Substack home feed (notes, People to follow, + composer with poll), article reader dark mode with floating like/comment/restack bar and comments
