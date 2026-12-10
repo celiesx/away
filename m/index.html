@@ -154,8 +154,8 @@ input{font:inherit;color:inherit}
 .bli .bi{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:16px;flex:none}
 .bli div{flex:1;min-width:0}.bli b{display:block;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bli p{margin:2px 0 0;font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@font-face{font-family:"Jacquard 12";src:url(Jacquard12.woff2) format("woff2");font-display:swap}
-.bli b.pxg{font-family:"Jacquard 12",var(--rf),serif;font-size:24px;font-weight:400;line-height:26px;letter-spacing:.2px}.bli b.pxg .lk{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:11px;line-height:1;vertical-align:middle}
+@font-face{font-family:"DotGothic16";src:url(DotGothic16.woff2) format("woff2");font-display:swap}
+.bli p.act{font-family:"DotGothic16",-apple-system,sans-serif;font-size:16px;line-height:18px;margin-top:3px}
 .bli time{font-size:13px;font-weight:700;color:#c9a227;flex:none}
 .bli .lk{font-size:12px;color:var(--sub)}
 /* board chat, like the Mastodon column */
@@ -608,9 +608,9 @@ async function emotes(){if(EMO)return EMO;try{const{data}=await sb.from('emotes'
 function fmt(t){const map=Object.fromEntries((EMO||[]).map(e=>[e.name,e.data]));let h=esc(t||'');const gif=/^\s*(https:\/\/(?:media\d*|i)\.giphy\.com\/\S+?\.gif)\s*$/i.exec(t||'');if(gif)return {tx:'',md:'<img src="'+esc(gif[1])+'" alt="GIF">'};
  h=h.replace(/https?:\/\/[^\s<]+/g,u=>'<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>').replace(/(^|\s)@([A-Za-z0-9_.\-]+)/g,'$1<span class="at">@$2</span>').replace(/:([\w-]+):/g,(m,k)=>map[k]?'<img class="emo" src="'+esc(map[k])+'" alt="'+m+'">':m);return {tx:h,md:''}}
 function bnm(n){return '/a/'+String(n||'board').replace(/^[#\/]+/,'')}
-async function boardsLoad(){const[c,r]=await Promise.all([sb.from('channels').select('id,name,color,tags,topic,private,created_at').order('created_at',{ascending:false}),sb.from('messages').select('channel,created_at').not('channel','is',null).order('created_at',{ascending:false}).limit(400)]);
- const last={};(r.data||[]).forEach(m=>{if(!last[m.channel])last[m.channel]=m.created_at});BD.list=(c.data||[]).sort((a,b)=>new Date(last[b.id]||b.created_at)-new Date(last[a.id]||a.created_at));
- $('bList').innerHTML=BD.list.length?BD.list.map(c=>'<button class="bli" data-id="'+esc(c.id)+'"><i class="bi" style="background:'+esc(c.color||'#8e8e93')+'">'+esc((c.name||'#')[0].toUpperCase())+'</i><div><b class="pxg">'+esc(bnm(c.name))+(c.private?' <span class="lk">private</span>':'')+'</b><p>'+esc(c.topic||(Array.isArray(c.tags)?c.tags.join(' \u00b7 '):'')||' ')+'</p></div><time>'+(last[c.id]?ago(last[c.id]):'')+'</time></button>').join(''):'<div class="none" style="padding:16px">No boards yet</div>';
+async function boardsLoad(){const[c,r,sn]=await Promise.all([sb.from('channels').select('id,name,color,tags,topic,private,created_at').order('created_at',{ascending:false}),sb.from('messages').select('channel,created_at').not('channel','is',null).order('created_at',{ascending:false}).limit(400),sb.from('board_seen').select('channel,member,seen_at').gt('seen_at',new Date(Date.now()-5*60e3).toISOString())]);
+ const last={},act={};(r.data||[]).forEach(m=>{if(!last[m.channel])last[m.channel]=m.created_at});((sn&&sn.data)||[]).forEach(x=>{if(x.member!==ME.id)(act[x.channel]=act[x.channel]||new Set()).add(x.member)});BD.list=(c.data||[]).sort((a,b)=>new Date(last[b.id]||b.created_at)-new Date(last[a.id]||a.created_at));
+ $('bList').innerHTML=BD.list.length?BD.list.map(c=>'<button class="bli" data-id="'+esc(c.id)+'"><i class="bi" style="background:'+esc(c.color||'#8e8e93')+'">'+esc((c.name||'#')[0].toUpperCase())+'</i><div><b>'+esc(bnm(c.name))+(c.private?' <span class="lk">private</span>':'')+'</b><p class="act">'+(act[c.id]?act[c.id].size+' active':'quiet')+'</p></div><time>'+(last[c.id]?ago(last[c.id]):'')+'</time></button>').join(''):'<div class="none" style="padding:16px">No boards yet</div>';
  $('bList').querySelectorAll('.bli').forEach(b=>b.onclick=()=>openBoard(b.dataset.id))}
 async function openBoard(id){BD.cur=id;BD.ch=BD.list.find(x=>x.id===id)||null;BD.re=null;$('bRe').hidden=true;$('bLog').innerHTML='';show('board');
  if(!BD.ch){const{data}=await sb.from('channels').select('id,name,color,tags,topic,private').eq('id',id).maybeSingle();BD.ch=data}
