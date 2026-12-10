@@ -3116,15 +3116,19 @@ async function enterApp() {
   S.theme = mine().theme; LS.set('am.theme', JSON.stringify(S.theme));
   S.signedOn = true; S.selected = S.uid; S.mode = 'login';
   { const dq = new URLSearchParams(location.search).get('dm'); if (dq) setTimeout(() => { try { openConv(dq); } catch {} }, 200); }
-  fire(loadHand()); fire(cleanMedia()); if (!S.invis) fire(sb.rpc('touch_seen')); fire(checkWarnings());
+  /* the Edit Profile window runs a second copy of the app (?q=1): it only needs your profile, not chat, so it skips all the live stuff */
+  const QUIET = /[?&]q=1/.test(location.search) && window.top !== window;
+  fire(loadHand()); if (!QUIET) { fire(cleanMedia()); if (!S.invis) fire(sb.rpc('touch_seen')); fire(checkWarnings()); }
   S.showInfo = !isPhone(); S.logUnread = 0; S.modForm = null;
-  fire(spInit()); S.timers.push(setInterval(spPoll, 20000)); S.timers.push(setInterval(lfPoll, 25000)); setTimeout(lfPoll, 3000); S.timers.push(setInterval(npTick, 1000));
+  if (!QUIET) { fire(spInit()); S.timers.push(setInterval(spPoll, 20000)); S.timers.push(setInterval(lfPoll, 25000)); setTimeout(lfPoll, 3000); S.timers.push(setInterval(npTick, 1000)); }
+  if (!QUIET) {
   S.timers.push(setInterval(() => { if (!S.invis && Date.now() - S.lastAct < 300000 && !document.hidden) fire(sb.rpc('touch_seen')); }, 300000));
   subscribe();
   S.timers.push(setInterval(() => fire(cleanMedia()), 15 * 60000));
   S.timers.push(setInterval(() => { pruneMsgs(); renderLog(); renderComposer(); }, 60000));
   S.timers.push(setInterval(() => { if (S.rt || !S.signedOn || S.editing || document.hidden || S.syncing) return; const now = Date.now(), full = false, gap = 15000 * (/[?&]eng=1/.test(location.search) ? 2 : 1); if (now - Math.max(S.lastSync || 0, tabGet('light')) < gap) return; tabSet('light', now); S.syncing = 1; (full ? sync(true) : lightSync(true)).then(() => { refreshUi(); return fetchMissing(); }).catch(() => {}).finally(() => { S.syncing = 0; }); }, 5000));
-  document.addEventListener('visibilitychange', () => { if (S.rt || document.hidden || !S.signedOn || S.editing || S.syncing) return; const now = Date.now(); if (now - Math.max(S.lastSync || 0, tabGet('light')) < 60000) return; S.syncing = 1; tabSet('light', now); (now - Math.max(S.lastFull || 0, tabGet('full')) >= 30 * 60000 ? (tabSet('full', now), sync(true)) : lightSync(true)).then(() => { refreshUi(); return fetchMissing(); }).catch(() => {}).finally(() => { S.syncing = 0; }); });
+  }
+  if (!QUIET) document.addEventListener('visibilitychange', () => { if (S.rt || document.hidden || !S.signedOn || S.editing || S.syncing) return; const now = Date.now(); if (now - Math.max(S.lastSync || 0, tabGet('light')) < 60000) return; S.syncing = 1; tabSet('light', now); (now - Math.max(S.lastFull || 0, tabGet('full')) >= 30 * 60000 ? (tabSet('full', now), sync(true)) : lightSync(true)).then(() => { refreshUi(); return fetchMissing(); }).catch(() => {}).finally(() => { S.syncing = 0; }); });
   sfx('open'); setTab('chat'); renderAll();
   if (!$('msg').disabled && !isPhone()) $('msg').focus();
 }
@@ -4361,7 +4365,7 @@ async function spToken() {
   try { const j = await spTokenCall({ grant_type: 'refresh_token', refresh_token: t.r }); const n = { a: j.access_token, r: j.refresh_token || t.r, e: Date.now() + j.expires_in * 1000, sc: j.scope || t.sc || '' }; spSet(n); return n.a; }
   catch { spSet(null); return ''; }
 }
-addEventListener('storage', e => { if (e.key === 'am.sp.code' && e.newValue) spFinish(); else if (e.key === 'am.sp.err' && e.newValue) spFinish(); });
+addEventListener('storage', e => { if (/[?&]q=1/.test(location.search)) return; if (e.key === 'am.sp.code' && e.newValue) spFinish(); else if (e.key === 'am.sp.err' && e.newValue) spFinish(); });
 async function spFinish() { await spInit(); try { window.top.postMessage('spDone', location.origin); } catch {} }
 try { window.spToken = spToken; window.spConnect = spConnect; window.spFinish = spFinish; window.spScope = () => ((spGet() || {}).sc || ''); } catch (e) {}
 const npOf = id => { const n = id === S.uid ? S.np : (S.online.has(id) && S.pmeta[id] && S.pmeta[id].st !== 'invis' ? S.pmeta[id].np : null); return n && n.t && typeof n.d === 'number' ? { t: clamp(String(n.t), 80), a: clamp(String(n.a || ''), 80), g: /^https:\/\/(i\.scdn\.co|lastfm\.freetls\.fastly\.net)\//.test(String(n.g || '')) ? String(n.g) : '', d: Math.max(0, +n.d || 0), p: Math.max(0, +n.p || 0), s: +n.s || Date.now(), pz: n.pz ? 1 : 0 } : null; };

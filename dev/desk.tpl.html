@@ -11743,7 +11743,7 @@ function fpvProf(n){const S=fpvS();let id=null;try{id=REALIDS[n]||(PEOPLE[n]||{}
 /* board tags: each board can have a little tag + badge; people subscribed can wear one by their name */
 const PTAG={ch:{},subs:{}};
 async function ptagLoad(){const sb=DSB();if(!sb)return;try{const a=await sb.from('channels').select('id,name,tag_text,tag_badge');const b=await sb.from('board_subs').select('channel,member');if(a.error)return;PTAG.ch={};(a.data||[]).forEach(c=>PTAG.ch[c.id]=c);PTAG.subs={};(b.data||[]).forEach(x=>{(PTAG.subs[x.channel]=PTAG.subs[x.channel]||new Set()).add(x.member)})}catch(e){}}
-setTimeout(ptagLoad,4000);setInterval(ptagLoad,60000);
+setTimeout(ptagLoad,4000);setInterval(()=>{if(!document.hidden)ptagLoad()},300000);
 function ptagFor(uid,th){const id=th&&th.tag,c=id&&PTAG.ch[id];if(!c||!c.tag_text||!uid)return null;const S=PTAG.subs[id];return S&&S.has(uid)?c:null}
 function ptagHtml(c){return c?'<span class="fptag" title="'+bEsc(c.name)+'">'+(c.tag_badge?'<img src="'+bEsc(c.tag_badge)+'" alt="">':'')+'<b>'+bEsc(c.tag_text)+'</b></span>':''}
 function ptagMine(){const me=window.deskUid;return Object.values(PTAG.ch).filter(c=>c.tag_text&&PTAG.subs[c.id]&&PTAG.subs[c.id].has(me))}
