@@ -272,3 +272,4 @@
 - home: pfp + name + tiny time, Good Morning/Evening + weather sentence + big temp (copied from her iPhone pic), 7-day forecast card copied, tiny week, Overview (messages, new posts, boards right now), Substack-style tab bar: Home, Boards, Read, IM, Activity (she said boards/feed/reading are separate). Profile = tap your pfp
 - refs saved for later: Substack home feed (notes, People to follow, + composer with poll), article reader dark mode with floating like/comment/restack bar and comments
 - 00:02 phone sign in: ? help button (same "How this works" text as desktop) + Sign in options sheet (reset password, Discord, new with room code, how it works)
+- 00:04 phone profile editor = same look as the desktop editor (edit right on the profile). Profile itself syncs everywhere; only phone appearance (background colour, text size) is separate. She said okie
