@@ -218,3 +218,10 @@
 - 18:45 shuffle/repeat needed double clicks (bar rebuilt under the mouse + Spotify's slow status flipped it back) -> one click works now. DONE + tested
 
 - 18:47 editor ran a full second copy of the app (live chat, polls, Spotify) → quiet mode, editor now opens 0 live connections. Tag refresh every 5 min, only when visible.
+
+## 18:59 videos
+- mini player: no star -> star added by the title
+- mini scaled bigger/smaller awkwardly -> width stays put; drag the bottom corner down for the tall narrow view with art + Up Next (like Apple mini). Snaps back to small if you only pull a little
+- Spotify tray icon went behind the arrow -> stays on the taskbar by the bell
+- played on MacBook not site: that was in the Claude app browser (no DRM for Spotify web player) - check in Safari
+- storage check: Supabase 5MB, Cloudflare 40MB. Notion planner re-imports made 3 copies of each picture (37 extra files, 20MB) -> re-import now reuses the same file. Asked her before deleting the 37 extras
