@@ -225,3 +225,13 @@
 - Spotify tray icon went behind the arrow -> stays on the taskbar by the bell
 - played on MacBook not site: that was in the Claude app browser (no DRM for Spotify web player) - check in Safari
 - storage check: Supabase 5MB, Cloudflare 40MB. Notion planner re-imports made 3 copies of each picture (37 extra files, 20MB) -> re-import now reuses the same file. Asked her before deleting the 37 extras
+
+## 19:12
+- board profile panel huge -> shrunk
+- phone + star: no button behind them
+- Favorites tab removed (favorite friends already on Board)
+- birthday (gift) button removed, birthday shows on profile
+- Health stuff + Thumbs down in the ... menu did nothing -> little pop-up now
+- DND showed as online -> shows red DND everywhere; DND from the voice channel menu now saves too
+- away/idle show the moon on profile pictures too (was a yellow dot)
+- deleted 37 extra Notion picture copies (she said yes)
