@@ -332,3 +332,12 @@
   FIXED Video messages / Voice Message: drag box hung 12px below the top bar; now stops at the bar.
   FIXED Volume mixer popup: header could show the move arrows; now the hand.
   Already OK: Mail, letters, mail settings, full profile, Edit Profile, music (Spotify), Away Explorer, articles, all Win98 ones. Phones left alone.
+- Dec 11 21:45 drag audit LIVE (6f10599). Her photo of the profile window with the hand mid-window = old version (before 8:40pm the whole profile page showed the hand); live code only shows it in the top 44px. Needs a restart (mailbox) / refresh to load it.
+- Dec 11 21:44-21:48 her phone + desk profile feedback (PLAN ONLY, nothing changed):
+  P1 phone profile = complete plain copy of the desk profile (same sections, fonts, colors, star, follow, connections, birthday, order), opening as a sheet that goes to the top of the screen, slide down to close, small handle/arrow on top. Phone card now invents things (Away message box, "About me" header, status words, "subscribed to this board", round picture, white boxes) and is missing pronouns, tag, mood, followers, buttons (Message, blog, call, star, follow, more), Member Since, Birthday, Lives In, Before You Follow, Connections, Boards, Board/Wall/Activity tabs. Colors: phone only used her colors if both profile colors set, else her reading color; name falls back to blue. Desk uses color 1 alone too, cream default.
+  P2 phone send button is fixed blue #1e5c8e -> plan: her own profile color.
+  P3 phone message bar color = 22% of her picked background color mixed into near-black (#1c1c1e); board background = 35% of it into black; only the top glow is her exact color. Plan: use the same color as the board background (or her exact color, her pick).
+  P4 phone space bug: message box grows for each new line and nothing shrinks it when you tap off with only spaces/new lines. Plan: tap off with only spaces = clear it and go back to one line.
+  D1 desk full profile: whole page scrolls as one, so left side (connections at bottom) scrolls away with the posts. She wants (yes 21:48) left frozen, only right side (Board/Wall/Activity) scrolls. Plan: each column scrolls by itself, left only if it's taller than the window.
+  D2 desk profile X = dark see-through rounded square (Discord style); she hates it. Ask: match the Win98 red X or the Mac red dot?
+  D3 desk Likes "and": the "other" likes row is labeled "and" (from the editor line "and anything else"). Her saved likes: only other = "tyututy". Plan: label it like the editor ("anything else") or no label; ask.
