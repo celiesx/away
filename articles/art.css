@@ -309,6 +309,8 @@ svg.i{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-
 /* floating audio player (like Substack's) */
 #aplayer{position:fixed;right:12px;bottom:12px;width:460px;max-width:calc(100vw - 24px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.12);z-index:60;padding:12px 16px 10px}
 #aplayer .r1{display:flex;align-items:center;gap:12px}
+/* on phones: sit above the home bar so the screen's rounded corners don't cut the player's corners */
+@media (max-width:700px){#aplayer{bottom:calc(max(env(safe-area-inset-bottom),28px) + 10px)}}
 #aplayer img{width:40px;height:40px;border-radius:6px;object-fit:cover}
 #aplayer .tx{flex:1;min-width:0}
 #aplayer .tx b{display:block;font:600 13px/18px var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

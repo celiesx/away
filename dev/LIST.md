@@ -310,3 +310,16 @@
   Earlier answers: 3 dots on the small player go back to the big player; phones are left out of the drag rule.
   Music (Dec 11 20:20): Apple Music way = hover the song art and it opens the big player, and from the big player you can go back down to the mini. Her Apple pics aren't in this channel (only photos of our own player) and the old chat can't be opened from here; asked her to resend.
   Music (Dec 11 20:22): her refs were videos (don't come through here). Apple hover = a small arrow pointing up-right in the corner of the song art; click opens the big player. Plan uses that arrow (no generic expand icon, no darkening).
+- Dec 11 LIVE (her "go ahead"), batch a-g + music + drag rule:
+  a) Comments is a real tab on someone's blog (Leave a comment for..., Post, list), no pop-out window; About no longer shows the comments box (your own page keeps the post composer only).
+  b) Away Explorer tabs shrink evenly like Edge, text fades at the end, tiny tabs show just the icon (picked tab shows its X).
+  c) Clicking a banner (blog page + full profile window) opens the picture viewer.
+  d) Corner resize grips 6px, so the red X only closes.
+  e) phone: tapping a name or picture in a board (posts or board info) opens a Discord-style card in front (banner, picture with status dot, name in their color, @name, status, away message, about me, subscribed). Tap outside or swipe down closes; board info stays under it.
+  f) phone: reply/pin/star icons and reaction chips use the poster's profile colors, plum + pink when they haven't picked any. Star stays yellow; pinned is now their color (was blue).
+  g) phone article audio player sits above the home bar.
+  Music: tall-view layer only exists when the tall view is open (headphones/shuffle/repeat clickable again); mini size locked; mini 3 dots: Show Full Player + Show Playing Next (Show Large Artwork gone); volume plays live while dragging; hovering the song art (bottom bar + mini) shows Apple's small up-right arrow, click opens the big player.
+  Drag rule (desk only): music, full profile, mail/letter/mail settings/voice+video msgs drag only from the top strip and show the hand across the whole strip.
+  Power screen: shows once a day and again after Shut Down/Restart.
+  Not changed: Winamp skin four-arrow cursor check not done separately; Planner reminder chime question still open.
+  NEXT: h) phone profile editing.

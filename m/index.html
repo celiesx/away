@@ -351,6 +351,34 @@ body.th-dark .steps i{background:rgba(255,255,255,.14);color:#e5e5ea}body.th-dar
 .bxpst{display:flex;align-items:center;gap:6px;font-size:13px;color:#888;margin-top:2px}.bxpst em{font-style:italic}
 .bxsq{width:8px;height:8px;display:inline-block;background:#9aa}.bxsq.on{background:#5bbf4b}.bxsq.idle{background:#d8b24a;border-radius:50%}.bxmoon{width:12px;height:12px}
 .bxpaw{margin-top:4px;font-style:italic;color:#777;word-break:break-word}.bxpbio{margin-top:8px;word-break:break-word;white-space:pre-wrap}.bxps{margin-top:8px;color:#aaa;font-size:12px}
+/* post icons + reaction chips follow the poster's profile colors (plum + pink if none picked) */
+.tt .ac,.tt .ac button{color:color-mix(in srgb,var(--pp1,#6a2a4a) 62%,var(--ri,#282c37))}
+.tt .ac button.pon{color:color-mix(in srgb,var(--pp1,#6a2a4a) 88%,var(--ri,#282c37))}
+.rx button{background:color-mix(in srgb,var(--pp2,#eba0bf) 26%,transparent);border:1px solid color-mix(in srgb,var(--pp2,#eba0bf) 55%,transparent);color:var(--ri,#3f4a5e)}
+.rx button.me{background:color-mix(in srgb,var(--pp2,#eba0bf) 55%,transparent);border-color:color-mix(in srgb,var(--pp1,#6a2a4a) 80%,transparent);color:var(--ri,#3f4a5e)}
+/* profile card (Discord style) */
+.pcbg{position:fixed;inset:0;z-index:43;background:rgba(0,0,0,.4);opacity:0;transition:opacity .25s}.pcbg.on{opacity:1}
+.pcs{position:fixed;left:0;right:0;bottom:0;z-index:44;max-height:86vh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--rb,#fff);color:var(--ri,#1c1c1e);border-radius:18px 18px 0 0;padding-bottom:calc(var(--safe-b) + 18px);transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);box-shadow:0 -6px 24px rgba(0,0,0,.18)}
+.pcs.on{transform:none}
+.pcs.hasp{background:linear-gradient(180deg,var(--p1),var(--p2))}
+.pcg{position:absolute;top:7px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:rgba(255,255,255,.75);box-shadow:0 0 0 .5px rgba(0,0,0,.15);z-index:2}
+.pcbn{height:120px;border-radius:18px 18px 0 0;background:var(--pc,#6a2a4a) center/cover no-repeat}
+.pchd{position:relative;height:46px;padding:0 16px}
+.pcav{position:absolute;left:16px;top:-46px;width:92px;height:92px;border-radius:50%;background:#ccc center/cover no-repeat;border:6px solid var(--rb,#fff);box-sizing:border-box}
+.pcs.hasp .pcav{border-color:var(--p1)}
+.pcdot{position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;border:5px solid var(--rb,#fff);box-sizing:border-box;background:#80848e}
+.pcs.hasp .pcdot{border-color:var(--p1)}
+.pcdot.on{background:#23a55a}.pcdot.idle{background:#f0b232}.pcdot.away{background:#f0b232}
+.pcbd{padding:6px 16px 0}
+.pcnm{font-size:22px;font-weight:700;line-height:1.2;word-break:break-word}
+.pcun{font-size:14px;opacity:.7;margin-top:2px}
+.pcst{font-size:14px;margin-top:8px;opacity:.85}
+.pccd{margin-top:14px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--ri,#1c1c1e) 7%,transparent)}
+.pcs.hasp .pccd{background:rgba(255,255,255,.82);color:#1c1c1e}
+.pccd b{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;margin-bottom:6px;opacity:.75}
+.pccd p{margin:0;font-size:15px;line-height:1.4;white-space:pre-wrap;word-break:break-word}
+.pcno{opacity:.55;font-style:italic}
+.pcsub{margin-top:12px;font-size:13px;opacity:.6}
 </style>
 </head>
 <body>
@@ -414,6 +442,7 @@ body.th-dark .steps i{background:rgba(255,255,255,.14);color:#e5e5ea}body.th-dar
 </div>
 <div class="sheetbg" id="pkBg" hidden></div><div class="pick" id="pk" hidden><i class="hdl" id="pkH"></i><div class="pt"><b id="pkT">Emotes</b><button id="pkX">Done</button></div><div class="pbody"><div class="rail" id="pkR"><button data-r="emo" class="on" aria-label="Emotes"></button><button data-r="emj" aria-label="Emojis"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.2c.9 1.3 2.1 2 3.5 2s2.6-.7 3.5-2"/><circle cx="9.3" cy="10" r=".6" fill="currentColor"/><circle cx="14.7" cy="10" r=".6" fill="currentColor"/></svg></button><button data-r="gif" aria-label="GIFs"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5.5" width="18" height="13" rx="3"/><text x="12" y="15.2" text-anchor="middle" font-size="7" font-weight="700" fill="currentColor" stroke="none" font-family="-apple-system,sans-serif">GIF</text></svg></button></div><div class="pcol"><input id="pkQ" placeholder="Search GIFs" hidden><div class="pg" id="pkG"></div><small id="pkBy" hidden>GIFs from GIPHY</small></div></div></div>
 <div class="bxbg" id="bxBg" hidden></div><div class="bxw" id="bxW" hidden><div id="bxIn"></div></div>
+<div class="pcbg" id="pcBg" hidden></div><div class="pcs" id="pc" hidden><div class="pcg"></div><div id="pcIn"></div></div>
 <div class="art" id="art" hidden><iframe id="artF" title="Article"></iframe></div>
 <input type="file" id="bFile" accept="image/*" hidden>
 <div id="set" class="scr">
@@ -602,7 +631,8 @@ function wxOpen(on){const o=$('wxOv'),b=$('wxBig');if(on){const r=$('wsm').getBo
 $('wsm').onclick=()=>wxOpen(true);$('wxX').onclick=$('wxOv').onclick=()=>wxOpen(false);
 /* ---------- boards ---------- */
 const PROF=new Map(),BD={cur:null,ch:null,msgs:[],rt:null,re:null,list:[]};let EMO=null;
-async function profs(ids){const need=[...new Set(ids)].filter(x=>x&&!PROF.has(x));if(!need.length)return;const{data}=await sb.from('profiles').select('id,sn,avatar').in('id',need);(data||[]).forEach(p=>PROF.set(p.id,p))}
+async function profs(ids){const need=[...new Set(ids)].filter(x=>x&&!PROF.has(x));if(!need.length)return;const{data}=await sb.from('profiles').select('id,sn,avatar,theme').in('id',need);(data||[]).forEach(p=>PROF.set(p.id,p))}
+function ttPc(p){const t=(p&&p.theme)||{},h=v=>/^#[0-9a-f]{6}$/i.test(v||'');return ' style="--pp1:'+(h(t.p1)?t.p1:'#6a2a4a')+';--pp2:'+(h(t.p2)?t.p2:h(t.p1)?t.p1:'#eba0bf')+'"'}
 async function emotes(){if(EMO)return EMO;try{const{data}=await sb.from('emotes').select('name,data').order('name');EMO=(data||[]).filter(x=>/^data:image\//.test(x.data)||/^https:\/\/away-files\.celiesx\.workers\.dev\/pp\/[0-9a-f-]{36}\/prof\/[A-Za-z0-9_-]{8,40}\.(gif|png|jpg|webp)$/.test(x.data))}catch(e){EMO=[]}return EMO}
 function fmt(t){const map=Object.fromEntries((EMO||[]).map(e=>[e.name,e.data]));let h=esc(t||'');const gif=/^\s*(https:\/\/(?:media\d*|i)\.giphy\.com\/\S+?\.gif)\s*$/i.exec(t||'');if(gif)return {tx:'',md:'<img src="'+esc(gif[1])+'" alt="GIF">'};
  h=h.replace(/https?:\/\/[^\s<]+/g,u=>'<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>').replace(/(^|\s)@([A-Za-z0-9_.\-]+)/g,'$1<span class="at">@$2</span>').replace(/:([\w-]+):/g,(m,k)=>map[k]?'<img class="emo" src="'+esc(map[k])+'" alt="'+m+'">':m);return {tx:h,md:''}}
@@ -625,6 +655,7 @@ function bPaint(first){
  log.querySelectorAll('.av[data-u],.ra[data-u]').forEach(async e=>{const u=await picUrl((PROF.get(e.dataset.u)||{}).avatar);if(u)e.style.backgroundImage='url("'+u+'")'});
  log.querySelectorAll('[data-img]').forEach(async e=>{const u=await picUrl(e.dataset.img);if(!u)return;if(e.tagName==='AUDIO')e.src=u;else if(e.tagName==='A')e.href=u;else e.src=u});
   log.querySelectorAll('[data-rx]').forEach(b=>b.onclick=()=>react(b.dataset.rx,b.dataset.e));
+ log.querySelectorAll('.tt>.av[data-u],.tt .tp b').forEach(a=>a.onclick=ev=>{ev.stopPropagation();const v=a.dataset.u?a:a.closest('.tt').querySelector('.av[data-u]');if(v)pcOpen(v.dataset.u)});
  log.querySelectorAll('[data-rk]').forEach(b=>b.onclick=()=>{BD.rk=b.dataset.rk;pick(true,'react')});
  log.querySelectorAll('[data-pn]').forEach(b=>b.onclick=async()=>{const m=BD.msgs.find(x=>String(x.id)===b.dataset.pn);if(!m)return;const p=bPin(m);if(!p&&!m.body){toast('Only messages with words can be pinned');return}const{error}=p?await sb.rpc('unpin',{p_pin:p.id}):await sb.rpc('set_pin',{p_msg:Number(m.id)});if(error){toast(p?'Couldn\u2019t unpin that':'Couldn\u2019t pin that');return}await pinLoad();bPaint()});
  log.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{const t=log.querySelector('.tt[data-m="'+b.dataset.jump+'"]');if(!t){toast('That message is gone now');return}t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')});
@@ -633,7 +664,7 @@ function bPaint(first){
 function bPin(m){return m.body?(BD.pins||[]).find(p=>p.body===m.body&&p.author===m.sender)||null:null}
 function tt(m){const p=PROF.get(m.sender)||{},s=m.style||{},re=s.re,f=fmt(m.body),mine=(BD.rx||[]).some(r=>String(r.message_id)===String(m.id)&&r.user_id===ME.id),pin=bPin(m);let md=f.md;
  if(m.image){if(/\.(webm|m4a|ogg|mp3|aac)$/i.test(m.image))md+='<audio controls preload="none" data-img="'+esc(m.image)+'"></audio>'+(m.transcript?'<div class="tr">'+esc(m.transcript)+'</div>':'');else if(m.file_name)md+='<a data-img="'+esc(m.image)+'" target="_blank" rel="noopener">'+esc(m.file_name)+'</a>';else md+='<img data-img="'+esc(m.image)+'" alt="">'}
- return '<div class="tt'+(m.sender===ME.id?' me':'')+'" data-m="'+esc(m.id)+'"><i class="av" data-u="'+esc(m.sender)+'"></i><div><div class="tp"><b>'+esc(p.sn||'someone')+'</b><span>@'+esc(String(p.sn||'').toLowerCase())+'</span><time>'+ago(m.created_at)+'</time></div>'+(re?'<button class="re" data-jump="'+esc(re.id||'')+'"><i class="cv"></i><i class="ra" data-u="'+esc(re.uid||'')+'"></i><b>@'+esc(re.sn||'')+'</b><span>'+(fmt(re.b||'').tx||'photo')+'</span></button>':'')+(f.tx?'<div class="tx">'+f.tx+'</div>':'')+(md?'<div class="md">'+md+'</div>':'')+rxHtml(m.id)+'<div class="ac"><button data-rp="'+esc(m.id)+'" aria-label="Reply"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 7L4 12l6 5M4 12h10a6 6 0 016 6"/></svg></button><button data-pn="'+esc(m.id)+'" aria-label="'+(pin?'Unpin':'Pin')+'"'+(pin?' class="pon"':'')+'><svg viewBox="0 0 24 24" fill="'+(pin?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5h6l-1 6 3.5 3.5v1.5h-11V13L10 9.5z"/><path d="M12 14.5v6"/></svg></button><button data-rk="'+esc(m.id)+'" aria-label="Star"'+(mine?' class="on"':'')+'><svg viewBox="0 0 24 24" fill="'+(mine?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"/></svg></button></div></div></div>'}
+ return '<div class="tt'+(m.sender===ME.id?' me':'')+'" data-m="'+esc(m.id)+'"'+ttPc(p)+'><i class="av" data-u="'+esc(m.sender)+'"></i><div><div class="tp"><b>'+esc(p.sn||'someone')+'</b><span>@'+esc(String(p.sn||'').toLowerCase())+'</span><time>'+ago(m.created_at)+'</time></div>'+(re?'<button class="re" data-jump="'+esc(re.id||'')+'"><i class="cv"></i><i class="ra" data-u="'+esc(re.uid||'')+'"></i><b>@'+esc(re.sn||'')+'</b><span>'+(fmt(re.b||'').tx||'photo')+'</span></button>':'')+(f.tx?'<div class="tx">'+f.tx+'</div>':'')+(md?'<div class="md">'+md+'</div>':'')+rxHtml(m.id)+'<div class="ac"><button data-rp="'+esc(m.id)+'" aria-label="Reply"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 7L4 12l6 5M4 12h10a6 6 0 016 6"/></svg></button><button data-pn="'+esc(m.id)+'" aria-label="'+(pin?'Unpin':'Pin')+'"'+(pin?' class="pon"':'')+'><svg viewBox="0 0 24 24" fill="'+(pin?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5h6l-1 6 3.5 3.5v1.5h-11V13L10 9.5z"/><path d="M12 14.5v6"/></svg></button><button data-rk="'+esc(m.id)+'" aria-label="Star"'+(mine?' class="on"':'')+'><svg viewBox="0 0 24 24" fill="'+(mine?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"/></svg></button></div></div></div>'}
 function rxHtml(id){const L=(BD.rx||[]).filter(r=>String(r.message_id)===String(id));if(!L.length)return '';const g=new Map();L.forEach(r=>{const x=g.get(r.emoji)||{n:0,me:false};x.n++;if(r.user_id===ME.id)x.me=true;g.set(r.emoji,x)});const map=Object.fromEntries((EMO||[]).map(e=>[e.name,e.data]));
  return '<div class="rx">'+[...g.entries()].map(([e,x])=>{const k=/^:([\w-]+):$/.exec(e);const face=k&&map[k[1]]?'<img src="'+esc(map[k[1]])+'" alt="'+esc(e)+'">':'<span class="em">'+esc(e)+'</span>';return '<button class="'+(x.me?'me':'')+'" data-rx="'+esc(id)+'" data-e="'+esc(e)+'">'+face+x.n+'</button>'}).join('')+'</div>'}
 async function react(id,e){const mine=(BD.rx||[]).find(r=>String(r.message_id)===String(id)&&r.user_id===ME.id&&r.emoji===e);const q=mine?sb.from('reactions').delete().eq('message_id',Number(id)).eq('user_id',ME.id).eq('emoji',e):sb.from('reactions').insert({message_id:Number(id),emoji:e});const{error}=await q;if(error){toast('Couldn\u2019t react');return}await rxLoad();bPaint()}
@@ -683,7 +714,7 @@ function bxWire(el){
  el.querySelectorAll('[data-bn]').forEach(async a=>{const u=await picUrl(a.dataset.bn);if(u)a.style.backgroundImage='url("'+u+'")'});
  el.querySelectorAll('[data-file]').forEach(async a=>{const u=await picUrl(a.dataset.file);if(u)a.href=u});
  el.querySelectorAll('[data-drop]').forEach(a=>a.onclick=()=>{BX.open[a.dataset.drop]=!BX.open[a.dataset.drop];bxDraw()});
- el.querySelectorAll('.bxwho[data-u],.bxsi[data-u],.bxann .bxav[data-u]').forEach(a=>a.onclick=ev=>{ev.stopPropagation();BX.who=BX.who===a.dataset.u?null:a.dataset.u;bxDraw();$('bxW').scrollTop=0});
+ el.querySelectorAll('.bxwho[data-u],.bxsi[data-u],.bxann .bxav[data-u]').forEach(a=>a.onclick=ev=>{ev.stopPropagation();pcOpen(a.dataset.u)});
  const uw=el.querySelector('[data-unwho]');if(uw)uw.onclick=()=>{BX.who=null;bxDraw()};
  el.querySelectorAll('[data-unpin]').forEach(a=>a.onclick=async()=>{const{error}=await sb.rpc('unpin',{p_pin:a.dataset.unpin});if(error)toast('Couldn’t unpin that');if(await bxLoad())bxDraw()});
  el.querySelectorAll('[data-ok],[data-no]').forEach(b=>b.onclick=async()=>{const{error}=await sb.rpc('answer_join',{p_channel:BX.ch.id,p_member:b.dataset.ok||b.dataset.no,p_ok:!!b.dataset.ok});if(error)toast('Couldn’t do that');if(await bxLoad())bxDraw()});
@@ -696,6 +727,25 @@ async function bxOpen(on){const w=$('bxW'),bg=$('bxBg');if(on===BX.on)return;BX.
  bxDraw();w.hidden=bg.hidden=false;w.scrollTop=0;requestAnimationFrame(()=>{w.classList.add('on');bg.classList.add('on')});
  if(await bxLoad()&&BX.on)bxDraw()}
 $('bHead').querySelector('.bnm').onclick=()=>bxOpen(!BX.on);$('bxBg').onclick=()=>bxOpen(false);
+/* profile card: tap a name or picture and it slides up in front, like Discord's (tap outside or swipe down to close) */
+async function pcOpen(u){if(!u)return;if(!BX.prof[u]||!('banner' in BX.prof[u])){try{const{data}=await sb.from('profiles').select('id,sn,avatar,theme,bio,mood,away,away_on,last_seen,banner').eq('id',u).maybeSingle();if(data)BX.prof[u]=data}catch(e){}}
+ const P=bxP(u),seen=(BX.seen||[]).find(x=>x.member===u),sub=BD.cur&&BX.id===BD.cur&&(BX.subs||[]).some(x=>x.member===u),ls=P.last_seen?Date.now()-new Date(P.last_seen).getTime():1e12,here=(seen&&bxHere(seen))||ls<5*60e3,st=P.away_on?'away':here?'on':ls<30*60e3?'idle':'off',col=bxCol(u),pc=bxPc(u);
+ const stx={away:'Away',on:'Online',idle:'Idle',off:'Offline'}[st]+(st==='off'&&P.last_seen?' · last seen '+bxAgo(P.last_seen):'');
+ const box=$('pc');box.className='pcs'+(pc?' hasp':'');box.style.cssText='--pc:'+col+(pc?';--p1:'+pc.p1+';--p2:'+pc.p2:'');
+ $('pcIn').innerHTML='<div class="pcbn"'+(P.banner?' data-bn="'+esc(P.banner)+'"':'')+'></div><div class="pchd"><span class="pcav" data-av="'+esc(P.avatar||'')+'"><i class="pcdot '+st+'"></i></span></div>'
+  +'<div class="pcbd"><div class="pcnm" style="color:'+esc(col)+'">'+esc(P.sn||'someone')+'</div><div class="pcun">@'+esc(String(P.sn||'').toLowerCase().replace(/\s+/g,''))+'</div><div class="pcst">'+esc(stx)+'</div>'
+  +(P.away_on&&P.away?'<div class="pccd"><b>Away message</b><p>'+esc(P.away)+'</p></div>':'')
+  +'<div class="pccd"><b>About me</b><p>'+(P.bio?esc(P.bio):'<span class="pcno">nothing here yet</span>')+'</p></div>'
+  +(sub?'<div class="pcsub">subscribed to this board</div>':'')+'</div>';
+ $('pcIn').querySelectorAll('[data-av]').forEach(async a=>{const x=await picUrl(a.dataset.av);if(x)a.style.backgroundImage='url("'+x+'")'});
+ $('pcIn').querySelectorAll('[data-bn]').forEach(async a=>{const x=await picUrl(a.dataset.bn);if(x)a.style.backgroundImage='url("'+x+'")'});
+ const bg=$('pcBg');box.hidden=bg.hidden=false;box.scrollTop=0;box.style.transform='';requestAnimationFrame(()=>{box.classList.add('on');bg.classList.add('on')})}
+function pcClose(){const box=$('pc'),bg=$('pcBg');box.classList.remove('on');bg.classList.remove('on');box.style.transform='';setTimeout(()=>{if(!box.classList.contains('on'))box.hidden=bg.hidden=true},280)}
+$('pcBg').onclick=pcClose;
+{const box=$('pc');let y0=null,dy=0;box.addEventListener('touchstart',e=>{y0=box.scrollTop<=0?e.touches[0].clientY:null;dy=0},{passive:true});
+ box.addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy>0){box.style.transition='none';box.style.transform='translateY('+dy+'px)'}},{passive:true});
+ box.addEventListener('touchend',()=>{if(y0==null)return;box.style.transition='';if(dy>90)pcClose();else box.style.transform='';y0=null})}
+
 
 /* emote + GIF sheet */
 const EMJ=['❤️','😂','😭','🥺','😍','🥰','😊','😎','😮','😳','🙄','😤','😩','😴','🤔','🙈','💀','🔥','✨','🌸','👍','👎','👏','🙏','💯','🎉','💖','💔','😬','🤣','😅','😫','🥲','😺','🐱','🍓','☕','🌙','⭐','🎀'];
