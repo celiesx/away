@@ -356,3 +356,4 @@
   No desk match (ask her): Following feed (could use Away follows), trending in search, Recommendations, profile tabs Activity/Posts/Replies/Likes, Saved + History, inbox/subscriptions, Video, Button / Paywall / Freewall, who can reply / notify subscribers, Go Live, Record, Podcasts, Chat tab, Upgrade.
   Away Activity tab (her 22:32): short lines "x posted on their blog!" / "x published an article!" from friends/follows, tap opens it (desk follow alerts already find these). Blog = own place: reading copies desk blog feed, writing copies desk New entry (title, mood, text, picture).
   Read more: no "Read more" on desk today (desk blog shows full text; desk article cards have "Keep reading"). Asked where.
+- Dec 11 22:34 Pins: she says leave as is (only ~5 pins allowed). Dropped. Articles plan already built on the desk articles/ app (her reminder), still plan only.
