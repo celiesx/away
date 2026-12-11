@@ -309,3 +309,4 @@
   g) phone article audio player sits 12px from the bottom, inside the iPhone's rounded corners. Plan = lift it above the home bar (safe area), keep its round corners.
   Earlier answers: 3 dots on the small player go back to the big player; phones are left out of the drag rule.
   Music (Dec 11 20:20): Apple Music way = hover the song art and it opens the big player, and from the big player you can go back down to the mini. Her Apple pics aren't in this channel (only photos of our own player) and the old chat can't be opened from here; asked her to resend.
+  Music (Dec 11 20:22): her refs were videos (don't come through here). Apple hover = a small arrow pointing up-right in the corner of the song art; click opens the big player. Plan uses that arrow (no generic expand icon, no darkening).
