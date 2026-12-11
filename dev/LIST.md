@@ -308,3 +308,4 @@
   h) (Dec 11) phone profile editing: she wants mobile profile edits (the Discord card needs real phone profiles). Plan = phone profile page you edit right on it, same as the desk editor (banner, picture, name color, profile colors, bio, away message), same saved profile. Bigger job, its own step after a-g.
   g) phone article audio player sits 12px from the bottom, inside the iPhone's rounded corners. Plan = lift it above the home bar (safe area), keep its round corners.
   Earlier answers: 3 dots on the small player go back to the big player; phones are left out of the drag rule.
+  Music (Dec 11 20:20): Apple Music way = hover the song art and it opens the big player, and from the big player you can go back down to the mini. Her Apple pics aren't in this channel (only photos of our own player) and the old chat can't be opened from here; asked her to resend.
