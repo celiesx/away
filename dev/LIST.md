@@ -302,8 +302,8 @@
   a) comments: no pop-out anymore. Comments tab on someone's blog opens a separate "X's comments" window; plan = Comments tab shows the same inline Comments box her reference shows (Leave a comment for..., Post, list), no window. Ask: box stays on About too, or only under the Comments tab?
   b) tabs: Away Explorer tabs stop at 70px each, so the last one gets cut by the edge and titles show "H..". Plan = Edge-style, all tabs shrink evenly down to icon (+X when picked), text fades out, none cut in half.
   c) banner: blog page banner shows the zoom cursor but has no click; full profile window banner has no click either. Plan = both open the picture viewer like the small profile cards do.
-  d) "Awkward" = Win98 window X shows a resize arrow: the 22px top-right resize corner sits on the close button. Plan = smaller corner grips that sit outside the title buttons.
+  d) "Awkward" (her Dec 11: look at the red close button) = Win98 window X shows a resize arrow: the 22px top-right resize corner sits on the close button. Plan = smaller corner grips that sit outside the title buttons.
   e) phone /a/lounge: tapping a name swaps the board info panel to a profile. Plan = Discord-style profile card slides up in front (banner, picture, name, status, about), tap outside or swipe down closes, board info stays under it.
-  f) phone: reply/pin/star row is Mastodon light blue #9baec8; reaction chips are light grey #eef2f5 (yours light blue with blue border). Ask which colors.
+  f) phone: reply/pin/star row is Mastodon light blue #9baec8; reaction chips are light grey #eef2f5 (yours light blue with blue border). Her answer Dec 11: match the colors thingy. Plan = icons and chips take her Settings colors (reading text color faded, chips a light tint of it, hers in her accent), so they change when she changes colors.
   g) phone article audio player sits 12px from the bottom, inside the iPhone's rounded corners. Plan = lift it above the home bar (safe area), keep its round corners.
   Earlier answers: 3 dots on the small player go back to the big player; phones are left out of the drag rule.
