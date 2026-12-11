@@ -324,3 +324,11 @@
   Winamp skin: hand instead of the four-arrow cursor.
 - Dec 11 Planner reminders (her answer: catch all of them): missed ones from today still all pop when the desk starts; if several are due at once you get one chime and one bubble listing them all ("2 reminders: 00:01 A, 00:02 B") instead of each bubble covering the last.
   NEXT: h) phone profile editing.
+- Dec 11 drag rule audit (her: "only the top ... corner to corner", 10th time). Code check of every desk window type (real browser testing is blocked here):
+  every regular window: title bar drags + hand; now the thin frame around the title bar (top edge and the bits beside it) drags too, with the hand. Nothing below the title bar drags.
+  FIXED Notes: only the left 184px drags with no hand; now the list and note toolbars drag too, hand across the whole top.
+  FIXED Planner (+ its sign-in window): title bar dragged but showed the arrow; now the hand.
+  FIXED Winamp skin: strip stopped 100px short of the right edge; now full width (buttons still click).
+  FIXED Video messages / Voice Message: drag box hung 12px below the top bar; now stops at the bar.
+  FIXED Volume mixer popup: header could show the move arrows; now the hand.
+  Already OK: Mail, letters, mail settings, full profile, Edit Profile, music (Spotify), Away Explorer, articles, all Win98 ones. Phones left alone.
