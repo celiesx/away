@@ -186,7 +186,7 @@ input{font:inherit;color:inherit}
 .cmp .ln{display:flex;align-items:flex-end;gap:6px}
 .cmp textarea{flex:1;min-width:0;resize:none;border:1px solid #d1d1d6;border-radius:20px;padding:9px 14px;font:16px/1.3 -apple-system,sans-serif;max-height:120px;background:#fff;outline:0}
 .cmp .ib{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#636366;flex:none}.cmp .ib svg{width:24px;height:24px}
-.cmp .snd{background:#1e5c8e;color:#fff}.cmp .snd:disabled{opacity:.35}
+.cmp .snd{background:var(--snd,#6a2a4a);color:var(--sndi,#fff)}.cmp .snd:disabled{opacity:.35}
 .tt .ac{display:flex;gap:34px;margin:4px 0 2px;color:#9baec8}.tt .ac button{padding:6px 0;color:#9baec8}.tt .ac svg{width:19px;height:19px}
 .tt .ac button.on{color:#ca8f04}.tt .ac button.pon{color:#2b90d9}
 .tt .re{display:flex;align-items:center;gap:6px;font-size:13px;color:#606984;border:0;padding:0;margin:0 0 4px -2px;white-space:nowrap;overflow:hidden;min-width:0;cursor:pointer}
@@ -379,6 +379,7 @@ body.th-dark .steps i{background:rgba(255,255,255,.14);color:#e5e5ea}body.th-dar
 .pccd p{margin:0;font-size:15px;line-height:1.4;white-space:pre-wrap;word-break:break-word}
 .pcno{opacity:.55;font-style:italic}
 .pcsub{margin-top:12px;font-size:13px;opacity:.6}
+body.th-pen .cmp{background:var(--cmpb)}body.th-pen .cmp .ib:not(.snd){color:var(--cmpi)}
 </style>
 </head>
 <body>
@@ -671,7 +672,7 @@ async function react(id,e){const mine=(BD.rx||[]).find(r=>String(r.message_id)==
 async function rxLoad(){const ids=BD.msgs.map(m=>m.id);if(!ids.length){BD.rx=[];return}const{data}=await sb.from('reactions').select('message_id,user_id,emoji').in('message_id',ids);BD.rx=data||[]}
 async function bSend(body){const id=BD.cur;if(!id||!body.trim())return;const row={channel:id,sender:ME.id,kind:'msg',body:body.slice(0,2000)};if(BD.re){row.style={re:BD.re};BD.re=null;$('bRe').hidden=true}
  const{error}=await sb.from('messages').insert(row);if(error){toast('Couldn\u2019t send that');return false}bLoad();return true}
-const bIn=$('bIn');bIn.oninput=()=>{bIn.style.height='auto';bIn.style.height=Math.min(120,bIn.scrollHeight)+'px';$('bSend').disabled=!bIn.value.trim()};
+const bIn=$('bIn');bIn.oninput=()=>{bIn.style.height='auto';bIn.style.height=Math.min(120,bIn.scrollHeight)+'px';$('bSend').disabled=!bIn.value.trim()};bIn.addEventListener('blur',()=>{if(bIn.value&&!bIn.value.trim()){bIn.value='';bIn.oninput()}});
 $('bSend').onclick=async()=>{const v=bIn.value;if(!v.trim())return;$('bSend').disabled=true;if(await bSend(v)){bIn.value='';bIn.oninput()}else $('bSend').disabled=false};
 $('bReX').onclick=()=>{BD.re=null;$('bRe').hidden=true};
 $('bBack').onclick=()=>{pick(false);bxOpen(false);clearInterval(BD.hb);try{if(BD.rt)sb.removeChannel(BD.rt)}catch(e){}BD.rt=null;BD.cur=null;show('boards');boardsLoad()};
@@ -794,7 +795,10 @@ function themeApply(){const r=document.documentElement.style,ac=(ME&&ME.theme&&M
  else if(t==='navy'){dark=true;bg='#0c1424';card='#18233a';tint=ac?mix(ac,20,'#26385f'):'#26385f'}
  else if(t==='pen'&&SET.abg){const c=SET.abg;dark=hexL(c)<.5;tint=c;bg=dark?mix(c,35,'#000'):mix(c,14,'#f7f7f9');card=dark?mix(c,22,'#1c1c1e'):'#fff'}
  else{bg='#f2f2f7';card='#fff';tint=ac?mix(ac,28,'#f2f2f7'):'#e9e9ee'}
- r.setProperty('--bg',bg);r.setProperty('--card',card);r.setProperty('--tint',tint);document.body.classList.toggle('th-dark',dark);return dark}
+ r.setProperty('--bg',bg);r.setProperty('--card',card);r.setProperty('--tint',tint);document.body.classList.toggle('th-dark',dark);
+ {const pen=t==='pen'&&SET.abg;document.body.classList.toggle('th-pen',!!pen);if(pen){r.setProperty('--cmpb',SET.abg);r.setProperty('--cmpi',hexL(SET.abg)<.5?'#e5e5ea':'#3a3a3c')}
+  const mt=(ME&&ME.theme)||{},hx=v=>/^#[0-9a-f]{6}$/i.test(v||''),sc=hx(mt.p1)?mt.p1:'#6a2a4a';r.setProperty('--snd',sc);r.setProperty('--sndi',hexL(sc)<.6?'#fff':'#1c1c1e')}
+ return dark}
 function mixHex(c,p,b){const h=x=>{x=x.replace('#','');if(x.length===3)x=x.replace(/./g,'$&$&');return[0,2,4].map(i=>parseInt(x.substr(i,2),16))},A=h(c),B=h(b);return'#'+A.map((v,i)=>Math.round(v*p+B[i]*(1-p)).toString(16).padStart(2,'0')).join('')}
 function setApply(){const r=document.documentElement.style,dark=themeApply();try{$('szPv').style.fontSize=''}catch(e){}
  r.setProperty('--rf',FONTS[SET.font]?FONTS[SET.font][1]:FONTS[1][1]);r.setProperty('--rs',SET.size+'px');r.setProperty('--rw',SET.w);r.setProperty('--ra',SET.al);r.setProperty('--rl',SET.lig?'normal':'none');
