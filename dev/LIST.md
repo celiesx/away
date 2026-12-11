@@ -321,5 +321,6 @@
   Music: tall-view layer only exists when the tall view is open (headphones/shuffle/repeat clickable again); mini size locked; mini 3 dots: Show Full Player + Show Playing Next (Show Large Artwork gone); volume plays live while dragging; hovering the song art (bottom bar + mini) shows Apple's small up-right arrow, click opens the big player.
   Drag rule (desk only): music, full profile, mail/letter/mail settings/voice+video msgs drag only from the top strip and show the hand across the whole strip.
   Power screen: shows once a day and again after Shut Down/Restart.
-  Winamp skin: hand instead of the four-arrow cursor. Still open: Planner reminder chime question.
+  Winamp skin: hand instead of the four-arrow cursor.
+- Dec 11 Planner reminders (her answer: catch all of them): missed ones from today still all pop when the desk starts; if several are due at once you get one chime and one bubble listing them all ("2 reminders: 00:01 A, 00:02 B") instead of each bubble covering the last.
   NEXT: h) phone profile editing.
