@@ -366,3 +366,10 @@
   Per device (localStorage, both sides): favorites (deskFavs), IM text style (imFmt).
   Desk-only to EDIT (still shared, phone just can't change them yet): away message (away/away_on), wallpaper + dim, messages-from-friends-only, health, plus the Blog look/Emotes tabs. Phone save only writes its own fields, so it never wipes these.
   Note: theme is one saved blob, so if both sides edit the same profile at once, the last save wins.
+
+## Dec 11 22:55 phone Emotes + Who can message me (her yes)
+- LIVE: phone Edit Profile now has the desk's contents rail (little lines on the left edge; tap to open Contents: My page / Emotes / Privacy).
+  Emotes = copy of desk "My emotes" (list with Remove, Picture, Name, Add emote; same limits and same emotes table, adds/removes right away like desk).
+  Privacy = "Who can message me: Everyone / Friends only" (same dm_friends_only field), saves with Save.
+- Desk: that switch is only in the old Social section, which the desk Edit Profile no longer shows. Asked her about adding it to desk Settings > Privacy. WAIT for yes.
+- Message requests (her Go): needs a new database table. Asked her yes for the DB change + whether accepting makes you friends. WAIT. Deny text: "[name] isn't taking new messages right now".
