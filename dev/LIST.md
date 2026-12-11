@@ -358,3 +358,11 @@
   Read more: no "Read more" on desk today (desk blog shows full text; desk article cards have "Keep reading"). Asked where.
 - Dec 11 22:34 Pins: she says leave as is (only ~5 pins allowed). Dropped. Articles plan already built on the desk articles/ app (her reminder), still plan only.
 - Dec 11 22:37 her answers on #31: Read more = the desk article card row (pictures, then arrow card "Keep reading · N min read", tap opens the article; art.js same code runs on phone). No Paywall, no Upgrade. Following: on desk, follows only feed the notification updates ("X posted on their blog" / "X published an article", folCheck every 5 min) -> on phone that's the Activity tab update lines. Rest of #31 still waits on her full yes.
+
+## Dec 11 22:45 her answers (relayed)
+- Following: the "x posted on their blog / x published an article" updates go in the phone overview (notifications), same as desk. No new Activity tab for them.
+- Phone IM: look ON HOLD until her phone texting references. Draft wiring kept aside, not live.
+- Sync check: profiles and blog_posts are the same tables on desk and phone, so edits show on both.
+  Per device (localStorage, both sides): favorites (deskFavs), IM text style (imFmt).
+  Desk-only to EDIT (still shared, phone just can't change them yet): away message (away/away_on), wallpaper + dim, messages-from-friends-only, health, plus the Blog look/Emotes tabs. Phone save only writes its own fields, so it never wipes these.
+  Note: theme is one saved blob, so if both sides edit the same profile at once, the last save wins.
