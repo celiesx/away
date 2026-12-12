@@ -419,3 +419,5 @@ svg.i{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-
 
 /* inside the phone's Read tab */
 body.inaway #nav a.back{display:flex!important;order:-1}
+/* touch screens: a tapped button keeps :hover on iOS, so no hover pill there */
+@media (hover:none){#nav a:hover,.ph .pm:hover,.carn:hover,.acts button:hover,.acts a:hover,.wr:hover,.rbot button:hover,.toc .tl a:hover,.menu button:hover,.cm .ca button:hover{background:transparent}.carn:hover{color:var(--mut)}.bio .bt:hover{background:#f1f1f1}}

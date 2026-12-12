@@ -217,7 +217,7 @@ function byline() {
 function wireBar() {
   const A = R();
   $('[data-x]', ed).onclick = async () => { const neu = !E.id; if (E.dirty) await save(); window.closeEditor(); void neu; };
-  $('[data-info]', ed).onclick = () => { const s = serialize(), t = ($('.etitle', ed).value + ' ' + $('.esub', ed).value + ' ' + $('.ebody', ed).textContent); sheet('Word count', '<div class="stats"><div><b>' + s.words.toLocaleString() + '</b><small>Words</small></div><div><b>' + t.replace(/\s/g, '').length.toLocaleString() + '</b><small>Characters</small></div><div><b>' + Math.max(1, Math.round(s.words / 238)) + ' min</b><small>Reading time</small></div><div><b>' + Math.max(1, Math.round(s.words / 150)) + ' min</b><small>Speaking time</small></div></div>'); };
+  $('[data-info]', ed).onclick = () => { const s = serialize(), t = ($('.etitle', ed).value + ' ' + $('.esub', ed).value + ' ' + $('.ebody', ed).textContent); sheet('Word count', '<div class="stats"><div><b>' + s.words.toLocaleString() + '</b><small>Words</small></div><div><b>' + t.replace(/\s/g, '').length.toLocaleString() + '</b><small>Characters</small></div><div><b>' + (s.words ? Math.max(1, Math.round(s.words / 238)) : 0) + ' min</b><small>Reading time</small></div><div><b>' + (s.words ? Math.max(1, Math.round(s.words / 150)) : 0) + ' min</b><small>Speaking time</small></div></div>'); };
   $('[data-ver]', ed).onclick = versions;
   $('[data-prev]', ed).onclick = preview;
   $('[data-pub]', ed).onclick = publishSheet;
@@ -264,8 +264,8 @@ function publishSheet() {
       '<div class="fld"><span class="fl">Voiceover</span><small>Read your article out loud. People tap ▶ at the top to listen while they read.</small>' + (voice && voice.src ? '<audio controls src="' + A.esc(voice.src) + '" style="width:100%"></audio><button class="btn g sm" data-vx style="margin-top:8px">Remove voiceover</button>' : '<button class="btn g sm" data-vo>' + ji('music') + 'Add a voiceover</button>') + '</div>' +
       '<div class="fld"><span class="fl">Keep it up</span><small>Articles stay forever unless you delete them. Turn this on to have it disappear on its own.</small><div class="tog' + (exp ? ' on' : '') + '" data-exp><span class="tk"></span><span>Disappear after a while</span></div>' + (exp ? '<div class="seg"><button data-d="1" class="' + (dur === 1 ? 'on' : '') + '">1 day</button><button data-d="7" class="' + (dur === 7 ? 'on' : '') + '">1 week</button></div>' : '') + '</div>' +
       (live ? '<div class="fld"><span class="fl">Unpublish</span><small>Takes it off the site and back to your drafts.</small><button class="btn g sm" data-unpub>Move back to drafts</button></div>' : '');
-    $('[data-up]', s).onclick = async () => { const f = await pick('image/*'); if (!f) return; $('[data-up]', s).innerHTML = '…'; try { cover = await upload(f); imgs.push(cover); } catch (e) { A.toast('Upload failed'); } draw2(); };
-    $$('[data-cv]', s).forEach(b => b.onclick = () => { cover = b.dataset.cv || null; draw2(); });
+    $('[data-up]', s).onclick = async () => { const f = await pick('image/*'); if (!f) return; $('[data-up]', s).innerHTML = '…'; try { cover = await upload(f); imgs.push(cover); E.a.cover = cover; E.dirty = true; } catch (e) { A.toast('Upload failed'); } draw2(); };
+    $$('[data-cv]', s).forEach(b => b.onclick = () => { cover = b.dataset.cv || null; E.a.cover = cover; E.dirty = true; draw2(); });
     $$('[data-acc]', s).forEach(b => b.onclick = async () => { await savePref({ accent: b.dataset.acc }); ed.setAttribute('style', A.accVars(A.ME)); draw2(); });
     const vo = $('[data-vo]', s); if (vo) vo.onclick = async () => { const f = await pick('audio/*'); if (!f) return; vo.innerHTML = 'Uploading…'; try { voice = { src: await upload(f) }; } catch (e) { A.toast('Upload failed'); } draw2(); };
     const vx = $('[data-vx]', s); if (vx) vx.onclick = () => { voice = null; draw2(); };

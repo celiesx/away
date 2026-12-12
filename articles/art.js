@@ -46,7 +46,7 @@ if (PHONE) { try { const M = JSON.parse(localStorage.getItem('m.set') || '{}'), 
   const thDark = M.th === 'dark' || M.th === 'black' || M.th === 'navy' || (M.th === 'pen' && M.abg && lum(M.abg) < .5);
   const mixH = (c, p, b) => { const h = x => { x = String(x).replace('#', ''); if (x.length === 3) x = x.replace(/./g, '$&$&'); return [0, 2, 4].map(i => parseInt(x.substr(i, 2), 16) || 0); }, A = h(c), B = h(b); return '#' + A.map((v, i) => Math.round(v * p + B[i] * (1 - p)).toString(16).padStart(2, '0')).join(''); };
   const bg = M.bg || (M.th === 'pen' && M.abg ? mixH(M.abg, thDark ? .35 : .14, thDark ? '#000000' : '#f7f7f9') : M.th === 'navy' ? '#101a2e' : thDark ? '#000' : M.th === 'cream' ? '#fffaf1' : ''), dark = !!bg && lum(bg) < .5, ink = M.ink || (dark ? '#e5e5ea' : '');
-  const st = document.createElement('style'); st.textContent = '.abody{' + (M.font != null && F[M.font] ? 'font-family:' + F[M.font] + '!important;' : '') + (M.size ? 'font-size:' + (M.size + 2) + 'px!important;line-height:1.6!important;' : '') + (M.w ? 'font-weight:' + M.w + '!important;' : '') + (M.al ? 'text-align:' + M.al + '!important;' : '') + (M.lig === false ? 'font-variant-ligatures:none!important;' : '') + (ink ? 'color:' + ink + '!important;' : '') + '}' + (bg ? 'body,#rd,.rd,.col{background:' + bg + '!important}' : '') + (dark ? 'body,#rd h1,#rd h2,.rt,.rsub,.bn{color:#e5e5ea!important}' : '');
+  const st = document.createElement('style'); st.textContent = '.abody{' + (M.font != null && F[M.font] ? 'font-family:' + F[M.font] + '!important;' : '') + (M.size ? 'font-size:' + (M.size + 2) + 'px!important;line-height:1.6!important;' : '') + (M.w ? 'font-weight:' + M.w + '!important;' : '') + (M.al ? 'text-align:' + M.al + '!important;' : '') + (M.lig === false ? 'font-variant-ligatures:none!important;' : '') + (ink ? 'color:' + ink + '!important;' : '') + '}' + (bg ? '#rd,#rd .rd,#rd .col{background:' + bg + '!important}' : '') + (dark ? '#rd,#rd h1,#rd h2,#rd .rt,#rd .rsub,#rd .bn{color:#e5e5ea!important}' : '');
   document.head.append(st); } catch (e) {} }
 const INDESK = (() => { try { return !SOLO && window.top !== window && typeof window.top.openArtWin === 'function'; } catch (e) { return false; } })();
 if (SOLO) document.body.classList.add('solo');
@@ -60,7 +60,7 @@ const A = {};   // article cache by id
 function toast(t) { const e = $('#toast'); e.textContent = t; e.hidden = false; clearTimeout(e._t); e._t = setTimeout(() => e.hidden = true, 2200); }
 function ago(t) { const d = new Date(t), s = (Date.now() - d) / 1000; if (s < 60) return 'now'; if (s < 3600) return Math.floor(s / 60) + 'm'; if (s < 86400) return Math.floor(s / 3600) + 'h'; if (s < 604800) return Math.floor(s / 86400) + 'd'; const o = { month: 'short', day: 'numeric' }; if (d.getFullYear() !== new Date().getFullYear()) o.year = 'numeric'; return d.toLocaleDateString('en-US', o); }
 const longDate = t => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase();
-const mins = w => Math.max(1, Math.round((w || 0) / 238));
+const mins = w => (w ? Math.max(1, Math.round(w / 238)) : 0);
 const nm = u => (P[u] && P[u].sn) || 'someone';
 const avs = (u, sz = 40, cls = 'av') => { const p = P[u] || {}; return p.avatar ? '<img class="' + cls + '" src="' + esc(p.avatar) + '" width="' + sz + '" height="' + sz + '" style="width:' + sz + 'px;height:' + sz + 'px" alt="">' : '<span class="' + cls + '" style="width:' + sz + 'px;height:' + sz + 'px;display:grid;place-items:center;font:600 ' + Math.round(sz * .4) + 'px var(--sans);color:#8a8588">' + esc((nm(u)[0] || '?').toUpperCase()) + '</span>'; };
 const accOf = u => (PREF[u] && PREF[u].accent) || '#9b1c47';
@@ -111,8 +111,8 @@ $$('#nav i[data-i]').forEach(e => e.outerHTML = ic(e.dataset.i));
 function setNav(k) { $$('#nav a[data-go]').forEach(a => a.classList.toggle('on', a.dataset.go === k)); }
 async function route() {
   const h = decodeURIComponent(location.hash.slice(1)) || 'home';
-  const m = h.match(/^p-(\d+)(?:-(\d+))?$/);
-  if (m) { if (!SOLO && !main.dataset.v) await show(BASE); if (SOLO) { try { await openReader(+m[1], m[2] != null ? +m[2] : null); if (!rd.hidden) window.parent.postMessage({ t: 'artOk' }, location.origin); else closeReader(); } catch (e) { closeReader(); } return; } openReader(+m[1], m[2] != null ? +m[2] : null); return; }
+  const m = h.match(/^p-(\d+)(?:-(\d+|c))?$/);
+  if (m) { if (!SOLO && !main.dataset.v) await show(BASE); if (SOLO) { try { await openReader(+m[1], m[2] == null ? null : m[2] === 'c' ? 'c' : +m[2]); if (!rd.hidden) window.parent.postMessage({ t: 'artOk' }, location.origin); else closeReader(); } catch (e) { closeReader(); } return; } openReader(+m[1], m[2] == null ? null : m[2] === 'c' ? 'c' : +m[2]); return; }
   if (h === 'new' || /^e-\d+$/.test(h)) { if (!main.dataset.v) await show(BASE); closeReader(true); if (window.openEditor) window.openEditor(h === 'new' ? null : +h.slice(2)); return; }
   closeReader(true); if (window.closeEditor) window.closeEditor(true);
   if (main.dataset.v === h && h !== 'search') return;
@@ -173,7 +173,7 @@ function coverCard(a) {
 function actsHtml(a) {
   const id = a.id;
   return '<div class="acts"><button data-like class="' + (CNT.myLk.has(id) ? 'on' : '') + '">' + ic('heart') + '<span>' + fmtN(CNT.lk[id] || 0) + '</span></button>' +
-    '<a href="#p-' + id + '" data-cm>' + ic('msg') + '<span>' + fmtN(CNT.cm[id] || 0) + '</span></a>' +
+    '<a href="#p-' + id + '-c" data-cm>' + ic('msg') + '<span>' + fmtN(CNT.cm[id] || 0) + '</span></a>' +
     '<button data-rs class="' + (CNT.myRs.has(id) ? 'rsd' : '') + '">' + ic('restack') + '<span>' + fmtN(CNT.rs[id] || 0) + '</span></button>' +
     '<button data-sh>' + ic('share') + '</button></div>';
 }
@@ -206,7 +206,7 @@ function buildPages(el, a) {
     for (let i = 1; i < n; i++) trk.appendChild(make(i));
     const left = bodyOf(a).html ? '' : ''; void left;
     const kr = document.createElement('a'); kr.className = 'card kr'; kr.dataset.at = 'more';
-    kr.innerHTML = '<span class="krc">' + ic('arrow') + '</span><b>Keep reading</b><small>' + mins(a.words) + ' min read</small>'; trk.appendChild(kr);
+    kr.innerHTML = '<span class="krc">' + ic('arrow') + '</span><b>Keep reading</b>' + (a.words ? '<small>' + mins(a.words) + ' min read</small>' : ''); trk.appendChild(kr);
     $$('.card', trk).forEach(c => c.onclick = e => { e.preventDefault(); openAt(a, c); });
     const nx = $('.carn.next', el); if (nx) nx.hidden = trk.scrollWidth <= trk.clientWidth + 4;
   };
@@ -278,7 +278,8 @@ function menu(btn, items) {
   $$('button', m).forEach(b => b.onclick = e => { const it = items[+b.dataset.k]; if (it.keep) { it.fn(b); return; } closeMenu(); it.fn(); });
 }
 function postMenu(btn, a) {
-  const it = [{ i: 'link', t: 'Copy link', fn: () => share(a.id) }, { i: 'file', t: 'Save as PDF', fn: () => { go('p-' + a.id); setTimeout(() => window.print(), 700); } }];
+  const it = [{ i: 'link', t: 'Copy link', fn: () => share(a.id) }];
+  if (a.kind !== 'post') it.push({ i: 'file', t: 'Save as PDF', fn: () => { go('p-' + a.id); setTimeout(() => window.print(), 700); } });
   if (a.uid === ME) it.push('-', { i: 'edit', t: 'Edit', fn: () => go('e-' + a.id) }, delItem(a));
   menu(btn, it);
 }
@@ -353,7 +354,7 @@ async function writer(u) {
   const r = await sb.from('articles').select('id,uid,title,subtitle,cover,words,status,published_at,created_at,updated_at,expires_at').eq('uid', u).neq('kind', 'post').order('updated_at', { ascending: false }).limit(300);
   const all = r.data || []; all.forEach(a => { A[a.id] = Object.assign(A[a.id] || {}, a); });
   const live = all.filter(a => a.status === 'live').sort((x, y) => new Date(y.published_at) - new Date(x.published_at)), dr = all.filter(a => a.status !== 'live');
-  const card = a => '<div class="gi" data-id="' + a.id + '" data-d="' + (a.status !== 'live' ? 1 : '') + '">' + (a.cover && mediaOK(a.cover) ? '<div class="gc" style="background-image:url(\'' + esc(a.cover) + '\')"></div>' : '<div class="gc txt">' + esc(a.title || 'Untitled') + '</div>') + '<h5>' + esc(a.title || 'Untitled') + '</h5><small>' + (a.status === 'live' ? esc(ago(a.published_at)) + ' · ' + mins(a.words) + ' min read' : 'Draft · edited ' + esc(ago(a.updated_at))) + '</small></div>';
+  const card = a => '<div class="gi" data-id="' + a.id + '" data-d="' + (a.status !== 'live' ? 1 : '') + '">' + (a.cover && mediaOK(a.cover) ? '<div class="gc" style="background-image:url(\'' + esc(a.cover) + '\')"></div>' : '<div class="gc txt">' + esc(a.title || 'Untitled') + '</div>') + '<h5>' + esc(a.title || 'Untitled') + '</h5><small>' + (a.status === 'live' ? esc(ago(a.published_at)) + (a.words ? ' · ' + mins(a.words) + ' min read' : '') : 'Draft · edited ' + esc(ago(a.updated_at))) + '</small></div>';
   $('#wl').innerHTML = (live.length ? '<div class="lbl">Articles</div><div class="grid">' + live.map(card).join('') + '</div>' : '<div class="empty"><b>No articles yet</b>' + (u === ME ? 'Your articles will show here.' : esc(nm(u)) + ' hasn’t posted one yet.') + '</div>') + (dr.length ? '<div class="lbl" style="margin-top:24px">Drafts (only you see these)</div><div class="grid">' + dr.map(card).join('') + '</div>' : '');
   $$('#wl .gi').forEach(e => e.onclick = () => go((e.dataset.d ? 'e-' : 'p-') + e.dataset.id));
 }
@@ -421,7 +422,7 @@ async function openReader(id, at) {
   $('[data-x]', rd).onclick = () => closeReader();
   { const bg = $('[data-big]', rd); if (bg) bg.onclick = () => { rd.classList.toggle('big'); try { localStorage.setItem('art.big', rd.classList.contains('big') ? '1' : ''); } catch (e) {} }; }
   { const pp = $('[data-pop]', rd); if (pp) pp.onclick = () => { try { window.top.openArtWin(id, a.title || nm(a.uid)); } catch (e) {} closeReader(); }; }
-  $('[data-more]', rd).onclick = e => { const it = [{ i: 'link', t: 'Copy link', fn: () => share(id) }, { i: 'file', t: 'Open as PDF', fn: () => window.print() }]; if (a.uid === ME) it.push('-', { i: 'edit', t: 'Edit', fn: () => go('e-' + id) }, delItem(a)); menu(e.currentTarget, it); };
+  $('[data-more]', rd).onclick = e => { const it = [{ i: 'link', t: 'Copy link', fn: () => share(id) }]; if (a.kind !== 'post') it.push({ i: 'file', t: 'Open as PDF', fn: () => window.print() }); if (a.uid === ME) it.push('-', { i: 'edit', t: 'Edit', fn: () => go('e-' + id) }, delItem(a)); menu(e.currentTarget, it); };
   const vb = $('[data-voice]', rd); if (vb) vb.onclick = () => playFloat(b.voice.src, a.title, nm(a.uid), P[a.uid] && P[a.uid].avatar);
   wireActs($('.rbot', rd), id);
   $('.rbot [data-cm]', rd).onclick = () => $('#cmts').scrollIntoView({ behavior: 'smooth' });
@@ -447,9 +448,9 @@ function bioHtml(a) {
   return '<div class="bio">' + avs(a.uid, 100, 'av bpic') + '<a class="bname" href="#@' + esc(nm(a.uid)) + '">' + esc(nm(a.uid)) + '</a><div class="bx"><div>' + (bio ? '<p>' + esc(bio) + '</p>' : '') + '<p><a href="#@' + esc(nm(a.uid)) + '">See all of ' + esc(nm(a.uid)) + '\u2019s writing</a></p></div></div><button class="bt" aria-expanded="false"><span>Open Bio</span><i>+</i></button></div>';
 }
 function jump(at, quiet) {
-  const el = $('.abody [data-bi="' + at + '"]', rd), sc = $('.rscroll', rd); if (!el || !sc) return null;
+  const el = at === 'c' ? $('#cmts', rd) : $('.abody [data-bi="' + at + '"]', rd), sc = $('.rscroll', rd); if (!el || !sc) return null;
   const top = el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - 120;
-  sc.scrollTop = Math.max(0, top); if (!quiet) flash(el); return el;
+  sc.scrollTop = Math.max(0, top); if (at === 'c') return null; if (!quiet) flash(el); return el;
 }
 function flash(el) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 2300); }
 function closeReader(silent) {
