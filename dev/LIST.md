@@ -373,3 +373,12 @@
   Privacy = "Who can message me: Everyone / Friends only" (same dm_friends_only field), saves with Save.
 - Desk: that switch is only in the old Social section, which the desk Edit Profile no longer shows. Asked her about adding it to desk Settings > Privacy. WAIT for yes.
 - Message requests (her Go): needs a new database table. Asked her yes for the DB change + whether accepting makes you friends. WAIT. Deny text: "[name] isn't taking new messages right now".
+
+## Dec 12 (her answers + what went live)
+- Songs: not a bug (Playing Next was off). 3-lines button added to the small mini player. LIVE.
+- Player size by taps only (her rule, no drag-resizing the mini player): 3 lines tap = list on/off (player grows/shrinks), double tap = small mini; on the small one, 3 lines tap = artwork + list, double tap (button or card) = artwork only. Drag corner hidden on the mini player. LIVE. Big Spotify window untouched.
+- Message requests (DB table dm_requests, accepted chat lasts until midnight Pacific): desk sending to a non-friend with Friends only -> request; bell > friend requests shows Message requests with Accept / x; x tells sender "[name] isn't taking new messages right now". LIVE.
+- Desk Settings > Privacy: Who can message me + Read receipts (save right away). LIVE.
+- Phone: IM tab (buddy list + IM window, desk copy), overview Messages shows requests with Accept / x, profile Message + overview rows open IM, request fallback when sending. LIVE.
+- Read receipts (DB: profiles.read_receipts default on, table dm_seen): "Read 3:42 PM" under your last message once they've opened the chat; off hides yours from everyone. Desk + phone, switch in Privacy on both. LIVE.
+- Only fake-browser tested.
