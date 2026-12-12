@@ -50,6 +50,9 @@ if (PHONE) { try { const M = JSON.parse(localStorage.getItem('m.set') || '{}'), 
   document.head.append(st); } catch (e) {} }
 const INDESK = (() => { try { return !SOLO && window.top !== window && typeof window.top.openArtWin === 'function'; } catch (e) { return false; } })();
 if (SOLO) document.body.classList.add('solo');
+// inside the phone's Read tab: your theme color instead of orange, and the "Away" item goes back to the phone's home
+const INAWAY = PHONE && !SOLO && /[?&]in=1/.test(location.search) && window.parent !== window;
+if (INAWAY) { document.body.classList.add('inaway'); const c = (/[?&]c=([0-9a-f]{6})(?:&|#|$)/i.exec(location.search) || [])[1]; if (c) document.documentElement.style.setProperty('--org', '#' + c); const bk = document.querySelector('#nav a.back'); if (bk) bk.addEventListener('click', e => { e.preventDefault(); try { window.parent.postMessage({ t: 'artHome' }, location.origin); } catch (x) {} }); }
 let ME = null, P = {}, PREF = {}, BASE = 'home';
 const A = {};   // article cache by id
 

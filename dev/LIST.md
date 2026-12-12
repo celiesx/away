@@ -390,3 +390,13 @@
   Board posts on phone: same hold bar + menu, reactions are the same white chips, star button opens the same bar. Phone has no board threads yet, so nothing to change there.
   Left out: "More >" row in the menu (nothing behind it yet); font/size/B/I/U/color row hidden (ref bar doesn't have it; old styled messages still show their style). Desk shows a phone reply as a normal message (no quote).
 - NEXT (her yes): phone Settings "chat look" (bubble color + chat background color or own picture, only you see it). Then activity/blog/articles on phone.
+- Dec 12 phone Settings > Chat look (her yes, only you see it): your bubble color (theme = auto, or a swatch, or your own color), chat background (white, a swatch, own color, or your own picture). Saved in your own settings, syncs to your other phone sessions. LIVE (f8bb866).
+  Bug fixed: the IM look added a second color mixer that broke the pen theme reading background for ~10 min (d3eea7a).
+
+## Dec 12 her "finish everything" (phone only, one report)
+- Blog on phone = copy of desk blog page: "X's Blog" + N entries, date bar, title, Current mood, picture, text (B/I/U + emotes), "Posted by X at time | N Kudos | Add/Take back Kudos | 5 reacts | N Comments | Add Comment | Delete (yours)", threaded comments (Reply, delete, View N replies). Colors = that person's theme colors. Opens from profile blog button, Activity, overview.
+- New entry on phone = desk composer (Subject, Current mood + same list, Photo, B/I/U, emote sheet, text, Cancel/Post Entry). Same blog_posts table, so it shows on desk.
+- Activity tab = desk Activity (blog feed) Twitter-style: "x posted on their blog!" / "x published an article!", time, title, a bit of text, picture, Kudos/comments or min read. Your picture top right opens your profile. "Write a new blog entry..." at top opens your blog with the composer. Tap a picture = their profile; tap a row = the blog entry or the article.
+- Read tab = the articles app (our Substack copy, already had a phone mode) full screen: its own feed with Keep reading / N min read cards, + button, Archive/Activity/Search/Profile; orange swapped for your theme color 1; "Away" item in its bar goes back to the phone home. No paywall/upgrade (never existed). No Podcasts/Go Live/restack extras.
+- Overview "New posts" = follow updates like desk: only people you follow, "X posted on their blog" / "X published an article" + title, last 2 days. Tap opens the entry or article.
+- Not done: Read tab layout from her 20 Substack photos (writers row on top etc.) - photos aren't reachable from here; it's the existing articles phone mode. Only fake-browser tested.

@@ -771,6 +771,71 @@ body.th-dark .chpic button{background:rgba(255,255,255,.1);color:#e5e5ea}
 #imc .imlog.chbg{background:var(--chbg,#fff) center/cover no-repeat}
 #imc .imlog.chdk .imsys,#imc .imlog.chdk .imseen,#imc .imlog.chdk .imrd,#imc .imlog.chimg .imseen,#imc .imlog.chimg .imsys{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
 #imc .imlog.chdk .imrd,#imc .imlog.chimg .imrd{color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+/* phone blog (copy of the desk blog page) */
+.bgv{position:fixed;inset:0;z-index:46;display:flex;flex-direction:column;background:var(--bgb,#fbf1f5);color:#2e2a26;transform:translateY(100%);transition:transform .38s cubic-bezier(.2,.9,.25,1)}
+.bgv.on{transform:none}
+.bgh{flex:none;display:flex;align-items:center;gap:10px;padding:calc(var(--safe-t) + 8px) 12px 10px;background:var(--bg1,#6a2a4a);color:var(--bgi,#fff)}
+.bgh .bk{width:34px;height:34px;display:grid;place-items:center;flex:none}.bgh .bk svg{width:22px;height:22px}
+.bgp{width:40px;height:40px;border-radius:6px;background:rgba(255,255,255,.35) center/cover;flex:none}
+.bgt{flex:1;min-width:0}.bgt b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bgt small{display:block;font-size:12px;opacity:.8}
+.bgnew{flex:none;font-size:13px;font-weight:600;padding:7px 12px;border-radius:16px;background:rgba(255,255,255,.22);color:inherit}
+.bgl{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 12px calc(var(--safe-b) + 24px)}
+.bgl .bpost{background:#fff;border-radius:12px;padding:0 14px 12px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.05);overflow:hidden}
+.bgl .bdate{font:bold 12px Verdana,Arial,sans-serif;color:#333;background:var(--bg3,#f6dde7);margin:0 -14px 8px;padding:7px 14px}
+.bgl h3{margin:4px 0;color:var(--bg1,#6a2a4a);font-size:16px}
+.bgl .bmood{font:12px Verdana,Arial,sans-serif;color:#555;margin:2px 0 6px}
+.bgl .bimg{max-width:100%;max-height:420px;border-radius:6px;display:block;margin:6px 0}
+.bgl .bbody{margin:6px 0 8px;line-height:1.5;font-size:15px;word-wrap:break-word}
+.bgl .emo{height:1.4em;vertical-align:-.3em}
+.bgl .bact{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;font:12px Verdana,Arial,sans-serif;color:#666}
+.bgl .bact a{color:var(--bg1,#6a2a4a);text-decoration:underline}
+.bgl .bpt{color:#888;font-size:11px}
+.bgl .brx{display:inline-flex;gap:4px}
+.bgl .brxb{display:inline-flex;align-items:center;gap:3px;font:11px Verdana,Arial,sans-serif;color:var(--bg1,#6a2a4a);background:#fff;border:1px solid var(--bg3,#f6dde7);border-radius:4px;padding:3px 5px}
+.bgl .brxb.on{background:var(--bg3,#f6dde7);border-color:var(--bg2,#eba0bf)}
+.bgl .brxb img{width:14px;height:12px;image-rendering:pixelated}.bgl .brxb i{font-style:normal}
+.bgl .bcms{display:none;margin-top:10px;border-top:1px dashed var(--bg3,#f6dde7);padding-top:8px}
+.bgl .bpost.cmopen .bcms,.bgl .bpost.cmshow .bcms{display:block}
+.bgl .bpost.cmshow:not(.cmopen) .bcnew:not(.bcrpbox){display:none}
+.bgl .bc{display:flex;gap:8px;margin-bottom:8px;font:13px Verdana,Arial,sans-serif}
+.bgl .bcpic{width:34px;height:34px;flex:none;border-radius:5px;background:#e5dfe2 center/cover}
+.bgl .bc b{color:var(--bg1,#6a2a4a)}.bgl .bc small{color:#888;font-size:10px}.bgl .bc p{margin:2px 0 0;word-wrap:break-word}
+.bgl .bcacts{font-size:11px;margin-top:2px}.bgl .bcacts a{color:#888}.bgl .bcdel{color:#a33!important}
+.bgl .bthr{margin-left:42px}.bgl .bthrt{display:block;font-size:11px;color:var(--bg1,#6a2a4a);margin:-2px 0 6px}.bgl .bthrl{display:none}.bgl .bthr.open .bthrl{display:block}
+.bgl .bcto{color:#888}
+.bgl .bcnew{display:flex;flex-direction:column;gap:6px;align-items:flex-end;margin-top:4px}
+.bgl .bcnew textarea{width:100%;height:60px;font:14px Verdana,Arial,sans-serif;border:1px solid #ddd;border-radius:8px;padding:8px;resize:none}
+.bgl .bcnew button,.bgl .bform .bfb button{font-size:14px;font-weight:600;padding:7px 16px;border-radius:16px;background:var(--bg1,#6a2a4a);color:var(--bgi,#fff)}
+.bgl .bcx{font-size:12px;color:#888}
+.bgl .none{text-align:center;padding:30px 16px;color:#888}
+.bgl .bform{padding-top:12px}
+.bgl .bfr{display:flex;align-items:center;gap:8px;margin-bottom:8px;font:13px Verdana,Arial,sans-serif}.bgl .bfr label{flex:none;width:96px;color:#555}
+.bgl .bfr input{flex:1;min-width:0;font:15px -apple-system,sans-serif;border:1px solid #ddd;border-radius:8px;padding:8px}
+.bgl .bph{font-size:13px;padding:6px 12px;border-radius:14px;border:1px solid #ddd;background:#fafafa}.bgl .bphn{font-size:12px;color:#888;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.bgl .bfmt{display:flex;gap:6px;margin:4px 0 6px}.bgl .bfmt button{min-width:34px;height:32px;border-radius:8px;border:1px solid #ddd;background:#fafafa;font:15px "Times New Roman",serif}
+.bgl .bbo{width:100%;height:160px;font:15px -apple-system,sans-serif;border:1px solid #ddd;border-radius:8px;padding:8px;resize:vertical}
+.bgl .bpv img{max-width:100%;max-height:220px;border-radius:6px;margin-top:6px}
+.bgl .bfb{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}.bgl .bform .bfb .bno{background:#eee;color:#333}
+.bgl .bpost.hl{box-shadow:0 0 0 2px var(--bg2,#eba0bf)}
+/* phone Activity (Twitter-style list of blog entries + articles) */
+#act .acth{display:flex;align-items:center;gap:10px;padding:calc(var(--safe-t) + 14px) 18px 8px}
+#act .acth h1{flex:1;margin:0;font-size:34px;font-weight:700;letter-spacing:-.5px}
+#act .acth .pfp{width:36px;height:36px}
+.actw{display:flex;align-items:center;gap:12px;margin:4px 14px 10px;padding:12px 14px;background:var(--card);border-radius:20px;width:calc(100% - 28px);text-align:left;color:var(--sub);font-size:15px}
+.actw i{width:36px;height:36px;border-radius:50%;background:#d1d1d6 center/cover;flex:none}
+.actl{background:var(--card);margin:0 14px calc(var(--safe-b) + 96px);border-radius:20px;overflow:hidden}
+.acti{display:flex;gap:11px;padding:12px 14px;border-bottom:.5px solid var(--line);text-align:left;width:100%}
+.acti:last-child{border-bottom:0}
+.acti .av{width:40px;height:40px;border-radius:50%;background:#d1d1d6 center/cover;flex:none}
+.acti .ab{flex:1;min-width:0}
+.acti .aw{font-size:14px;color:var(--fg)}.acti .aw b{font-weight:600}.acti .aw time{color:var(--sub);font-size:13px}
+.acti h4{margin:3px 0 2px;font-size:15px;color:var(--fg)}
+.acti p{margin:0;font-size:14px;color:var(--sub);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.acti .apic{margin-top:8px;width:100%;max-height:220px;border-radius:12px;background:#eee center/cover;aspect-ratio:16/9}
+.acti .af{margin-top:6px;font-size:12px;color:var(--sub);display:flex;gap:14px}
+/* phone Read tab: the articles app */
+#read{background:var(--rb,#fff);display:flex;flex-direction:column}
+#read iframe{flex:1;border:0;width:100%;margin-top:var(--safe-t);margin-bottom:var(--safe-b)}
 </style>
 </head>
 <body>
@@ -900,6 +965,9 @@ body.th-dark .chpic button{background:rgba(255,255,255,.1);color:#e5e5ea}
  <div class="imin"><button class="implus" id="imPlus" title="Send a photo or file"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></button><input type="file" id="imFile" accept="image/*,.pdf" hidden><textarea id="imTa" rows="1" placeholder="Type a message..."></textarea><button class="imsm" id="imSm" aria-label="Emotes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.3c1.8 2.1 5.2 2.1 7 0" stroke-linecap="round"/><circle cx="9.2" cy="10" r=".9" fill="currentColor" stroke="none"/><circle cx="14.8" cy="10" r=".9" fill="currentColor" stroke="none"/></svg></button><button class="imsend" id="imSend" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 1 1-4.3 15.8L3.6 20.4l1.2-3.9A8.5 8.5 0 0 1 12 3.5z"/></svg></button></div>
 </div></div>
 
+<div id="act" class="scr"><div class="acth"><h1>Activity</h1><i class="pfp" id="actMe" role="button" aria-label="Your profile"></i></div><button class="actw" id="actW"><i id="actWi"></i>Write a new blog entry...</button><div class="actl" id="actL"></div></div>
+<div id="read" class="scr"><iframe id="rdF" title="Read"></iframe></div>
+<div class="bgv" id="bgv" hidden><div class="bgh"><button class="bk" id="bgX" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><i class="bgp" id="bgP" role="button" aria-label="Profile"></i><div class="bgt"><b id="bgN"></b><small id="bgC"></small></div><button class="bgnew" id="bgNew" hidden>+ New entry</button></div><div class="bgl" id="bgL"></div><input type="file" id="bgFile" accept="image/*" hidden></div>
 <nav class="tabs" id="tabs" hidden>
  <button class="on" data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 10.5L12 4l8 6.5V20h-5.5v-6h-5v6H4z"/></svg>Home</button>
  <button data-t="boards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg>Boards</button>
@@ -920,9 +988,9 @@ const C=window.AWAY_CONFIG||{};
 const sb=window.supabase.createClient(C.url,C.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,lockAcquireTimeout:15000,lock:function(n,t,fn){if(!navigator.locks)return fn();const busy=()=>{const E=window.supabase.NavigatorLockAcquireTimeoutError;if(E)return new E('sign-in lock busy');const x=new Error('sign-in lock busy');x.isAcquireTimeout=true;return x};if(t===0)return navigator.locks.request(n,{ifAvailable:true},function(l){if(!l)throw busy();return fn()});const o=(window.AbortSignal&&AbortSignal.timeout)?{signal:AbortSignal.timeout(t>0?t:15000)}:{};return navigator.locks.request(n,o,function(){return fn()}).catch(function(e){if(e&&(e.name==='AbortError'||e.name==='TimeoutError'))throw busy();throw e})}}});
 try{window.R2WRAP&&window.R2WRAP(sb)}catch(e){}
 let ME=null,toastT=0;
-function topTint(c){try{let m=document.querySelector('meta[name=theme-color]');if(!m)return;if(!c){const id=(document.querySelector('.scr.on')||{}).id;const p=document.createElement('i');p.style.cssText='position:absolute;width:0;height:0;background-color:'+(id==='board'?'var(--bc,#1e5c8e)':id==='imc'?'var(--imhd,#fdf7fa)':/^(set|adv|tbg|chl|boards|im)$/.test(id)?'var(--tint)':'var(--bg)');(id==='board'?$('board'):id==='imc'?$('imc'):document.body).appendChild(p);c=getComputedStyle(p).backgroundColor;p.remove()}m.setAttribute('content',c)}catch(e){}}
+function topTint(c){try{let m=document.querySelector('meta[name=theme-color]');if(!m)return;if(!c){const id=(document.querySelector('.scr.on')||{}).id;const p=document.createElement('i');p.style.cssText='position:absolute;width:0;height:0;background-color:'+(id==='board'?'var(--bc,#1e5c8e)':id==='imc'?'var(--imhd,#fdf7fa)':id==='read'?'var(--rb,#ffffff)':/^(set|adv|tbg|chl|boards|im)$/.test(id)?'var(--tint)':'var(--bg)');(id==='board'?$('board'):id==='imc'?$('imc'):document.body).appendChild(p);c=getComputedStyle(p).backgroundColor;p.remove()}m.setAttribute('content',c)}catch(e){}}
 themeApply=(f=>function(){const r=f.apply(this,arguments);topTint();return r})(themeApply);
-function show(id){try{if(LASTS.includes(id))keepLast({s:id,b:id==='board'?BD.cur:null})}catch(e){}if(id==='set')setTimeout(()=>{try{pushState()}catch(e){}},50);document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('tabs').hidden=!(id==='home'||id==='boards'||id==='im');$('tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',(b.dataset.t==='home'&&id==='home')||(b.dataset.t==='boards'&&id==='boards')||(b.dataset.t==='im'&&id==='im')));topTint()}
+function show(id){try{if(LASTS.includes(id))keepLast({s:id,b:id==='board'?BD.cur:null})}catch(e){}if(id==='set')setTimeout(()=>{try{pushState()}catch(e){}},50);document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('tabs').hidden=!(id==='home'||id==='boards'||id==='im'||id==='act');$('tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',(b.dataset.t==='home'&&id==='home')||(b.dataset.t==='boards'&&id==='boards')||(b.dataset.t==='im'&&id==='im')||(b.dataset.t==='act'&&id==='act')));topTint()}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2200)}
 function friendly(e){const m=(e&&e.message)||'';
  if(m==='__sn')return 'Screen name needs 2 to 20 letters, numbers, dots, dashes or underscores.';
@@ -1010,11 +1078,11 @@ async function weather(){const W0=await wxWhere();const lat=W0.lat,lon=W0.lon;WX
    h+='<div class="fr"><span class="d">'+day+'</span><span class="ic">'+W_I[c.i]+(pp>=10?'<small>'+pp+'%</small>':'')+'</span><span class="lo">'+Math.round(a)+'°</span><span class="bar"><u style="left:'+((a-lo)/sp*100).toFixed(1)+'%;right:'+((hiA-b)/sp*100).toFixed(1)+'%;background:'+tgr(a,b)+'"></u>'+(i===0?'<s style="left:'+(Math.max(0,Math.min(1,(cur.temperature_2m-lo)/sp))*100).toFixed(1)+'%"></s>':'')+'</span><span class="hi">'+Math.round(b)+'°</span></div>'}
   $('fcRows').innerHTML=h}catch(e){$('gms').textContent='Couldn’t get the weather right now.'}}
 /* overview: new messages, new posts, boards that are busy */
-async function overview(){const since=new Date(Date.now()-48*3600e3).toISOString();$('ovWhen').textContent='last 2 days';
+async function overview(){const since=new Date(Date.now()-48*3600e3).toISOString();$('ovWhen').textContent='last 2 days';let FOLS=[];try{const r=await sb.from('follows').select('followee').eq('follower',ME.id);FOLS=((r&&r.data)||[]).map(x=>x.followee)}catch(e){}
  const [msg,bp,ar,rq]=await Promise.all([
   sb.from('messages').select('id,sender,body,kind,created_at').eq('recipient',ME.id).is('channel',null).gt('created_at',since).order('created_at',{ascending:false}).limit(30),
-  sb.from('blog_posts').select('id,uid,title,created_at').gt('created_at',since).order('created_at',{ascending:false}).limit(6),
-  sb.from('articles').select('id,uid,title,published_at').eq('status','live').gt('published_at',since).order('published_at',{ascending:false}).limit(6),
+  FOLS.length?sb.from('blog_posts').select('id,uid,title,created_at').in('uid',FOLS).gt('created_at',since).order('created_at',{ascending:false}).limit(6):{data:[]},
+  FOLS.length?sb.from('articles').select('id,uid,title,published_at').in('uid',FOLS).eq('status','live').gt('published_at',since).order('published_at',{ascending:false}).limit(6):{data:[]},
   sb.from('dm_requests').select('id,sender,body,created_at').eq('recipient',ME.id).eq('status','pending').order('created_at',{ascending:false}).limit(10)]);
  const ids=new Set();((rq&&rq.data)||[]).forEach(m=>ids.add(m.sender));(msg.data||[]).forEach(m=>ids.add(m.sender));(bp.data||[]).forEach(m=>ids.add(m.uid));(ar.data||[]).forEach(m=>ids.add(m.uid));
  const prof=new Map();if(ids.size){const{data}=await sb.from('profiles').select('id,sn,avatar').in('id',[...ids]);(data||[]).forEach(p=>prof.set(p.id,p))}
@@ -1030,9 +1098,9 @@ async function overview(){const since=new Date(Date.now()-48*3600e3).toISOString
    if(error){el.querySelectorAll('button').forEach(b=>b.disabled=false);toast('That didn\u2019t go through');return}
    el.querySelector('.rqb').remove();el.querySelector('p').textContent=ok?'You can chat until midnight':'Declined';if(ok){await imOpen(r.sender);if(r.body)imLine(n,false,r.body)}};
   el.querySelector('.rqa').onclick=()=>act(true);el.querySelector('.rqd').onclick=()=>act(false)});$('ovMsgN').hidden=!nm;$('ovMsgN').textContent=nm;
- const posts=[...(bp.data||[]).map(r=>({id:r.id,u:r.uid,t:r.title||'New blog post',k:'blog',at:r.created_at})),...(ar.data||[]).map(r=>({id:r.id,u:r.uid,t:r.title||'New article',k:'article',at:r.published_at}))].sort((a,b)=>new Date(b.at)-new Date(a.at)).slice(0,4);
- fill($('ovPost'),posts.map(x=>({h:'<div class="row tap" data-k="'+x.k+'" data-id="'+esc(x.id)+'"><i class="av" data-u="'+esc(x.u)+'"></i><div><b>'+esc(x.t)+'</b><p>'+esc((prof.get(x.u)||{}).sn||'someone')+' · '+(x.k==='blog'?'blog post':'article')+'</p></div><time>'+ago(x.at)+'</time></div>'})),'Nothing new yet');
- busyNow();$('ovMsg').querySelectorAll('[data-im]').forEach(r=>r.onclick=()=>imOpen(r.dataset.im));$('ovPost').querySelectorAll('[data-k]').forEach(r=>r.onclick=()=>{if(r.dataset.k==='article')openArt(r.dataset.id);else toast('Reading blogs is coming next')});}
+ const posts=[...(bp.data||[]).map(r=>({id:r.id,u:r.uid,t:r.title||'new post',k:'blog',at:r.created_at})),...(ar.data||[]).map(r=>({id:r.id,u:r.uid,t:r.title||'',k:'article',at:r.published_at}))].sort((a,b)=>new Date(b.at)-new Date(a.at)).slice(0,4);
+ fill($('ovPost'),posts.map(x=>({h:'<div class="row tap" data-k="'+x.k+'" data-id="'+esc(x.id)+'" data-u="'+esc(x.u)+'"><i class="av" data-u="'+esc(x.u)+'"></i><div><b>'+esc((prof.get(x.u)||{}).sn||'someone')+(x.k==='blog'?' posted on their blog':' published an article')+'</b><p>'+esc(x.t)+'</p></div><time>'+ago(x.at)+'</time></div>'})),FOLS.length?'Nothing new from people you follow':'Follow people to see their new posts here');
+ busyNow();$('ovMsg').querySelectorAll('[data-im]').forEach(r=>r.onclick=()=>imOpen(r.dataset.im));$('ovPost').querySelectorAll('[data-k]').forEach(r=>r.onclick=()=>{if(r.dataset.k==='article')openArt(r.dataset.id);else blogOpen(r.dataset.u,r.dataset.id)});}
 /* "Boards right now": only boards someone typed in during the last 5 minutes, and people in voice right now. Checks again every 30 seconds, so it clears itself when it goes quiet */
 const NOWMIN=5,VOX={ch:null,n:0};
 async function busyNow(){const since=new Date(Date.now()-NOWMIN*60e3).toISOString();
@@ -1205,7 +1273,7 @@ function pcWire(root){const p=PC.p,u=PC.u;if(!p)return;const n=p.sn;
  root.querySelectorAll('.fpbr [data-a]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const a=b.dataset.a;
   if(a==='edit')peOpen();
   else if(a==='msg')imOpen(PC.u);
-  else if(a==='blog')toast('Blog reading on the phone is coming next');
+  else if(a==='blog')blogOpen(PC.u);
   else if(a==='call')toast('Calls are on the computer for now');
   else if(a==='star')pcStar(b);else if(a==='fol')pcFol(b);
   else if(a==='more'){const f=PC.fr,FV=pcFavs();pcMenu(b,[[f==='friend'?'Friends ✓':f==='sent'?'Friend request sent':f==='got'?'Accept friend request':'Add Friend',()=>{if(f==='friend')toast('You and '+n+' are friends');else if(f==='sent')toast('Waiting on '+n);else pcFriend()}],[FV.includes(n)?'Remove from Favorites':'Add to Favorites',()=>pcFav(n)],['Health stuff',()=>{const x=pcInfo(b,'<b>Health stuff</b><small></small>','health');if(x)x.querySelector('small').textContent=p.health||n+' hasn\'t added anything'}],['Leave a comment',()=>{PC.tab='wall';pcDraw()}],['<span class="fpdanger">Thumbs down</span>',()=>pcDown(b)]])}});
@@ -1270,11 +1338,11 @@ const EMJ=['❤️','😂','😭','🥺','😍','🥰','😊','😎','😮','�
 let PKK='emo',PKR='emo';
 const KBD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 9.5h1M9 9.5h1M12 9.5h1M15 9.5h1M18 9.5h0M6 12.5h1M9 12.5h1M12 12.5h1M15 12.5h1M8 15.2h8" stroke-linecap="round"/></svg>',EMOI=$('bEmo').innerHTML;
 function pick(on,kind){const bg=$('pkBg'),pk=$('pk');if(!on){bg.classList.remove('on');pk.classList.remove('on');$('board').classList.remove('pkon');$('bEmo').innerHTML=EMOI;$('bEmo').dataset.k='';setTimeout(()=>{if(!pk.classList.contains('on'))bg.hidden=pk.hidden=true},350);return}
- const dock=kind!=='react'&&kind!=='im'&&kind!=='hrx';pk.classList.toggle('dock',dock);
+ const dock=kind!=='react'&&kind!=='im'&&kind!=='hrx'&&kind!=='blg';pk.classList.toggle('dock',dock);
  PKK=kind;$('pkT').textContent=kind==='react'||kind==='hrx'?'React':'Emotes';pk.classList.toggle('rk',kind==='react'||kind==='hrx');PKR='emo';pkTab();
  if(dock){bIn.blur();bg.hidden=true;bg.classList.remove('on');pk.hidden=false;$('board').classList.add('pkon');$('bEmo').innerHTML=KBD;$('bEmo').dataset.k='1';requestAnimationFrame(()=>{pk.classList.add('on');const l=$('bLog');l.scrollTop=l.scrollHeight});return}
  bg.hidden=pk.hidden=false;requestAnimationFrame(()=>{bg.classList.add('on');pk.classList.add('on')})}
-function pkPut(v){if(PKK==='hrx'){pick(false);const f=HXCB;HXCB=null;if(f)f(v);return}if(PKK==='react'){pick(false);react(BD.rk,v);return}if(PKK==='im'){const t=$('imTa');t.value+=(t.value&&!/\s$/.test(t.value)?' ':'')+v+' ';pick(false);return}bIn.value+=(bIn.value&&!/\s$/.test(bIn.value)?' ':'')+v+' ';bIn.oninput()}
+function pkPut(v){if(PKK==='hrx'){pick(false);const f=HXCB;HXCB=null;if(f)f(v);return}if(PKK==='react'){pick(false);react(BD.rk,v);return}if(PKK==='blg'){const t=document.querySelector('#bgL .bform .bbo');pick(false);if(t){const a=t.selectionStart||t.value.length;t.value=t.value.slice(0,a)+v+t.value.slice(a);t.focus()}return}if(PKK==='im'){const t=$('imTa');t.value+=(t.value&&!/\s$/.test(t.value)?' ':'')+v+' ';pick(false);return}bIn.value+=(bIn.value&&!/\s$/.test(bIn.value)?' ':'')+v+' ';bIn.oninput()}
 async function pkTab(){const g=$('pkG');$('pkR').querySelectorAll('[data-r]').forEach(b=>b.classList.toggle('on',b.dataset.r===PKR));$('pkQ').hidden=$('pkBy').hidden=PKR!=='gif';
  if(PKR==='gif'){g.className='pg gif';$('pkQ').value='';gifs('');return}const L=await emotes();const eb=$('pkR').querySelector('[data-r=emo]');if(!eb.innerHTML)eb.innerHTML=L.length?'<img src="'+esc(L[0].data)+'" alt="">':'😺';
  if(PKR==='emj'){g.className='pg emj';g.innerHTML=EMJ.map(e=>'<button data-j="'+e+'">'+e+'</button>').join('');g.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>pkPut(b.dataset.j))}
@@ -1741,7 +1809,84 @@ document.querySelectorAll('#imc .imlinks [data-l]').forEach(a=>a.onclick=()=>{co
 /* a message from the person whose IM window is open shows up right away */
 function imLive(m){if(!m||m.channel||!IM.u||!$('imc').classList.contains('on'))return false;if(String(m.sender)!==IM.u)return false;setTimeout(imMark,300);sb.from('messages').select(IMCOLS).eq('id',m.id).maybeSingle().then(r=>imAdd(r.data||m),()=>imAdd(m));return true}
 
-$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.t==='home'){if($('home').classList.contains('on'))$('home').scrollTo({top:0,behavior:'smooth'});else show('home');return}if(b.dataset.t==='boards'){show('boards');boardsLoad();return}if(b.dataset.t==='im'){show('im');imLoad();return}toast({boards:'Boards',read:'Reading',act:'Activity',im:'IM'}[b.dataset.t]+' is coming next')});
+/* phone blog: copy of the desk blog page (entries, Kudos, reacts, threaded comments, + New entry) */
+const BG={u:null,p:null,go:null},BTHR=new Set();
+const BRX=[['heart','love'],['star','cool'],['note','vibes'],['zzz','sleepy'],['rain','sad']];
+const BPX={heart:['.##.##.','#######','#######','.#####.','..###..','...#...'],note:['...##..','...#.#.','...#...','.###...','####...','.##....'],star:['...#...','..###..','#######','.#####.','.##.##.','.#...#.'],zzz:['####...','..#....','.#.###.','####.#.','....#..','....###'],rain:['.###...','#####..','#####..','.......','.#.#...','#.#....']},BPXC={heart:'#e0517a',note:'#5b6ad0',star:'#e3a21a',zzz:'#6b7fb8',rain:'#5aa0d8'};
+function bIco(k){bIco.c=bIco.c||{};if(bIco.c[k])return bIco.c[k];const R=BPX[k],c=document.createElement('canvas');c.width=7;c.height=6;const x=c.getContext('2d');if(!x)return '';x.fillStyle=BPXC[k];R.forEach((r,j)=>{for(let i=0;i<r.length;i++)if(r[i]==='#')x.fillRect(i,j,1,1)});return bIco.c[k]=c.toDataURL()}
+function bFmt(t){const map=Object.fromEntries((EMO||[]).map(e=>[e.name,e.data]));return esc(t).replace(/&lt;(\/?)([biu])&gt;/gi,'<$1$2>').replace(/\n/g,'<br>').replace(/:([\w-]+):/g,(m,k)=>map[k]?'<img class="emo" src="'+esc(map[k])+'" alt="'+m+'">':m)}
+function thOf(p){const t=(p&&p.theme)||{};return{p1:hx6(t.p1)?t.p1:'#6a2a4a',p2:hx6(t.p2)?t.p2:hx6(t.p1)?t.p1:'#eba0bf'}}
+async function blogOpen(u,go){if(!u)return;BG.u=u;BG.go=go||null;BG.p=null;const v=$('bgv');$('bgN').textContent='';$('bgC').textContent='';$('bgP').style.backgroundImage='';$('bgNew').hidden=u!==ME.id;$('bgL').innerHTML='<div class="none">Loading&hellip;</div>';
+ v.hidden=false;requestAnimationFrame(()=>v.classList.add('on'));
+ try{const{data}=await sb.from('profiles').select('id,sn,avatar,theme').eq('id',u).maybeSingle();if(BG.u!==u)return;BG.p=data||{sn:'someone'}}catch(e){BG.p={sn:'someone'}}
+ const c=thOf(BG.p);v.style.setProperty('--bg1',c.p1);v.style.setProperty('--bg2',c.p2);v.style.setProperty('--bg3',mixHex(c.p2,.3,'#ffffff'));v.style.setProperty('--bgb',mixHex(c.p2,.12,'#ffffff'));v.style.setProperty('--bgi',hexL(c.p1)>.62?'#2e2a26':'#ffffff');topTint(c.p1);
+ $('bgN').textContent=(BG.p.sn||'someone')+'\u2019s Blog';picUrl(BG.p.avatar).then(x=>{if(x&&BG.u===u)$('bgP').style.backgroundImage='url("'+x.replace(/["\\]/g,encodeURIComponent)+'")'});
+ await emotes();await blogFill();if(go==='new'&&u===ME.id)blogNew()}
+function blogClose(){const v=$('bgv');v.classList.remove('on');BG.u=null;topTint();setTimeout(()=>{if(!v.classList.contains('on'))v.hidden=true},400)}
+async function blogFill(){const box=$('bgL'),u=BG.u;if(!u)return;const me=ME.id,mine=u===me;
+ let posts=null;try{const r=await sb.from('blog_posts').select('id,uid,title,body,image,mood,created_at').eq('uid',u).order('created_at',{ascending:false}).limit(50);posts=r.data}catch(e){}
+ if(BG.u!==u)return;const keep=box.querySelector('.bform');
+ $('bgC').textContent=(posts?posts.length:0)+' '+((posts&&posts.length===1)?'entry':'entries');
+ if(!posts||!posts.length){box.innerHTML='<div class="bpost"><div class="none"><h3>'+(mine?'no entries yet':'nothing posted yet')+'</h3><p>'+(mine?'hit + New entry to write your first one.':'when they write something it shows up here.')+'</p></div></div>';if(keep)box.prepend(keep);return}
+ const ids=posts.map(p=>p.id);let likes=[],reacts=[],cms=[];try{const [a,b,c]=await Promise.all([sb.from('blog_likes').select('post_id,uid').in('post_id',ids),sb.from('blog_reacts').select('post_id,uid,kind').in('post_id',ids),sb.from('blog_comments').select('id,post_id,uid,body,created_at,parent_id').in('post_id',ids).order('created_at')]);likes=a.data||[];reacts=b.data||[];cms=c.data||[]}catch(e){}
+ const who={};who[u]={sn:(BG.p||{}).sn,av:(BG.p||{}).avatar};const miss=[...new Set(cms.map(c=>c.uid))].filter(x=>!who[x]);if(miss.length){try{const{data}=await sb.from('profiles').select('id,sn,avatar').in('id',miss);(data||[]).forEach(p=>who[p.id]={sn:p.sn,av:p.avatar})}catch(e){}}
+ if(BG.u!==u)return;const open=new Set([...box.querySelectorAll('.bpost.cmopen,.bpost.cmshow')].map(x=>x.dataset.id));
+ const dt=t=>new Date(t).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'}),tm=t=>new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+ box.innerHTML=posts.map(p=>{const L=likes.filter(x=>x.post_id===p.id),C=cms.filter(x=>x.post_id===p.id),iL=L.some(x=>x.uid===me);
+  return '<div class="bpost'+(open.has(String(p.id))?' cmshow':'')+'" data-id="'+p.id+'"><div class="bdate">'+dt(p.created_at)+'</div>'+(p.title?'<h3>'+esc(p.title)+'</h3>':'')
+  +(p.mood?'<div class="bmood"><b>Current mood:</b> '+esc(p.mood)+'</div>':'')
+  +(p.image?'<img class="bimg" data-path="'+esc(p.image)+'" alt="">':'')
+  +'<div class="bbody">'+bFmt(p.body)+'</div>'
+  +'<div class="bact"><span class="bpt">Posted by '+esc(who[p.uid]?who[p.uid].sn:'')+' at '+tm(p.created_at)+'</span> | <span>'+L.length+' Kudos</span> | <a class="blike'+(iL?' on':'')+'">'+(iL?'Take back Kudos':'Add Kudos')+'</a> | <span class="brx">'+BRX.map(([k,l])=>{const R=reacts.filter(x=>x.post_id===p.id&&x.kind===k),on=R.some(x=>x.uid===me);return '<button class="brxb'+(on?' on':'')+'" data-k="'+k+'" title="'+l+'" aria-label="'+l+'"><img src="'+bIco(k)+'" alt="">'+(R.length?'<i>'+R.length+'</i>':'')+'</button>'}).join('')+'</span> | <a class="bcmv">'+C.length+' Comment'+(C.length===1?'':'s')+'</a> | <a class="bcm">Add Comment</a>'+(mine?' | <a class="bdel">Delete</a>':'')+'</div>'
+  +'<div class="bcms">'+(()=>{const byId={};C.forEach(c=>byId[c.id]=c);const root=c=>{let r=c,g=0;while(r.parent_id&&byId[r.parent_id]&&g++<20)r=byId[r.parent_id];return r};const tops=C.filter(c=>!c.parent_id||!byId[c.parent_id]);
+   const one=(c,rep)=>{const w=who[c.uid]||{sn:'someone'};const canDel=c.uid===me||mine;const to=rep&&c.parent_id&&byId[c.parent_id]&&byId[c.parent_id].parent_id?(who[byId[c.parent_id].uid]||{}).sn:'';return '<div class="bc'+(rep?' bcrep':'')+'" data-c="'+c.id+'" data-sn="'+esc(w.sn)+'"><span class="bcpic" data-pic="'+esc(w.av||'')+'"></span><div><b>'+esc(w.sn)+'</b>'+(to?' <small class="bcto">replying to '+esc(to)+'</small>':'')+' <small>'+dt(c.created_at)+' '+tm(c.created_at)+'</small><p>'+bFmt(c.body)+'</p><div class="bcacts"><a class="bcrp">Reply</a>'+(canDel?' \u00b7 <a class="bcdel">delete</a>':'')+'</div></div></div>'};
+   return tops.map(t=>{const R=C.filter(c=>c!==t&&c.parent_id&&root(c)===t);const op=BTHR.has(t.id);return one(t)+(R.length?'<div class="bthr'+(op?' open':'')+'" data-t="'+t.id+'"><a class="bthrt">'+(op?'Hide replies':'View '+R.length+' repl'+(R.length===1?'y':'ies'))+'</a><div class="bthrl">'+R.map(c=>one(c,1)).join('')+'</div></div>':'')}).join('')})()
+  +'<div class="bcnew"><textarea maxlength="1000" placeholder="Add a comment..."></textarea><button>Post Comment</button></div></div></div>'}).join('');
+ if(keep)box.prepend(keep);pcPics(box);
+ box.querySelectorAll('.bimg').forEach(im=>picUrl(im.dataset.path).then(x=>{if(x)im.src=x}));
+ const pid=el=>+el.closest('.bpost').dataset.id;
+ box.querySelectorAll('.blike').forEach(b=>b.onclick=async()=>{const id=pid(b);if(b.dataset.busy)return;b.dataset.busy=1;if(b.classList.contains('on'))await sb.from('blog_likes').delete().eq('post_id',id).eq('uid',me);else await sb.from('blog_likes').insert({post_id:id});blogFill()});
+ box.querySelectorAll('.brxb').forEach(b=>b.onclick=async()=>{const id=pid(b),k=b.dataset.k;b.disabled=true;if(b.classList.contains('on'))await sb.from('blog_reacts').delete().eq('post_id',id).eq('uid',me).eq('kind',k);else await sb.from('blog_reacts').insert({post_id:id,kind:k});blogFill()});
+ box.querySelectorAll('.bcmv').forEach(a=>a.onclick=()=>a.closest('.bpost').classList.toggle('cmshow'));
+ box.querySelectorAll('.bcm').forEach(a=>a.onclick=()=>{const el=a.closest('.bpost');el.classList.add('cmshow');el.classList.toggle('cmopen');if(el.classList.contains('cmopen')){const t=el.querySelector('.bcnew textarea');if(t)t.focus()}});
+ box.querySelectorAll('.bcnew:not(.bcrpbox) button').forEach(btn=>btn.onclick=async()=>{const ta=btn.previousElementSibling,t=ta.value.trim();if(!t)return;btn.disabled=true;const el=btn.closest('.bpost');const{error}=await sb.from('blog_comments').insert({post_id:pid(btn),body:t});if(error){btn.disabled=false;toast('Couldn\u2019t post that');return}el.classList.add('cmshow');blogFill()});
+ box.querySelectorAll('.bthrt').forEach(a=>a.onclick=()=>{const t=a.closest('.bthr'),id=+t.dataset.t;if(BTHR.has(id))BTHR.delete(id);else BTHR.add(id);t.classList.toggle('open');const n=t.querySelectorAll('.bthrl>.bc').length;a.textContent=t.classList.contains('open')?'Hide replies':'View '+n+' repl'+(n===1?'y':'ies')});
+ box.querySelectorAll('.bcrp').forEach(a=>a.onclick=()=>{const c=a.closest('.bc'),post=a.closest('.bpost');post.querySelectorAll('.bcrpbox').forEach(x=>x.remove());const thr=c.classList.contains('bcrep')?c.closest('.bthr'):c.nextElementSibling&&c.nextElementSibling.classList.contains('bthr')?c.nextElementSibling:null;const top=c.classList.contains('bcrep')?+thr.dataset.t:+c.dataset.c;if(thr&&!thr.classList.contains('open'))thr.querySelector('.bthrt').click();BTHR.add(top);const bx=document.createElement('div');bx.className='bcnew bcrpbox';bx.innerHTML='<textarea maxlength="1000"></textarea><button>Reply</button><a class="bcx">cancel</a>';const ta=bx.querySelector('textarea');ta.placeholder='Reply to '+c.dataset.sn+'...';(thr||c).after(bx);ta.focus();bx.querySelector('.bcx').onclick=()=>bx.remove();bx.querySelector('button').onclick=async e=>{const t=ta.value.trim();if(!t)return;e.target.disabled=true;const{error}=await sb.from('blog_comments').insert({post_id:pid(e.target),body:t,parent_id:+c.dataset.c});if(error){e.target.disabled=false;toast('Couldn\u2019t post that');return}blogFill()}});
+ box.querySelectorAll('.bcdel').forEach(a=>a.onclick=async()=>{if(a.dataset.sure!=='1'){a.dataset.sure='1';a.textContent='sure?';return}await sb.from('blog_comments').delete().eq('id',a.closest('.bc').dataset.c);blogFill()});
+ box.querySelectorAll('.bdel').forEach(a=>a.onclick=async()=>{const el=a.closest('.bpost');if(a.dataset.sure!=='1'){a.dataset.sure='1';a.textContent='tap again to delete';return}const p=posts.find(x=>x.id===+el.dataset.id);try{await sb.from('blog_posts').delete().eq('id',el.dataset.id);if(p&&p.image)await sb.storage.from('media').remove([p.image])}catch(e){}blogFill();actDirty=true});
+ if(BG.go&&BG.go!=='new'){const el=box.querySelector('.bpost[data-id="'+String(BG.go).replace(/\D/g,'')+'"]');BG.go=null;if(el){el.classList.add('hl');setTimeout(()=>el.scrollIntoView({block:'start'}),60);setTimeout(()=>el.classList.remove('hl'),2200)}}}
+function blogNew(){const box=$('bgL'),old=box.querySelector('.bform');if(old){old.querySelector('.bti').focus();return}
+ const f=document.createElement('div');f.className='bpost bform';
+ f.innerHTML='<div class="bfr"><label>Subject:</label><input class="bti" maxlength="120"></div><div class="bfr"><label>Current mood:</label><input class="bmo" maxlength="60" list="bmoods" placeholder="happy, sleepy, in love..."><datalist id="bmoods"><option>happy</option><option>sleepy</option><option>in love</option><option>bored</option><option>hungry</option><option>sad</option><option>excited</option><option>chillin</option></datalist></div><div class="bfr"><label>Photo:</label><button class="bph" type="button">Add photo...</button><span class="bphn">none</span></div><div class="bfmt"><button data-t="b" type="button" aria-label="Bold"><b>B</b></button><button data-t="i" type="button" aria-label="Italic"><i>I</i></button><button data-t="u" type="button" aria-label="Underline"><u>U</u></button><button class="bemo" type="button" aria-label="Emotes">\u263a</button></div><textarea class="bbo" maxlength="8000" placeholder="write something..."></textarea><div class="bpv" hidden><img alt=""></div><div class="bfb"><button class="bno" type="button">Cancel</button><button class="bgo" type="button">Post Entry</button></div>';
+ box.prepend(f);box.scrollTop=0;f.querySelector('.bti').focus();let file=null;const fi=$('bgFile'),ta=f.querySelector('.bbo');
+ f.querySelector('.bph').onclick=()=>{fi.value='';fi.click()};
+ fi.onchange=()=>{const x=fi.files&&fi.files[0];if(!x)return;if(!/^image\//.test(x.type)){toast('Only photos for now');return}if(x.size>15*1024*1024){toast('That photo is too big');return}file=x;f.querySelector('.bphn').textContent=x.name||'photo';const pv=f.querySelector('.bpv');pv.hidden=false;pv.querySelector('img').src=URL.createObjectURL(x)};
+ f.querySelector('.bemo').onclick=()=>pick(true,'blg');
+ f.querySelectorAll('.bfmt [data-t]').forEach(bt=>{bt.onmousedown=e=>e.preventDefault();bt.onclick=()=>{const t=bt.dataset.t,a=ta.selectionStart,z=ta.selectionEnd,v=ta.value;ta.value=v.slice(0,a)+'<'+t+'>'+v.slice(a,z)+'</'+t+'>'+v.slice(z);ta.focus();ta.setSelectionRange(a+t.length+2,z+t.length+2)}});
+ f.querySelector('.bno').onclick=()=>f.remove();
+ f.querySelector('.bgo').onclick=async e=>{const t=f.querySelector('.bti').value.trim(),b=ta.value.trim(),mo=f.querySelector('.bmo').value.trim();if(!t&&!b&&!file)return;const btn=e.target.closest('button');btn.disabled=true;btn.textContent='Posting...';let image=null,err=null;
+  try{if(file){const s=await shrink(file);if(s.size>8*1024*1024)throw new Error('big');const ext=/png/i.test(s.type)?'png':/gif/i.test(s.type)?'gif':/webp/i.test(s.type)?'webp':'jpg';const path=ME.id+'/blog/'+crypto.randomUUID()+'.'+ext;const up=await sb.storage.from('media').upload(path,s,{contentType:s.type||'image/jpeg',upsert:false});if(up.error)throw up.error;image=path}
+   const r=await sb.from('blog_posts').insert({title:t,body:b,mood:mo,image});if(r.error)throw r.error}catch(x){err=x}
+  if(err){btn.disabled=false;btn.textContent='Post Entry';toast(err.message==='big'?'That photo is too big':'Couldn\u2019t post that');return}
+  f.remove();actDirty=true;blogFill()}}
+$('bgX').onclick=blogClose;$('bgNew').onclick=blogNew;$('bgP').onclick=()=>{const u=BG.u;if(!u)return;blogClose();pcOpen(u)};
+/* Activity tab: everyone's blog entries + articles, newest first ("x posted on their blog!") */
+let actDirty=true;
+async function actLoad(){const L=$('actL');picUrl(ME.avatar).then(x=>{if(x){$('actMe').style.backgroundImage='url("'+x.replace(/["\\]/g,encodeURIComponent)+'")';$('actWi').style.backgroundImage=$('actMe').style.backgroundImage}});
+ if(!actDirty&&L.children.length)return;actDirty=false;if(!L.children.length)L.innerHTML='<div class="none" style="padding:16px">Loading&hellip;</div>';
+ const [bp,ar]=await Promise.all([sb.from('blog_posts').select('id,uid,title,body,image,created_at').order('created_at',{ascending:false}).limit(40),sb.from('articles').select('id,uid,title,subtitle,cover,words,published_at').eq('status','live').order('published_at',{ascending:false}).limit(30)]);
+ const B=(bp&&bp.data)||[],A=(ar&&ar.data)||[];const ids=[...new Set(B.map(x=>x.uid).concat(A.map(x=>x.uid)))];const prof=new Map();if(ids.length){try{const{data}=await sb.from('profiles').select('id,sn,avatar').in('id',ids);(data||[]).forEach(p=>prof.set(p.id,p))}catch(e){}}
+ let cnt={},kud={};if(B.length){try{const bi=B.map(x=>x.id);const[c,k]=await Promise.all([sb.from('blog_comments').select('post_id').in('post_id',bi),sb.from('blog_likes').select('post_id').in('post_id',bi)]);(c.data||[]).forEach(x=>cnt[x.post_id]=(cnt[x.post_id]||0)+1);(k.data||[]).forEach(x=>kud[x.post_id]=(kud[x.post_id]||0)+1)}catch(e){}}
+ const items=[...B.map(r=>({k:'blog',id:r.id,u:r.uid,at:r.created_at,t:r.title||'',x:String(r.body||'').replace(/<\/?[biu]>/gi,'').replace(/\s+/g,' ').slice(0,220),pic:r.image,f:(kud[r.id]||0)+' Kudos \u00b7 '+(cnt[r.id]||0)+' Comment'+(cnt[r.id]===1?'':'s')})),...A.map(r=>({k:'article',id:r.id,u:r.uid,at:r.published_at,t:r.title||'',x:r.subtitle||'',pic:r.cover,f:Math.max(1,Math.round((r.words||0)/238))+' min read'}))].sort((a,b)=>new Date(b.at)-new Date(a.at)).slice(0,50);
+ if(!items.length){L.innerHTML='<div class="none" style="padding:16px">Nothing posted yet</div>';return}
+ L.innerHTML=items.map(i=>{const p=prof.get(i.u)||{};return '<div class="acti" role="button" data-k="'+i.k+'" data-id="'+esc(i.id)+'" data-u="'+esc(i.u)+'"><i class="av" data-pic="'+esc(p.avatar||'')+'"></i><div class="ab"><div class="aw"><b>'+esc(p.sn||'someone')+'</b> '+(i.k==='blog'?'posted on their blog!':'published an article!')+' <time>\u00b7 '+ago(i.at)+'</time></div>'+(i.t?'<h4>'+esc(i.t)+'</h4>':'')+(i.x?'<p>'+esc(i.x)+'</p>':'')+(i.pic?'<div class="apic" data-pic="'+esc(i.pic)+'"></div>':'')+'<div class="af">'+esc(i.f)+'</div></div></div>'}).join('');
+ pcPics(L);L.querySelectorAll('.acti').forEach(el=>el.onclick=ev=>{if(ev.target.closest('.av')){pcOpen(el.dataset.u);return}if(el.dataset.k==='article')openArt(el.dataset.id);else blogOpen(el.dataset.u,el.dataset.id)})}
+$('actMe').onclick=()=>pcOpen(ME.id);$('actW').onclick=()=>blogOpen(ME.id,'new');
+/* Read tab: the articles app (our Substack copy) full screen, in your colors */
+function readOpen(){show('read');const f=$('rdF');if(!f.dataset.on){f.dataset.on=1;f.src='../articles/?m=1&in=1&c='+myTh().p1.replace('#','')+'#home'}}
+window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.t==='artHome')show('home')});
+
+$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.t==='home'){if($('home').classList.contains('on'))$('home').scrollTo({top:0,behavior:'smooth'});else show('home');return}if(b.dataset.t==='boards'){show('boards');boardsLoad();return}if(b.dataset.t==='im'){show('im');imLoad();return}if(b.dataset.t==='act'){if($('act').classList.contains('on')){$('act').scrollTo({top:0,behavior:'smooth'});actDirty=true}show('act');actLoad();return}if(b.dataset.t==='read'){readOpen();return}toast({boards:'Boards',read:'Reading',act:'Activity',im:'IM'}[b.dataset.t]+' is coming next')});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ME&&ME.role==='admin'){tick();week()}});
 sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN'&&!ME)route()});
 setTimeout(route,350);

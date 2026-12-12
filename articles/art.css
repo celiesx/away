@@ -416,3 +416,6 @@ svg.i{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-
 #rd:not(.big) .abody figure.sz-f{margin-left:-20px;margin-right:-20px}
 @media (max-width:700px){.abody figure.sz-f,#rd:not(.big) .abody figure.sz-f{margin-left:-16px;margin-right:-16px}}
 .pgf figure.sz-f{margin-left:0;margin-right:0}
+
+/* inside the phone's Read tab */
+body.inaway #nav a.back{display:flex!important;order:-1}
