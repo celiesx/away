@@ -137,11 +137,9 @@ input{font:inherit;color:inherit}
 .csm .wkm{margin-top:auto;display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:11px;color:#8e8e93;gap:2px}
 .csm .wkm i{font-style:normal;font-size:12px;color:#3a3a3c;padding:3px 0;border-radius:50%}.csm .wkm i.td{background:#ff3b30;color:#fff;font-weight:700}
 .wxov{position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.3);opacity:0;transition:opacity .3s}.wxov.on{opacity:1}
-.wxbig{position:fixed;left:12px;right:12px;top:calc(var(--safe-t) + 14px);z-index:36;max-height:calc(100% - var(--safe-t) - 28px);overflow:auto;border-radius:28px;transform-origin:var(--ox,25%) var(--oy,30%);transform:scale(.4);transition:transform .42s cubic-bezier(.2,.9,.25,1)}
-/* the glass itself doesn't fade (a fade turns Safari's blur off, so Home showed through); only what's inside it fades */
-.wxbig>.wxx,.wxbig .wx>*{opacity:0;transition:opacity .3s}.wxbig.on>.wxx,.wxbig.on .wx>*{opacity:1}
-.wxbig .wx>.drops{opacity:0}.wxbig.on .wx>.drops{opacity:.5}
-.wxbig.on{transform:none}.wxbig .wx{-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.3),inset 0 1px 0 rgba(255,255,255,.2),0 20px 60px rgba(0,0,0,.25);text-shadow:0 1px 2px rgba(0,0,0,.12)}
+.wxbig{position:fixed;left:12px;right:12px;top:calc(var(--safe-t) + 14px);z-index:36;max-height:calc(100% - var(--safe-t) - 28px);overflow:auto;border-radius:28px;-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);transition:clip-path .42s cubic-bezier(.2,.9,.25,1),-webkit-clip-path .42s cubic-bezier(.2,.9,.25,1)}
+/* one layer: glass + everything in it open out of the weather widget's exact box and close back into it (no fade, so Safari keeps the blur on) */
+.wxbig .wx{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.3),inset 0 1px 0 rgba(255,255,255,.2),0 20px 60px rgba(0,0,0,.25);text-shadow:0 1px 2px rgba(0,0,0,.12)}
 .wxbig .wx.cloud{background:linear-gradient(180deg,rgba(142,147,155,.42),rgba(110,115,123,.34))}.wxbig .wx.clear{background:linear-gradient(180deg,rgba(74,144,217,.46),rgba(124,180,234,.34))}.wxbig .wx.night{background:linear-gradient(180deg,rgba(29,43,74,.5),rgba(52,70,108,.38))}.wxbig .wx.rain{background:linear-gradient(180deg,rgba(125,130,138,.44),rgba(95,100,108,.34))}.wxbig .wx.snow{background:linear-gradient(180deg,rgba(163,171,182,.46),rgba(130,138,150,.36))}
 .wxbig .fc{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.16)}.wxbig .fr .bar{background:rgba(0,0,0,.2)}
 .wxx{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.25);color:#fff;font-size:16px;z-index:2}
@@ -1116,7 +1114,9 @@ async function busyNow(){const since=new Date(Date.now()-NOWMIN*60e3).toISOStrin
 function voiceWatch(){if(VOX.ch)return;try{const c=sb.channel('vc-hangout',{config:{presence:{key:'m-'+ME.id}}});VOX.ch=c;
  c.on('presence',{event:'sync'},()=>{let n=0;const st=c.presenceState()||{};Object.values(st).forEach(L=>{if((L||[]).some(x=>x&&(x.r||'h')==='h'))n++});if(n!==VOX.n){VOX.n=n;busyNow()}}).subscribe()}catch(e){}}
 setInterval(()=>{if(ME&&!document.hidden&&$('home').classList.contains('on'))busyNow()},30000);
-function wxOpen(on){const o=$('wxOv'),b=$('wxBig');if(on){const r=$('wsm').getBoundingClientRect();b.style.setProperty('--ox',(r.left+r.width/2-12)+'px');b.style.setProperty('--oy',(r.top+r.height/2-14)+'px');o.hidden=b.hidden=false;requestAnimationFrame(()=>{o.classList.add('on');b.classList.add('on')})}else{o.classList.remove('on');b.classList.remove('on');setTimeout(()=>{o.hidden=b.hidden=true},420)}}
+function wxBox(){const b=$('wxBig'),w=$('wsm'),B=b.getBoundingClientRect(),r=w.getBoundingClientRect(),c=(v,m)=>Math.max(0,Math.min(m,v));const t=c(r.top-B.top,B.height-1),l=c(r.left-B.left,B.width-1),rt=c(B.right-r.right,B.width-1-l),bt=c(B.bottom-r.bottom,B.height-1-t);return 'inset('+t+'px '+rt+'px '+bt+'px '+l+'px round '+(parseFloat(getComputedStyle(w).borderTopLeftRadius)||22)+'px)'}
+function wxClip(b,v){b.style.clipPath=v;b.style.webkitClipPath=v}
+function wxOpen(on){const o=$('wxOv'),b=$('wxBig');clearTimeout(wxOpen.t);if(on){o.hidden=b.hidden=false;b.scrollTop=0;b.style.transition='none';wxClip(b,wxBox());void b.offsetWidth;b.style.transition='';requestAnimationFrame(()=>{o.classList.add('on');b.classList.add('on');wxClip(b,'inset(0px 0px 0px 0px round 28px)')})}else{o.classList.remove('on');b.classList.remove('on');b.scrollTop=0;wxClip(b,wxBox());wxOpen.t=setTimeout(()=>{o.hidden=b.hidden=true},420)}}
 $('wsm').onclick=()=>wxOpen(true);$('wxX').onclick=$('wxOv').onclick=()=>wxOpen(false);
 /* ---------- boards ---------- */
 const PROF=new Map(),BD={cur:null,ch:null,msgs:[],rt:null,re:null,list:[]};let EMO=null;
