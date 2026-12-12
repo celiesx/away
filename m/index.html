@@ -1034,7 +1034,7 @@ async function route(n){n=n||0;const again=()=>{if(n<8){setTimeout(()=>route(n+1
  let p=null;try{const r=await sb.from('profiles').select('id,sn,avatar,theme,role,location,read_receipts').eq('id',session.user.id).maybeSingle();if(r.error)throw r.error;p=r.data}catch(e){if(again())return;toast('Couldn’t reach Away, check your connection');return}
  if(!p){drawLogin('new');show('login');return}
  ME=p;if(p.role!=='admin'){show('closed');return}
- setPull();home();reopen();seenPing()}
+ setPull();home();try{localStorage.removeItem('m.last')}catch(e){}show('home');seenPing()}
 /* tell Away you're on (same touch_seen the desk chat app sends), so your dot shows online while the phone app is open */
 function seenPing(){const go=()=>{if(ME&&!document.hidden)sb.rpc('touch_seen').then(()=>{},()=>{})};go();if(seenPing.t)return;seenPing.t=setInterval(go,4*60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()})}
 /* when the iPhone reloads the Home Screen app, come back to the screen you were on (if it was in the last half hour) */
