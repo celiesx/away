@@ -382,3 +382,11 @@
 - Phone: IM tab (buddy list + IM window, desk copy), overview Messages shows requests with Accept / x, profile Message + overview rows open IM, request fallback when sending. LIVE.
 - Read receipts (DB: profiles.read_receipts default on, table dm_seen): "Read 3:42 PM" under your last message once they've opened the chat; off hides yours from everyone. Desk + phone, switch in Privacy on both. LIVE.
 - Only fake-browser tested.
+- #32 Phone IM look (her pick "Pink pinkkyyyyyyy", phone only, desk IM unchanged) from her Dec 11 2:51 refs. LIVE:
+  bubbles (yours = soft mix of your theme pink, Kakao-style with the little tail; theirs = light pill tinted by their theme); R-check next to your messages they've read (plus "Read 3:42 PM" under the last);
+  input bar = + / "Type a message..." / smiley (emotes) / round send in your color; header tint + back arrow + links follow your theme (no more blue).
+  Hold a message -> blurred pink background, emoji bar (heart, puppy, bow, purse, cupcake, two hearts, +), dot under ones you used, the message, menu with date + Reply / Forward / Copy / Delete for you / Report (Report only on theirs; asks once before sending).
+  Reactions = little white chips on the bubble's bottom corner. Reply shows a small quote in the bubble. Forward = pick a friend. Delete for you = only hides it on this phone.
+  Board posts on phone: same hold bar + menu, reactions are the same white chips, star button opens the same bar. Phone has no board threads yet, so nothing to change there.
+  Left out: "More >" row in the menu (nothing behind it yet); font/size/B/I/U/color row hidden (ref bar doesn't have it; old styled messages still show their style). Desk shows a phone reply as a normal message (no quote).
+- NEXT (her yes): phone Settings "chat look" (bubble color + chat background color or own picture, only you see it). Then activity/blog/articles on phone.
