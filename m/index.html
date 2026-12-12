@@ -224,9 +224,9 @@ input{font:inherit;color:inherit}
 .tt .md img.up{opacity:.5}
 
 /* ---------- settings, copied from the reader-settings reference ---------- */
-#set,#adv,#tbg,#boards{background:linear-gradient(180deg,var(--tint),var(--bg)) top/100% 420px no-repeat,var(--bg)}
+#set,#adv,#tbg,#chl,#boards{background:linear-gradient(180deg,var(--tint),var(--bg)) top/100% 420px no-repeat,var(--bg)}
 #set{display:flex;flex-direction:column}#set .sg{margin:auto auto 0;padding-bottom:18px;width:100%} .szpv{width:100%;max-width:360px;margin:0 auto auto;height:96px;overflow:hidden;background:var(--rb);border-radius:20px;padding:14px 18px;box-shadow:0 0 0 .5px rgba(0,0,0,.05);flex:none} .szpv p{margin:0;font-family:var(--rf);font-size:var(--rs);font-weight:var(--rw);line-height:1.45;color:var(--ri);font-variant-ligatures:var(--rl)} body.th-dark .szpv{box-shadow:0 0 0 .5px rgba(255,255,255,.12)}
-#set,#adv,#tbg{padding:calc(var(--safe-t) + 12px) 16px calc(var(--safe-b) + 40px)}
+#set,#adv,#tbg,#chl{padding:calc(var(--safe-t) + 12px) 16px calc(var(--safe-b) + 40px)}
 .sprev{background:var(--rb);transition:background .25s;border-radius:30px;padding:22px 22px 24px;box-shadow:0 8px 30px rgba(0,0,0,.07),0 0 0 .5px rgba(0,0,0,.04)}
 .sprev p{margin:0;font-family:var(--rf);font-size:var(--rs);font-weight:var(--rw);text-align:var(--ra);line-height:1.6;color:var(--ri);font-variant-ligatures:var(--rl)}
 .sprev p+p{margin-top:12px}
@@ -750,6 +750,27 @@ body.th-pen .cmp{background:var(--cmpb)}body.th-pen .cmp .ib:not(.snd){color:var
 .tt .rx .em{font-size:15px}
 .tt .rx img{height:17px}
 .tt .rx i{font-style:normal;font-weight:600}
+/* Settings > Chat look (phone only, only you see it) */
+.chlb{display:flex;align-items:center;gap:12px;width:100%;max-width:360px;margin:0 auto 12px;padding:12px 16px;border-radius:24px;background:#e1e1e6;text-align:left;color:inherit;flex:none}
+.chlb svg{width:24px;height:24px;flex:none;color:#3a3a3c}
+.chlb b{display:block;font-size:16px;font-weight:600}
+.chlb small{font-size:13px;color:#8e8e93}
+.chlb em{margin-left:auto;font-style:normal;color:#c7c7cc;font-size:20px}
+body.th-dark .chlb{background:rgba(255,255,255,.1);color:#e5e5ea}body.th-dark .chlb svg{color:#e5e5ea}
+.chpv{border-radius:30px;padding:18px 14px 20px;box-shadow:0 8px 30px rgba(0,0,0,.07),0 0 0 .5px rgba(0,0,0,.04);background:var(--chbg,#fff) center/cover no-repeat;display:flex;flex-direction:column;gap:5px;font:16px/1.3 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+.chpv .imr{display:flex;align-items:center;gap:7px}
+.chpv .imr.mine{justify-content:flex-end;padding-right:6px}
+.chpv .imr.mine .bub{background:var(--mb);border-radius:10px}
+.chpv .imr.mine .bub::after{content:"";position:absolute;right:-6px;top:11px;border-left:7px solid var(--mb);border-top:5px solid transparent;border-bottom:5px solid transparent}
+#chl .sw .auto.th{background:var(--mbd,#f8dbe3)}
+#chl .sw .auto.wh{background:#fff}
+.chpic{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.chpic button{height:40px;padding:0 16px;border-radius:20px;background:#e1e1e6;font-size:15px;color:#1c1c1e}
+.chpic button.rm{color:#c6323b}
+body.th-dark .chpic button{background:rgba(255,255,255,.1);color:#e5e5ea}
+#imc .imlog.chbg{background:var(--chbg,#fff) center/cover no-repeat}
+#imc .imlog.chdk .imsys,#imc .imlog.chdk .imseen,#imc .imlog.chdk .imrd,#imc .imlog.chimg .imseen,#imc .imlog.chimg .imsys{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+#imc .imlog.chdk .imrd,#imc .imlog.chimg .imrd{color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
 </style>
 </head>
 <body>
@@ -830,6 +851,7 @@ body.th-pen .cmp{background:var(--cmpb)}body.th-pen .cmp .ib:not(.snd){color:var
   <div class="cell r4"><button class="rb" id="sOut" aria-label="Sign out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 012 2v12a2 2 0 01-2 2h-4M10 16l-4-4 4-4M6 12h10"/></svg></button><small>Sign out</small></div>
   <div class="cap" style="grid-column:3;grid-row:5">Text Size <b id="sSzN">15</b></div><div class="cap" style="grid-column:4;grid-row:5">Brightness</div>
  </div>
+ <button class="chlb" id="sChl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 4c4.7 0 8.5 3 8.5 6.8s-3.8 6.8-8.5 6.8c-.9 0-1.8-.1-2.6-.3L5 19.5l1.2-3.6C4.6 14.6 3.5 12.8 3.5 10.8 3.5 7 7.3 4 12 4z"/></svg><span><b>Chat look</b><small>Bubble color and chat background</small></span><em>&rsaquo;</em></button>
  <div class="szpv"><p id="szPv">The bus was late again, so I sat on the bench.</p></div>
 </div>
 <div id="adv" class="scr">
@@ -849,6 +871,13 @@ body.th-pen .cmp{background:var(--cmpb)}body.th-pen .cmp .ib:not(.snd){color:var
  <div class="sprev"><div class="pvl">Preview</div><p>The bus was late again, so I sat on the bench and wrote this on my phone. The sky had that grey-pink thing going on.</p></div>
  <h4 class="ah4">Background</h4><div class="sw" id="tBg"></div>
  <h4 class="ah4">Text</h4><div class="sw" id="tInk"></div>
+</div>
+<div id="chl" class="scr">
+ <div class="snav"><button class="snb" data-back="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Settings</button><h1>Chat look</h1></div>
+ <div class="chpv" id="chPv"><div class="pvl">Only you see this</div><div class="imr"><div class="bub">are u awake</div></div><div class="imr mine"><div class="bub">I'm awake</div></div><div class="imr mine"><div class="bub">Pay attention to me</div></div></div>
+ <h4 class="ah4">Your bubbles</h4><div class="sw" id="chB"></div>
+ <h4 class="ah4">Chat background</h4><div class="sw" id="chG"></div>
+ <div class="chpic"><button id="chUp">Use my own picture</button><button class="rm" id="chRm" hidden>Remove picture</button><input type="file" id="chFile" accept="image/*" hidden></div>
 </div>
 <div id="alr" class="scr">
  <div class="snav"><button class="snb" data-back="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Settings</button><h1>Alerts</h1></div>
@@ -891,7 +920,7 @@ const C=window.AWAY_CONFIG||{};
 const sb=window.supabase.createClient(C.url,C.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,lockAcquireTimeout:15000,lock:function(n,t,fn){if(!navigator.locks)return fn();const busy=()=>{const E=window.supabase.NavigatorLockAcquireTimeoutError;if(E)return new E('sign-in lock busy');const x=new Error('sign-in lock busy');x.isAcquireTimeout=true;return x};if(t===0)return navigator.locks.request(n,{ifAvailable:true},function(l){if(!l)throw busy();return fn()});const o=(window.AbortSignal&&AbortSignal.timeout)?{signal:AbortSignal.timeout(t>0?t:15000)}:{};return navigator.locks.request(n,o,function(){return fn()}).catch(function(e){if(e&&(e.name==='AbortError'||e.name==='TimeoutError'))throw busy();throw e})}}});
 try{window.R2WRAP&&window.R2WRAP(sb)}catch(e){}
 let ME=null,toastT=0;
-function topTint(c){try{let m=document.querySelector('meta[name=theme-color]');if(!m)return;if(!c){const id=(document.querySelector('.scr.on')||{}).id;const p=document.createElement('i');p.style.cssText='position:absolute;width:0;height:0;background-color:'+(id==='board'?'var(--bc,#1e5c8e)':id==='imc'?'var(--imhd,#fdf7fa)':/^(set|adv|tbg|boards|im)$/.test(id)?'var(--tint)':'var(--bg)');(id==='board'?$('board'):id==='imc'?$('imc'):document.body).appendChild(p);c=getComputedStyle(p).backgroundColor;p.remove()}m.setAttribute('content',c)}catch(e){}}
+function topTint(c){try{let m=document.querySelector('meta[name=theme-color]');if(!m)return;if(!c){const id=(document.querySelector('.scr.on')||{}).id;const p=document.createElement('i');p.style.cssText='position:absolute;width:0;height:0;background-color:'+(id==='board'?'var(--bc,#1e5c8e)':id==='imc'?'var(--imhd,#fdf7fa)':/^(set|adv|tbg|chl|boards|im)$/.test(id)?'var(--tint)':'var(--bg)');(id==='board'?$('board'):id==='imc'?$('imc'):document.body).appendChild(p);c=getComputedStyle(p).backgroundColor;p.remove()}m.setAttribute('content',c)}catch(e){}}
 themeApply=(f=>function(){const r=f.apply(this,arguments);topTint();return r})(themeApply);
 function show(id){try{if(LASTS.includes(id))keepLast({s:id,b:id==='board'?BD.cur:null})}catch(e){}if(id==='set')setTimeout(()=>{try{pushState()}catch(e){}},50);document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('tabs').hidden=!(id==='home'||id==='boards'||id==='im');$('tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',(b.dataset.t==='home'&&id==='home')||(b.dataset.t==='boards'&&id==='boards')||(b.dataset.t==='im'&&id==='im')));topTint()}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2200)}
@@ -936,7 +965,7 @@ async function route(n){n=n||0;const again=()=>{if(n<8){setTimeout(()=>route(n+1
  ME=p;if(p.role!=='admin'){show('closed');return}
  setPull();home();reopen()}
 /* when the iPhone reloads the Home Screen app, come back to the screen you were on (if it was in the last half hour) */
-const LASTS=['home','boards','board','set','adv','tbg','alr','im'];
+const LASTS=['home','boards','board','set','adv','tbg','chl','alr','im'];
 function keepLast(o){if(!ME)return;try{const L=JSON.parse(LS.get('m.last')||'{}');Object.assign(L,o,{t:Date.now()});LS.set('m.last',JSON.stringify(L))}catch(e){}}
 function reopen(){let L={};try{L=JSON.parse(LS.get('m.last')||'{}')}catch(e){}
  if(!L.t||Date.now()-L.t>30*60000||!LASTS.includes(L.s)){show('home');return}
@@ -1318,6 +1347,24 @@ function swatches(){$('tBg').innerHTML='<button data-c="" class="auto'+(!SET.bg?
  $('tInk').innerHTML='<button data-c="" class="auto'+(!SET.ink?' on':'')+'" aria-label="Match the background"></button>'+INKS.map(c=>'<button data-c="'+c+'" style="background:'+c+'" class="'+(SET.ink===c?'on':'')+'"></button>').join('')+'<label aria-label="Pick any color"><input type="color" id="tInkC" value="'+(SET.ink||'#1c1c1e')+'"></label>';
  $('tBg').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{SET.bg=b.dataset.c;setSave();swatches()});$('tInk').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{SET.ink=b.dataset.c;setSave();swatches()});
  $('tBgC').oninput=$('tBgC').onchange=e=>{SET.bg=e.target.value;setSave()};$('tInkC').oninput=$('tInkC').onchange=e=>{SET.ink=e.target.value;setSave()}}
+/* Settings > Chat look: your bubble color + chat background (color or your own picture). Saved in your own settings, so only you see it, on the phone */
+const CHB=['#f8dbe3','#ffd6e5','#f3c6d8','#e6d9ff','#cfe3ff','#d6f2e1','#fff1c9','#ffe0cc','#e3e3e8'];
+function chlVars(el){const m=myTh(),th=mixHex(m.p2,.36,'#ffffff');el.style.setProperty('--mbd',th);if(SET.cb)el.style.setProperty('--mb',SET.cb);else el.style.removeProperty('--mb');el.style.setProperty('--chbg',SET.cbg||'#fff')}
+function chlApply(){const c=$('imc'),l=$('imLog');if(!c||!l)return;if(SET.cb)c.style.setProperty('--mb',SET.cb);else c.style.removeProperty('--mb');const on=!!(SET.cbg||SET.cpic);l.classList.toggle('chbg',on);c.style.setProperty('--chbg',SET.cbg||'#fff');l.classList.toggle('chdk',!!SET.cbg&&!SET.cpic&&hexL(SET.cbg)<.5);l.classList.toggle('chimg',!!SET.cpic);l.style.backgroundImage='';
+ if(SET.cpic){const p=SET.cpic;picUrl(p).then(u=>{if(u&&SET.cpic===p)l.style.backgroundImage='url("'+u.replace(/["\\]/g,encodeURIComponent)+'")'})}}
+function chlDraw(){const pv=$('chPv');chlVars(pv);pv.style.backgroundImage='';if(SET.cpic){const p=SET.cpic;picUrl(p).then(u=>{if(u&&SET.cpic===p)pv.style.backgroundImage='url("'+u.replace(/["\\]/g,encodeURIComponent)+'")'})}
+ pv.querySelector('.pvl').style.color=(SET.cpic||(SET.cbg&&hexL(SET.cbg)<.5))?'#fff':'';
+ $('chB').innerHTML='<button data-c="" class="auto th'+(!SET.cb?' on':'')+'" aria-label="Your theme color"></button>'+CHB.map(c=>'<button data-c="'+c+'" style="background:'+c+'" class="'+(SET.cb===c?'on':'')+'"></button>').join('')+'<label aria-label="Pick any color"><input type="color" id="chBC" value="'+(SET.cb||'#f8dbe3')+'"></label>';
+ $('chG').innerHTML='<button data-c="" class="auto wh'+(!SET.cbg&&!SET.cpic?' on':'')+'" aria-label="White"></button>'+BGS.filter(c=>c!=='#ffffff').map(c=>'<button data-c="'+c+'" style="background:'+c+'" class="'+(!SET.cpic&&SET.cbg===c?'on':'')+'"></button>').join('')+'<label aria-label="Pick any color"><input type="color" id="chGC" value="'+(SET.cbg||'#ffffff')+'"></label>';
+ $('chRm').hidden=!SET.cpic;
+ $('chB').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{SET.cb=b.dataset.c;chlSave()});$('chG').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{SET.cbg=b.dataset.c;SET.cpic='';chlSave()});
+ $('chBC').oninput=e=>{SET.cb=e.target.value;chlVars(pv)};$('chBC').onchange=e=>{SET.cb=e.target.value;chlSave()};
+ $('chGC').oninput=e=>{SET.cbg=e.target.value;SET.cpic='';pv.style.backgroundImage='';chlVars(pv)};$('chGC').onchange=e=>{SET.cbg=e.target.value;SET.cpic='';chlSave()}}
+function chlSave(){setSave();chlApply();chlDraw()}
+$('sChl').onclick=()=>{chlDraw();show('chl')};$('chUp').onclick=()=>$('chFile').click();$('chRm').onclick=()=>{SET.cpic='';chlSave()};
+$('chFile').onchange=async()=>{const f=$('chFile').files[0];$('chFile').value='';if(!f||!ME)return;if(!/^image\/(jpeg|png|gif|webp|heic|heif)$/.test(f.type)){toast('Pictures only (jpg, png, gif, webp)');return}
+ toast('Adding your picture\u2026');try{const b=f.type==='image/gif'?f:await shrink(f);if(b.size>3*1048576){toast('That one is too big. Max is 3 MB.');return}const ext=({'image/png':'png','image/gif':'gif','image/webp':'webp'}[b.type]||'jpg'),path=ME.id+'/'+(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2))+'.'+ext;
+  const up=await sb.storage.from('media').upload(path,b,{contentType:b.type||f.type,upsert:false});if(up.error)throw up.error;SET.cpic=path;chlSave();toast('Chat background set')}catch(e){toast('That didn\u2019t upload. Try again.')}};
 $('aTB').onclick=()=>{swatches();show('tbg')};$('sAdv').onclick=()=>show('adv');
 document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>show(b.dataset.back));
 /* ===== Edit Profile on the phone: a copy of the desk Edit Profile (My page edited in place, colour dock, Save) ===== */
@@ -1566,7 +1613,7 @@ function imHead(){imTheme();const p=IM.p||{},s=pcSt(IM.u,p),n=p.sn||'someone';$(
  const f=IM.fr,a=$('imAdd');a.innerHTML=f==null||f==='friend'?'':f==='sent'?' | <span class="imadd">Request sent</span>':f==='got'?' | <a class="imadd">Accept friend</a>':' | <a class="imadd">+ Add Friend</a>';const ad=a.querySelector('a.imadd');if(ad)ad.onclick=imFriend}
 function hx6(v){return /^#[0-9a-f]{6}$/i.test(v||'')}
 function myTh(){const t=(ME&&ME.theme)||{};return{p1:hx6(t.p1)?t.p1:'#6a2a4a',p2:hx6(t.p2)?t.p2:hx6(t.p1)?t.p1:'#eba0bf'}}
-function imTheme(){const c=$('imc'),m=myTh(),o=(IM.p&&IM.p.theme)||{},o2=hx6(o.p2)?o.p2:hx6(o.p1)?o.p1:'';c.style.setProperty('--mp1',m.p1);c.style.setProperty('--mp2',m.p2);if(o2)c.style.setProperty('--op2',o2);else c.style.removeProperty('--op2');c.style.setProperty('--imhd',mixHex(m.p1,.06,'#ffffff'));if(c.classList.contains('on'))topTint()}
+function imTheme(){const c=$('imc'),m=myTh(),o=(IM.p&&IM.p.theme)||{},o2=hx6(o.p2)?o.p2:hx6(o.p1)?o.p1:'';c.style.setProperty('--mp1',m.p1);c.style.setProperty('--mp2',m.p2);if(o2)c.style.setProperty('--op2',o2);else c.style.removeProperty('--op2');c.style.setProperty('--imhd',mixHex(m.p1,.06,'#ffffff'));chlApply();if(c.classList.contains('on'))topTint()}
 function hidGet(k){try{return new Set(JSON.parse(localStorage.getItem(k)||'[]').map(String))}catch(e){return new Set()}}
 function hidAdd(k,id){const s=[...hidGet(k)];s.push(String(id));try{localStorage.setItem(k,JSON.stringify(s.slice(-500)))}catch(e){}}
 function cpTxt(t){const fb=()=>{const x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;opacity:0';document.body.append(x);x.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}x.remove();toast(ok?'Copied':'Couldn’t copy')};try{navigator.clipboard.writeText(t).then(()=>toast('Copied'),fb)}catch(e){fb()}}
