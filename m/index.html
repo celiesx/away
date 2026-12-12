@@ -775,14 +775,149 @@ body.th-dark .chpic button{background:rgba(255,255,255,.1);color:#e5e5ea}
 #imc .imlog.chdk .imsys,#imc .imlog.chdk .imseen,#imc .imlog.chdk .imrd,#imc .imlog.chimg .imseen,#imc .imlog.chimg .imsys{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
 #imc .imlog.chdk .imrd,#imc .imlog.chimg .imrd{color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
 /* phone blog (copy of the desk blog page) */
-.bgv{position:fixed;inset:0;z-index:46;display:flex;flex-direction:column;background:var(--bgb,#fbf1f5);color:#2e2a26;transform:translateY(100%);transition:transform .38s cubic-bezier(.2,.9,.25,1)}
+.bgv{position:fixed;inset:0;z-index:39;display:flex;flex-direction:column;background:var(--bgb,#fbf1f5);color:#2e2a26;transform:translateY(100%);transition:transform .38s cubic-bezier(.2,.9,.25,1)}
 .bgv.on{transform:none}
-.bgh{flex:none;display:flex;align-items:center;gap:10px;padding:calc(var(--safe-t) + 8px) 12px 10px;background:var(--bg1,#6a2a4a);color:var(--bgi,#fff)}
-.bgh .bk{width:34px;height:34px;display:grid;place-items:center;flex:none}.bgh .bk svg{width:22px;height:22px}
-.bgp{width:40px;height:40px;border-radius:6px;background:rgba(255,255,255,.35) center/cover;flex:none}
-.bgt{flex:1;min-width:0}.bgt b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bgt small{display:block;font-size:12px;opacity:.8}
-.bgnew{flex:none;font-size:13px;font-weight:600;padding:7px 12px;border-radius:16px;background:rgba(255,255,255,.22);color:inherit}
-.bgl{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 12px calc(var(--safe-b) + 24px)}
+.bgbk{position:absolute;z-index:3;left:10px;top:calc(var(--safe-t) + 8px);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.35);color:#fff}.bgbk svg{width:22px;height:22px}
+.bgl{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0;background:#e9ebee}
+/* desk blog profile page (personPage), copied from the desk CSS */
+html:root body #bgv .fbp{background:#e9ebee;padding:0;font:12px Tahoma,Verdana,sans-serif;color:#1d2129}
+html:root body #bgv .fbp a{color:#3b5998;cursor:pointer;text-decoration:none}
+html:root body #bgv .fbp a:hover{text-decoration:underline}
+html:root body #bgv .fbhead{background:#fff;border-bottom:1px solid #d3d6db}
+html:root body #bgv .fbcover{height:168px;background:#8b9dc3 center/cover no-repeat;border-bottom:1px solid #c9ccd1}
+html:root body #bgv .fbcover.nob{background:linear-gradient(#8b9dc3,#6d7fa5)}
+html:root body #bgv .fbtop{display:flex;align-items:flex-end;gap:12px;padding:0 14px 8px;margin-top:-46px}
+html:root body #bgv .fbav{width:100px;height:100px;flex:none;border:3px solid #fff;background:#ccc center/cover no-repeat;box-shadow:0 1px 3px #0003;cursor:zoom-in}
+html:root body #bgv .fbnm{padding-bottom:6px;min-width:0}
+html:root body #bgv .fbnm b{display:block;font:bold 22px 'Lucida Grande',Tahoma,sans-serif;color:#1d2129;line-height:1.1;text-shadow:0 1px 2px #0000}
+html:root body #bgv .fbnm i{font-style:normal;font-size:12px;color:#8d949e}
+html:root body #bgv .fbst{display:inline-block;margin-left:8px;font-size:11px;color:#8d949e}
+html:root body #bgv .fbst.on{color:#42b72a}
+html:root body #bgv .fbst.on::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#42b72a;margin-right:4px;vertical-align:1px}
+html:root body #bgv .fbacts{margin-left:auto;display:flex;align-items:center;gap:6px;padding-bottom:8px}
+html:root body #bgv .fbacts a{font-size:11px;padding:3px 9px;border:1px solid #9aa4bb;border-radius:2px;background:linear-gradient(#fff,#eceef4);color:#3b5998}
+html:root body #bgv .fbok{font-size:11px;color:#4b4f56;padding:3px 6px}
+html:root body #bgv .fbtabs{display:flex;gap:0;padding:0 14px;border-top:1px solid #e5e7ea}
+html:root body #bgv .fbtabs a{font-size:12px;padding:7px 16px;color:#4b4f56;border-bottom:3px solid transparent}
+html:root body #bgv .fbtabs a.on{color:#3b5998;font-weight:bold;border-bottom-color:#3b5998}
+#bgv .fbp .fbtabs a.on{color:var(--ac,#3b5998);border-bottom-color:var(--ac,#3b5998)}
+#bgv .fbp .fbbox a:not(.btn):not(.epedit),#bgv .fbp .fbbd a{color:var(--ac,#3b5998)}
+#bgv .fbp .fbbox h4{border-left:3px solid var(--ac,transparent);padding-left:8px}
+html:root body #bgv .fbcols{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:10px;padding:10px 14px 16px;align-items:start}
+html:root body #bgv .fbbox{background:#fff;border:1px solid #d3d6db;margin:0 0 10px}
+html:root body #bgv .fbbox h4{margin:0;font:bold 11px Tahoma;text-transform:uppercase;letter-spacing:.4px;color:#4b4f56;padding:5px 8px;background:#f5f6f7;border-bottom:1px solid #e5e7ea}
+html:root body #bgv .fbbd{padding:8px;font-size:12px;line-height:1.5;color:#1d2129}
+html:root body #bgv .fbkv{display:flex;gap:6px;font-size:11px;color:#4b4f56;padding:3px 0;border-top:1px dotted #e5e7ea}
+html:root body #bgv .fbkv i{font-style:normal;color:#8d949e;min-width:56px}
+html:root body #bgv .fbcomp{background:#fff;border:1px solid #d3d6db;margin:0 0 10px}
+html:root body #bgv .fbcl{display:flex;gap:14px;padding:6px 8px;border-bottom:1px solid #e5e7ea;font-size:11px;color:#4b4f56}
+html:root body #bgv .fbcl b{font-weight:normal}
+html:root body #bgv .fbcl b::before{content:'';display:inline-block;width:9px;height:9px;background:#8b9dc3;margin-right:4px;vertical-align:-1px}
+html:root body #bgv .fbci{margin:8px;padding:6px 8px;border:1px solid #bdc7d8;color:#8d949e;font-size:12px;cursor:pointer;background:#fff}
+html:root body #bgv .fbci:hover{background:#f5f6f7}
+html:root body #bgv .fbfr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px}
+html:root body #bgv .fbfr a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;text-align:center}
+html:root body #bgv .fbfp{width:62px;height:62px;background:#ccc center/cover no-repeat;border:1px solid #d3d6db}
+html:root body #bgv .fbp .bposts{background:transparent}
+html:root body #bgv .fbp .non{color:#8d949e}
+html:root body #bgv .fbcover{transition:background-size .45s ease;background-size:cover}
+html:root body #bgv .fbcover:not(.nob){cursor:zoom-in}
+html:root body #bgv .fbcover:not(.nob):hover{background-size:118%}
+html:root body #bgv .fbcover:hover{background-size:cover!important}
+html:root body #bgv .fbcover{cursor:default!important;transition:none!important}
+html:root body #bgv .fbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
+html:root body #bgv .fbgrid a{display:block;aspect-ratio:1;background:#e8ecf3 center/cover no-repeat;border:1px solid #c5ccd8;cursor:pointer}
+html:root body #bgv .fbgrid a:hover{border-color:#5b7fa6}
+html:root body #bgv .fbed{float:right;font:11px Verdana,sans-serif;font-weight:normal;color:#336699;text-decoration:underline;cursor:pointer}
+html:root body #bgv .fbed:hover{color:#b02a58}
+html:root body #bgv .fbta{width:100%;box-sizing:border-box;font:12px Verdana,sans-serif;padding:4px;border:1px solid #b9c2d0;min-height:62px;resize:vertical}
+html:root body #bgv .fbeb{display:flex;gap:5px;margin-top:4px}
+html:root body #bgv .fbeb button{font:11px Verdana,sans-serif;padding:2px 9px;border:1px solid #9aa6b8;background:linear-gradient(#fff,#e9edf4);cursor:pointer}
+html:root body #bgv .fbeb button[data-a=s]{font-weight:bold;border-color:#5b7fa6}
+html:root body #bgv .fbst.aw{color:#c08b22}
+html:root body #bgv .fbst.aw::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#f2b84b;margin-right:4px;vertical-align:1px}
+html:root body #bgv .fbst.on{font:bold 11px Tahoma,sans-serif!important;color:#3a9a2a!important}
+html:root body #bgv .fbst.on::before{background:#5bbf4b!important;box-shadow:0 0 0 1px #2c7a22}
+html:root body #bgv .fbst.aw{font:bold 11px Tahoma,sans-serif!important;color:#a8761c!important}
+html:root body #bgv .fbst.aw::before{box-shadow:0 0 0 1px #b5832a}
+html:root body #bgv .fbtxt[data-f=bio],html:root body #bgv .fbtxt[data-f=likes]{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;font-variant-ligatures:none}
+html:root body #bgv .fbcl b.act{cursor:pointer;color:#1a3f8f}
+html:root body #bgv .fbcl b.act:hover{text-decoration:underline}
+html:root body #bgv .fbcl b:not(.act){opacity:.45}
+html:root body #bgv .lkb{padding:2px 0}
+html:root body #bgv .lkrow{display:grid;grid-template-columns:62px 1fr auto;gap:8px;align-items:baseline;padding:5px 8px;border-bottom:1px dotted #e3e6ec}
+html:root body #bgv .lkrow:last-child{border-bottom:0}
+html:root body #bgv .lkrow>i{font-style:normal;color:#8a8f98;font-size:11px}
+html:root body #bgv .lkrow .lkv{min-width:0;word-break:break-word}
+html:root body #bgv .fbbyf{display:grid;grid-template-columns:30px 1fr auto;gap:7px;align-items:baseline;margin-top:7px;padding-top:7px;border-top:1px solid #e3e6ec}
+html:root body #bgv .fbbyf>i{font-style:normal;color:#8a8f98;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+html:root body #bgv .fbsep{height:1px;background:#e3e6ec;margin:6px 0}
+html:root body #bgv .fbstat i{font-style:normal}
+html:root body #bgv .fbstb{display:flex;gap:5px;padding:7px 9px 9px;border-top:1px solid #e3e6ec}
+html:root body #bgv .fbstb input{flex:1;min-width:0;font:12px Tahoma,sans-serif;padding:4px 6px;border:1px solid #c9ced6}
+html:root body #bgv .fbstb button{font:11px Tahoma,sans-serif;padding:3px 10px;cursor:pointer}
+html:root body #bgv .fbta.one{min-height:0;height:26px;resize:none}
+html:root body #bgv .fbst.id{color:#9a7b20;background:#fbf2d8;border-color:#e4d08a}
+html:root body #bgv .fbcomp.open .fbci{display:none}
+html:root body #bgv .fbcomp .bform{margin:6px 0 0;border:0;padding:0 12px 10px;background:transparent;box-sizing:border-box}
+html:root body #bgv .fbcomp .bform *{box-sizing:border-box}
+html:root body #bgv .fbcomp .bform .bfr input:not([type=file]){min-width:0}
+html:root body #bgv .fbkv.fbstat .fbed{margin-left:6px}
+html:root body #bgv .fbkv.fbstat>i{font-style:normal}
+html:root body #bgv .fbkv.fbstat .bon{display:inline-flex;align-items:center;gap:4px;font:bold 11px Verdana,sans-serif;color:#0f9a3b;animation:bonb 1.2s steps(2) infinite}
+html:root body #bgv .fbkv.fbstat .bon i{width:8px;height:8px;flex:0 0 auto;border-radius:50%;background:#28c04e;box-shadow:0 0 0 1px #0f7a30 inset,0 0 5px #4cd96a}
+html:root body #bgv .fbkv.fbstat .bon.aw{color:#c98318;animation:none}
+html:root body #bgv .fbkv.fbstat .bon.aw i{background:#f0b23c;box-shadow:0 0 0 1px #a8761a inset,0 0 5px #f3c76e}
+html:root body #bgv .fbkv.fbstat .bon.id{color:#9a7b20;animation:none}
+html:root body #bgv .fbkv.fbstat .bon.id i{background:#e0bd55;box-shadow:0 0 0 1px #9a7b20 inset}
+html:root body #bgv .fbkv{padding:6px 0}
+html:root body #bgv .fbkv+.fbkv{border-top:1px dotted #e8ebf1}
+html:root body #bgv .fbbox .fbkv:last-child{padding-bottom:2px}
+html:root body #bgv .fbkv.fbstat>.bon{flex:0 0 auto;width:auto!important;height:auto!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+html:root body #bgv .fbkv.fbstat>.bon>i{width:8px!important;height:8px!important;min-width:8px!important;max-width:8px!important;flex:0 0 8px!important;border-radius:50%!important}
+html:root body #bgv .fbkv>a.fblk{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html:root body #bgv .fbp[data-pat="stars"]{background-image:radial-gradient(color-mix(in srgb,#1c1e21 38%,transparent) 1px,transparent 1.8px),radial-gradient(color-mix(in srgb,var(--ac) 45%,transparent) 1px,transparent 1.8px);background-size:23px 23px,37px 37px;background-position:0 0,11px 17px}
+html:root body #bgv .fbp[data-pat="checks"]{background-image:conic-gradient(color-mix(in srgb,#1c1e21 9%,transparent) 25%,transparent 0 50%,color-mix(in srgb,#1c1e21 9%,transparent) 0 75%,transparent 0);background-size:30px 30px}
+html:root body #bgv .fbp[data-pat="gingham"]{background-image:linear-gradient(90deg,color-mix(in srgb,var(--ac) 22%,transparent) 50%,transparent 50%),linear-gradient(color-mix(in srgb,var(--ac) 22%,transparent) 50%,transparent 50%);background-size:30px 30px}
+html:root body #bgv .fbp[data-pat="dots"]{background-image:radial-gradient(color-mix(in srgb,var(--ac) 32%,transparent) 3px,transparent 3.6px);background-size:22px 22px}
+html:root body #bgv .fbp[data-pat="grid"]{background-image:linear-gradient(color-mix(in srgb,#1c1e21 9%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,#1c1e21 9%,transparent) 1px,transparent 1px);background-size:24px 24px}
+html:root body #bgv .fbp[data-pat="stripes"]{background-image:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ac) 14%,transparent) 0 12px,transparent 12px 24px)}
+html:root body #bgv .fbp[data-pat="scan"]{background-image:repeating-linear-gradient(0deg,color-mix(in srgb,#1c1e21 8%,transparent) 0 1px,transparent 1px 3px)}
+html:root body #bgv .fbfcm{border:0;margin:0;padding:0 8px 8px}
+html:root body #bgv .fbfcm .fcmc{align-items:stretch}
+html:root body #bgv .fbfcm .fcmc textarea.fbci{margin:8px 0 0;height:34px;cursor:text;color:#333;font:12px Tahoma,sans-serif}
+html:root body #bgv .fbfcm .fcmc button{margin-top:8px}
+html:root body #bgv .fbfcm .fcml{max-height:260px}
+html:root body #bgv .fcm{margin:4px 8px 6px;padding-top:6px;border-top:1px solid #0000001f;font:12px Tahoma,Verdana,sans-serif;color:#222}
+html:root body #bgv .fcmh{font-weight:bold;margin:0 0 5px}
+html:root body #bgv .fcmc{display:flex;gap:4px;align-items:flex-end}
+html:root body #bgv .fcmc textarea{flex:1;min-width:0;height:36px;resize:none;font:12px Tahoma,sans-serif;border:1px solid #7f9db9;padding:3px 5px;box-sizing:border-box;background:#fff}
+html:root body #bgv .fcmc button{font:11px Tahoma,sans-serif;padding:3px 8px;cursor:pointer}
+html:root body #bgv .fcml{margin-top:6px;max-height:190px;overflow:auto}
+html:root body #bgv .fcmi{display:flex;gap:7px;padding:6px 0;border-bottom:1px dotted #00000026}
+html:root body #bgv .fcmi>i{width:26px;height:26px;flex:none;background:#ccc center/cover no-repeat;border-radius:2px}
+html:root body #bgv .fcmi>div{min-width:0;flex:1}
+html:root body #bgv .fcmi b{cursor:pointer;color:#2a5db0}
+html:root body #bgv .fcmi b:hover{text-decoration:underline}
+html:root body #bgv .fcmi small{color:#888;margin-left:5px;font-size:10px}
+html:root body #bgv .fcmi p{margin:2px 0 0;white-space:pre-wrap;word-break:break-word}
+html:root body #bgv .fcmx{color:#999;cursor:pointer;margin-left:6px;font-size:10px}
+html:root body #bgv .fcmx:hover{color:#c33}
+html:root body #bgv .fcm0{color:#888}
+html:root body #bgv .fcmpg{display:flex;justify-content:space-between;align-items:center;padding:8px 0 2px;font-size:11px;color:#888}
+html:root body #bgv .fcmpg a{color:#2a5db0;cursor:pointer}
+html:root body #bgv .fcmpg a:hover{text-decoration:underline}
+#bgv .fbcols{grid-template-columns:minmax(0,1fr)!important;padding:10px 10px 16px!important}
+#bgv .fbr{order:-1}
+#bgv .fbcover{height:calc(138px + var(--safe-t))!important}
+#bgv .fbtop{margin-top:-38px!important;padding:0 12px 8px!important;gap:10px!important}
+#bgv .fbav{width:84px!important;height:84px!important}
+#bgv .fbnm b{font-size:20px!important}
+#bgv .fbtabs{padding:0 6px!important;overflow:hidden}
+#bgv .fbtabs a{padding:7px 9px!important}
+@keyframes bonb{50%{opacity:.55}}
+html:root body #bgv .bgl>.fbp{min-height:100%;padding-bottom:calc(var(--safe-b) + 24px)}
+
 .bgl .bpost{background:#fff;border-radius:12px;padding:0 14px 12px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.05);overflow:hidden}
 .bgl .bdate{font:bold 12px Verdana,Arial,sans-serif;color:#333;background:var(--bg3,#f6dde7);margin:0 -14px 8px;padding:7px 14px}
 .bgl h3{margin:4px 0;color:var(--bg1,#6a2a4a);font-size:16px}
@@ -970,7 +1105,7 @@ body.th-dark .chpic button{background:rgba(255,255,255,.1);color:#e5e5ea}
 
 <div id="act" class="scr"><div class="acth"><h1>Activity</h1><i class="pfp" id="actMe" role="button" aria-label="Your profile"></i></div><button class="actw" id="actW"><i id="actWi"></i>Write a new blog entry...</button><div class="actl" id="actL"></div></div>
 <div id="read" class="scr"><iframe id="rdF" title="Read"></iframe></div>
-<div class="bgv" id="bgv" hidden><div class="bgh"><button class="bk" id="bgX" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><i class="bgp" id="bgP" role="button" aria-label="Profile"></i><div class="bgt"><b id="bgN"></b><small id="bgC"></small></div><button class="bgnew" id="bgNew" hidden>+ New entry</button></div><div class="bgl" id="bgL"></div><input type="file" id="bgFile" accept="image/*" hidden></div>
+<div class="bgv" id="bgv" hidden><button class="bk bgbk" id="bgX" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="bgl" id="bgL"></div><input type="file" id="bgFile" accept="image/*" hidden></div>
 <nav class="tabs" id="tabs" hidden>
  <button class="on" data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 10.5L12 4l8 6.5V20h-5.5v-6h-5v6H4z"/></svg>Home</button>
  <button data-t="boards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg>Boards</button>
@@ -1312,7 +1447,7 @@ async function pcCounts(u){try{const [a,b]=await Promise.all([sb.from('follows')
 async function pcAct(root,uid){const host=root.querySelector('.fpact'),u=uid||PC.u;let posts=[];try{const r=await sb.from('blog_posts').select('id,title,body,image,mood,created_at').eq('uid',u).order('created_at',{ascending:false}).limit(20);posts=r.data||[]}catch(e){}
  if(!host.isConnected)return;host.innerHTML=posts.length?posts.map(q=>'<div class="fpw fpent"><small class="fpdt">'+new Date(q.created_at).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})+'</small>'+(q.title?'<b class="fpet">'+esc(q.title)+'</b>':'')+(q.image?'<img class="fpei" data-path="'+esc(q.image)+'" alt="">':'')+'<p>'+esc(String(q.body||'').slice(0,280))+(String(q.body||'').length>280?'…':'')+'</p></div>').join(''):'<small class="fpph">no entries yet</small>';
  host.querySelectorAll('img[data-path]').forEach(async im=>{try{const {data}=await sb.storage.from('media').createSignedUrl(im.dataset.path,3600);if(data&&data.signedUrl)im.src=data.signedUrl;else im.remove()}catch(e){im.remove()}})}
-async function pcWall(root){const box=root.querySelector('.fcm'),L=box.querySelector('.fcml'),u=PC.u,me=ME&&ME.id,pg=+(box.dataset.pg||0),adm=ME&&ME.role==='admin';
+async function pcWall(root){const box=root.querySelector('.fcm'),L=box.querySelector('.fcml'),u=root.dataset.wu||PC.u,me=ME&&ME.id,pg=+(box.dataset.pg||0),adm=ME&&ME.role==='admin';
  const c=box.querySelector('.fcmc');if(c&&!c.dataset.w){c.dataset.w=1;const ta=c.querySelector('textarea'),bt=c.querySelector('button');
   const post=async()=>{const t=ta.value.trim();if(!t)return;bt.disabled=true;const {error}=await sb.from('profile_comments').insert({owner:u,body:t.slice(0,500)});bt.disabled=false;if(error){toast('Couldn\'t post that');return}ta.value='';toast('Comment posted');pcWall(root)};
   bt.onclick=post;ta.onkeydown=ev=>{if(ev.key==='Enter'&&!ev.shiftKey){ev.preventDefault();post()}}}
@@ -1814,7 +1949,7 @@ $('imEmo').onclick=e=>{e.stopPropagation();$('imTa').blur();pick(true,'im')};$('
 function imGrow(){const t=$('imTa');t.style.height='';if(t.value)t.style.height=Math.min(110,t.scrollHeight)+'px'}
 $('imTa').addEventListener('input',imGrow);
 hold($('imLog'),'.bub','a,audio,.rxc,.bq',imHold);
-document.querySelectorAll('#imc .imlinks [data-l]').forEach(a=>a.onclick=()=>{const l=a.dataset.l;if(l==='blog')pcOpen(IM.u);else if(l==='poke')imPoke();else toast('Calls are on the computer for now')});
+document.querySelectorAll('#imc .imlinks [data-l]').forEach(a=>a.onclick=()=>{const l=a.dataset.l;if(l==='blog')blogOpen(IM.u);else if(l==='poke')imPoke();else toast('Calls are on the computer for now')});
 {const pl=$('imPlus'),fi=$('imFile'),plClose=()=>{const m=document.querySelector('#imc .implm');if(m)m.remove();pl.classList.remove('on')};
  pl.onclick=e=>{e.stopPropagation();if(pl.classList.contains('on')){plClose();return}pl.classList.add('on');const m=document.createElement('div');m.className='implm';m.innerHTML='<button data-a="f">Files</button><button data-a="s">From Shared stuff</button><button data-a="v">Voice message</button><button data-a="vid">Video message</button>';
   m.querySelector('[data-a=f]').onclick=()=>{plClose();fi.click()};m.querySelectorAll('[data-a=s],[data-a=v],[data-a=vid]').forEach(b=>b.onclick=()=>{plClose();toast(b.textContent+' is on the computer for now')});document.querySelector('#imc .imin').append(m)};
@@ -1830,18 +1965,93 @@ const BPX={heart:['.##.##.','#######','#######','.#####.','..###..','...#...'],n
 function bIco(k){bIco.c=bIco.c||{};if(bIco.c[k])return bIco.c[k];const R=BPX[k],c=document.createElement('canvas');c.width=7;c.height=6;const x=c.getContext('2d');if(!x)return '';x.fillStyle=BPXC[k];R.forEach((r,j)=>{for(let i=0;i<r.length;i++)if(r[i]==='#')x.fillRect(i,j,1,1)});return bIco.c[k]=c.toDataURL()}
 function bFmt(t){const map=Object.fromEntries((EMO||[]).map(e=>[e.name,e.data]));return esc(t).replace(/&lt;(\/?)([biu])&gt;/gi,'<$1$2>').replace(/\n/g,'<br>').replace(/:([\w-]+):/g,(m,k)=>map[k]?'<img class="emo" src="'+esc(map[k])+'" alt="'+m+'">':m)}
 function thOf(p){const t=(p&&p.theme)||{};return{p1:hx6(t.p1)?t.p1:'#6a2a4a',p2:hx6(t.p2)?t.p2:hx6(t.p1)?t.p1:'#eba0bf'}}
-async function blogOpen(u,go){if(!u)return;BG.u=u;BG.go=go||null;BG.p=null;const v=$('bgv');$('bgN').textContent='';$('bgC').textContent='';$('bgP').style.backgroundImage='';$('bgNew').hidden=true;$('bgL').innerHTML='<div class="none">Loading&hellip;</div>';
+async function blogOpen(u,go){if(!u)return;const same=BG.u===u;BG.u=u;BG.go=go||null;if(!same||go){BG.tab='about'}BG.fr='';BG.F=[];BG.p=null;const v=$('bgv');$('bgL').innerHTML='<div class="none">Loading&hellip;</div>';$('bgL').scrollTop=0;
  v.hidden=false;requestAnimationFrame(()=>v.classList.add('on'));
- try{const{data}=await sb.from('profiles').select('id,sn,avatar,theme').eq('id',u).maybeSingle();if(BG.u!==u)return;BG.p=data||{sn:'someone'}}catch(e){BG.p={sn:'someone'}}
- const c=thOf(BG.p);v.style.setProperty('--bg1',c.p1);v.style.setProperty('--bg2',c.p2);v.style.setProperty('--bg3',mixHex(c.p2,.3,'#ffffff'));v.style.setProperty('--bgb',mixHex(c.p2,.12,'#ffffff'));v.style.setProperty('--bgi',hexL(c.p1)>.62?'#2e2a26':'#ffffff');topTint(c.p1);
- $('bgN').textContent=(BG.p.sn||'someone')+'\u2019s Blog';picUrl(BG.p.avatar).then(x=>{if(x&&BG.u===u)$('bgP').style.backgroundImage='url("'+x.replace(/["\\]/g,encodeURIComponent)+'")'});
- await emotes();await blogFill();if(u===ME.id&&go==='new')blogNew()}
+ try{const{data}=await sb.from('profiles').select('*').eq('id',u).maybeSingle();if(BG.u!==u)return;BG.p=data||{sn:'someone'}}catch(e){BG.p={sn:'someone'}}
+ const c=thOf(BG.p);v.style.setProperty('--bg1',c.p1);v.style.setProperty('--bg2',c.p2);v.style.setProperty('--bg3',mixHex(c.p2,.3,'#ffffff'));v.style.setProperty('--bgb',mixHex(c.p2,.12,'#ffffff'));v.style.setProperty('--bgi',hexL(c.p1)>.62?'#2e2a26':'#ffffff');topTint('#e9ebee');
+ const me=ME.id,jobs=[];
+ if(u!==me)jobs.push(sb.from('friendships').select('id,requester,addressee,status').or('and(requester.eq.'+me+',addressee.eq.'+u+'),and(requester.eq.'+u+',addressee.eq.'+me+')').then(r=>{const x=(r.data||[])[0];if(BG.u===u){BG.frRow=x||null;BG.fr=!x?'':x.status==='accepted'?'friend':String(x.requester)===me?'sent':'got'}},()=>{}));
+ jobs.push(sb.from('friendships').select('requester,addressee').eq('status','accepted').or('requester.eq.'+u+',addressee.eq.'+u).then(async r=>{const ids=(r.data||[]).map(x=>String(x.requester)===String(u)?x.addressee:x.requester);if(!ids.length)return;const q=await sb.from('profiles').select('id,sn,avatar').in('id',ids);if(BG.u===u)BG.F=ids.map(i=>(q.data||[]).find(x=>String(x.id)===String(i))).filter(Boolean)},()=>{}));
+ await Promise.all(jobs);if(BG.u!==u)return;await emotes();bgDraw();await blogFill();if(u===me&&go==='new')blogNew()}
+/* the page itself: a copy of the desk blog profile page (personPage), at desk's own narrow size */
+function bgLikes(t){const L=t&&t.likes;if(L&&typeof L==='object')return {food:L.food||'',music:L.music||'',drinks:L.drinks||'',places:L.places||'',other:L.other||''};return {food:'',music:'',drinks:'',places:'',other:(typeof L==='string'?L:'')||(t&&t.interests)||''}}
+function bgDraw(){const box=$('bgL'),p=BG.p,u=BG.u;if(!p||!box)return;const e=esc,mine=u===ME.id,n=p.sn||'someone',t=(p.theme&&typeof p.theme==='object')?p.theme:{},BL=(t.blog&&typeof t.blog==='object')?t.blog:{};
+ const ban=BL.bn||p.banner||'',av=BL.av||p.avatar||'',tab=BG.tab||'about',fr=BG.fr,F=(BG.F||[]).slice(0,12);
+ const T=(k,l)=>'<a class="'+(tab===k?'on':'')+'" data-bt="'+k+'">'+l+'</a>';
+ const ed=f=>mine?'<a class="fbed" data-ed="'+f+'">edit</a>':'';
+ const actBox=(h,b)=>'<div class="fbbox"><h4>'+h+'</h4><div class="fbbd">'+b+'</div></div>';
+ const bnY=o=>{const v=o&&o.bny;return typeof v==='number'&&isFinite(v)?Math.max(0,Math.min(100,v)):50};
+ let main='';
+ if(tab==='friends')main='<div class="fbbox"><h4>Friends</h4><div class="fbfr">'+(F.length?F.map(x=>'<a data-peer="'+e(x.id)+'"><span class="fbfp" data-pic="'+e(x.avatar||'')+'"></span><b>'+e(x.sn||'')+'</b></a>').join(''):'<small class="non">no friends listed</small>')+'</div></div>';
+ else if(tab==='photos')main='<div class="fbbox"><h4>Photos</h4><div class="fbbd fbph"><small class="non">loading&hellip;</small></div></div>';
+ else if(tab==='likes'){const LK=bgLikes(t);
+  const row=(k,lab)=>'<div class="lkrow"><i>'+lab+'</i><div class="fbtxt lkv" data-f="like_'+k+'">'+(LK[k]?bFmt(String(LK[k])):'<small class="non">'+(mine?'—':'')+'</small>')+'</div>'+ed('like_'+k)+'</div>';
+  main='<div class="fbbox"><h4>Likes</h4><div class="fbbd lkb">'+row('food','food')+row('music','music')+row('drinks','drinks')+row('places','places')
+   +'<div class="lkrow lkother"><i>and</i><div class="fbtxt lkv" data-f="likes">'+(LK.other?bFmt(String(LK.other)):'<small class="non">'+(mine?'anything else you\'re into':e(n)+' hasn\'t listed any likes yet')+'</small>')+'</div>'+ed('likes')+'</div></div></div>'}
+ else if(tab==='comments')main='<div class="fbcomp fbcm" data-wu="'+e(u)+'"><div class="fbcl"><b>Comments</b></div><div class="fcm fbfcm">'+(mine?'':'<div class="fcmc"><textarea class="fbci" maxlength="500" placeholder="Leave a comment for '+e(n)+'&hellip;"></textarea><button>Post</button></div>')+'<div class="fcml"><small>loading&hellip;</small></div></div></div>';
+ else main=(mine?'<div class="fbcomp fbnew"><div class="fbcl"><b class="act" data-st="1">Status</b><b class="act" data-ph="1">Photo</b></div><div class="fbci" data-nw="1">Write a new entry&hellip;</div></div>':'')+'<div class="bposts" id="bgPo"><div class="bpost"><small>loading&hellip;</small></div></div>';
+ const LKS=(Array.isArray(p.links)?p.links:[]).filter(x=>x&&x.url);
+ const links=LKS.slice(0,6).map(x=>'<div class="fbkv"><i>'+e(String(x.label||'link').slice(0,22))+'</i><a class="fblk" href="'+e(/^https?:\/\//i.test(x.url)?x.url:'https://'+x.url)+'" target="_blank" rel="noopener">'+e(String(x.url).replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/[?#].*$/,'').replace(/\/$/,''))+'</a></div>').join('')
+  +(mine&&!LKS.length?'<div class="fbkv"><i>none yet</i><a data-ba="edit">add some</a></div>':'')
+  +'<div class="fbkv"><i>boards</i><a data-ba="boards">all the boards</a></div>';
+ const st=pcSt(u,{last_seen:p.last_seen,away_on:p.away_on}),on=st!=='off';
+ const stat='<div class="fbkv fbstat">'+(on?(st==='away'?'<span class="bon aw"><i></i>Away</span>':'<span class="bon"><i></i>Online Now!</span>'):'<i>offline</i>')+(on?'<span class="fbtxt" data-f="mood">'+(p.mood?e(p.mood):'<small class="non"></small>')+'</span>':'<b>'+(p.last_seen?new Date(p.last_seen).toLocaleDateString([],{month:'short',day:'numeric'}):'a while ago')+'</b>')+'</div>';
+ const ac=/^#[0-9a-f]{3,8}$/i.test(t.ac||'')?t.ac:'#888888',pat=/^[a-z]+$/.test(t.pat||'')?t.pat:'none';
+ const wp=p.wallpaper&&/^(data:image\/|https:\/\/)/.test(p.wallpaper)?p.wallpaper:'',dim=(p.wall_dim==null?60:p.wall_dim)/100;
+ const wpSt=wp?' style="--ac:'+ac+';background-image:linear-gradient(rgba(0,0,0,'+dim+'),rgba(0,0,0,'+dim+')),url('+String(wp).replace(/["()\\]/g,encodeURIComponent)+');background-size:cover;background-position:center;background-attachment:local"':pat!=='none'?' data-pat="'+pat+'" style="--ac:'+ac+'"':' style="--ac:'+ac+'"';
+ const keep=box.querySelector('.fbnew .bform'),sc=box.scrollTop;if(keep)keep.remove();
+ box.innerHTML='<div class="blog fbp"'+wpSt+'><div class="fbhead">'
+  +'<div class="fbcover'+(ban?'':' nob')+'"'+(ban?' data-pic="'+e(ban)+'" style="background-position:center '+(BL.bn?bnY(BL):bnY(t))+'%"':'')+'></div>'
+  +'<div class="fbtop"><span class="fbav'+(av?'':' nop')+'"'+(av?' data-pic="'+e(av)+'"':'')+'></span>'
+   +'<div class="fbnm"><b>'+e(BL.sn||n)+'</b><i>@'+e(String(n).toLowerCase().replace(/\s+/g,''))+'</i></div>'
+   +'<div class="fbacts">'+(mine?'<a data-ba="edit">Edit profile</a>':'<a data-ba="msg">Send Message</a>')
+    +(mine?'':(fr==='friend'?'<span class="fbok">&#10003; Friends</span>':fr==='sent'?'<span class="fbok">Request sent</span>':'<a data-ba="fr">'+(fr==='got'?'Accept friend':'Add Friend')+'</a>'))+'</div></div>'
+  +'<div class="fbtabs">'+T('about','About')+T('friends','Friends')+T('photos','Photos')+T('likes','Likes')+T('comments','Comments')+'</div></div>'
+  +'<div class="fbcols"><div class="fbl">'+main+'</div><div class="fbr">'
+  +actBox('About'+ed('bio'),'<div class="fbtxt" data-f="bio">'+((BL.bio||p.bio)?bFmt(String(BL.bio||p.bio)):'<small class="non">'+(mine?'add something about you':'no bio yet')+'</small>')+'</div>'
+   +((t.byf||mine)?'<div class="fbbyf"><i>byf</i><div class="fbtxt" data-f="byf">'+(t.byf?bFmt(String(t.byf)):'<small class="non">before you follow…</small>')+'</div>'+ed('byf')+'</div>':'')
+   +(p.location?'<div class="fbkv"><i>lives in</i>'+e(p.location)+'</div>':''))
+  +actBox(mine?'Your links':'Find them',links)
+  +actBox('Activity','<div class="fbkv"><i>friends</i>'+(BG.F||[]).length+'</div>'+stat)
+  +'</div></div></div>';
+ if(keep){const c=box.querySelector('.fbnew');if(c){c.classList.add('open');c.append(keep)}}
+ box.scrollTop=sc;pcPics(box);bgWire(box);
+ if(tab==='photos')bgPhotos();if(tab==='comments'){const r=box.querySelector('.fbcm');if(r)pcWall(r)}}
+function bgWire(box){const u=BG.u,n=(BG.p||{}).sn||'someone';
+ box.querySelectorAll('[data-bt]').forEach(a=>a.onclick=async()=>{if(BG.tab===a.dataset.bt)return;BG.tab=a.dataset.bt;bgDraw();if(BG.tab==='about')await blogFill()});
+ box.querySelectorAll('[data-peer]').forEach(a=>a.onclick=()=>blogOpen(a.dataset.peer));
+ box.querySelectorAll('[data-ed]').forEach(a=>a.onclick=()=>bgEdit(a.dataset.ed));
+ box.querySelectorAll('[data-nw]').forEach(a=>a.onclick=()=>blogNew());
+ box.querySelectorAll('[data-ph]').forEach(a=>a.onclick=()=>{blogNew(false);const b=box.querySelector('.fbnew .bform .bph');if(b)b.click()});
+ box.querySelectorAll('[data-st]').forEach(a=>a.onclick=()=>bgStatus(a));
+ box.querySelectorAll('[data-ba]').forEach(a=>a.onclick=async()=>{const k=a.dataset.ba;
+  if(k==='edit'){blogClose();peOpen()}
+  else if(k==='msg'){blogClose();imOpen(u)}
+  else if(k==='boards'){blogClose();show('boards')}
+  else if(k==='fr'){if(a.dataset.busy)return;a.dataset.busy=1;const got=BG.fr==='got'&&BG.frRow;const{error}=await(got?sb.from('friendships').update({status:'accepted'}).eq('id',BG.frRow.id):sb.from('friendships').insert({addressee:u}));delete a.dataset.busy;if(error){toast('That didn’t go through');return}BG.fr=got?'friend':'sent';toast(got?'You and '+n+' are friends':'Friend request sent to '+n);bgDraw();if(BG.tab==='about')blogFill()}})}
+async function bgPhotos(){const box=document.querySelector('#bgL .fbph'),u=BG.u;if(!box||!u)return;let rows=null;try{const r=await sb.from('blog_posts').select('id,image,title,created_at').eq('uid',u).not('image','is',null).order('created_at',{ascending:false}).limit(60);rows=r.data}catch(e){}
+ if(!box.isConnected||BG.u!==u)return;const pics=(rows||[]).filter(x=>x&&x.image);if(!pics.length){box.innerHTML='<small class="non">'+esc((BG.p||{}).sn||'they')+' hasn\'t posted any pictures yet</small>';return}
+ box.innerHTML='<div class="fbgrid">'+pics.map(x=>'<a data-id="'+x.id+'" data-pic="'+esc(x.image)+'"></a>').join('')+'</div>';pcPics(box);
+ box.querySelectorAll('.fbgrid a').forEach(a=>a.onclick=async()=>{BG.tab='about';BG.go=a.dataset.id;bgDraw();await blogFill()})}
+function bgEdit(f){const box=document.querySelector('#bgL .fbtxt[data-f="'+f+'"]');if(!box||box._ed||BG.u!==ME.id)return;box._ed=1;const p=BG.p||{},TH=(p.theme&&typeof p.theme==='object')?p.theme:{},LK=bgLikes(TH);
+ const cur=f==='bio'?String(p.bio||''):f==='byf'?String(TH.byf||''):f==='likes'?String(LK.other||''):String(LK[f.slice(5)]||'');
+ const html0=box.innerHTML;box.innerHTML='<textarea class="fbta" maxlength="400" placeholder="'+(f==='bio'?'a bit about you':f==='byf'?'before you follow…':f==='likes'?'anything else':'a few '+f.slice(5))+'"></textarea><div class="fbeb"><button type="button" data-a="s">Save</button><button type="button" data-a="c">Cancel</button></div>';
+ const ta=box.querySelector('textarea');ta.value=cur;setTimeout(()=>ta.focus(),20);
+ box.querySelector('[data-a=c]').onclick=()=>{box._ed=0;box.innerHTML=html0};
+ box.querySelector('[data-a=s]').onclick=async()=>{const v=ta.value.trim().slice(0,400);try{
+   if(f==='bio'){const{error}=await sb.from('profiles').update({bio:v}).eq('id',ME.id);if(error)throw error;p.bio=v}
+   else{const r=await sb.from('profiles').select('theme').eq('id',ME.id).maybeSingle();const th=(r&&r.data&&r.data.theme)||{};if(f==='byf')th.byf=v;else{const cu=bgLikes(th);cu[f==='likes'?'other':f.slice(5)]=v;th.likes=cu}const{error}=await sb.from('profiles').update({theme:th}).eq('id',ME.id);if(error)throw error;p.theme=th}
+   toast('Saved');box._ed=0;box.innerHTML=v?bFmt(v):'<small class="non"></small>'}catch(e){toast('Couldn’t save that')}}}
+function bgStatus(el){const c=el.closest('.fbcomp');if(!c)return;let b=c.querySelector('.fbstb');if(b){b.remove();return}
+ b=document.createElement('div');b.className='fbstb';b.innerHTML='<input maxlength="60" placeholder="what are you up to?"><button type="button" data-a="s">set</button><button type="button" data-a="c">cancel</button>';
+ const ip=b.querySelector('input');ip.value=(BG.p||{}).mood||'';c.querySelector('.fbcl').after(b);
+ b.querySelector('[data-a=c]').onclick=()=>b.remove();
+ b.querySelector('[data-a=s]').onclick=async()=>{const v=ip.value.trim().slice(0,60);const{error}=await sb.from('profiles').update({mood:v}).eq('id',ME.id);if(error){toast('Can’t save that right now');return}if(BG.p)BG.p.mood=v;if(ME)ME.mood=v;b.remove();toast('Status set');bgDraw();if(BG.tab==='about')blogFill()}}
 function blogClose(){const v=$('bgv');v.classList.remove('on');BG.u=null;topTint();setTimeout(()=>{if(!v.classList.contains('on'))v.hidden=true},400)}
-async function blogFill(){await blogFill0();const box=$('bgL');if(BG.u&&BG.u===ME.id){if(BG.kf&&!box.querySelector('.bform'))box.prepend(BG.kf);else blogNew(false)}BG.kf=null}
-async function blogFill0(){const box=$('bgL'),u=BG.u;if(!u)return;const me=ME.id,mine=u===me;
+async function blogFill(){await blogFill0()}
+async function blogFill0(){const box=$('bgPo'),u=BG.u;if(!u||!box)return;const me=ME.id,mine=u===me;
  let posts=null;try{const r=await sb.from('blog_posts').select('id,uid,title,body,image,mood,created_at').eq('uid',u).order('created_at',{ascending:false}).limit(50);posts=r.data}catch(e){}
- if(BG.u!==u)return;const keep=box.querySelector('.bform');
- $('bgC').textContent=(posts?posts.length:0)+' '+((posts&&posts.length===1)?'entry':'entries');
+ if(BG.u!==u||!box.isConnected)return;const keep=box.querySelector('.bform');
  if(!posts||!posts.length){{const kf=box.querySelector('.bform');if(kf)kf.remove();BG.kf=kf}box.innerHTML='<div class="bpost"><div class="none"><h3>'+(mine?'no entries yet':'nothing posted yet')+'</h3><p>'+(mine?'hit + New entry to write your first one.':'when they write something it shows up here.')+'</p></div></div>';if(keep)box.prepend(keep);return}
  const ids=posts.map(p=>p.id);let likes=[],reacts=[],cms=[];try{const [a,b,c]=await Promise.all([sb.from('blog_likes').select('post_id,uid').in('post_id',ids),sb.from('blog_reacts').select('post_id,uid,kind').in('post_id',ids),sb.from('blog_comments').select('id,post_id,uid,body,created_at,parent_id').in('post_id',ids).order('created_at')]);likes=a.data||[];reacts=b.data||[];cms=c.data||[]}catch(e){}
  const who={};who[u]={sn:(BG.p||{}).sn,av:(BG.p||{}).avatar};const miss=[...new Set(cms.map(c=>c.uid))].filter(x=>!who[x]);if(miss.length){try{const{data}=await sb.from('profiles').select('id,sn,avatar').in('id',miss);(data||[]).forEach(p=>who[p.id]={sn:p.sn,av:p.avatar})}catch(e){}}
@@ -1870,21 +2080,21 @@ async function blogFill0(){const box=$('bgL'),u=BG.u;if(!u)return;const me=ME.id
  box.querySelectorAll('.bcdel').forEach(a=>a.onclick=async()=>{if(a.dataset.sure!=='1'){a.dataset.sure='1';a.textContent='sure?';return}await sb.from('blog_comments').delete().eq('id',a.closest('.bc').dataset.c);blogFill()});
  box.querySelectorAll('.bdel').forEach(a=>a.onclick=async()=>{const el=a.closest('.bpost');if(a.dataset.sure!=='1'){a.dataset.sure='1';a.textContent='tap again to delete';return}const p=posts.find(x=>x.id===+el.dataset.id);try{await sb.from('blog_posts').delete().eq('id',el.dataset.id);if(p&&p.image)await sb.storage.from('media').remove([p.image])}catch(e){}blogFill();actDirty=true});
  if(BG.go&&BG.go!=='new'){const el=box.querySelector('.bpost[data-id="'+String(BG.go).replace(/\D/g,'')+'"]');BG.go=null;if(el){el.classList.add('hl');setTimeout(()=>el.scrollIntoView({block:'start'}),60);setTimeout(()=>el.classList.remove('hl'),2200)}}}
-function blogNew(foc){const box=$('bgL'),old=box.querySelector('.bform');if(old){if(foc!==false)old.querySelector('.bti').focus();return}
+function blogNew(foc){if(BG.tab!=='about'){BG.tab='about';bgDraw();blogFill()}const box=document.querySelector('#bgL .fbnew');if(!box)return;const old=box.querySelector('.bform');if(old){if(foc!==false)old.querySelector('.bti').focus();return}
  const f=document.createElement('div');f.className='bpost bform';
  f.innerHTML='<div class="bfr"><label>Subject:</label><input class="bti" maxlength="120"></div><div class="bfr"><label>Current mood:</label><input class="bmo" maxlength="60" list="bmoods" placeholder="happy, sleepy, in love..."><datalist id="bmoods"><option>happy</option><option>sleepy</option><option>in love</option><option>bored</option><option>hungry</option><option>sad</option><option>excited</option><option>chillin</option></datalist></div><div class="bfr"><label>Photo:</label><button class="bph" type="button">Add photo...</button><span class="bphn">none</span></div><div class="bfmt"><button data-t="b" type="button" aria-label="Bold"><b>B</b></button><button data-t="i" type="button" aria-label="Italic"><i>I</i></button><button data-t="u" type="button" aria-label="Underline"><u>U</u></button><button class="bemo" type="button" aria-label="Emotes">\u263a</button></div><textarea class="bbo" maxlength="8000" placeholder="write something..."></textarea><div class="bpv" hidden><img alt=""></div><div class="bfb"><button class="bno" type="button">Cancel</button><button class="bgo" type="button">Post Entry</button></div>';
- box.prepend(f);box.scrollTop=0;if(foc!==false)f.querySelector('.bti').focus();let file=null;const fi=$('bgFile'),ta=f.querySelector('.bbo');
+ box.classList.add('open');box.append(f);if(foc!==false)f.querySelector('.bti').focus();let file=null;const fi=$('bgFile'),ta=f.querySelector('.bbo');
  f.querySelector('.bph').onclick=()=>{fi.value='';fi.click()};
  fi.onchange=()=>{const x=fi.files&&fi.files[0];if(!x)return;if(!/^image\//.test(x.type)){toast('Only photos for now');return}if(x.size>15*1024*1024){toast('That photo is too big');return}file=x;f.querySelector('.bphn').textContent=x.name||'photo';const pv=f.querySelector('.bpv');pv.hidden=false;pv.querySelector('img').src=URL.createObjectURL(x)};
  f.querySelector('.bemo').onclick=()=>pick(true,'blg');
  f.querySelectorAll('.bfmt [data-t]').forEach(bt=>{bt.onmousedown=e=>e.preventDefault();bt.onclick=()=>{const t=bt.dataset.t,a=ta.selectionStart,z=ta.selectionEnd,v=ta.value;ta.value=v.slice(0,a)+'<'+t+'>'+v.slice(a,z)+'</'+t+'>'+v.slice(z);ta.focus();ta.setSelectionRange(a+t.length+2,z+t.length+2)}});
- f.querySelector('.bno').onclick=()=>{f.remove();blogNew(false)};
+ f.querySelector('.bno').onclick=()=>{f.remove();box.classList.remove('open')};
  f.querySelector('.bgo').onclick=async e=>{const t=f.querySelector('.bti').value.trim(),b=ta.value.trim(),mo=f.querySelector('.bmo').value.trim();if(!t&&!b&&!file)return;const btn=e.target.closest('button');btn.disabled=true;btn.textContent='Posting...';let image=null,err=null;
   try{if(file){const s=await shrink(file);if(s.size>8*1024*1024)throw new Error('big');const ext=/png/i.test(s.type)?'png':/gif/i.test(s.type)?'gif':/webp/i.test(s.type)?'webp':'jpg';const path=ME.id+'/blog/'+crypto.randomUUID()+'.'+ext;const up=await sb.storage.from('media').upload(path,s,{contentType:s.type||'image/jpeg',upsert:false});if(up.error)throw up.error;image=path}
    const r=await sb.from('blog_posts').insert({title:t,body:b,mood:mo,image});if(r.error)throw r.error}catch(x){err=x}
   if(err){btn.disabled=false;btn.textContent='Post Entry';toast(err.message==='big'?'That photo is too big':'Couldn\u2019t post that');return}
-  f.remove();actDirty=true;blogFill()}}
-$('bgX').onclick=blogClose;$('bgNew').onclick=blogNew;$('bgP').onclick=()=>{const u=BG.u;if(!u)return;blogClose();pcOpen(u)};
+  f.remove();box.classList.remove('open');actDirty=true;blogFill()}}
+$('bgX').onclick=blogClose;
 /* Activity tab: everyone's blog entries + articles, newest first ("x posted on their blog!") */
 let actDirty=true;
 async function actLoad(){const L=$('actL');picUrl(ME.avatar).then(x=>{if(x){$('actMe').style.backgroundImage='url("'+x.replace(/["\\]/g,encodeURIComponent)+'")';$('actWi').style.backgroundImage=$('actMe').style.backgroundImage}});
