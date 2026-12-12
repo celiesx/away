@@ -2695,7 +2695,7 @@ async function send(text) {
   if (!text) return;
   sfx('out');
   const { data, error } = await sb.from('messages').insert({ ...target(), kind, body: text }).select(MSG_COLS).single();
-  if (error) { S.extra = S.conv && !isRoom(S.conv) && /row-level|policy|42501/i.test((error.message || '') + (error.code || '')) ? 'They only take messages from friends.' : 'That did not go through. Try again in a moment.'; renderNote(); clearExtraSoon(); return; }
+  if (error) { if (S.conv && !isRoom(S.conv) && /row-level|policy|42501/i.test((error.message || '') + (error.code || ''))) { const r = await dmRequest(S.conv, text); S.extra = r.note || r.error; } else S.extra = 'That did not go through. Try again in a moment.'; renderNote(); clearExtraSoon(); return; }
   S.extra = '';
   if (addMsg(data, false)) { renderLog(); renderConvs(); }
   renderNote();
@@ -4920,8 +4920,21 @@ async function sendTo(to, text, style) {
   text = clamp(String(text || '').trim(), 300); if (!text || !S.signedOn || !mine()) return { error: 'You are signed off.' };
   let kind = 'msg'; if (/^\/me\s+/i.test(text)) { kind = 'me'; text = text.replace(/^\/me\s+/i, ''); } if (!text) return {};
   const row = { recipient: to, kind, body: text }; const st = msgSty(style); if (st) row.style = st; const { data, error } = await sb.from('messages').insert(row).select(MSG_COLS).single();
-  if (error) return { error: /row-level|policy|42501/i.test((error.message || '') + (error.code || '')) ? 'They only take messages from friends.' : 'That did not go through. Try again in a moment.' };
+  if (error) return /row-level|policy|42501/i.test((error.message || '') + (error.code || '')) ? await dmRequest(to, text) : { error: 'That did not go through. Try again in a moment.' };
   if (addMsg(data, false)) { renderLog(); renderConvs(); } return { ok: true };
+}
+/* message requests: if they only take messages from friends, the message waits in their requests until they accept (chat lasts until midnight) or decline */
+async function dmRequest(to, text) {
+  const p = profileOf(to), nm = (p && p.sn) || 'They';
+  let { error } = await sb.from('dm_requests').insert({ recipient: to, body: clamp(text, 300) });
+  if (error && error.code === '23505') {
+    const { data: ex } = await sb.from('dm_requests').select('id,status').eq('sender', S.uid).eq('recipient', to).maybeSingle();
+    if (ex && ex.status === 'pending') return { req: true, note: 'Your message request to ' + nm + ' is still waiting.' };
+    if (ex && ex.status === 'denied') return { error: nm + " isn't taking new messages right now" };
+    if (ex && ex.status === 'accepted') { await sb.from('dm_requests').delete().eq('id', ex.id); ({ error } = await sb.from('dm_requests').insert({ recipient: to, body: clamp(text, 300) })); }
+  }
+  if (error) return { error: nm + ' only takes messages from friends.' };
+  return { req: true, note: nm + ' only takes messages from friends, so this went to their message requests.' };
 }
 async function sendVoiceTo(to, blob, tr) {
   if (!S.signedOn || !mine() || !blob || blob.size < 500) return { error: 'That recording was empty.' };
