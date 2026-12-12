@@ -335,7 +335,7 @@ body.th-dark .steps i{background:rgba(255,255,255,.14);color:#e5e5ea}body.th-dar
 .bxdrop{background:#fff;max-height:280px;overflow-y:auto;border-top:1px solid #fff}
 .bxpr{display:flex;align-items:center;gap:10px;padding:7px 14px}
 .bxpr small,.bxpp small,.bxpl2 small{color:#aaa;font-size:12px;margin-left:auto}
-.bxpp{padding:9px 14px;border-bottom:1px solid #f2f2f2}.bxpp>div{display:flex;gap:10px;align-items:baseline}.bxpp p{margin:3px 0 0;word-break:break-word}
+.bxpp{padding:9px 14px;border-bottom:1px solid #f2f2f2}.bxpp>div{display:flex;gap:10px;align-items:baseline}.bxpp p{margin:3px 0 0;word-break:break-word}.bxpp .bxpi{display:block;max-width:200px;max-height:200px;margin-top:6px;border-radius:8px}
 .bxun{color:#aaa;font-size:12px}
 .bxpl2{display:flex;flex-direction:column;padding:9px 14px;border-bottom:1px solid #f2f2f2}.bxpl2 a{color:#2a5db0;word-break:break-all;text-decoration:none}.bxpl2 small{margin:2px 0 0}
 .bxpe{padding:12px 14px;color:#aaa}
@@ -384,7 +384,9 @@ body.th-dark .steps i{background:rgba(255,255,255,.14);color:#e5e5ea}body.th-dar
 .fpx.dark{--fpfg:#f2f3f5;--fpsub:#b5bac1;--fppanel:rgba(0,0,0,.32);--fpcard:rgba(255,255,255,.07);--fpline:rgba(255,255,255,.1);--fpbtn:rgba(255,255,255,.1)}
 @container (min-width:620px){.fpx{grid-template-columns:minmax(280px,42%) minmax(0,1fr);gap:24px;padding:24px}.fpx .fpl{position:sticky;top:0;align-self:start}}
 .fpx .fpl{background:var(--fppanel);border-radius:12px;overflow:hidden;padding-bottom:16px}
+.fpx .fpbr.fpbtop{height:0;padding:0 16px;justify-content:flex-end;position:relative;z-index:2}.fpx .fpbtop .fpmsg{margin-top:12px}
 .fpx .fpban{position:relative;aspect-ratio:2.6/1;background:color-mix(in srgb,var(--fp1) 70%,#000 12%) center/cover no-repeat}
+.pfhrt{position:absolute;left:-7px;top:-7px;width:22px!important;height:19px!important;z-index:3;filter:drop-shadow(1px 1px 0 #fff)}
 .fpx .fpavw{position:relative;margin:-58px 0 0 16px;width:112px;height:112px}
 .fpx .fpav{position:absolute;inset:0;border-radius:14px;background:#cfc6ba center/cover no-repeat;box-shadow:0 0 0 6px var(--fp1)}
 .fpx .fpdot{position:absolute;right:-6px;bottom:-6px;width:22px;height:22px;border-radius:50%;background:#23a55a;box-shadow:0 0 0 5px var(--fp1)}
@@ -409,7 +411,7 @@ body.th-dark .steps i{background:rgba(255,255,255,.14);color:#e5e5ea}body.th-dar
 .fpx .fpcnt b{font-size:14px;font-weight:600}
 .fpx .fpcnt small{font-size:12px;color:var(--fpsub);word-break:break-all}
 .fpx .fpr{min-width:0}
-.fpx .fptabs{display:flex;gap:24px;border-bottom:1px solid var(--fpline);margin-bottom:14px;overflow-x:auto;scrollbar-width:none}
+.fpx .fptabs{display:flex;gap:24px;border-bottom:1px solid var(--fpline);margin-bottom:14px;overflow:visible}
 .fpx .fptabs a{padding:8px 0 10px;font:500 15px -apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--fpsub);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;cursor:pointer}
 .fpx .fptabs a.on{color:var(--fpfg);border-bottom-color:var(--fpfg)}
 .fpx .fpw{background:var(--fpcard);border-radius:12px;padding:14px 16px 16px;margin:0 0 12px}
@@ -612,7 +614,7 @@ body.th-pen .cmp{background:var(--cmpb)}body.th-pen .cmp .ib:not(.snd){color:var
 #imc .imh{position:relative;display:flex;gap:10px;padding:calc(var(--safe-t) + 8px) 10px 8px 6px;border-bottom:1px solid #c8d4e8;background:color-mix(in srgb,#0053ee 6%,#fff);align-items:flex-start}
 #imc .imbk{width:30px;height:56px;display:grid;place-items:center;flex:none;color:#2a4f9a;margin-right:-4px}
 #imc .imbk svg{width:22px;height:22px}
-#imc .impic{width:56px;height:56px;border:2px solid #f0a040;flex:none;background:#ccc center/cover no-repeat;box-sizing:border-box}
+#imc .impic{position:relative;width:56px;height:56px;border:2px solid #f0a040;flex:none;background:#ccc center/cover no-repeat;box-sizing:border-box}
 #imc .imh>div{min-width:0;flex:1}
 #imc .imh b.imname{display:table;max-width:100%;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #imc .imh b .moon,#imc .imh b .sdot{width:11px;height:11px;margin-right:4px;vertical-align:-1px}
@@ -788,7 +790,7 @@ body.th-dark .chpic button{background:rgba(255,255,255,.1);color:#e5e5ea}
 .bgl .bimg{max-width:100%;max-height:420px;border-radius:6px;display:block;margin:6px 0}
 .bgl .bbody{margin:6px 0 8px;line-height:1.5;font-size:15px;word-wrap:break-word}
 .bgl .emo{height:1.4em;vertical-align:-.3em}
-.bgl .bact{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;font:12px Verdana,Arial,sans-serif;color:#666}
+.bgl .bact{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font:12px Verdana,Arial,sans-serif;color:#666}.bgl .bact .bln{display:flex;align-items:center;gap:6px;white-space:nowrap}
 .bgl .bact a{color:var(--bg1,#6a2a4a);text-decoration:underline}
 .bgl .bpt{color:#888;font-size:11px}
 .bgl .brx{display:inline-flex;gap:4px}
@@ -1032,7 +1034,9 @@ async function route(n){n=n||0;const again=()=>{if(n<8){setTimeout(()=>route(n+1
  let p=null;try{const r=await sb.from('profiles').select('id,sn,avatar,theme,role,location,read_receipts').eq('id',session.user.id).maybeSingle();if(r.error)throw r.error;p=r.data}catch(e){if(again())return;toast('Couldn’t reach Away, check your connection');return}
  if(!p){drawLogin('new');show('login');return}
  ME=p;if(p.role!=='admin'){show('closed');return}
- setPull();home();reopen()}
+ setPull();home();reopen();seenPing()}
+/* tell Away you're on (same touch_seen the desk chat app sends), so your dot shows online while the phone app is open */
+function seenPing(){const go=()=>{if(ME&&!document.hidden)sb.rpc('touch_seen').then(()=>{},()=>{})};go();if(seenPing.t)return;seenPing.t=setInterval(go,4*60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()})}
 /* when the iPhone reloads the Home Screen app, come back to the screen you were on (if it was in the last half hour) */
 const LASTS=['home','boards','board','set','adv','tbg','chl','alr','im'];
 function keepLast(o){if(!ME)return;try{const L=JSON.parse(LS.get('m.last')||'{}');Object.assign(L,o,{t:Date.now()});LS.set('m.last',JSON.stringify(L))}catch(e){}}
@@ -1195,7 +1199,7 @@ async function bxLoad(){const id=BD.cur;if(!id)return false;
  return BD.cur===id}
 function bxDrop(k){
  if(k==='act')return BX.seen.map(x=>'<div class="bxpr">'+bxAv(x.member,'bxsi'+(bxHere(x)?' here':''))+bxWho(x.member)+'<small>'+(bxHere(x)?'here right now':'last seen '+bxAgo(x.seen_at))+'</small></div>').join('')||'<div class="bxpe">no one yet</div>';
- if(k==='pins')return BX.pins.map(p=>'<div class="bxpp"><div>'+bxWho(p.author)+'<small>'+bxD(p.created_at)+'</small><a class="bxun" data-unpin="'+esc(p.id)+'">unpin</a></div><p>'+fmt(p.body||'').tx+'</p></div>').join('')||'<div class="bxpe">nothing pinned</div>';
+ if(k==='pins')return BX.pins.map(p=>'<div class="bxpp"><div>'+bxWho(p.author)+'<small>'+bxD(p.created_at)+'</small><a class="bxun" data-unpin="'+esc(p.id)+'">unpin</a></div>'+(p.body?'<p>'+fmt(p.body).tx+'</p>':'')+(p.image?'<img class="bxpi" data-pimg="'+esc(p.image)+'" alt="">':'')+'</div>').join('')||'<div class="bxpe">nothing pinned</div>';
  if(k==='links')return bxLinks().map(x=>'<div class="bxpl2"><a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.u)+'</a><small>'+esc(bxSn(x.m.sender))+' · '+bxD(x.m.created_at)+'</small></div>').join('')||'<div class="bxpe">no links yet</div>';
  if(k==='files')return bxFiles().map(m=>'<div class="bxpl2"><a data-file="'+esc(m.image)+'" target="_blank" rel="noopener">'+esc(m.file_name||'photo')+'</a><small>'+esc(bxSn(m.sender))+' · '+bxD(m.created_at)+'</small></div>').join('')||'<div class="bxpe">no files yet</div>';
  if(k==='reqs')return BX.bm.filter(x=>x.status==='pending').map(x=>'<div class="bxpr">'+bxAv(x.member,'bxsi')+bxWho(x.member)+'<small><a class="bxyes" data-ok="'+esc(x.member)+'">yes</a> &nbsp;<a class="bxno" data-no="'+esc(x.member)+'">no</a></small></div>').join('');return ''}
@@ -1212,11 +1216,12 @@ function bxDraw(){const c=BX.ch||{},own=!!c.created_by&&c.created_by===ME.id,act
 function bxWire(el){
  el.querySelectorAll('[data-av]').forEach(async a=>{const u=await picUrl(a.dataset.av);if(u)a.style.backgroundImage='url("'+u+'")'});
  el.querySelectorAll('[data-bn]').forEach(async a=>{const u=await picUrl(a.dataset.bn);if(u)a.style.backgroundImage='url("'+u+'")'});
+ el.querySelectorAll('[data-pimg]').forEach(async a=>{const u=await picUrl(a.dataset.pimg);if(u)a.src=u});
  el.querySelectorAll('[data-file]').forEach(async a=>{const u=await picUrl(a.dataset.file);if(u)a.href=u});
  el.querySelectorAll('[data-drop]').forEach(a=>a.onclick=()=>{BX.open[a.dataset.drop]=!BX.open[a.dataset.drop];bxDraw()});
  el.querySelectorAll('.bxwho[data-u],.bxsi[data-u],.bxann .bxav[data-u]').forEach(a=>a.onclick=ev=>{ev.stopPropagation();pcOpen(a.dataset.u)});
  const uw=el.querySelector('[data-unwho]');if(uw)uw.onclick=()=>{BX.who=null;bxDraw()};
- el.querySelectorAll('[data-unpin]').forEach(a=>a.onclick=async()=>{const{error}=await sb.rpc('unpin',{p_pin:a.dataset.unpin});if(error)toast('Couldn’t unpin that');if(await bxLoad())bxDraw()});
+ el.querySelectorAll('[data-unpin]').forEach(a=>a.onclick=async()=>{const{data,error}=await sb.rpc('unpin',{p_pin:a.dataset.unpin});if(error)toast('Couldn’t unpin that');else if(data&&typeof data==='string')sb.storage.from('media').remove([data]).catch(()=>{});if(await bxLoad())bxDraw()});
  el.querySelectorAll('[data-ok],[data-no]').forEach(b=>b.onclick=async()=>{const{error}=await sb.rpc('answer_join',{p_channel:BX.ch.id,p_member:b.dataset.ok||b.dataset.no,p_ok:!!b.dataset.ok});if(error)toast('Couldn’t do that');if(await bxLoad())bxDraw()});
  const an=el.querySelector('[data-ann]');if(an)an.onclick=()=>{const box=an.closest('.bxbox');if(box.querySelector('textarea'))return;const c=BX.ch,t=document.createElement('div');t.className='bxanned';t.innerHTML='<textarea maxlength="600"></textarea><div><a data-s="1">post</a><a data-c="1">cancel</a>'+(c.announce?'<a data-r="1">remove</a>':'')+'</div>';box.append(t);const ta=t.querySelector('textarea');ta.value=c.announce||'';ta.focus();
   const save=async v=>{const{error}=await sb.from('channels').update({announce:v||null}).eq('id',c.id);if(error)toast('Couldn’t save that');if(await bxLoad())bxDraw()};t.querySelector('[data-s]').onclick=()=>save(ta.value.trim());t.querySelector('[data-c]').onclick=()=>t.remove();const rm=t.querySelector('[data-r]');if(rm)rm.onclick=()=>save('')}}
@@ -1258,10 +1263,10 @@ function pcHtml(){const p=PC.p,u=PC.u,e=esc;if(!p)return '<div class="fpx"><p cl
  const tab=PC.tab,right=tab==='wall'?'<div class="fcm"><div class="fcmh">Comments</div><div class="fcmc"><textarea maxlength="500" placeholder="Leave a comment for '+e(n)+'"></textarea><button>Post</button></div><div class="fcml"><small>loading…</small></div></div>':tab==='act'?'<div class="fpact"><small class="fpph">loading '+e(n)+'’s entries…</small></div>':(wid||'<small class="fpph">nothing on '+e(n)+'’s board yet</small>');
  const tg=PC.tag,c=PC.cnt;
  return '<div class="fpx fpview'+(dark?' dark':'')+'" style="'+(p1?'--fp1:'+p1+';--fp2:'+(p2||p1)+';':'')+(hx(t.nc)?'--fpnc:'+t.nc+';':'')+'">'
-  +'<div class="fpl"><div class="fpban" '+(p.banner?'data-pic="'+e(p.banner)+'" ':'')+'style="background-position:center '+(typeof t.bny==='number'&&isFinite(t.bny)?Math.max(0,Math.min(100,t.bny)):50)+'%"></div>'
-  +'<div class="fpavw"><span class="fpav" data-pic="'+e(p.avatar||'')+'"></span><i class="fpdot '+st+'"></i></div>'
+  +'<div class="fpl"><div class="fpban" '+(p.banner?'data-pic="'+e(p.banner)+'" ':'')+'style="background-position:center '+(typeof t.bny==='number'&&isFinite(t.bny)?Math.max(0,Math.min(100,t.bny)):50)+'%"></div>'+(mine?btns.replace('class="fpbr"','class="fpbr fpbtop"'):'')
+  +'<div class="fpavw"><span class="fpav" data-pic="'+e(p.avatar||'')+'"></span>'+(!mine&&pcFavs().includes(n)?IMHRT.replace('class="hrt"','class="hrt pfhrt"'):'')+'<i class="fpdot '+st+'"></i></div>'
   +'<div class="fpid"><b class="fpname">'+e(n)+'</b><div class="fpsub"><span>'+e(String(n).toLowerCase().replace(/\s+/g,''))+'</span>'+(t.pn?'<i>•</i><span class="fppn" title="Pronouns">'+e(t.pn)+'</span>':'')+(tg?'<span class="fptag" title="'+e(tg.name)+'">'+(tg.tag_badge?'<img src="'+e(tg.tag_badge)+'" alt="">':'')+'<b>'+e(tg.tag_text)+'</b></span>':'')+(PC.fr==='friend'?'<span class="fpchip">friends</span>':'')+'</div>'+(p.mood?'<div class="fpmoodl"><span>'+e(p.mood)+'</span></div>':'')+'<div class="fpfc">'+(c?'<span><b>'+c.a+'</b> follower'+(c.a===1?'':'s')+'</span><span><b>'+c.b+'</b> following</span>':'')+'</div></div>'
-  +btns
+  +(mine?'':btns)
   +(p.bio?'<div class="fpbio">'+e(p.bio)+'</div>':'')
   +(sinceTx?'<div class="fpsec"><h5>Member Since</h5><p>'+e(sinceTx)+'</p></div>':'')
   +(bdTx?'<div class="fpsec"><h5>Birthday</h5><p>'+e(bdTx)+'</p></div>':'')
@@ -1274,9 +1279,9 @@ function pcPics(root){root.querySelectorAll('[data-pic]').forEach(async a=>{cons
 function pcMenu(anchor,items){if(anchor&&anchor._fpc&&Date.now()-anchor._fpc<500){anchor._fpc=0;return}{const ex=[...document.querySelectorAll('.fpmenu')].find(x=>x._a===anchor);document.querySelectorAll('.fpmenu').forEach(x=>x.remove());if(ex)return}const m=document.createElement('div');m.className='fpmenu';m._a=anchor;items.forEach(([h,fn])=>{const b=document.createElement('button');b.innerHTML=h;b.onclick=ev=>{ev.stopPropagation();m.remove();fn()};m.append(b)});pcPlace(anchor,m)}
 function pcPlace(anchor,m){document.body.append(m);const r=anchor.getBoundingClientRect();m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,r.right-m.offsetWidth))+'px';m.style.top=(r.bottom+6+m.offsetHeight>innerHeight-30?r.top-m.offsetHeight-6:r.bottom+6)+'px';m.style.zIndex=99999;setTimeout(()=>document.addEventListener('pointerdown',function f(e){if(!m.contains(e.target)){if(anchor&&anchor.contains(e.target)&&m.isConnected)anchor._fpc=Date.now();m.remove();document.removeEventListener('pointerdown',f,true)}},true),0)}
 function pcInfo(b,html,k){const ex=[...document.querySelectorAll('.fpinfo')].find(x=>x._k===k);document.querySelectorAll('.fpmenu').forEach(x=>x.remove());if(ex)return null;const m=document.createElement('div');m.className='fpmenu fpinfo';m._a=b;m._k=k;const f=document.createElement('div');f.className='fdform';f.innerHTML=html;m.append(f);pcPlace(b,m);return f}
-function pcDraw(){const box=$('pcIn');if(!box)return;const r=box.querySelector('.fpr'),keep=$('pc').scrollTop;box.innerHTML=pcHtml();pcPics(box);pcWire(box);$('pc').scrollTop=keep}
+function pcDraw(){const box=$('pcIn');if(!box)return;const r=box.querySelector('.fpr'),keep=$('pc').scrollTop;box.innerHTML=pcHtml();const n=box.querySelector('.fpr');if(n&&pcDraw.h){n.style.minHeight=pcDraw.h+'px';clearTimeout(pcDraw.t);pcDraw.t=setTimeout(()=>{n.style.minHeight=''},1500)}pcDraw.h=0;pcPics(box);pcWire(box);$('pc').scrollTop=keep}
 function pcWire(root){const p=PC.p,u=PC.u;if(!p)return;const n=p.sn;
- root.querySelectorAll('[data-fpt]').forEach(a=>a.onclick=()=>{PC.tab=a.dataset.fpt;pcDraw()});
+ root.querySelectorAll('[data-fpt]').forEach(a=>a.onclick=()=>{if(PC.tab===a.dataset.fpt)return;const o=root.querySelector('.fpr'),h=o?o.offsetHeight:0;PC.tab=a.dataset.fpt;pcDraw.h=h;pcDraw()});
  root.querySelectorAll('[data-peer]').forEach(b=>b.onclick=()=>pcOpen(b.dataset.peer));
  root.querySelectorAll('.fpbr [data-a]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const a=b.dataset.a;
   if(a==='edit')peOpen();
@@ -1284,11 +1289,12 @@ function pcWire(root){const p=PC.p,u=PC.u;if(!p)return;const n=p.sn;
   else if(a==='blog')blogOpen(PC.u);
   else if(a==='call')toast('Calls are on the computer for now');
   else if(a==='star')pcStar(b);else if(a==='fol')pcFol(b);
-  else if(a==='more'){const f=PC.fr,FV=pcFavs();pcMenu(b,[[f==='friend'?'Friends ✓':f==='sent'?'Friend request sent':f==='got'?'Accept friend request':'Add Friend',()=>{if(f==='friend')toast('You and '+n+' are friends');else if(f==='sent')toast('Waiting on '+n);else pcFriend()}],[FV.includes(n)?'Remove from Favorites':'Add to Favorites',()=>pcFav(n)],['Health stuff',()=>{const x=pcInfo(b,'<b>Health stuff</b><small></small>','health');if(x)x.querySelector('small').textContent=p.health||n+' hasn\'t added anything'}],['Leave a comment',()=>{PC.tab='wall';pcDraw()}],['<span class="fpdanger">Thumbs down</span>',()=>pcDown(b)]])}});
+  else if(a==='more'){const f=PC.fr,FV=pcFavs();pcMenu(b,[[f==='friend'?'Friends ✓':f==='sent'?'Friend request sent':f==='got'?'Accept friend request':'Add Friend',()=>{if(f==='friend')toast('You and '+n+' are friends');else if(f==='sent')toast('Waiting on '+n);else pcFriend()}],[FV.includes(n)?'Remove from Favorites':'Add to Favorites',()=>pcFav(n)],['Health stuff',()=>{const x=pcInfo(b,'<b>Health stuff</b><small></small>','health');if(x)x.querySelector('small').textContent=p.health||n+' hasn\'t added anything'}],['<span class="fpdanger">Thumbs down</span>',()=>pcDown(b)]])}});
  if(root.querySelector('.fpact'))pcAct(root);
  if(root.querySelector('.fcm'))pcWall(root)}
+function favMarkM(n,q){const on=pcFavs().includes(n),els=[];const w=document.querySelector('#pc .fpavw');if(w&&PC.p&&PC.p.sn===n&&!(ME&&ME.id===PC.u))els.push(w);const ip=$('imPic');if(ip&&IM.p&&IM.p.sn===n)els.push(ip);els.forEach(el=>{let h=el.querySelector('.pfhrt');if(on&&!h)el.insertAdjacentHTML('beforeend',IMHRT.replace('class="hrt"','class="hrt pfhrt"'));else if(!on&&h)h.remove()});if(!q)try{imList()}catch(e){}}
 function pcFavs(){try{const v=JSON.parse(localStorage.getItem('deskFavs')||'[]');return Array.isArray(v)?v:[]}catch(e){return []}}
-function pcFav(n){const F=pcFavs(),i=F.indexOf(n);if(i>=0)F.splice(i,1);else F.push(n);LS.set('deskFavs',JSON.stringify(F));toast(i<0?n+' added to Favorites':n+' removed from Favorites')}
+function pcFav(n){const F=pcFavs(),i=F.indexOf(n);if(i>=0)F.splice(i,1);else F.push(n);LS.set('deskFavs',JSON.stringify(F));favMarkM(n);toast(i<0?n+' added to Favorites':n+' removed from Favorites')}
 async function pcStar(b){if(b.dataset.busy)return;b.dataset.busy=1;const n=PC.p.sn;const {error}=await sb.rpc('give_star',{p_target:PC.u});delete b.dataset.busy;if(error){const al=/already_today/.test(error.message||'');toast(al?'Already gave '+n+' a star today':'That star didn\'t go through');if(al){PC.star=true;b.classList.add('on')}return}PC.star=true;b.classList.add('on');toast('Gave '+n+' a star')}
 async function pcFol(b){const u=PC.u,n=PC.p.sn,on=PC.fol;PC.fol=!on;b.classList.toggle('on',!on);
  const {error}=on?await sb.from('follows').delete().eq('followee',u):await sb.from('follows').insert({followee:u});
@@ -1685,7 +1691,7 @@ function imList(){const box=$('imList');if(!box)return;const FV=pcFavs(),L=IM.li
  box.querySelectorAll('.frow[data-u]').forEach(r=>r.onclick=()=>imOpen(r.dataset.u));pcPics(box)}
 /* the IM window */
 function imHead(){imTheme();const p=IM.p||{},s=pcSt(IM.u,p),n=p.sn||'someone';$('imPic').style.backgroundImage='';$('imPic').style.backgroundColor=p.avatar?'#ccc':(imAc(p)||'#aab');if(p.avatar)picUrl(p.avatar).then(u=>{if(u&&IM.p===p)$('imPic').style.backgroundImage='url("'+u.replace(/["\\]/g,encodeURIComponent)+'")'});
- const nm=$('imNm');nm.style.color=imAc(p)||'#888';nm.innerHTML=(s==='away'?IMMOON:'')+esc(n);$('imSt').textContent=p.mood||'\u00a0';
+ favMarkM(n,1);const nm=$('imNm');nm.style.color=imAc(p)||'#888';nm.innerHTML=(s==='away'?IMMOON:'')+esc(n);$('imSt').textContent=p.mood||'\u00a0';
  const f=IM.fr,a=$('imAdd');a.innerHTML=f==null||f==='friend'?'':f==='sent'?' | <span class="imadd">Request sent</span>':f==='got'?' | <a class="imadd">Accept friend</a>':' | <a class="imadd">+ Add Friend</a>';const ad=a.querySelector('a.imadd');if(ad)ad.onclick=imFriend}
 function hx6(v){return /^#[0-9a-f]{6}$/i.test(v||'')}
 function myTh(){const t=(ME&&ME.theme)||{};return{p1:hx6(t.p1)?t.p1:'#6a2a4a',p2:hx6(t.p2)?t.p2:hx6(t.p1)?t.p1:'#eba0bf'}}
@@ -1845,7 +1851,7 @@ async function blogFill(){const box=$('bgL'),u=BG.u;if(!u)return;const me=ME.id,
   +(p.mood?'<div class="bmood"><b>Current mood:</b> '+esc(p.mood)+'</div>':'')
   +(p.image?'<img class="bimg" data-path="'+esc(p.image)+'" alt="">':'')
   +'<div class="bbody">'+bFmt(p.body)+'</div>'
-  +'<div class="bact"><span class="bpt">Posted by '+esc(who[p.uid]?who[p.uid].sn:'')+' at '+tm(p.created_at)+'</span> | <span>'+L.length+' Kudos</span> | <a class="blike'+(iL?' on':'')+'">'+(iL?'Take back Kudos':'Add Kudos')+'</a> | <span class="brx">'+BRX.map(([k,l])=>{const R=reacts.filter(x=>x.post_id===p.id&&x.kind===k),on=R.some(x=>x.uid===me);return '<button class="brxb'+(on?' on':'')+'" data-k="'+k+'" title="'+l+'" aria-label="'+l+'"><img src="'+bIco(k)+'" alt="">'+(R.length?'<i>'+R.length+'</i>':'')+'</button>'}).join('')+'</span> | <a class="bcmv">'+C.length+' Comment'+(C.length===1?'':'s')+'</a> | <a class="bcm">Add Comment</a>'+(mine?' | <a class="bdel">Delete</a>':'')+'</div>'
+  +'<div class="bact"><div class="bln"><span class="bpt">Posted by '+esc(who[p.uid]?who[p.uid].sn:'')+' at '+tm(p.created_at)+'</span></div><div class="bln"><span>'+L.length+' Kudos</span> | <a class="blike'+(iL?' on':'')+'">'+(iL?'Take back Kudos':'Add Kudos')+'</a></div><div class="bln"><span class="brx">'+BRX.map(([k,l])=>{const R=reacts.filter(x=>x.post_id===p.id&&x.kind===k),on=R.some(x=>x.uid===me);return '<button class="brxb'+(on?' on':'')+'" data-k="'+k+'" title="'+l+'" aria-label="'+l+'"><img src="'+bIco(k)+'" alt="">'+(R.length?'<i>'+R.length+'</i>':'')+'</button>'}).join('')+'</span></div><div class="bln"><a class="bcmv">'+C.length+' Comment'+(C.length===1?'':'s')+'</a> | <a class="bcm">Add Comment</a>'+(mine?' | <a class="bdel">Delete</a>':'')+'</div></div>'
   +'<div class="bcms">'+(()=>{const byId={};C.forEach(c=>byId[c.id]=c);const root=c=>{let r=c,g=0;while(r.parent_id&&byId[r.parent_id]&&g++<20)r=byId[r.parent_id];return r};const tops=C.filter(c=>!c.parent_id||!byId[c.parent_id]);
    const one=(c,rep)=>{const w=who[c.uid]||{sn:'someone'};const canDel=c.uid===me||mine;const to=rep&&c.parent_id&&byId[c.parent_id]&&byId[c.parent_id].parent_id?(who[byId[c.parent_id].uid]||{}).sn:'';return '<div class="bc'+(rep?' bcrep':'')+'" data-c="'+c.id+'" data-sn="'+esc(w.sn)+'"><span class="bcpic" data-pic="'+esc(w.av||'')+'"></span><div><b>'+esc(w.sn)+'</b>'+(to?' <small class="bcto">replying to '+esc(to)+'</small>':'')+' <small>'+dt(c.created_at)+' '+tm(c.created_at)+'</small><p>'+bFmt(c.body)+'</p><div class="bcacts"><a class="bcrp">Reply</a>'+(canDel?' \u00b7 <a class="bcdel">delete</a>':'')+'</div></div></div>'};
    return tops.map(t=>{const R=C.filter(c=>c!==t&&c.parent_id&&root(c)===t);const op=BTHR.has(t.id);return one(t)+(R.length?'<div class="bthr'+(op?' open':'')+'" data-t="'+t.id+'"><a class="bthrt">'+(op?'Hide replies':'View '+R.length+' repl'+(R.length===1?'y':'ies'))+'</a><div class="bthrl">'+R.map(c=>one(c,1)).join('')+'</div></div>':'')}).join('')})()
