@@ -362,7 +362,7 @@ body.th-dark .steps i{background:rgba(255,255,255,.14);color:#e5e5ea}body.th-dar
 .pcs{position:fixed;left:0;right:0;top:calc(var(--safe-t) + 10px);bottom:0;z-index:44;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--pcb,#f6f2ec);color:#2e2a26;border-radius:14px 14px 0 0;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:0 -6px 24px rgba(0,0,0,.22)}
 .pcs.on{transform:none}
 .pcs.hasp{background:linear-gradient(180deg,var(--p1),var(--p2))}
-.pcg{position:sticky;top:0;display:flex;justify-content:center;align-items:flex-start;width:64px;height:28px;margin:0 auto -28px;padding:7px 0 0;border:0;background:none;color:var(--pch,rgba(0,0,0,.45));z-index:3}.pcg svg{width:28px;height:12px}
+.pcg{position:sticky;top:0;display:flex;justify-content:center;align-items:flex-start;width:64px;height:28px;margin:0 auto -28px;padding:7px 0 0;border:0;background:none;z-index:3}.pcg i{display:block;width:36px;height:5px;border-radius:3px;background:rgba(255,255,255,.85);box-shadow:0 0 3px rgba(0,0,0,.35)}
 .pcbn{height:120px;border-radius:18px 18px 0 0;background:var(--pc,#6a2a4a) center/cover no-repeat}
 .pchd{position:relative;height:46px;padding:0 16px}
 .pcav{position:absolute;left:16px;top:-46px;width:92px;height:92px;border-radius:50%;background:#ccc center/cover no-repeat;border:6px solid var(--rb,#fff);box-sizing:border-box}
@@ -974,6 +974,51 @@ html:root body #bgv .bgl>.fbp{min-height:100%;padding-bottom:calc(var(--safe-b) 
 /* phone Read tab: the articles app */
 #read{background:var(--rb,#fff);display:flex;flex-direction:column}
 #read iframe{flex:1;border:0;width:100%;margin-top:var(--safe-t);margin-bottom:var(--safe-b)}
+
+/* IM + menu: same white card as the hold menu ref; voice bar; video camera; Shared stuff picker */
+#imc .imin .implm{left:8px;bottom:calc(100% + 6px);min-width:230px;background:#fff;border:0;border-radius:22px;box-shadow:0 4px 18px rgba(0,0,0,.1),0 0 0 .5px rgba(0,0,0,.05);padding:6px 0;gap:0}
+#imc .imin .implm button{display:flex;align-items:center;gap:14px;width:100%;padding:11px 20px;font:17px/22px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#3a3a3c;background:none;border:0;border-radius:0}
+#imc .imin .implm button svg{width:24px;height:24px;flex:none}
+#imc .imin .implm button:active{background:#f2f2f5;color:#3a3a3c}
+#imc .imrec{position:absolute;left:6px;right:6px;top:6px;height:40px;display:flex;align-items:center;gap:8px;background:#fff;z-index:4}
+#imc .imrec .rx{flex:none;width:40px;height:40px;display:grid;place-items:center;color:#8e8e93;background:none;border:0}
+#imc .imrec .rx svg{width:24px;height:24px}
+#imc .imrec .rd{flex:none;width:9px;height:9px;border-radius:50%;background:#ff3b30;animation:imrp 1s infinite}
+@keyframes imrp{50%{opacity:.25}}
+#imc .imrec .rt{flex:none;min-width:36px;font:15px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#3a3a3c;font-variant-numeric:tabular-nums}
+#imc .imrec canvas{flex:1;min-width:0;height:28px;color:var(--mp1)}
+#imc .imrec .rs{flex:none;width:34px;height:34px;margin-right:3px;border-radius:50%;background:var(--mp1);color:#fff;display:grid;place-items:center;border:0}
+#imc .imrec .rs svg{width:18px;height:18px}
+#imc .bub.vid{padding:3px}
+#imc .bub.vid video{display:block;width:200px;max-width:60vw;aspect-ratio:9/16;max-height:340px;border-radius:15px;background:#000;object-fit:cover}
+#vrec{position:fixed;inset:0;z-index:9700;background:#000;opacity:0;transition:opacity .2s}
+#vrec.on{opacity:1}
+#vrec video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#vrec video.mir{transform:scaleX(-1)}
+#vrec .vtop{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:calc(var(--safe-t) + 10px) 14px 10px}
+#vrec .vtop button{width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.35);color:#fff;display:grid;place-items:center}
+#vrec .vtop svg{width:20px;height:20px}
+#vrec .vtm{padding:4px 10px;border-radius:12px;background:rgba(0,0,0,.35);color:#fff;font:600 15px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
+#vrec.recording .vtm{background:#ff3b30}
+#vrec .vbot{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:center;padding:16px 0 calc(var(--safe-b) + 26px)}
+#vrec .vrb{width:76px;height:76px;border-radius:50%;border:4px solid #fff;display:grid;place-items:center;background:none}
+#vrec .vrb i{width:60px;height:60px;border-radius:50%;background:#ff3b30;transition:all .2s}
+#vrec.recording .vrb i{width:28px;height:28px;border-radius:7px}
+#vrec .vtake{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;gap:12px;padding:16px 16px calc(var(--safe-b) + 22px)}
+#vrec .vtake button{flex:1;height:50px;border-radius:25px;background:rgba(255,255,255,.22);color:#fff;font:600 17px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+#vrec .vtake .vsd{background:var(--mp1,#6a2a4a)}
+#vrec .vcd{position:absolute;inset:0;z-index:3;display:grid;place-items:center;color:#fff;font:700 96px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;text-shadow:0 2px 14px rgba(0,0,0,.4);pointer-events:none}
+#vrec .vcd[hidden]{display:none}
+#hxf .shg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 14px 4px;max-height:50vh;overflow:auto}
+#hxf .shi{display:flex;flex-direction:column;gap:4px;padding:0;text-align:center;min-width:0}
+#hxf .shi i{display:grid;place-items:center;aspect-ratio:1;border-radius:12px;background:#f2f2f5 center/cover no-repeat;color:#8e8e93;font:600 14px -apple-system,sans-serif;font-style:normal}
+#hxf .shi.on i{box-shadow:0 0 0 3px var(--mp1,#6a2a4a)}
+#hxf .shi span{font-size:12px;color:#3a3a3c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hxf .shm{grid-column:1/-1;margin:0;padding:6px 6px 14px;color:#8e8e93;font-size:14px;text-align:center}
+#hxf .shb{display:flex;gap:10px;padding:12px 14px 0}
+#hxf .shb button{flex:1;height:44px;border-radius:22px;background:#f2f2f5;color:#3a3a3c;font:600 16px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+#hxf .shb .ok{background:var(--mp1,#6a2a4a);color:#fff}
+#hxf .shb .ok:disabled{opacity:.4}
 </style>
 </head>
 <body>
@@ -1037,7 +1082,7 @@ html:root body #bgv .bgl>.fbp{min-height:100%;padding-bottom:calc(var(--safe-b) 
 </div>
 <div class="sheetbg" id="pkBg" hidden></div><div class="pick" id="pk" hidden><i class="hdl" id="pkH"></i><div class="pt"><b id="pkT">Emotes</b><button id="pkX">Done</button></div><div class="pbody"><div class="rail" id="pkR"><button data-r="emo" class="on" aria-label="Emotes"></button><button data-r="emj" aria-label="Emojis"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.2c.9 1.3 2.1 2 3.5 2s2.6-.7 3.5-2"/><circle cx="9.3" cy="10" r=".6" fill="currentColor"/><circle cx="14.7" cy="10" r=".6" fill="currentColor"/></svg></button><button data-r="gif" aria-label="GIFs"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5.5" width="18" height="13" rx="3"/><text x="12" y="15.2" text-anchor="middle" font-size="7" font-weight="700" fill="currentColor" stroke="none" font-family="-apple-system,sans-serif">GIF</text></svg></button></div><div class="pcol"><input id="pkQ" placeholder="Search GIFs" hidden><div class="pg" id="pkG"></div><small id="pkBy" hidden>GIFs from GIPHY</small></div></div></div>
 <div class="bxbg" id="bxBg" hidden></div><div class="bxw" id="bxW" hidden><div id="bxIn"></div></div>
-<div class="pcbg" id="peBg" hidden></div><div class="pcs pes" id="pe" hidden><div class="pebar"><button class="pex" id="peX" title="Close without saving" aria-label="Close without saving"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="epmid"><span class="epme" id="peMe"></span></span><button class="epsave" id="peSave" type="button">Save</button></div><div id="peIn"></div><div class="epdock"><button data-k="pc"><span class="epsw eppcsw"></span>Profile colours</button><button data-k="nc"><span class="epsw epncsw"></span>Name colour</button></div><div class="eppop" id="pePop" hidden></div><nav class="eprail" id="peRail" aria-label="Edit sections"><div class="eprd"><i data-t="page" class="on"></i><i data-t="emo"></i><i data-t="prv"></i></div><div class="eprl"><small>Contents</small><a data-t="page" class="on">My page</a><a data-t="emo">Emotes</a><a data-t="prv">Privacy</a></div></nav><div class="epsheet" id="peSheet"><div class="epsh"><button class="epbk" id="peBk" title="Back to my page" aria-label="Back to my page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b></b></div><div class="epsf" id="peSf"></div></div></div><div class="pcbg" id="pcBg" hidden></div><div class="pcs" id="pc" hidden><button class="pcg" id="pcG" aria-label="Close profile"><svg viewBox="0 0 28 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3l10 6 10-6"/></svg></button><div id="pcIn"></div></div>
+<div class="pcbg" id="peBg" hidden></div><div class="pcs pes" id="pe" hidden><div class="pebar"><button class="pex" id="peX" title="Close without saving" aria-label="Close without saving"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="epmid"><span class="epme" id="peMe"></span></span><button class="epsave" id="peSave" type="button">Save</button></div><div id="peIn"></div><div class="epdock"><button data-k="pc"><span class="epsw eppcsw"></span>Profile colours</button><button data-k="nc"><span class="epsw epncsw"></span>Name colour</button></div><div class="eppop" id="pePop" hidden></div><nav class="eprail" id="peRail" aria-label="Edit sections"><div class="eprd"><i data-t="page" class="on"></i><i data-t="emo"></i><i data-t="prv"></i></div><div class="eprl"><small>Contents</small><a data-t="page" class="on">My page</a><a data-t="emo">Emotes</a><a data-t="prv">Privacy</a></div></nav><div class="epsheet" id="peSheet"><div class="epsh"><button class="epbk" id="peBk" title="Back to my page" aria-label="Back to my page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><b></b></div><div class="epsf" id="peSf"></div></div></div><div class="pcbg" id="pcBg" hidden></div><div class="pcs" id="pc" hidden><button class="pcg" id="pcG" aria-label="Close profile"><i></i></button><div id="pcIn"></div></div>
 <div class="art" id="art" hidden><iframe id="artF" title="Article"></iframe></div>
 <input type="file" id="bFile" accept="image/*" hidden>
 <div id="set" class="scr">
@@ -1478,7 +1523,7 @@ function pcLook(){const t=(PC.p&&PC.p.theme)||{},hx=v=>/^#[0-9a-f]{6}$/i.test(v|
 function pcClose(){document.querySelectorAll('.fpmenu').forEach(x=>x.remove());const box=$('pc'),bg=$('pcBg');box.classList.remove('on');bg.classList.remove('on');box.style.transform='';setTimeout(()=>{if(!box.classList.contains('on'))box.hidden=bg.hidden=true},280)}
 $('pcBg').onclick=pcClose;$('pcG').onclick=pcClose;
 {const box=$('pc');let y0=null,dy=0;box.addEventListener('touchstart',e=>{y0=box.scrollTop<=0?e.touches[0].clientY:null;dy=0},{passive:true});
- box.addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy>0){box.style.transition='none';box.style.transform='translateY('+dy+'px)'}},{passive:true});
+ box.addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy>0){if(e.cancelable)e.preventDefault();box.style.transition='none';box.style.transform='translateY('+dy+'px)'}else{box.style.transition='';box.style.transform='';y0=null}},{passive:false});
  box.addEventListener('touchend',()=>{if(y0==null)return;box.style.transition='';if(dy>90)pcClose();else box.style.transform='';y0=null})}
 
 
@@ -1844,7 +1889,7 @@ function imLine(who,mine,t,css,m){const l=$('imLog');if(/^\/me\s+/i.test(t)){con
  const[r,b]=imRowEl(mine);imQuote(b,m&&m.style&&m.style.re);const sp=document.createElement('span');sp.className='bt';sp.innerHTML=fmt(t).tx||esc(t);if(css)sp.style.cssText=css;b.append(sp);if(m&&m.id!=null){r.dataset.id=m.id;r.dataset.at=m.created_at||''}imPut(r);imRxDraw(r);return r}
 function imAdd(m){if(!m||IM.ids.has(m.id))return;IM.ids.add(m.id);IM.msg.set(String(m.id),m);if(hidGet('im.hid').has(String(m.id)))return;const mine=String(m.sender)===String(ME.id);if(mine&&m.created_at&&(!IM.myLast||new Date(m.created_at)>new Date(IM.myLast)))IM.myLast=m.created_at;const who=mine?(ME.sn||'me'):((IM.p&&IM.p.sn)||'someone'),l=$('imLog');
  if(m.image){const[r,b]=imRowEl(mine);imQuote(b,m.style&&m.style.re);const pdf=/\.pdf$/i.test(m.image),voice=/\.(webm|m4a|ogg|mp3|aac)$/i.test(m.image),vid=/\.vid$/i.test(m.image);
-  if(vid){const s=document.createElement('span');s.textContent=mine?'Video message (sent)':'Video message (watch it on the computer)';b.append(s)}
+  if(vid){b.classList.add('vid');const v=document.createElement('video');v.setAttribute('playsinline','');v.playsInline=true;v.controls=true;v.preload='metadata';b.append(v);picUrl(m.image).then(u=>{if(u)v.src=u+'#t=0.1';else{v.remove();const s=document.createElement('span');s.textContent='This video message expired';b.append(s)}})}
   else if(pdf){const a=document.createElement('a');a.textContent=m.file_name||'file.pdf';a.target='_blank';a.rel='noopener';b.append(a);picUrl(m.image).then(u=>{if(u)a.href=u})}
   else if(voice){b.classList.add('voice');const au=document.createElement('audio');au.controls=true;au.preload='none';b.append(au);picUrl(m.image).then(u=>{if(u)au.src=u});if(m.body==='(voicemail)')m=Object.assign({},m,{body:''})}
   else{b.classList.add('pic');const im=document.createElement('img');im.className='imimg';im.alt='';b.append(im);picUrl(m.image).then(u=>{if(u){im.src=u;im.onload=()=>{l.scrollTop=l.scrollHeight}}})}
@@ -1940,7 +1985,7 @@ async function imFile(f){if(!f||!IM.u)return;if(imOff())return;if(!/^(image\/(jp
   if(error){sb.storage.from('media').remove([path]).catch(()=>{});imSys(/row-level|policy|42501/i.test((error.message||'')+(error.code||''))?'They only take messages from friends.':'That did not go through.',1);return}imAdd(data)}catch(e){sl.remove();imSys('Upload did not go through. Try again.',1)}}
 function imFmtUi(){const F=IM.fmt,ta=$('imTa');$('imF').value=F.f;$('imS').value=String(F.s);document.querySelectorAll('#imc .imfmt [data-k]').forEach(b=>b.classList.toggle('on',!!F[b.dataset.k]));$('imC').value=F.c;$('imCb').style.color=F.c!=='#222222'?F.c:'#d33';}
 function imFmtSave(){try{localStorage.setItem('imFmt',JSON.stringify(IM.fmt))}catch(e){}imFmtUi()}
-$('imBk').onclick=imClose;$('imSend').onclick=()=>{imSend();$('imTa').focus()};
+$('imBk').onclick=imClose;$('imSend').onclick=()=>imSend();$('imSend').addEventListener('pointerdown',e=>e.preventDefault());$('imSend').addEventListener('mousedown',e=>e.preventDefault());
 $('imTa').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!/iPhone|iPad|Android/i.test(navigator.userAgent)){e.preventDefault();imSend()}};
 $('imF').onchange=e=>{IM.fmt.f=e.target.value;imFmtSave()};$('imS').onchange=e=>{IM.fmt.s=+e.target.value;imFmtSave()};
 document.querySelectorAll('#imc .imfmt [data-k]').forEach(b=>b.onclick=()=>{IM.fmt[b.dataset.k]^=1;imFmtSave()});
@@ -1951,10 +1996,67 @@ $('imTa').addEventListener('input',imGrow);
 hold($('imLog'),'.bub','a,audio,.rxc,.bq',imHold);
 document.querySelectorAll('#imc .imlinks [data-l]').forEach(a=>a.onclick=()=>{const l=a.dataset.l;if(l==='blog')blogOpen(IM.u);else if(l==='poke')imPoke();else toast('Calls are on the computer for now')});
 {const pl=$('imPlus'),fi=$('imFile'),plClose=()=>{const m=document.querySelector('#imc .implm');if(m)m.remove();pl.classList.remove('on')};
- pl.onclick=e=>{e.stopPropagation();if(pl.classList.contains('on')){plClose();return}pl.classList.add('on');const m=document.createElement('div');m.className='implm';m.innerHTML='<button data-a="f">Files</button><button data-a="s">From Shared stuff</button><button data-a="v">Voice message</button><button data-a="vid">Video message</button>';
-  m.querySelector('[data-a=f]').onclick=()=>{plClose();fi.click()};m.querySelectorAll('[data-a=s],[data-a=v],[data-a=vid]').forEach(b=>b.onclick=()=>{plClose();toast(b.textContent+' is on the computer for now')});document.querySelector('#imc .imin').append(m)};
+ pl.onclick=e=>{e.stopPropagation();if(pl.classList.contains('on')){plClose();return}pl.classList.add('on');const m=document.createElement('div');m.className='implm';m.innerHTML=[['f','Files'],['s','From Shared stuff'],['v','Voice message'],['vid','Video message']].map(x=>'<button data-a="'+x[0]+'">'+PLI[x[0]]+'<span>'+x[1]+'</span></button>').join('');   m.querySelector('[data-a=f]').onclick=()=>{plClose();fi.click()};m.querySelector('[data-a=s]').onclick=()=>{plClose();imShared()};m.querySelector('[data-a=v]').onclick=()=>{plClose();imVoice()};m.querySelector('[data-a=vid]').onclick=()=>{plClose();imVideo()};document.querySelector('#imc .imin').append(m)};
  document.addEventListener('pointerdown',e=>{if(!e.target.closest('#imc .implm,#imPlus'))plClose()},true);
  fi.onchange=()=>{const f=fi.files[0];fi.value='';imFile(f)}}
+/* phone voice, video and Shared stuff messages (same as desk: media bucket, then a message row) */
+const PLI={f:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 15.5l-5-4.5-8 8"/></svg>',
+ s:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 012-2h4l2 2.2h7a2 2 0 012 2V17a2 2 0 01-2 2h-13a2 2 0 01-2-2z"/></svg>',
+ v:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v2.5"/></svg>',
+ vid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="6.5" width="13" height="11" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3z"/></svg>'};
+function imPlay(v){try{const p=v.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+function imUid(){return crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)}
+function imMp(el){try{const c=getComputedStyle($('imc'));['--mp1','--mp2'].forEach(k=>{const v=c.getPropertyValue(k).trim();if(v)el.style.setProperty(k,v)})}catch(e){}}
+async function imSendMedia(path,blob,ct,extra,what){const sl=imSys('sending '+what+'…');try{const up=await sb.storage.from('media').upload(path,blob,{contentType:ct,upsert:false});if(up.error)throw up.error;
+  const{data,error}=await sb.from('messages').insert(Object.assign({recipient:IM.u,kind:'msg',body:'',image:path},extra||{})).select(IMCOLS).single();sl.remove();
+  if(error){sb.storage.from('media').remove([path]).catch(()=>{});imSys(/row-level|policy|42501/i.test((error.message||'')+(error.code||''))?'They only take messages from friends.':'That did not go through.',1);return false}imAdd(data);return true}catch(e){sl.remove();imSys('Upload did not go through. Try again.',1);return false}}
+async function imVoice(){if(!IM.u||imOff())return;const box=document.querySelector('#imc .imin');if(!box||box.querySelector('.imrec'))return;if(!navigator.mediaDevices||!window.MediaRecorder){imSys('This browser can’t record voice messages.',1);return}
+ let rec=null,st=null,keep=false,tick=0,raf=0,ac=null,an=null,buf=null,t0=Date.now(),lv=0,cols=[],off=0,last=performance.now();
+ const bar=document.createElement('div');bar.className='imrec';bar.innerHTML='<button class="rx" type="button" aria-label="Throw away">'+HXI.dl+'</button><span class="rd"></span><span class="rt">0:00</span><canvas></canvas><button class="rs" type="button" aria-label="Send voice message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>';box.append(bar);
+ const cv=bar.querySelector('canvas'),tm=bar.querySelector('.rt');
+ const done=()=>{clearInterval(tick);cancelAnimationFrame(raf);if(st)st.getTracks().forEach(t=>t.stop());try{ac&&ac.close()}catch(e){}bar.remove()};
+ const stop=k=>{keep=k;if(rec&&rec.state!=='inactive'){try{rec.stop()}catch(e){done()}}else done()};
+ bar.querySelector('.rx').onclick=()=>stop(false);bar.querySelector('.rs').onclick=()=>stop(true);
+ try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){done();imSys('Allow the microphone to record a voice message.',1);return}
+ if(!bar.isConnected){st.getTracks().forEach(t=>t.stop());return}
+ const mt=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg'].find(t=>MediaRecorder.isTypeSupported(t))||'';rec=new MediaRecorder(st,mt?{mimeType:mt}:{});const ch=[];
+ rec.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+ rec.onstop=()=>{const blob=new Blob(ch,{type:(rec.mimeType||mt||'audio/webm').split(';')[0]}),long=Date.now()-t0>=700&&blob.size>=500;done();if(!keep)return;if(!long){imSys('That recording was too short.',1);return}
+  if(blob.size>3*1048576){imSys('That recording is too big.',1);return}const ty=blob.type||'audio/webm',ext=/mp4|aac/.test(ty)?'m4a':/ogg/.test(ty)?'ogg':'webm';imSendMedia(ME.id+'/'+imUid()+'.'+ext,blob,ext==='m4a'?'audio/mp4':ty,null,'voice message')};
+ t0=Date.now();rec.start(250);
+ try{ac=new(window.AudioContext||window.webkitAudioContext)();const src=ac.createMediaStreamSource(st);an=ac.createAnalyser();an.fftSize=512;buf=new Uint8Array(an.fftSize);src.connect(an)}catch(e){}
+ tick=setInterval(()=>{const q=Math.floor((Date.now()-t0)/1000);tm.textContent=Math.floor(q/60)+':'+String(q%60).padStart(2,'0');if(q>=180)stop(true)},250);
+ const GAP=5,draw=now=>{raf=requestAnimationFrame(draw);const dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(!W)return;if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+  const dt=Math.min(64,now-last);last=now;let v=0;if(an){an.getByteTimeDomainData(buf);for(const x of buf)v=Math.max(v,Math.abs(x-128));v=Math.min(1,v/55)}
+  lv+=(v-lv)*(v>lv?.45:.12);off+=dt*.05;const n=Math.ceil(W/GAP)+2;while(off>=GAP){off-=GAP;cols.push(lv)}while(cols.length<n)cols.unshift(0);if(cols.length>n)cols.splice(0,cols.length-n);
+  const g=cv.getContext('2d');if(!g)return;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);g.strokeStyle=getComputedStyle(cv).color;g.lineCap='round';g.lineWidth=3;
+  for(let i=0;i<cols.length;i++){const x=W-(cols.length-1-i)*GAP-off-2;if(x<0||x>W)continue;const hh=1+cols[i]*(H-6);g.globalAlpha=x<20?x/20:.9;g.beginPath();g.moveTo(x,H/2-hh/2);g.lineTo(x,H/2+hh/2);g.stroke()}};
+ raf=requestAnimationFrame(draw)}
+async function imVideo(){if(!IM.u||imOff())return;if(!navigator.mediaDevices||!window.MediaRecorder){imSys('This browser can’t record video messages.',1);return}
+ const to=(IM.p&&IM.p.sn)||'them',ov=document.createElement('div');ov.id='vrec';imMp(ov);
+ ov.innerHTML='<video class="vl" muted playsinline autoplay></video><video class="vt" playsinline loop hidden></video><div class="vcd" hidden></div><div class="vtop"><button class="vx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="vtm">0:00 / 0:30</span><button class="vf" aria-label="Flip camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a8 8 0 0114-3l2 2M20 15a8 8 0 01-14 3l-2-2"/><path d="M20 4v4h-4M4 20v-4h4"/></svg></button></div><div class="vbot"><button class="vrb" aria-label="Record"><i></i></button></div><div class="vtake" hidden><button class="vre">Retake</button><button class="vsd"></button></div>';
+ document.body.append(ov);requestAnimationFrame(()=>ov.classList.add('on'));
+ let st=null,face='user',rec=null,take=null,tick=0,cd=false;const q=x=>ov.querySelector(x),lvv=q('.vl'),tv=q('.vt'),tm=q('.vtm'),fm=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');q('.vsd').textContent='Send to '+to;
+ const camOff=()=>{if(st)st.getTracks().forEach(t=>t.stop());st=null};
+ const close=()=>{if(rec&&rec.state==='recording'){rec.onstop=null;try{rec.stop()}catch(e){}}clearInterval(tick);camOff();try{URL.revokeObjectURL(tv.src)}catch(e){}ov.classList.remove('on');setTimeout(()=>ov.remove(),220)};
+ const live=async()=>{take=null;q('.vtake').hidden=true;q('.vbot').hidden=false;tv.pause();tv.hidden=true;lvv.hidden=false;tm.textContent='0:00 / 0:30';camOff();
+  try{st=await navigator.mediaDevices.getUserMedia({video:{facingMode:face,width:{ideal:720},height:{ideal:1280}},audio:true})}catch(e){close();imSys('Allow the camera and microphone to record a video message.',1);return}
+  if(!ov.isConnected){camOff();return}lvv.srcObject=st;lvv.classList.toggle('mir',face==='user');imPlay(lvv)};
+ const record=async()=>{if(cd||!st)return;cd=true;const c=q('.vcd');for(const n of [3,2,1]){if(!ov.isConnected||!st){cd=false;return}c.hidden=false;c.textContent=n;await new Promise(r=>setTimeout(r,850))}c.hidden=true;cd=false;if(!ov.isConnected||!st)return;
+  const mt=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';
+  rec=new MediaRecorder(st,mt?{mimeType:mt,videoBitsPerSecond:1200000}:{});const ch=[],t0=Date.now();rec.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
+  rec.onstop=()=>{clearInterval(tick);ov.classList.remove('recording');take=new Blob(ch,{type:(rec.mimeType||mt||'video/webm').split(';')[0]});camOff();lvv.hidden=true;tv.src=URL.createObjectURL(take);tv.hidden=false;imPlay(tv);q('.vbot').hidden=true;q('.vtake').hidden=false};
+  rec.start(250);ov.classList.add('recording');tick=setInterval(()=>{const n=Math.floor((Date.now()-t0)/1000);tm.textContent=fm(n)+' / 0:30';if(n>=30&&rec.state==='recording')rec.stop()},200)};
+ q('.vrb').onclick=()=>{if(rec&&rec.state==='recording')rec.stop();else record()};q('.vx').onclick=close;
+ q('.vf').onclick=()=>{if(cd||(rec&&rec.state==='recording'))return;face=face==='user'?'environment':'user';live()};q('.vre').onclick=live;
+ q('.vsd').onclick=async()=>{if(!take)return;if(take.size>48*1048576){toast('Too big, try a shorter one');return}const b=q('.vsd');b.disabled=true;b.textContent='Sending…';const ty=take.type||'video/webm',ok=await imSendMedia(ME.id+'/'+imUid()+'.vid',take,/mp4/.test(ty)?'video/mp4':'video/webm',{once:false},'video message');if(ok)close();else{b.disabled=false;b.textContent='Send to '+to}};
+ live()}
+async function imShared(){if(!IM.u||imOff())return;const ov=document.createElement('div');ov.id='hxf';imMp(ov);ov.innerHTML='<div class="hxbg"></div><div class="fws"><b>From Shared stuff</b><div class="shg"><p class="shm">Loading…</p></div><div class="shb"><button class="no">Cancel</button><button class="ok" disabled>Send</button></div></div>';
+ document.body.append(ov);requestAnimationFrame(()=>ov.classList.add('on'));const cl=()=>{ov.classList.remove('on');setTimeout(()=>ov.remove(),200)};ov.querySelector('.hxbg').onclick=cl;ov.querySelector('.no').onclick=cl;
+ let L=[],sel=null;try{const{data}=await sb.storage.from('media').list(ME.id+'/files',{limit:500,sortBy:{column:'created_at',order:'desc'}});L=(data||[]).filter(f=>f.name&&f.id).map(f=>{const mt=(f.metadata&&f.metadata.mimetype)||'';return{n:f.name.replace(/^[a-z0-9]{6,12}-/,''),path:ME.id+'/files/'+f.name,mt,pic:/^image\//.test(mt),pdf:/pdf/.test(mt)}}).filter(f=>f.pic||f.pdf)}catch(e){}
+ const g=ov.querySelector('.shg'),ok=ov.querySelector('.ok');if(!L.length){g.innerHTML='<p class="shm">No photos or PDFs in your Shared stuff yet. Upload some there first.</p>';return}g.innerHTML='';
+ L.forEach(f=>{const b=document.createElement('button');b.className='shi';b.innerHTML='<i></i><span></span>';b.querySelector('span').textContent=f.n;if(f.pic)picUrl(f.path).then(u=>{if(u)b.querySelector('i').style.backgroundImage='url("'+u+'")'});else b.querySelector('i').textContent='PDF';b.onclick=()=>{sel=f;g.querySelectorAll('.shi').forEach(x=>x.classList.toggle('on',x===b));ok.disabled=false};g.append(b)});
+ ok.onclick=async()=>{if(!sel)return;ok.disabled=true;ok.textContent='…';try{const u=await picUrl(sel.path);const bl=await(await fetch(u)).blob();cl();imFile(new File([bl],sel.n,{type:sel.mt||bl.type}))}catch(e){ok.textContent='Send';ok.disabled=false;toast('Couldn’t get that file')}}}
 /* a message from the person whose IM window is open shows up right away */
 function imLive(m){if(!m||m.channel||!IM.u||!$('imc').classList.contains('on'))return false;if(String(m.sender)!==IM.u)return false;setTimeout(imMark,300);sb.from('messages').select(IMCOLS).eq('id',m.id).maybeSingle().then(r=>imAdd(r.data||m),()=>imAdd(m));return true}
 
