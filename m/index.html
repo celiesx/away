@@ -655,6 +655,7 @@ body.th-pen .cmp{background:var(--cmpb)}body.th-pen .cmp .ib:not(.snd){color:var
 .row .rqb{display:flex;gap:6px;flex:none;align-self:center}
 .row .rqb button{border:0;border-radius:14px;padding:6px 12px;font:600 13px -apple-system,system-ui,sans-serif;background:var(--fg);color:var(--card)}
 .row .rqb .rqd{background:var(--line);color:var(--fg);padding:6px 10px}
+#imc .imseen{text-align:right;font:11px Tahoma,Verdana,sans-serif;color:#8e8e93;padding:2px 2px 0}
 </style>
 </head>
 <body>
@@ -835,7 +836,7 @@ $('clOut').onclick=async()=>{try{await sb.auth.signOut()}catch(e){}drawLogin('in
 function hasSignIn(){try{return Object.keys(localStorage).some(k=>/^sb-.+-auth-token$/.test(k))}catch(e){return false}}
 async function route(n){n=n||0;const again=()=>{if(n<8){setTimeout(()=>route(n+1),n<3?1200:3000);return true}return false};let session=null,err=null;try{const r=await sb.auth.getSession();session=r.data&&r.data.session;err=r.error}catch(e){err=e}
  if(!session){if((err||hasSignIn())&&again())return;drawLogin('in');show('login');return}
- let p=null;try{const r=await sb.from('profiles').select('id,sn,avatar,theme,role,location').eq('id',session.user.id).maybeSingle();if(r.error)throw r.error;p=r.data}catch(e){if(again())return;toast('Couldn’t reach Away, check your connection');return}
+ let p=null;try{const r=await sb.from('profiles').select('id,sn,avatar,theme,role,location,read_receipts').eq('id',session.user.id).maybeSingle();if(r.error)throw r.error;p=r.data}catch(e){if(again())return;toast('Couldn’t reach Away, check your connection');return}
  if(!p){drawLogin('new');show('login');return}
  ME=p;if(p.role!=='admin'){show('closed');return}
  setPull();home();reopen()}
@@ -1237,7 +1238,7 @@ function peFrom(r){r=r||{};const L=Array.isArray(r.links)?r.links:[];const lc=St
   links:[0,1,2].map(i=>({label:String((L[i]&&L[i].label)||''),url:String((L[i]&&L[i].url)||'')})),
   top:(Array.isArray(r.top)?r.top:[]).filter(x=>typeof x==='string').slice(0,4),theme:JSON.parse(JSON.stringify(r.theme&&typeof r.theme==='object'?r.theme:{})),
   avatar:String(r.avatar||''),banner:String(r.banner||''),birthday:/^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(r.birthday||'')?r.birthday:'',
-  locS:lc.length>1?lc.slice(0,-1).join(', '):(lc[0]||''),locC:lc.length>1?lc[lc.length-1]:'',lastfm:/^[A-Za-z0-9_-]{1,30}$/.test(r.lastfm||'')?r.lastfm:'',dm:('dm_friends_only' in r)?!!r.dm_friends_only:undefined,created:r.created_at||''}}
+  locS:lc.length>1?lc.slice(0,-1).join(', '):(lc[0]||''),locC:lc.length>1?lc[lc.length-1]:'',lastfm:/^[A-Za-z0-9_-]{1,30}$/.test(r.lastfm||'')?r.lastfm:'',dm:('dm_friends_only' in r)?!!r.dm_friends_only:undefined,rr:('read_receipts' in r)?r.read_receipts!==false:undefined,created:r.created_at||''}}
 function peBnY(t){const v=t&&t.bny;return typeof v==='number'&&isFinite(v)?Math.max(0,Math.min(100,v)):50}
 function peHtml(d){const e=esc,t=d.theme||{},p1=peHx(t.p1)?t.p1:'',p2=peHx(t.p2)?t.p2:'',dark=p1?pcLum(p1)<.35:false;
  const sn=d.sn,handle=sn.toLowerCase().replace(/\s+/g,'');
@@ -1354,7 +1355,7 @@ async function peSave(){if(PE.busy||!PE.d||!ME)return;const d=PE.d,sv=$('peSave'
  PE.busy=1;sv.disabled=true;sv.textContent='Saving\u2026';
  try{const {data:q}=await sb.from('profiles').select('id,sn').ilike('sn',sn.replace(/[\\%_]/g,'\\$&'));if((q||[]).some(x=>String(x.id)!==String(ME.id)&&String(x.sn||'').toLowerCase()===sn.toLowerCase()))return fail('Somebody already has that screen name.')}catch(e){}
  const loc=[d.locS.trim(),d.locC.trim()].filter(Boolean).join(', ').slice(0,60),lf=(d.lastfm.trim().match(/^[A-Za-z0-9_-]{1,30}$/)||[''])[0];
- const row={sn,bio:d.bio.slice(0,400),mood:d.mood.slice(0,60),song_title:song.title,song_url:song.url,links,top:d.top.slice(0,4),theme:peTheme(d.theme),avatar:d.avatar||'',banner:d.banner||'',birthday:d.birthday||null,location:loc||null,lastfm:lf||null};if(typeof d.dm==='boolean')row.dm_friends_only=d.dm;
+ const row={sn,bio:d.bio.slice(0,400),mood:d.mood.slice(0,60),song_title:song.title,song_url:song.url,links,top:d.top.slice(0,4),theme:peTheme(d.theme),avatar:d.avatar||'',banner:d.banner||'',birthday:d.birthday||null,location:loc||null,lastfm:lf||null};if(typeof d.dm==='boolean')row.dm_friends_only=d.dm;if(typeof d.rr==='boolean')row.read_receipts=d.rr;
  let r;try{r=await sb.from('profiles').update(row).eq('id',ME.id).select('id')}catch(e){r={error:{}}}
  if(r.error)return fail(r.error.code==='23505'?'Somebody already has that screen name.':r.error.code==='23514'?'One of your pictures is too big to save. Try a smaller one.':'Could not save. Try again in a moment.');
  if(!r.data||!r.data.length)return fail('That did not save to your account. Try signing out and back in, then edit again.');
@@ -1373,7 +1374,7 @@ document.addEventListener('pointerdown',e=>{const p=$('pePop');if(p&&!p.hidden&&
 function peGo(t){const r=$('peRail'),sh=$('peSheet');r.classList.remove('on');r.querySelectorAll('[data-t]').forEach(a=>a.classList.toggle('on',a.dataset.t===t));$('pePop').hidden=true;
  if(t==='page'){sh.classList.remove('on');return}
  sh.querySelector('.epsh b').textContent=t==='emo'?'Emotes':'Privacy';const f=$('peSf');f.scrollTop=0;
- if(t==='prv'){const d=PE.d;f.innerHTML='<label for="peDm">Who can message me</label><select id="peDm"><option value="all">Everyone</option><option value="friends">Friends only</option></select><p>Friends are people who accepted your request. Mods can always reach you.</p>';const s=$('peDm');s.value=d&&d.dm?'friends':'all';s.onchange=()=>{if(PE.d)PE.d.dm=s.value==='friends'}}
+ if(t==='prv'){const d=PE.d;f.innerHTML='<label for="peDm">Who can message me</label><select id="peDm"><option value="all">Everyone</option><option value="friends">Friends only</option></select><p>Friends are people who accepted your request. Mods can always reach you. Anyone else\'s messages go to your message requests.</p><label for="peRr">Read receipts</label><select id="peRr"><option value="on">On</option><option value="off">Off</option></select><p>When it\'s on, people see "Read" and the time under their message once you\'ve opened the chat.</p>';const s=$('peDm');s.value=d&&d.dm?'friends':'all';s.onchange=()=>{if(PE.d)PE.d.dm=s.value==='friends'};const rr=$('peRr');rr.value=d&&d.rr===false?'off':'on';rr.onchange=()=>{if(PE.d)PE.d.rr=rr.value==='on'}}
  else{f.innerHTML='<p>Tiny pictures anyone can use by typing :name: or from the emoji button. Up to 10, and up to 5 of those can be animated gifs (under 2 MB).</p><div id="emList"></div><label for="emFile">Picture</label><input id="emFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><label for="emName">Name (letters, numbers, _)</label><input id="emName" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="catjam"><p id="emErr" class="warn" hidden></p><button id="emAdd" type="button">Add emote</button>';$('emAdd').onclick=peEmAdd;peEmList()}
  sh.classList.add('on')}
 function peEmErr(t){const e=$('emErr');if(!e)return;e.textContent=t||'';e.hidden=!t}
@@ -1431,6 +1432,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('alr').
 let ACX=null;function ding(kind,force){if(!SET.snd&&!force)return;const k=toneOf(kind||'bd');if(k==='none')return;const T=TONES[k];try{ACX=ACX||new (window.AudioContext||window.webkitAudioContext)();const go=()=>{const t0=ACX.currentTime;T[1].forEach(([f,d])=>{const o=ACX.createOscillator(),g=ACX.createGain(),t=t0+d;o.type=T[2];o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(T[3],t+.01);g.gain.exponentialRampToValueAtTime(.001,t+T[4]);o.connect(g).connect(ACX.destination);o.start(t);o.stop(t+T[4]+.05)})};if(ACX.state!=='running')ACX.resume().then(go,()=>{});else go()}catch(e){}}
 /* DMs that come in while Away is open play the DM sound */
 let DMW=null;function dmWatch(){if(DMW||!ME)return;try{DMW=sb.channel('mdm-'+ME.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'recipient=eq.'+ME.id},pl=>{const m=pl.new||{};if(!m.channel&&m.sender!==ME.id){if(!imLive(m))ding('dm')}})
+  .on('postgres_changes',{event:'*',schema:'public',table:'dm_seen',filter:'peer=eq.'+ME.id},pl=>{const r=pl.new||{};if(IM.u&&String(r.reader)===IM.u){IM.seen=r.seen_at;imSeenDraw()}})
   .on('postgres_changes',{event:'INSERT',schema:'public',table:'dm_requests',filter:'recipient=eq.'+ME.id},pl=>{const r=pl.new||{};if(r.status!=='pending')return;ding('dm');if($('home').classList.contains('on'))overview()})
   .on('postgres_changes',{event:'UPDATE',schema:'public',table:'dm_requests',filter:'sender=eq.'+ME.id},async pl=>{const r=pl.new||{};if(r.status!=='denied'&&r.status!=='accepted')return;let n=(IM.u===String(r.recipient)&&IM.p&&IM.p.sn)||'';if(!n){try{const{data}=await sb.from('profiles').select('sn').eq('id',r.recipient).maybeSingle();n=(data&&data.sn)||'They'}catch(e){n='They'}}
    const t=r.status==='denied'?n+" isn't taking new messages right now":n+' accepted your message request. You can chat until midnight.';if(IM.u===String(r.recipient)&&$('imc').classList.contains('on'))imSys(t,r.status==='denied');else toast(t)}).subscribe()}catch(e){}}
@@ -1463,8 +1465,8 @@ function imHead(){const p=IM.p||{},s=pcSt(IM.u,p),n=p.sn||'someone';$('imPic').s
  const f=IM.fr,a=$('imAdd');a.innerHTML=f==null||f==='friend'?'':f==='sent'?' | <span class="imadd">Request sent</span>':f==='got'?' | <a class="imadd">Accept friend</a>':' | <a class="imadd">+ Add Friend</a>';const ad=a.querySelector('a.imadd');if(ad)ad.onclick=imFriend}
 function imSys(t,red){const d=document.createElement('div');d.className='imsys'+(red?' red':'');d.textContent=t;const l=$('imLog');l.append(d);l.scrollTop=l.scrollHeight;return d}
 function imLine(who,mine,t,css){const l=$('imLog'),d=document.createElement('div');if(/^\/me\s+/i.test(t)){d.className='imact';d.style.color=mine?'#1c45b5':'#e8670c';d.textContent='* '+who+' '+t.replace(/^\/me\s+/i,'');l.append(d);l.scrollTop=l.scrollHeight;return d}
- d.innerHTML='<b class="imnm '+(mine?'me':'them')+'">'+esc(who)+':</b> ';const sp=document.createElement('span');sp.innerHTML=fmt(t).tx||esc(t);if(css)sp.style.cssText=css;d.append(sp);l.append(d);l.scrollTop=l.scrollHeight;return d}
-function imAdd(m){if(!m||IM.ids.has(m.id))return;IM.ids.add(m.id);const mine=String(m.sender)===String(ME.id),who=mine?(ME.sn||'me'):((IM.p&&IM.p.sn)||'someone'),l=$('imLog');
+ d.innerHTML='<b class="imnm '+(mine?'me':'them')+'">'+esc(who)+':</b> ';if(mine)d.classList.add('immine');const sp=document.createElement('span');sp.innerHTML=fmt(t).tx||esc(t);if(css)sp.style.cssText=css;d.append(sp);l.querySelectorAll('.imseen').forEach(x=>x.remove());l.append(d);l.scrollTop=l.scrollHeight;return d}
+function imAdd(m){if(!m||IM.ids.has(m.id))return;IM.ids.add(m.id);const mine=String(m.sender)===String(ME.id);if(mine&&m.created_at&&(!IM.myLast||new Date(m.created_at)>new Date(IM.myLast)))IM.myLast=m.created_at;const who=mine?(ME.sn||'me'):((IM.p&&IM.p.sn)||'someone'),l=$('imLog');
  if(m.image){const d=document.createElement('div');d.innerHTML='<b class="imnm '+(mine?'me':'them')+'">'+esc(who)+':</b> ';const pdf=/\.pdf$/i.test(m.image),voice=/\.(webm|m4a|ogg|mp3|aac)$/i.test(m.image),vid=/\.vid$/i.test(m.image);
   if(vid){const s=document.createElement('span');s.textContent=mine?'Video message (sent)':'Video message (watch it on the computer)';d.append(s)}
   else if(pdf){const a=document.createElement('a');a.textContent=m.file_name||'file.pdf';a.target='_blank';a.rel='noopener';d.append(a);picUrl(m.image).then(u=>{if(u)a.href=u})}
@@ -1473,13 +1475,19 @@ function imAdd(m){if(!m||IM.ids.has(m.id))return;IM.ids.add(m.id);const mine=Str
   if(m.body){const sp=document.createElement('span');sp.textContent=' '+m.body;d.append(sp)}l.append(d);l.scrollTop=l.scrollHeight;return}
  if(/away-vc:[a-z0-9]{6,12}/.test(m.body||'')){imLine(who,mine,mine?'Private voice invite (sent)':'Join my private voice channel (on the computer)');return}
  imLine(who,mine,(m.kind==='me'?'/me ':'')+(m.body||''),imCss(m.style))}
-async function imOpen(u){if(!u||!ME)return;if(String(u)===String(ME.id)){pcOpen(u);return}IM.u=String(u);IM.ids=new Set();IM.pk=[];IM.fr=null;IM.fmt=imFmt();
+async function imOpen(u){if(!u||!ME)return;if(String(u)===String(ME.id)){pcOpen(u);return}IM.u=String(u);IM.ids=new Set();IM.pk=[];IM.fr=null;IM.seen=null;IM.myLast=null;IM.fmt=imFmt();
  IM.p=Object.assign({id:IM.u},IM.list.find(x=>x.id===IM.u)||BX.prof[IM.u]||{});imHead();imFmtUi();$('imLog').innerHTML='';$('imTa').value='';show('imc');
  const me=ME.id,uu=IM.u;
  sb.from('profiles').select(IMPCOLS).eq('id',uu).maybeSingle().then(r=>{if(r.data&&IM.u===uu){IM.p=Object.assign(IM.p,r.data,{id:uu});imHead()}},()=>{});
  sb.from('friendships').select('id,requester,addressee,status').or('and(requester.eq.'+me+',addressee.eq.'+uu+'),and(requester.eq.'+uu+',addressee.eq.'+me+')').then(r=>{if(IM.u!==uu)return;const x=(r.data||[])[0];IM.frRow=x||null;IM.fr=!x?'':x.status==='accepted'?'friend':String(x.requester)===String(me)?'sent':'got';imHead()},()=>{});
  try{const since=new Date(Date.now()-864e5).toISOString();const{data,error}=await sb.from('messages').select(IMCOLS).is('channel',null).or('and(sender.eq.'+me+',recipient.eq.'+uu+'),and(sender.eq.'+uu+',recipient.eq.'+me+')').gt('created_at',since).order('created_at',{ascending:true}).limit(300);if(IM.u!==uu)return;if(error)throw error;
-  (data||[]).forEach(imAdd);if(!(data||[]).length)imSys('Only you and '+((IM.p&&IM.p.sn)||'them')+' can see this chat. Messages disappear after 24 hours.')}catch(e){if(IM.u===uu)imSys('Couldn\u2019t load this chat right now.',1)}}
+  (data||[]).forEach(imAdd);imMark();sb.from('dm_seen').select('seen_at').eq('reader',uu).eq('peer',me).maybeSingle().then(r=>{if(IM.u!==uu)return;IM.seen=r.data&&r.data.seen_at;imSeenDraw()},()=>{});if(!(data||[]).length)imSys('Only you and '+((IM.p&&IM.p.sn)||'them')+' can see this chat. Messages disappear after 24 hours.')}catch(e){if(IM.u===uu)imSys('Couldn\u2019t load this chat right now.',1)}}
+/* read receipts: opening a chat saves when you read it (unless you turned them off); the other person sees "Read 3:42 PM" under their last message */
+function imRrOn(){return !ME||ME.read_receipts!==false}
+function imMark(){const u=IM.u;if(!u||!ME||!imRrOn()||document.hidden||!$('imc').classList.contains('on'))return;const now=Date.now();if(IM.mk===u&&now-(IM.mt||0)<15000)return;IM.mk=u;IM.mt=now;sb.from('dm_seen').upsert({peer:u,seen_at:new Date().toISOString()},{onConflict:'reader,peer'}).then(()=>{},()=>{})}
+function imSeenDraw(){const l=$('imLog');if(!l)return;l.querySelectorAll('.imseen').forEach(x=>x.remove());const last=[...l.children].filter(x=>!x.classList.contains('imsys')).pop();
+ if(!last||!last.classList.contains('immine')||!IM.seen||!IM.myLast||new Date(IM.seen)<new Date(IM.myLast)-2000)return;const d=document.createElement('div');d.className='imseen';d.textContent='Read '+new Date(IM.seen).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});l.append(d);l.scrollTop=l.scrollHeight}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)imMark()});
 function imClose(){IM.u=null;$('imTa').blur();show('im');imLoad()}
 function imOff(){const p=IM.p||{};if(pcSt(IM.u,p)!=='off')return false;imSys((p.sn||'They')+' is not available.',1);return true}
 /* message requests: they only take messages from friends, so it waits in their requests */
@@ -1492,7 +1500,7 @@ async function imReqOr(d,error,text){if(/row-level|policy|42501/i.test((error.me
 async function imSend(){const ta=$('imTa');let t=ta.value.trim();if(!t||!IM.u)return;if(imOff())return;ta.value='';t=t.slice(0,300);let kind='msg',body=t;if(/^\/me\s+/i.test(t)){kind='me';body=t.replace(/^\/me\s+/i,'')}if(!body)return;
  const row={recipient:IM.u,kind,body},st=imRowSty(IM.fmt);if(st)row.style=st;const d=imLine(ME.sn||'me',true,(kind==='me'?'/me ':'')+body,kind==='me'?'':imCss(IM.fmt));d.classList.add('pend');
  const{data,error}=await sb.from('messages').insert(row).select('id').single();if(error){imReqOr(d,error,(kind==='me'?'/me ':'')+body);return}
- d.classList.remove('pend');if(data)IM.ids.add(data.id)}
+ d.classList.remove('pend');if(data)IM.ids.add(data.id);IM.myLast=new Date().toISOString()}
 async function imPoke(){const now=Date.now();if(IM.pk.length&&now-IM.pk[IM.pk.length-1]<500)return;IM.pk=IM.pk.filter(x=>now-x<30000);if(IM.pk.length>=5)return;IM.pk.push(now);if(IM.pk.length===5)setTimeout(()=>imSys('hey stop that >:(',1),300);if(imOff())return;
  const d=imLine(ME.sn||'me',true,'*poke*');d.classList.add('pend');const{data,error}=await sb.from('messages').insert({recipient:IM.u,kind:'msg',body:'*poke*'}).select('id').single();if(error){imReqOr(d,error,'*poke*');return}d.classList.remove('pend');if(data)IM.ids.add(data.id)}
 async function imFriend(){const u=IM.u,n=(IM.p&&IM.p.sn)||'them',was=IM.fr;let error;if(was==='got'&&IM.frRow)({error}=await sb.from('friendships').update({status:'accepted'}).eq('id',IM.frRow.id));else({error}=await sb.from('friendships').insert({addressee:u}));if(IM.u!==u)return;if(error){imSys('That did not go through.',1);return}
@@ -1519,7 +1527,7 @@ document.querySelectorAll('#imc .imlinks [data-l]').forEach(a=>a.onclick=()=>{co
  document.addEventListener('pointerdown',e=>{if(!e.target.closest('#imc .implm,#imPlus'))plClose()},true);
  fi.onchange=()=>{const f=fi.files[0];fi.value='';imFile(f)}}
 /* a message from the person whose IM window is open shows up right away */
-function imLive(m){if(!m||m.channel||!IM.u||!$('imc').classList.contains('on'))return false;if(String(m.sender)!==IM.u)return false;sb.from('messages').select(IMCOLS).eq('id',m.id).maybeSingle().then(r=>imAdd(r.data||m),()=>imAdd(m));return true}
+function imLive(m){if(!m||m.channel||!IM.u||!$('imc').classList.contains('on'))return false;if(String(m.sender)!==IM.u)return false;setTimeout(imMark,300);sb.from('messages').select(IMCOLS).eq('id',m.id).maybeSingle().then(r=>imAdd(r.data||m),()=>imAdd(m));return true}
 
 $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.t==='home'){if($('home').classList.contains('on'))$('home').scrollTo({top:0,behavior:'smooth'});else show('home');return}if(b.dataset.t==='boards'){show('boards');boardsLoad();return}if(b.dataset.t==='im'){show('im');imLoad();return}toast({boards:'Boards',read:'Reading',act:'Activity',im:'IM'}[b.dataset.t]+' is coming next')});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ME&&ME.role==='admin'){tick();week()}});
