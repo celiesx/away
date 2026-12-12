@@ -16,8 +16,8 @@ html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.35 -apple-sy
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
 input{font:inherit;color:inherit}
 [hidden]{display:none!important}
-.scr{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-.scr.on{opacity:1;transform:none;pointer-events:auto}
+.scr{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s linear .5s;pointer-events:none;visibility:hidden}
+.scr.on{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .45s ease,transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s}
 /* boot */
 #boot{display:grid;place-items:center}
 #boot img{width:64px;height:64px;border-radius:15px;box-shadow:0 8px 24px rgba(0,0,0,.12);animation:pulse 1.4s ease-in-out infinite}
@@ -1830,23 +1830,24 @@ const BPX={heart:['.##.##.','#######','#######','.#####.','..###..','...#...'],n
 function bIco(k){bIco.c=bIco.c||{};if(bIco.c[k])return bIco.c[k];const R=BPX[k],c=document.createElement('canvas');c.width=7;c.height=6;const x=c.getContext('2d');if(!x)return '';x.fillStyle=BPXC[k];R.forEach((r,j)=>{for(let i=0;i<r.length;i++)if(r[i]==='#')x.fillRect(i,j,1,1)});return bIco.c[k]=c.toDataURL()}
 function bFmt(t){const map=Object.fromEntries((EMO||[]).map(e=>[e.name,e.data]));return esc(t).replace(/&lt;(\/?)([biu])&gt;/gi,'<$1$2>').replace(/\n/g,'<br>').replace(/:([\w-]+):/g,(m,k)=>map[k]?'<img class="emo" src="'+esc(map[k])+'" alt="'+m+'">':m)}
 function thOf(p){const t=(p&&p.theme)||{};return{p1:hx6(t.p1)?t.p1:'#6a2a4a',p2:hx6(t.p2)?t.p2:hx6(t.p1)?t.p1:'#eba0bf'}}
-async function blogOpen(u,go){if(!u)return;BG.u=u;BG.go=go||null;BG.p=null;const v=$('bgv');$('bgN').textContent='';$('bgC').textContent='';$('bgP').style.backgroundImage='';$('bgNew').hidden=u!==ME.id;$('bgL').innerHTML='<div class="none">Loading&hellip;</div>';
+async function blogOpen(u,go){if(!u)return;BG.u=u;BG.go=go||null;BG.p=null;const v=$('bgv');$('bgN').textContent='';$('bgC').textContent='';$('bgP').style.backgroundImage='';$('bgNew').hidden=true;$('bgL').innerHTML='<div class="none">Loading&hellip;</div>';
  v.hidden=false;requestAnimationFrame(()=>v.classList.add('on'));
  try{const{data}=await sb.from('profiles').select('id,sn,avatar,theme').eq('id',u).maybeSingle();if(BG.u!==u)return;BG.p=data||{sn:'someone'}}catch(e){BG.p={sn:'someone'}}
  const c=thOf(BG.p);v.style.setProperty('--bg1',c.p1);v.style.setProperty('--bg2',c.p2);v.style.setProperty('--bg3',mixHex(c.p2,.3,'#ffffff'));v.style.setProperty('--bgb',mixHex(c.p2,.12,'#ffffff'));v.style.setProperty('--bgi',hexL(c.p1)>.62?'#2e2a26':'#ffffff');topTint(c.p1);
  $('bgN').textContent=(BG.p.sn||'someone')+'\u2019s Blog';picUrl(BG.p.avatar).then(x=>{if(x&&BG.u===u)$('bgP').style.backgroundImage='url("'+x.replace(/["\\]/g,encodeURIComponent)+'")'});
- await emotes();await blogFill();if(go==='new'&&u===ME.id)blogNew()}
+ await emotes();await blogFill();if(u===ME.id&&go==='new')blogNew()}
 function blogClose(){const v=$('bgv');v.classList.remove('on');BG.u=null;topTint();setTimeout(()=>{if(!v.classList.contains('on'))v.hidden=true},400)}
-async function blogFill(){const box=$('bgL'),u=BG.u;if(!u)return;const me=ME.id,mine=u===me;
+async function blogFill(){await blogFill0();const box=$('bgL');if(BG.u&&BG.u===ME.id){if(BG.kf&&!box.querySelector('.bform'))box.prepend(BG.kf);else blogNew(false)}BG.kf=null}
+async function blogFill0(){const box=$('bgL'),u=BG.u;if(!u)return;const me=ME.id,mine=u===me;
  let posts=null;try{const r=await sb.from('blog_posts').select('id,uid,title,body,image,mood,created_at').eq('uid',u).order('created_at',{ascending:false}).limit(50);posts=r.data}catch(e){}
  if(BG.u!==u)return;const keep=box.querySelector('.bform');
  $('bgC').textContent=(posts?posts.length:0)+' '+((posts&&posts.length===1)?'entry':'entries');
- if(!posts||!posts.length){box.innerHTML='<div class="bpost"><div class="none"><h3>'+(mine?'no entries yet':'nothing posted yet')+'</h3><p>'+(mine?'hit + New entry to write your first one.':'when they write something it shows up here.')+'</p></div></div>';if(keep)box.prepend(keep);return}
+ if(!posts||!posts.length){{const kf=box.querySelector('.bform');if(kf)kf.remove();BG.kf=kf}box.innerHTML='<div class="bpost"><div class="none"><h3>'+(mine?'no entries yet':'nothing posted yet')+'</h3><p>'+(mine?'hit + New entry to write your first one.':'when they write something it shows up here.')+'</p></div></div>';if(keep)box.prepend(keep);return}
  const ids=posts.map(p=>p.id);let likes=[],reacts=[],cms=[];try{const [a,b,c]=await Promise.all([sb.from('blog_likes').select('post_id,uid').in('post_id',ids),sb.from('blog_reacts').select('post_id,uid,kind').in('post_id',ids),sb.from('blog_comments').select('id,post_id,uid,body,created_at,parent_id').in('post_id',ids).order('created_at')]);likes=a.data||[];reacts=b.data||[];cms=c.data||[]}catch(e){}
  const who={};who[u]={sn:(BG.p||{}).sn,av:(BG.p||{}).avatar};const miss=[...new Set(cms.map(c=>c.uid))].filter(x=>!who[x]);if(miss.length){try{const{data}=await sb.from('profiles').select('id,sn,avatar').in('id',miss);(data||[]).forEach(p=>who[p.id]={sn:p.sn,av:p.avatar})}catch(e){}}
  if(BG.u!==u)return;const open=new Set([...box.querySelectorAll('.bpost.cmopen,.bpost.cmshow')].map(x=>x.dataset.id));
  const dt=t=>new Date(t).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'}),tm=t=>new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
- box.innerHTML=posts.map(p=>{const L=likes.filter(x=>x.post_id===p.id),C=cms.filter(x=>x.post_id===p.id),iL=L.some(x=>x.uid===me);
+ {const kf=box.querySelector('.bform');if(kf)kf.remove();BG.kf=kf}box.innerHTML=posts.map(p=>{const L=likes.filter(x=>x.post_id===p.id),C=cms.filter(x=>x.post_id===p.id),iL=L.some(x=>x.uid===me);
   return '<div class="bpost'+(open.has(String(p.id))?' cmshow':'')+'" data-id="'+p.id+'"><div class="bdate">'+dt(p.created_at)+'</div>'+(p.title?'<h3>'+esc(p.title)+'</h3>':'')
   +(p.mood?'<div class="bmood"><b>Current mood:</b> '+esc(p.mood)+'</div>':'')
   +(p.image?'<img class="bimg" data-path="'+esc(p.image)+'" alt="">':'')
@@ -1869,15 +1870,15 @@ async function blogFill(){const box=$('bgL'),u=BG.u;if(!u)return;const me=ME.id,
  box.querySelectorAll('.bcdel').forEach(a=>a.onclick=async()=>{if(a.dataset.sure!=='1'){a.dataset.sure='1';a.textContent='sure?';return}await sb.from('blog_comments').delete().eq('id',a.closest('.bc').dataset.c);blogFill()});
  box.querySelectorAll('.bdel').forEach(a=>a.onclick=async()=>{const el=a.closest('.bpost');if(a.dataset.sure!=='1'){a.dataset.sure='1';a.textContent='tap again to delete';return}const p=posts.find(x=>x.id===+el.dataset.id);try{await sb.from('blog_posts').delete().eq('id',el.dataset.id);if(p&&p.image)await sb.storage.from('media').remove([p.image])}catch(e){}blogFill();actDirty=true});
  if(BG.go&&BG.go!=='new'){const el=box.querySelector('.bpost[data-id="'+String(BG.go).replace(/\D/g,'')+'"]');BG.go=null;if(el){el.classList.add('hl');setTimeout(()=>el.scrollIntoView({block:'start'}),60);setTimeout(()=>el.classList.remove('hl'),2200)}}}
-function blogNew(){const box=$('bgL'),old=box.querySelector('.bform');if(old){old.querySelector('.bti').focus();return}
+function blogNew(foc){const box=$('bgL'),old=box.querySelector('.bform');if(old){if(foc!==false)old.querySelector('.bti').focus();return}
  const f=document.createElement('div');f.className='bpost bform';
  f.innerHTML='<div class="bfr"><label>Subject:</label><input class="bti" maxlength="120"></div><div class="bfr"><label>Current mood:</label><input class="bmo" maxlength="60" list="bmoods" placeholder="happy, sleepy, in love..."><datalist id="bmoods"><option>happy</option><option>sleepy</option><option>in love</option><option>bored</option><option>hungry</option><option>sad</option><option>excited</option><option>chillin</option></datalist></div><div class="bfr"><label>Photo:</label><button class="bph" type="button">Add photo...</button><span class="bphn">none</span></div><div class="bfmt"><button data-t="b" type="button" aria-label="Bold"><b>B</b></button><button data-t="i" type="button" aria-label="Italic"><i>I</i></button><button data-t="u" type="button" aria-label="Underline"><u>U</u></button><button class="bemo" type="button" aria-label="Emotes">\u263a</button></div><textarea class="bbo" maxlength="8000" placeholder="write something..."></textarea><div class="bpv" hidden><img alt=""></div><div class="bfb"><button class="bno" type="button">Cancel</button><button class="bgo" type="button">Post Entry</button></div>';
- box.prepend(f);box.scrollTop=0;f.querySelector('.bti').focus();let file=null;const fi=$('bgFile'),ta=f.querySelector('.bbo');
+ box.prepend(f);box.scrollTop=0;if(foc!==false)f.querySelector('.bti').focus();let file=null;const fi=$('bgFile'),ta=f.querySelector('.bbo');
  f.querySelector('.bph').onclick=()=>{fi.value='';fi.click()};
  fi.onchange=()=>{const x=fi.files&&fi.files[0];if(!x)return;if(!/^image\//.test(x.type)){toast('Only photos for now');return}if(x.size>15*1024*1024){toast('That photo is too big');return}file=x;f.querySelector('.bphn').textContent=x.name||'photo';const pv=f.querySelector('.bpv');pv.hidden=false;pv.querySelector('img').src=URL.createObjectURL(x)};
  f.querySelector('.bemo').onclick=()=>pick(true,'blg');
  f.querySelectorAll('.bfmt [data-t]').forEach(bt=>{bt.onmousedown=e=>e.preventDefault();bt.onclick=()=>{const t=bt.dataset.t,a=ta.selectionStart,z=ta.selectionEnd,v=ta.value;ta.value=v.slice(0,a)+'<'+t+'>'+v.slice(a,z)+'</'+t+'>'+v.slice(z);ta.focus();ta.setSelectionRange(a+t.length+2,z+t.length+2)}});
- f.querySelector('.bno').onclick=()=>f.remove();
+ f.querySelector('.bno').onclick=()=>{f.remove();blogNew(false)};
  f.querySelector('.bgo').onclick=async e=>{const t=f.querySelector('.bti').value.trim(),b=ta.value.trim(),mo=f.querySelector('.bmo').value.trim();if(!t&&!b&&!file)return;const btn=e.target.closest('button');btn.disabled=true;btn.textContent='Posting...';let image=null,err=null;
   try{if(file){const s=await shrink(file);if(s.size>8*1024*1024)throw new Error('big');const ext=/png/i.test(s.type)?'png':/gif/i.test(s.type)?'gif':/webp/i.test(s.type)?'webp':'jpg';const path=ME.id+'/blog/'+crypto.randomUUID()+'.'+ext;const up=await sb.storage.from('media').upload(path,s,{contentType:s.type||'image/jpeg',upsert:false});if(up.error)throw up.error;image=path}
    const r=await sb.from('blog_posts').insert({title:t,body:b,mood:mo,image});if(r.error)throw r.error}catch(x){err=x}
