@@ -112,7 +112,7 @@ function setNav(k) { $$('#nav a[data-go]').forEach(a => a.classList.toggle('on',
 async function route() {
   const h = decodeURIComponent(location.hash.slice(1)) || 'home';
   const m = h.match(/^p-(\d+)(?:-(\d+))?$/);
-  if (m) { if (!SOLO && !main.dataset.v) await show(BASE); openReader(+m[1], m[2] != null ? +m[2] : null); return; }
+  if (m) { if (!SOLO && !main.dataset.v) await show(BASE); if (SOLO) { try { await openReader(+m[1], m[2] != null ? +m[2] : null); if (!rd.hidden) window.parent.postMessage({ t: 'artOk' }, location.origin); else closeReader(); } catch (e) { closeReader(); } return; } openReader(+m[1], m[2] != null ? +m[2] : null); return; }
   if (h === 'new' || /^e-\d+$/.test(h)) { if (!main.dataset.v) await show(BASE); closeReader(true); if (window.openEditor) window.openEditor(h === 'new' ? null : +h.slice(2)); return; }
   closeReader(true); if (window.closeEditor) window.closeEditor(true);
   if (main.dataset.v === h && h !== 'search') return;
@@ -397,7 +397,7 @@ async function openReader(id, at) {
   closeMenu();
   if (window.closeEditor) window.closeEditor(true);
   const a = await getArticle(id);
-  if (!a) { toast('That article is gone'); location.hash = BASE; return; }
+  if (!a) { toast('That article is gone'); if (SOLO) { closeReader(); return; } location.hash = BASE; return; }
   if (RA === id && !rd.hidden) { if (at != null) jump(at); return; }
   RA = id; { const fresh = rd.hidden || rd.classList.contains('rout'); rd.classList.remove('rout'); rd.hidden = false; if (fresh) rd.classList.add('rin'); } document.body.style.overflow = 'hidden'; try { rd.classList.toggle('big', !SOLO && localStorage.getItem('art.big') === '1'); } catch (e) {}
   if (CNT.lk[id] == null) mergeC(await counts([id]));

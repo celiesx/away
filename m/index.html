@@ -1043,7 +1043,7 @@ function keepLast(o){if(!ME)return;try{const L=JSON.parse(LS.get('m.last')||'{}'
 function reopen(){let L={};try{L=JSON.parse(LS.get('m.last')||'{}')}catch(e){}
  if(!L.t||Date.now()-L.t>30*60000||!LASTS.includes(L.s)){show('home');return}
  if(L.s==='boards'){show('boards');boardsLoad()}else if(L.s==='im'){show('im');imLoad()}else if(L.s==='board'&&L.b){boardsLoad();openBoard(L.b)}else if(L.s==='alr'){alDraw();show('alr')}else if(L.s==='tbg'){swatches();show('tbg')}else if(L.s==='board'){show('home')}else show(L.s);
- if(L.a)openArt(L.a)}
+ if(L.a)sb.from('articles').select('id').eq('id',+L.a).eq('kind','article').eq('status','live').maybeSingle().then(r=>{if(r&&r.data)openArt(L.a);else keepLast({a:null})},()=>keepLast({a:null}))}
 /* ---------- home ---------- */
 const pics=new Map();
 async function picUrl(path){if(!path)return '';if(/^(https?:|data:image\/)/.test(path))return path;if(pics.has(path))return pics.get(path);try{const{data}=await sb.storage.from('media').createSignedUrl(path,3600);const u=data&&data.signedUrl||'';pics.set(path,u);return u}catch(e){return ''}}
@@ -1087,7 +1087,7 @@ async function overview(){const since=new Date(Date.now()-48*3600e3).toISOString
  const [msg,bp,ar,rq]=await Promise.all([
   sb.from('messages').select('id,sender,body,kind,created_at').eq('recipient',ME.id).is('channel',null).gt('created_at',since).order('created_at',{ascending:false}).limit(30),
   FOLS.length?sb.from('blog_posts').select('id,uid,title,created_at').in('uid',FOLS).gt('created_at',since).order('created_at',{ascending:false}).limit(6):{data:[]},
-  FOLS.length?sb.from('articles').select('id,uid,title,published_at').in('uid',FOLS).eq('status','live').gt('published_at',since).order('published_at',{ascending:false}).limit(6):{data:[]},
+  FOLS.length?sb.from('articles').select('id,uid,title,published_at').in('uid',FOLS).eq('status','live').eq('kind','article').gt('published_at',since).order('published_at',{ascending:false}).limit(6):{data:[]},
   sb.from('dm_requests').select('id,sender,body,created_at').eq('recipient',ME.id).eq('status','pending').order('created_at',{ascending:false}).limit(10)]);
  const ids=new Set();((rq&&rq.data)||[]).forEach(m=>ids.add(m.sender));(msg.data||[]).forEach(m=>ids.add(m.sender));(bp.data||[]).forEach(m=>ids.add(m.uid));(ar.data||[]).forEach(m=>ids.add(m.uid));
  const prof=new Map();if(ids.size){const{data}=await sb.from('profiles').select('id,sn,avatar').in('id',[...ids]);(data||[]).forEach(p=>prof.set(p.id,p))}
@@ -1368,9 +1368,9 @@ let gt=0,gtm=0;async function gifs(q){const my=++gt,g=$('pkG');g.innerHTML='<div
  g.querySelectorAll('[data-g]').forEach(b=>b.onclick=async()=>{await bSend(b.dataset.g)})}
 $('pkQ').oninput=()=>{clearTimeout(gtm);gtm=setTimeout(()=>gifs($('pkQ').value.trim()),350)};
 $('bEmo').onclick=()=>{if($('bEmo').dataset.k){pick(false);bIn.focus();return}pick(true,'emo')};$('pkH').onclick=()=>pick(false);bIn.addEventListener('focus',()=>{if($('pk').classList.contains('dock')&&$('pk').classList.contains('on'))pick(false)});$('pkX').onclick=$('pkBg').onclick=()=>pick(false);
-function openArt(id){keepLast({a:String(id).replace(/\D/g,'')});const a=$('art');$('artF').src='../articles/?solo=1&m=1#p-'+String(id).replace(/\D/g,'');a.hidden=false;requestAnimationFrame(()=>a.classList.add('on'))}
-function closeArt(){keepLast({a:null});const a=$('art');a.classList.remove('on');setTimeout(()=>{a.hidden=true;$('artF').src='about:blank'},420)}
-window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.t==='artClose')closeArt()});
+function openArt(id){keepLast({a:String(id).replace(/\D/g,'')});clearTimeout(openArt.t);openArt.t=setTimeout(()=>{if($('art').hidden)return;let ok=false;try{const d=$('artF').contentDocument,r=d&&d.getElementById('rd');ok=!!(r&&!r.hidden&&r.innerHTML.trim())}catch(e){ok=true}if(!ok){closeArt();toast('Couldn\u2019t open that')}},9000);const a=$('art');$('artF').src='../articles/?solo=1&m=1#p-'+String(id).replace(/\D/g,'');a.hidden=false;requestAnimationFrame(()=>a.classList.add('on'))}
+function closeArt(){clearTimeout(openArt.t);keepLast({a:null});const a=$('art');a.classList.remove('on');setTimeout(()=>{a.hidden=true;$('artF').src='about:blank'},420)}
+window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.t==='artClose')closeArt();if(e.origin===location.origin&&e.data&&e.data.t==='artOk')clearTimeout(openArt.t)});
 /* photos in boards: shrink big phone photos, upload, then post */
 function shrink(f){return new Promise(res=>{if(!/^image\/(jpeg|png|webp|heic|heif)/i.test(f.type)||f.size<350000)return res(f);const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b?new File([b],'photo.jpg',{type:'image/jpeg'}):f),'image/jpeg',.86)};im.onerror=()=>{URL.revokeObjectURL(u);res(f)};im.src=u})}
 $('bPic').onclick=()=>$('bFile').click();
@@ -1888,7 +1888,7 @@ $('bgX').onclick=blogClose;$('bgNew').onclick=blogNew;$('bgP').onclick=()=>{cons
 let actDirty=true;
 async function actLoad(){const L=$('actL');picUrl(ME.avatar).then(x=>{if(x){$('actMe').style.backgroundImage='url("'+x.replace(/["\\]/g,encodeURIComponent)+'")';$('actWi').style.backgroundImage=$('actMe').style.backgroundImage}});
  if(!actDirty&&L.children.length)return;actDirty=false;if(!L.children.length)L.innerHTML='<div class="none" style="padding:16px">Loading&hellip;</div>';
- const [bp,ar]=await Promise.all([sb.from('blog_posts').select('id,uid,title,body,image,created_at').order('created_at',{ascending:false}).limit(40),sb.from('articles').select('id,uid,title,subtitle,cover,words,published_at').eq('status','live').order('published_at',{ascending:false}).limit(30)]);
+ const [bp,ar]=await Promise.all([sb.from('blog_posts').select('id,uid,title,body,image,created_at').order('created_at',{ascending:false}).limit(40),sb.from('articles').select('id,uid,title,subtitle,cover,words,published_at').eq('status','live').eq('kind','article').order('published_at',{ascending:false}).limit(30)]);
  const B=(bp&&bp.data)||[],A=(ar&&ar.data)||[];const ids=[...new Set(B.map(x=>x.uid).concat(A.map(x=>x.uid)))];const prof=new Map();if(ids.length){try{const{data}=await sb.from('profiles').select('id,sn,avatar').in('id',ids);(data||[]).forEach(p=>prof.set(p.id,p))}catch(e){}}
  let cnt={},kud={};if(B.length){try{const bi=B.map(x=>x.id);const[c,k]=await Promise.all([sb.from('blog_comments').select('post_id').in('post_id',bi),sb.from('blog_likes').select('post_id').in('post_id',bi)]);(c.data||[]).forEach(x=>cnt[x.post_id]=(cnt[x.post_id]||0)+1);(k.data||[]).forEach(x=>kud[x.post_id]=(kud[x.post_id]||0)+1)}catch(e){}}
  const items=[...B.map(r=>({k:'blog',id:r.id,u:r.uid,at:r.created_at,t:r.title||'',x:String(r.body||'').replace(/<\/?[biu]>/gi,'').replace(/\s+/g,' ').slice(0,220),pic:r.image,f:(kud[r.id]||0)+' Kudos \u00b7 '+(cnt[r.id]||0)+' Comment'+(cnt[r.id]===1?'':'s')})),...A.map(r=>({k:'article',id:r.id,u:r.uid,at:r.published_at,t:r.title||'',x:r.subtitle||'',pic:r.cover,f:Math.max(1,Math.round((r.words||0)/238))+' min read'}))].sort((a,b)=>new Date(b.at)-new Date(a.at)).slice(0,50);
