@@ -761,7 +761,7 @@ body.th-pen .cmp{background:var(--cmpb)}body.th-pen .cmp .ib:not(.snd){color:var
 #imc .imsb span{font-size:13px;color:#8e8e93}
 #imc.selm .imr{position:relative;padding-left:36px;cursor:pointer}
 #imc .imck{position:absolute;left:6px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;border:1.5px solid #c7c7cc;box-sizing:border-box;background:#fff}
-#imc .imr.pick .imck{border-color:var(--mp1);background:var(--mp1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+#imc .imr.imsel .imck{border-color:var(--mp1);background:var(--mp1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
 /* reaction on the bubble's bottom corner, sized like her ref IMG_4522 */
 .rxc{bottom:-15px;left:4px}.rxc button{height:21px;min-width:21px;padding:0 4px;border-radius:11px;font-size:12px}.rxc img{height:14px}
 #imc .imr.hasrx{margin-bottom:12px}
@@ -2057,8 +2057,8 @@ function imHold(b){if($('imc').classList.contains('selm'))return;const r=b.close
   react:e=>imReact(id,e),act:k=>{if(k==='re')imReply(m,mine);else if(k==='fw')fwOpen(txt);else if(k==='cp')cpTxt(txt);else if(k==='dl'){hidAdd('im.hid',id);r.remove();imSeenDraw()}}})}
 /* More: pick messages (circles beside them), then Delete for you or Forward, like iMessage */
 function imSelStart(id){const c=$('imc');c.classList.add('selm');IM.sel=new Set([String(id)]);$('imTa').blur();$('imLog').querySelectorAll('.imr[data-id]').forEach(r=>{if(!r.querySelector('.imck'))r.insertAdjacentHTML('afterbegin','<i class="imck"></i>')});imSelDraw()}
-function imSelDraw(){const S=IM.sel||new Set();$('imLog').querySelectorAll('.imr[data-id]').forEach(r=>r.classList.toggle('pick',S.has(String(r.dataset.id))));$('imSbN').textContent=S.size?S.size+' selected':'';$('imSbD').disabled=$('imSbF').disabled=!S.size}
-function imSelEnd(){const c=$('imc');if(!c||!c.classList.contains('selm'))return;c.classList.remove('selm');IM.sel=null;$('imLog').querySelectorAll('.imck').forEach(x=>x.remove());$('imLog').querySelectorAll('.imr.pick').forEach(x=>x.classList.remove('pick'))}
+function imSelDraw(){const S=IM.sel||new Set();$('imLog').querySelectorAll('.imr[data-id]').forEach(r=>r.classList.toggle('imsel',S.has(String(r.dataset.id))));$('imSbN').textContent=S.size?S.size+' selected':'';$('imSbD').disabled=$('imSbF').disabled=!S.size}
+function imSelEnd(){const c=$('imc');if(!c||!c.classList.contains('selm'))return;c.classList.remove('selm');IM.sel=null;$('imLog').querySelectorAll('.imck').forEach(x=>x.remove());$('imLog').querySelectorAll('.imr.imsel').forEach(x=>x.classList.remove('imsel'))}
 $('imLog').addEventListener('click',e=>{if(!$('imc').classList.contains('selm'))return;e.preventDefault();e.stopPropagation();const r=e.target.closest('.imr[data-id]');if(!r)return;const id=String(r.dataset.id);if(IM.sel.has(id))IM.sel.delete(id);else IM.sel.add(id);imSelDraw()},true);
 $('imSx').onclick=imSelEnd;
 $('imSbD').onclick=()=>{const S=[...(IM.sel||[])];S.forEach(id=>{hidAdd('im.hid',id);const r=$('imLog').querySelector('.imr[data-id="'+id.replace(/["\\]/g,'')+'"]');if(r)r.remove()});imSelEnd();imSeenDraw()};
