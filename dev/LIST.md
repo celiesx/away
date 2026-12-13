@@ -437,3 +437,11 @@
 - Hold menu (IM + boards): last row "... More >" like her ref 59e50df7. More shows the message details: when it was sent, and on your own IMs whether they read it (uses read receipts). Back returns to the menu.
 - iMessage refs used: 3f395d1c (bubbles, + bar), 59e50df7 (tapback bar, hold menu with More), cab80ca3 (reaction on bubble). No iMessage chat list or chat header picture among the 107 uploads.
 - Read feed card: NOT changed. Desk and phone run the same code (art.js buildPages): cover, then the text page, then Keep reading / 1 min read further right. Desk at full width also shows cover + cut-off text page until you swipe (screens 10a/10b in checks/2026-12-13b). Asked her what's different.
+
+## Dec 13 third batch (her 21:31 "show the time sent in chat like real", 21:32 ref IMG_4522, 21:32 report comment; phone only)
+- IM chat time lines like iMessage: small centered gray line ("Today 1:31 PM", "Yesterday 6:52 PM", weekday, or "Sat, Dec 6 at ...") at the start of the chat and after an hour with no messages.
+- Under your last sent message: "Delivered", or "Read 3:42 PM" once they've opened it (only if they have read receipts on).
+- More in the hold menu = select mode like iMessage: circles beside messages, tap to pick, bottom bar Delete for you / Forward with "N selected", Cancel top right. The message-details page is gone. Forward sends each picked message in order.
+- Boards hold menu: no More row now (select mode is IM only; boards wasn't asked).
+- Report row: shows on other people's messages (not your own, the database refuses self reports). Now has an optional comment box; goes to the same reports log as before (reports table, admin/mods), max one report per person per day, nothing happens to them automatically.
+- Reaction on the bubble: smaller white circle on the bottom corner overlapping the bubble's edge, measured from IMG_4522 (about 21px, ~6px overlap).
