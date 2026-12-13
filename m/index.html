@@ -1019,6 +1019,37 @@ html:root body #bgv .bgl>.fbp{min-height:100%;padding-bottom:calc(var(--safe-b) 
 #hxf .shb button{flex:1;height:44px;border-radius:22px;background:#f2f2f5;color:#3a3a3c;font:600 16px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
 #hxf .shb .ok{background:var(--mp1,#6a2a4a);color:#fff}
 #hxf .shb .ok:disabled{opacity:.4}
+
+/* IM tab: iMessage chat list */
+#im .flist.cl{margin:4px 0 0;background:none;border-radius:0;overflow:visible;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#1c1c1e}
+#im .cl .clh{padding:14px 16px 6px;font-size:13px;font-weight:600;color:#8e8e93;text-transform:uppercase;letter-spacing:.3px}
+#im .cl .clr{position:relative;display:flex;align-items:center;gap:12px;padding:0 0 0 16px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#im .cl .clr:active{background:rgba(0,0,0,.05)}
+#im .cl .clp{position:relative;flex:none;width:52px;height:52px}
+#im .cl .clp .fpic{width:52px;height:52px;border-radius:50%;box-shadow:none;background-size:cover;background-position:center}
+#im .cl .clp>.hrt{position:absolute;left:-2px;top:-1px;width:17px;height:15px;z-index:2;filter:drop-shadow(1px 1px 0 #fff)}
+#im .cl .cls{position:absolute;right:0;bottom:0;width:14px;height:14px;border-radius:50%;border:2.5px solid #fff;box-sizing:border-box;background:#23a55a}
+#im .cl .cls.away{background:#f0b232}
+#im .cl .cls.off{display:none}
+#im .cl .clr.off{opacity:1}
+#im .cl .clt{flex:1;min-width:0;padding:11px 16px 11px 0;border-bottom:.5px solid #d1d1d6}
+#im .cl .clr:last-child .clt{border-bottom:0}
+#im .cl .cl1{display:flex;align-items:center;gap:6px}
+#im .cl .cl1 b{flex:1;min-width:0;font-size:17px;font-weight:600;line-height:22px;color:#1c1c1e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#im .cl .cl1 b .moon{width:13px;height:13px;margin-right:4px;vertical-align:-1px}
+#im .cl .cl1 time{flex:none;font-size:15px;color:#8e8e93}
+#im .cl .clc{flex:none;width:8px;height:14px;color:#c7c7cc}
+#im .cl .clt p{margin:2px 0 0;font-size:15px;line-height:20px;color:#8e8e93;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:20px}
+#im .cl .rqb{display:flex;align-items:center;gap:8px;margin-top:8px}
+#im .cl .rqb span{flex:1;font-size:13px;color:#8e8e93}
+#im .cl .rqb button{height:30px;padding:0 14px;border-radius:15px;font-size:15px;font-weight:600;background:#f2f2f5;color:#3a3a3c}
+#im .cl .rqb .rqa{background:var(--cl1,#6a2a4a);color:#fff}
+#im .cl .fnone{padding:16px;font-size:15px;color:#8e8e93;font-family:inherit}
+/* pull to refresh spinner */
+.ptrsp{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);width:28px;height:28px;margin-left:-14px;z-index:60;opacity:0;pointer-events:none}
+.ptrsp svg{display:block;width:28px;height:28px;stroke:#8e8e93;stroke-width:2.6;stroke-linecap:round}
+.ptrsp.spin svg{animation:ptrrot .8s steps(8) infinite}
+@keyframes ptrrot{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -1859,16 +1890,32 @@ function imFmt(){const d={f:'Tahoma',s:12,b:0,i:0,u:0,c:'#222222'};try{const o=J
 function imCss(o){let c='';if(!o)return c;if(IMF.includes(o.f))c+='font-family:'+o.f+';';if([12,14,16,20].includes(+o.s))c+='font-size:'+(+o.s)+'px;';if(o.b)c+='font-weight:bold;';if(o.i)c+='font-style:italic;';if(o.u)c+='text-decoration:underline;';if(/^#[0-9a-f]{6}$/i.test(o.c||''))c+='color:'+o.c+';';return c}
 function imRowSty(o){const r={};if(IMF.includes(o.f)&&o.f!=='Tahoma')r.f=o.f;if([14,16,20].includes(+o.s))r.s=+o.s;['b','i','u'].forEach(k=>{if(o[k])r[k]=1});if(/^#[0-9a-f]{6}$/i.test(o.c||'')&&o.c.toLowerCase()!=='#222222')r.c=o.c.toLowerCase();return Object.keys(r).length?r:null}
 function imAc(p){const a=p&&p.theme&&p.theme.ac;return /^#[0-9a-f]{3,8}$/i.test(a||'')?a:''}
+/* IM tab: iMessage-style list of chats (picture, name, last message, time), requests on top, friends with no chat after */
+function imTime(t){const d=new Date(t);if(!t||isNaN(d))return '';const n=new Date();if(d.toDateString()===n.toDateString())return d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});const y=new Date(n);y.setDate(n.getDate()-1);if(d.toDateString()===y.toDateString())return 'Yesterday';return d.toLocaleDateString([],{month:'numeric',day:'numeric',year:'2-digit'})}
+function imPrev(m){if(!m)return '';if(m.image){if(/\.vid$/i.test(m.image))return 'Video message';if(/\.(webm|m4a|ogg|mp3|aac)$/i.test(m.image))return 'Voice message';if(/\.pdf$/i.test(m.image))return m.file_name||'File';return 'Photo'}return (m.kind==='me'?'/me ':'')+String(m.body||'').replace(/<[^>]+>/g,'')}
+async function imXProf(ids){IM.extra=IM.extra||{};const miss=[...new Set(ids)].filter(k=>k&&!IM.list.some(p=>p.id===k)&&!IM.extra[k]);if(!miss.length)return;try{const{data}=await sb.from('profiles').select(IMPCOLS).in('id',miss);(data||[]).forEach(p=>IM.extra[String(p.id)]=p)}catch(e){}}
+async function imConv(){try{const hid=hidGet('im.hid'),me=String(ME.id);const{data}=await sb.from('messages').select('id,sender,recipient,kind,body,image,file_name,created_at').is('channel',null).or('sender.eq.'+me+',recipient.eq.'+me).gt('created_at',new Date(Date.now()-864e5).toISOString()).order('created_at',{ascending:false}).limit(300);
+  const C=new Map();(data||[]).forEach(m=>{if(hid.has(String(m.id))||m.kind==='voiceinv')return;const o=String(m.sender)===me?String(m.recipient||''):String(m.sender||'');if(!o||o==='null'||o===me||C.has(o))return;C.set(o,m)});IM.conv=C;await imXProf([...C.keys()])}catch(e){IM.conv=IM.conv||new Map()}}
+async function imReqs(){try{const{data}=await sb.from('dm_requests').select('id,sender,body,created_at').eq('recipient',ME.id).eq('status','pending').order('created_at',{ascending:false}).limit(10);IM.rq=data||[];await imXProf(IM.rq.map(r=>String(r.sender)))}catch(e){IM.rq=IM.rq||[]}}
 /* buddy list: friends, online then offline, like the desk list */
 async function imLoad(){if(!ME)return;const fr=await peFriends();let P=new Map();if(fr.length){try{const{data}=await sb.from('profiles').select(IMPCOLS).in('id',fr.map(f=>f.id));(data||[]).forEach(p=>P.set(String(p.id),p))}catch(e){}}
- IM.list=fr.map(f=>Object.assign({},f,P.get(f.id)||{},{id:f.id}));imList()}
-function imList(){const box=$('imList');if(!box)return;const FV=pcFavs(),L=IM.list.slice().sort((a,b)=>String(a.sn).toLowerCase()<String(b.sn).toLowerCase()?-1:1),st=p=>pcSt(p.id,p);
- const on=L.filter(p=>st(p)!=='off'),off=L.filter(p=>st(p)==='off'),shut=[...box.querySelectorAll('.fgrp')].map(g=>g.classList.contains('shut'));
- const row=(p,isOn)=>'<div class="frow'+(isOn?'':' off')+'" data-u="'+esc(p.id)+'"><span class="fpic" data-pic="'+esc(p.avatar||'')+'" style="background-color:'+esc(p.avatar?'#ccc':(imAc(p)||'#aab'))+'"></span>'+(FV.includes(p.sn)?IMHRT:'')+(st(p)==='away'?IMMOON:'')+esc(p.sn)+'</div>';
- const me='<div class="frow me"><span class="fpic" data-pic="'+esc(ME.avatar||'')+'" style="background-color:#ccc"></span>'+(ME.away_on?IMMOON:'')+esc(ME.sn||'')+'</div>';
- box.innerHTML='<div class="fgrp"><b>&#709;</b> online ('+(on.length+1)+'/'+(L.length+1)+')</div><div class="fgb">'+on.map(p=>row(p,1)).join('')+me+'</div><div class="fgrp"><b>&#709;</b> offline ('+off.length+')</div><div class="fgb">'+(off.map(p=>row(p,0)).join('')||'')+'</div>'+(L.length?'':'<div class="fnone">No friends yet. Add people from their profile.</div>');
- box.querySelectorAll('.fgrp').forEach((g,i)=>{if(shut[i])g.classList.add('shut');g.onclick=()=>g.classList.toggle('shut')});
- box.querySelectorAll('.frow[data-u]').forEach(r=>r.onclick=()=>imOpen(r.dataset.u));pcPics(box)}
+ IM.list=fr.map(f=>Object.assign({},f,P.get(f.id)||{},{id:f.id}));imList();await Promise.all([imConv(),imReqs()]);imList()}
+function imList(){const box=$('imList');if(!box)return;box.classList.add('cl');box.style.setProperty('--cl1',myTh().p1);const FV=pcFavs(),C=IM.conv||new Map(),X=IM.extra||{},st=p=>pcSt(p.id,p),me=String(ME.id);
+ const byId=new Map(IM.list.map(p=>[p.id,p]));C.forEach((m,k)=>{if(!byId.has(k)&&X[k])byId.set(k,Object.assign({},X[k],{id:k}))});
+ const nm=p=>String(p.sn||'').toLowerCase(),all=[...byId.values()].filter(p=>p.id!==me),chats=all.filter(p=>C.has(p.id)).sort((a,b)=>new Date(C.get(b.id).created_at)-new Date(C.get(a.id).created_at)),
+  rest=all.filter(p=>!C.has(p.id)).sort((a,b)=>((st(a)==='off')-(st(b)==='off'))||(nm(a)<nm(b)?-1:nm(a)>nm(b)?1:0));
+ const pic=p=>'<span class="clp"><span class="fpic" data-pic="'+esc(p.avatar||'')+'" style="background-color:'+esc(p.avatar?'#ccc':(imAc(p)||'#aab'))+'"></span>'+(FV.includes(p.sn)?IMHRT:'')+'<i class="cls '+st(p)+'"></i></span>';
+ const chev='<svg class="clc" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5L6.5 7l-5 5.5"/></svg>';
+ const row=p=>{const m=C.get(p.id),s=st(p);return '<div class="clr'+(s==='off'?' off':'')+'" data-u="'+esc(p.id)+'">'+pic(p)+'<div class="clt"><div class="cl1"><b>'+(s==='away'?IMMOON:'')+esc(p.sn||'someone')+'</b><time>'+(m?esc(imTime(m.created_at)):'')+'</time>'+chev+'</div><p>'+esc(m?imPrev(m):(p.mood||''))+'</p></div></div>'};
+ const RQ=IM.rq||[],rqh=RQ.map(r=>{const k=String(r.sender),p=Object.assign({id:k},byId.get(k)||X[k]||{});return '<div class="clr rq" data-rq="'+esc(r.id)+'" data-s="'+esc(k)+'">'+pic(p)+'<div class="clt"><div class="cl1"><b>'+esc(p.sn||'someone')+'</b><time>'+esc(imTime(r.created_at))+'</time></div><p>'+esc(r.body||'')+'</p><div class="rqb"><span>Message request</span><button class="rqd">Decline</button><button class="rqa">Accept</button></div></div></div>'}).join('');
+ box.innerHTML=(rqh?'<div class="clh">Message requests</div>'+rqh+'<div class="clh">Messages</div>':'')+chats.map(row).join('')+rest.map(row).join('')+(all.length?'':'<div class="fnone">No friends yet. Add people from their profile.</div>');
+ box.querySelectorAll('.clr[data-u]').forEach(r=>r.onclick=()=>imOpen(r.dataset.u));
+ box.querySelectorAll('.clr.rq').forEach(el=>{const r=RQ.find(x=>String(x.id)===el.dataset.rq);if(!r)return;const n=((byId.get(String(r.sender))||X[String(r.sender)]||{}).sn)||'them';
+  const act=async ok=>{el.querySelectorAll('button').forEach(b=>b.disabled=true);const{error}=await sb.from('dm_requests').update({status:ok?'accepted':'denied'}).eq('id',r.id);
+   if(error){el.querySelectorAll('button').forEach(b=>b.disabled=false);toast('That didn’t go through');return}
+   IM.rq=(IM.rq||[]).filter(x=>x!==r);imList();if(ok){await imOpen(r.sender);if(r.body)imLine(n,false,r.body)}};
+  el.querySelector('.rqa').onclick=e=>{e.stopPropagation();act(true)};el.querySelector('.rqd').onclick=e=>{e.stopPropagation();act(false)}});
+ pcPics(box)}
 /* the IM window */
 function imHead(){imTheme();const p=IM.p||{},s=pcSt(IM.u,p),n=p.sn||'someone';$('imPic').style.backgroundImage='';$('imPic').style.backgroundColor=p.avatar?'#ccc':(imAc(p)||'#aab');if(p.avatar)picUrl(p.avatar).then(u=>{if(u&&IM.p===p)$('imPic').style.backgroundImage='url("'+u.replace(/["\\]/g,encodeURIComponent)+'")'});
  favMarkM(n,1);const nm=$('imNm');nm.style.color=imAc(p)||'#888';nm.innerHTML=(s==='away'?IMMOON:'')+esc(n);$('imSt').textContent=p.mood||'\u00a0';
@@ -2213,6 +2260,22 @@ $('actMe').onclick=()=>pcOpen(ME.id);$('actW').onclick=()=>blogOpen(ME.id,'new')
 function readOpen(){show('read');const f=$('rdF');if(!f.dataset.on){f.dataset.on=1;f.src='../articles/?m=1&in=1&c='+myTh().p1.replace('#','')+'#home'}}
 window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.t==='artHome')show('home')});
 
+/* pull down to refresh (iOS style gray spinner, ref: her Google app screenshot) */
+const PTRSVG='<svg viewBox="0 0 28 28" aria-hidden="true">'+[...Array(8)].map((_,i)=>'<line x1="14" y1="3.2" x2="14" y2="8.6" transform="rotate('+(i*45)+' 14 14)" style="opacity:'+(1-i*.1).toFixed(2)+'"/>').join('')+'</svg>';
+function ptr(el,load,ok){if(!el||el.dataset.ptr)return;el.dataset.ptr=1;let sp=document.getElementById('ptrSp');if(!sp){sp=document.createElement('div');sp.id='ptrSp';sp.className='ptrsp';sp.innerHTML=PTRSVG;document.body.appendChild(sp)}
+ let y0=null,x0=0,d=0,on=false,busy=false;const MAX=110,GO=64,HOLD=58;
+ const set=(y,anim)=>{el.style.transition=anim?'transform .3s cubic-bezier(.2,.9,.25,1)':'none';el.style.transform=y?'translateY('+y+'px)':'';sp.style.transition=anim?'opacity .25s':'none';sp.style.opacity=y?Math.min(1,y/GO).toFixed(2):'0';const n=Math.max(1,Math.min(8,Math.ceil(y/GO*8)));sp.querySelectorAll('line').forEach((l,i)=>l.style.visibility=busy||i<n?'visible':'hidden')};
+ el.addEventListener('touchstart',e=>{y0=null;if(busy||e.touches.length!==1||el.scrollTop>0||(ok&&!ok()))return;y0=e.touches[0].clientY;x0=e.touches[0].clientX;d=0;on=false},{passive:true});
+ el.addEventListener('touchmove',e=>{if(y0==null)return;const t=e.touches[0],dy=t.clientY-y0,dx=t.clientX-x0;if(!on){if(Math.abs(dx)>Math.abs(dy)||dy<=4||el.scrollTop>0){if(dy<0||Math.abs(dx)>10)y0=null;return}on=true;sp.classList.remove('spin')}
+  if(dy<=0){d=0;set(0);return}e.preventDefault();d=Math.min(MAX,dy*.5);set(d)},{passive:false});
+ const end=async()=>{if(y0==null||!on){y0=null;return}y0=null;on=false;if(d<GO){set(0,true);return}busy=true;sp.classList.add('spin');set(HOLD,true);try{await Promise.all([Promise.resolve(load()),new Promise(r=>setTimeout(r,600))])}catch(e){}busy=false;sp.classList.remove('spin');set(0,true)};
+ el.addEventListener('touchend',end);el.addEventListener('touchcancel',end)}
+{const on=id=>()=>$(id).classList.contains('on');
+ ptr($('home'),()=>{tick();week();weather();return overview()},on('home'));
+ ptr($('boards'),()=>boardsLoad(),on('boards'));
+ ptr($('im'),()=>imLoad(),on('im'));
+ ptr($('act'),()=>{actDirty=true;return actLoad()},on('act'));
+ ptr($('bgL'),()=>BG.u&&blogOpen(BG.u),()=>!$('bgv').hidden&&$('bgv').classList.contains('on'))}
 $('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.t==='home'){if($('home').classList.contains('on'))$('home').scrollTo({top:0,behavior:'smooth'});else show('home');return}if(b.dataset.t==='boards'){show('boards');boardsLoad();return}if(b.dataset.t==='im'){show('im');imLoad();return}if(b.dataset.t==='act'){if($('act').classList.contains('on')){$('act').scrollTo({top:0,behavior:'smooth'});actDirty=true}show('act');actLoad();return}if(b.dataset.t==='read'){readOpen();return}toast({boards:'Boards',read:'Reading',act:'Activity',im:'IM'}[b.dataset.t]+' is coming next')});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ME&&ME.role==='admin'){tick();week()}});
 sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN'&&!ME)route()});

@@ -421,3 +421,10 @@ svg.i{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-
 body.inaway #nav a.back{display:flex!important;order:-1}
 /* touch screens: a tapped button keeps :hover on iOS, so no hover pill there */
 @media (hover:none){#nav a:hover,.ph .pm:hover,.carn:hover,.acts button:hover,.acts a:hover,.wr:hover,.rbot button:hover,.toc .tl a:hover,.menu button:hover,.cm .ca button:hover{background:transparent}.carn:hover{color:var(--mut)}.bio .bt:hover{background:#f1f1f1}}
+
+/* pull to refresh spinner */
+.ptrsp{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);width:28px;height:28px;margin-left:-14px;z-index:60;opacity:0;pointer-events:none}
+.ptrsp svg{display:block;width:28px;height:28px;stroke:#8e8e93;stroke-width:2.6;stroke-linecap:round}
+.ptrsp.spin svg{animation:ptrrot .8s steps(8) infinite}
+@keyframes ptrrot{to{transform:rotate(360deg)}}
+body.ptrok{overscroll-behavior-y:none}

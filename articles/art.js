@@ -591,9 +591,20 @@ async function boot() {
   if (!P[ME]) { gate('Members only', 'This is only for people on Away.'); return; }
   window.ART = { sb, W, ME, P, PREF, A, ic, esc, toast, go, clean, mediaOK, menu, closeMenu, avs, nm, accVars, accOf, bodyOf, route, refresh: () => { main.dataset.v = ''; route(); } };
   addEventListener('hashchange', route);
+  if (INAWAY) { document.body.classList.add('ptrok'); ptr(main, () => { main.dataset.v = ''; return route(); }, () => rd.hidden && !/^#(new|e-)/.test(location.hash), () => (document.scrollingElement || document.documentElement).scrollTop); }
   await route();
   if (window.edReady) window.edReady();
   actDot();
 }
+/* pull down to refresh (iOS style gray spinner, ref: her Google app screenshot) */
+const PTRSVG='<svg viewBox="0 0 28 28" aria-hidden="true">'+[...Array(8)].map((_,i)=>'<line x1="14" y1="3.2" x2="14" y2="8.6" transform="rotate('+(i*45)+' 14 14)" style="opacity:'+(1-i*.1).toFixed(2)+'"/>').join('')+'</svg>';
+function ptr(el,load,ok,top){if(!el||el.dataset.ptr)return;el.dataset.ptr=1;let sp=document.getElementById('ptrSp');if(!sp){sp=document.createElement('div');sp.id='ptrSp';sp.className='ptrsp';sp.innerHTML=PTRSVG;document.body.appendChild(sp)}
+ let y0=null,x0=0,d=0,on=false,busy=false;const MAX=110,GO=64,HOLD=58;
+ const set=(y,anim)=>{el.style.transition=anim?'transform .3s cubic-bezier(.2,.9,.25,1)':'none';el.style.transform=y?'translateY('+y+'px)':'';sp.style.transition=anim?'opacity .25s':'none';sp.style.opacity=y?Math.min(1,y/GO).toFixed(2):'0';const n=Math.max(1,Math.min(8,Math.ceil(y/GO*8)));sp.querySelectorAll('line').forEach((l,i)=>l.style.visibility=busy||i<n?'visible':'hidden')};
+ el.addEventListener('touchstart',e=>{y0=null;if(busy||e.touches.length!==1||top()>0||(ok&&!ok()))return;y0=e.touches[0].clientY;x0=e.touches[0].clientX;d=0;on=false},{passive:true});
+ el.addEventListener('touchmove',e=>{if(y0==null)return;const t=e.touches[0],dy=t.clientY-y0,dx=t.clientX-x0;if(!on){if(Math.abs(dx)>Math.abs(dy)||dy<=4||top()>0){if(dy<0||Math.abs(dx)>10)y0=null;return}on=true;sp.classList.remove('spin')}
+  if(dy<=0){d=0;set(0);return}e.preventDefault();d=Math.min(MAX,dy*.5);set(d)},{passive:false});
+ const end=async()=>{if(y0==null||!on){y0=null;return}y0=null;on=false;if(d<GO){set(0,true);return}busy=true;sp.classList.add('spin');set(HOLD,true);try{await Promise.all([Promise.resolve(load()),new Promise(r=>setTimeout(r,600))])}catch(e){}busy=false;sp.classList.remove('spin');set(0,true)};
+ el.addEventListener('touchend',end);el.addEventListener('touchcancel',end)}
 boot();
 })();
