@@ -78,6 +78,18 @@ DOMPurify.addHook('afterSanitizeAttributes', n => {
 const PUR = { ADD_TAGS: ['details', 'summary', 'figure', 'figcaption', 'video', 'audio', 'source', 'mark', 'sup', 'sub'], ADD_ATTR: ['data-poll', 'data-q', 'data-o', 'data-src', 'data-title', 'data-fn', 'controls', 'playsinline', 'preload', 'open', 'target'], FORBID_TAGS: ['script', 'style', 'iframe', 'object', 'embed', 'form', 'input', 'button'] };
 function bodyOf(a) { const b = a.body || {}; return typeof b === 'string' ? { html: b } : b; }
 function clean(html) { return DOMPurify.sanitize(html || '', PUR); }
+/* feed preview: only the start of the article (about N words, no pictures), the rest is behind Keep reading */
+function snipEl(a, N) {
+  const d = blocksEl(a); let left = N;
+  $$('figure,img,video,iframe,hr', d).forEach(x => { if (x.parentNode) x.remove(); });
+  [...d.children].forEach(c => {
+    if (left <= 0) { c.remove(); return; }
+    const w = (c.textContent || '').trim().split(/\s+/).filter(Boolean);
+    if (!w.length) { c.remove(); return; }
+    if (w.length > left) { c.textContent = w.slice(0, left).join(' ') + '\u2026'; left = 0; } else left -= w.length;
+  });
+  return d;
+}
 function blocksEl(a, limit) {
   const d = document.createElement('div'); d.innerHTML = clean(bodyOf(a).html);
   let i = 0; [...d.children].forEach(c => { c.setAttribute('data-bi', i++); });
@@ -101,8 +113,9 @@ async function counts(ids) {
 let CNT = { lk: {}, myLk: new Set(), cm: {}, rs: {}, myRs: new Set() };
 const mergeC = o => { ['lk', 'cm', 'rs'].forEach(k => Object.assign(CNT[k], o[k])); o.myLk.forEach(x => CNT.myLk.add(x)); o.myRs.forEach(x => CNT.myRs.add(x)); };
 async function getArticle(id) {
-  if (A[id] && A[id].body) return A[id];
+  if (A[id] && A[id].body) return gone(A[id]) && A[id].uid !== ME ? null : A[id];
   const r = await sb.from('articles').select(COLS).eq('id', id).maybeSingle();
+  if (gone(r.data) && r.data.uid !== ME) return null;
   if (r.data) A[id] = r.data; return r.data;
 }
 
@@ -138,10 +151,10 @@ async function home() {
   const [a, r] = await Promise.all([
     sb.from('articles').select(COLS).eq('status', 'live').order('published_at', { ascending: false }).limit(30),
     sb.from('article_restacks').select('article_id,uid,created_at').order('created_at', { ascending: false }).limit(30)]);
-  const arts = a.data || []; arts.forEach(x => A[x.id] = x);
+  const arts = (a.data || []).filter(x => !gone(x)); arts.forEach(x => A[x.id] = x);
   const rs = (r.data || []).filter(x => x.uid !== ME || true);
   const miss = [...new Set(rs.map(x => x.article_id).filter(id => !A[id]))];
-  if (miss.length) { const m = await sb.from('articles').select(COLS).in('id', miss); (m.data || []).forEach(x => A[x.id] = x); }
+  if (miss.length) { const m = await sb.from('articles').select(COLS).in('id', miss); (m.data || []).filter(x => !gone(x)).forEach(x => A[x.id] = x); }
   const items = arts.map(x => ({ a: x, t: x.published_at }));
   rs.forEach(x => { if (A[x.article_id]) items.push({ a: A[x.article_id], t: x.created_at, by: x.uid }); });
   items.sort((p, q) => new Date(q.t) - new Date(p.t));
@@ -191,10 +204,10 @@ function wirePost(el) {
 }
 /* text pages: the article flows into columns; each card shows one column (like Substack) */
 function buildPages(el, a) {
-  const trk = $('.trk', el), MAXP = 8;
+  const trk = $('.trk', el), MAXP = 1;
   const probe = document.createElement('a'); probe.className = 'card pg'; trk.appendChild(probe);
   const stepW = probe.offsetWidth; probe.remove();
-  const src = blocksEl(a, 40);
+  const src = snipEl(a, 45);
   const make = i => { const c = document.createElement('a'); c.className = 'card pg'; c.dataset.pi = i; const f = document.createElement('div'); f.className = 'pgf'; f.style.width = stepW * MAXP + 'px'; f.style.columnCount = MAXP; f.style.columnWidth = 'auto'; f.style.left = (-i * stepW) + 'px'; f.innerHTML = src.innerHTML; $$('figure.aud,.poll,details', f).forEach(x => { x.replaceWith(Object.assign(document.createElement('p'), { textContent: x.matches('.poll') ? 'Poll: ' + (x.dataset.q || '') : x.matches('details') ? ($('summary', x) || {}).textContent || '' : '♪ ' + (x.dataset.title || 'Audio') })); }); $$('video', f).forEach(v => v.remove()); c.appendChild(f); return c; };
   const first = make(0); trk.appendChild(first);
   const f0 = $('.pgf', first);
@@ -310,7 +323,7 @@ async function archive() {
   setNav('archive');
   main.innerHTML = '<div class="col"><div class="top"><div class="htitle">Archive</div><div class="tabs"><button data-t="latest">Latest</button><button data-t="top">Top</button><button data-t="talk">Discussions</button></div></div><div id="arch"><div class="empty">Loading…</div></div></div><aside class="side"></aside>';
   const r = await sb.from('articles').select('id,uid,title,subtitle,cover,words,published_at,expires_at').eq('status', 'live').neq('kind', 'post').order('published_at', { ascending: false }).limit(500);
-  const arts = r.data || []; arts.forEach(a => { A[a.id] = Object.assign(A[a.id] || {}, a); });
+  const arts = (r.data || []).filter(a => !gone(a)); arts.forEach(a => { A[a.id] = Object.assign(A[a.id] || {}, a); });
   mergeC(await counts(arts.map(a => a.id)));
   const draw = () => {
     $$('.tabs button', main).forEach(b => b.classList.toggle('on', b.dataset.t === ARCH));
@@ -323,9 +336,12 @@ async function archive() {
 }
 function rowHtml(a) {
   return '<div class="arow" data-id="' + a.id + '" style="' + accVars(a.uid) + '"><div class="at"><div class="an">' + esc(nm(a.uid)) + '</div><h3>' + esc(a.title || 'Untitled') + '</h3>' + (a.subtitle ? '<p>' + esc(a.subtitle) + '</p>' : '') +
-    '<div class="am"><span>' + esc(longDate(a.published_at || a.created_at)) + '</span><span>' + ic('heart') + fmtN(CNT.lk[a.id] || 0) + '</span><span>' + ic('msg') + fmtN(CNT.cm[a.id] || 0) + '</span>' + (a.expires_at ? '<span>' + ic('hour') + 'disappears ' + ago2(a.expires_at) + '</span>' : '') + '</div></div>' +
+    '<div class="am"><span>' + esc(longDate(a.published_at || a.created_at)) + '</span><span>' + ic('heart') + fmtN(CNT.lk[a.id] || 0) + '</span><span>' + ic('msg') + fmtN(CNT.cm[a.id] || 0) + '</span>' + (a.expires_at ? '<span>' + ic('hour') + expLbl(a.expires_at) + '</span>' : '') + '</div></div>' +
     (a.cover && mediaOK(a.cover) ? '<img class="ath" src="' + esc(a.cover) + '" alt="">' : '') + '</div>';
 }
+/* an article set to disappear: gone once its time has passed (only the writer still sees it, marked as disappeared) */
+function gone(a) { return !!(a && a.expires_at && new Date(a.expires_at) <= Date.now()); }
+function expLbl(t) { return new Date(t) <= Date.now() ? 'disappeared' : 'disappears ' + ago2(t); }
 function ago2(t) { const s = (new Date(t) - Date.now()) / 1000; if (s < 3600) return 'in ' + Math.max(1, Math.round(s / 60)) + 'm'; if (s < 86400) return 'in ' + Math.round(s / 3600) + 'h'; return 'in ' + Math.round(s / 86400) + 'd'; }
 
 /* ---------- search ---------- */
@@ -333,7 +349,7 @@ async function search() {
   setNav('search');
   main.innerHTML = '<div class="col"><div class="top"><div class="htitle">Search</div><label class="srch">' + ic('search') + '<input id="sq" placeholder="Search articles and writers" autocomplete="off"></label></div><div id="sres"></div></div><aside class="side"></aside>';
   const r = await sb.from('articles').select('id,uid,title,subtitle,cover,words,published_at,expires_at').eq('status', 'live').neq('kind', 'post').order('published_at', { ascending: false }).limit(500);
-  const arts = r.data || []; const inp = $('#sq'); inp.focus();
+  const arts = (r.data || []).filter(a => !gone(a)); const inp = $('#sq'); inp.focus();
   const draw = () => {
     const q = inp.value.trim().toLowerCase(), out = $('#sres');
     if (!q) { out.innerHTML = '<div class="empty">Type a title, a word, or someone’s name.</div>'; return; }
@@ -352,7 +368,7 @@ async function writer(u) {
   main.innerHTML = '<div class="col wp" style="' + accVars(u) + '">' + (p.banner && mediaOK(p.banner) ? '<div class="wban" style="background-image:url(\'' + esc(p.banner) + '\')"></div>' : '') + avs(u, 80, 'av wav') + '<h1>' + esc(nm(u)) + '</h1>' + (p.bio ? '<div class="wbio">' + esc(String(p.bio).replace(/<[^>]+>/g, '')) + '</div>' : '') + (u === ME ? '<button class="btn sm" data-new>' + ic('edit') + 'Write</button>' : '') + '<div id="wl"><div class="empty">Loading…</div></div></div><aside class="side"></aside>';
   const nb = $('[data-new]', main); if (nb) nb.onclick = () => go('new');
   const r = await sb.from('articles').select('id,uid,title,subtitle,cover,words,status,published_at,created_at,updated_at,expires_at').eq('uid', u).neq('kind', 'post').order('updated_at', { ascending: false }).limit(300);
-  const all = r.data || []; all.forEach(a => { A[a.id] = Object.assign(A[a.id] || {}, a); });
+  const all = (r.data || []).filter(a => u === ME || !gone(a)); all.forEach(a => { A[a.id] = Object.assign(A[a.id] || {}, a); });
   const live = all.filter(a => a.status === 'live').sort((x, y) => new Date(y.published_at) - new Date(x.published_at)), dr = all.filter(a => a.status !== 'live');
   const card = a => '<div class="gi" data-id="' + a.id + '" data-d="' + (a.status !== 'live' ? 1 : '') + '">' + (a.cover && mediaOK(a.cover) ? '<div class="gc" style="background-image:url(\'' + esc(a.cover) + '\')"></div>' : '<div class="gc txt">' + esc(a.title || 'Untitled') + '</div>') + '<h5>' + esc(a.title || 'Untitled') + '</h5><small>' + (a.status === 'live' ? esc(ago(a.published_at)) + (a.words ? ' · ' + mins(a.words) + ' min read' : '') : 'Draft · edited ' + esc(ago(a.updated_at))) + '</small></div>';
   $('#wl').innerHTML = (live.length ? '<div class="lbl">Articles</div><div class="grid">' + live.map(card).join('') + '</div>' : '<div class="empty"><b>No articles yet</b>' + (u === ME ? 'Your articles will show here.' : esc(nm(u)) + ' hasn’t posted one yet.') + '</div>') + (dr.length ? '<div class="lbl" style="margin-top:24px">Drafts (only you see these)</div><div class="grid">' + dr.map(card).join('') + '</div>' : '');
@@ -411,7 +427,7 @@ async function openReader(id, at) {
     '<div class="rcol">' + (pr.header && pr.header.img && mediaOK(pr.header.img) ? '<div class="rhead"><img src="' + esc(pr.header.img) + '" alt=""></div>' : '') +
     (a.kind === 'post' ? '<div class="rby npost">' + avs(a.uid, 40) + '<div><div class="bn" style="font:600 15px/20px var(--sans);text-transform:none;letter-spacing:0"><a href="#@' + esc(nm(a.uid)) + '">' + esc(nm(a.uid)) + '</a></div><div class="bd" style="text-transform:none;letter-spacing:0;font:13px/18px var(--sans)">' + esc(ago(a.published_at)) + '</div></div></div><div class="abody nbody">' + d.innerHTML + '</div></div><div class="cmts" id="cmts"></div></div>' : '') +
     (a.kind === 'post' ? '' : '<div class="rpub">' + esc(nm(a.uid)) + '</div><h1 class="rtitle">' + esc(a.title || 'Untitled') + '</h1>' + (a.subtitle ? '<p class="rsub">' + esc(a.subtitle) + '</p>' : '') +
-    '<div class="rby rby2"><div><div class="bn">' + by.map(u => '<a href="#@' + esc(nm(u)) + '">' + esc(nm(u)) + '</a>').join(', ') + '</div><div class="bd">' + esc(longDate(a.published_at || a.updated_at)) + (a.status !== 'live' ? ' · DRAFT' : '') + (a.expires_at ? '<span class="exp">' + ic('hour') + 'disappears ' + ago2(a.expires_at) + '</span>' : '') + '</div></div><span class="avs">' + by.map(u => avs(u, 30)).join('') + '</span></div>' +
+    '<div class="rby rby2"><div><div class="bn">' + by.map(u => '<a href="#@' + esc(nm(u)) + '">' + esc(nm(u)) + '</a>').join(', ') + '</div><div class="bd">' + esc(longDate(a.published_at || a.updated_at)) + (a.status !== 'live' ? ' · DRAFT' : '') + (a.expires_at ? '<span class="exp">' + ic('hour') + expLbl(a.expires_at) + '</span>' : '') + '</div></div><span class="avs">' + by.map(u => avs(u, 30)).join('') + '</span></div>' +
     '<hr class="rhr"><div class="abody">' + d.innerHTML + '</div>' +
     (b.notes && b.notes.length ? '<div class="fns"><ol>' + b.notes.map((n, i) => '<li id="fn' + (i + 1) + '">' + clean(n) + '</li>').join('') + '</ol></div>' : '') +
     (pr.footer && pr.footer.html ? '<div class="rfoot abody">' + clean(pr.footer.html) + '</div>' : '') +
@@ -441,6 +457,13 @@ async function openReader(id, at) {
   };
   comments(a);
   const reveal = () => requestAnimationFrame(() => rd.classList.remove('rin'));
+  if (at === 'c') {
+    /* pictures above the comments load after the jump and push them down, so keep the comments at the top until she scrolls */
+    let moved = false; const stop = () => { moved = true; }, again = () => { if (!moved && RA === id) jump('c', true); };
+    ['touchstart', 'wheel', 'keydown'].forEach(t => sc.addEventListener(t, stop, { passive: true, once: true }));
+    rd.addEventListener('load', again, true); [200, 500, 1000, 2000, 3500].forEach(t => setTimeout(again, t));
+    setTimeout(() => rd.removeEventListener('load', again, true), 4000);
+  }
   if (at != null) requestAnimationFrame(() => setTimeout(() => { const el = jump(at, true); reveal(); if (el) setTimeout(() => flash(el), 300); }, 60)); else { sc.scrollTop = 0; reveal(); }
 }
 function bioHtml(a) {
@@ -449,7 +472,8 @@ function bioHtml(a) {
 }
 function jump(at, quiet) {
   const el = at === 'c' ? $('#cmts', rd) : $('.abody [data-bi="' + at + '"]', rd), sc = $('.rscroll', rd); if (!el || !sc) return null;
-  const top = el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - 120;
+  const bar = $('.rbar', rd), off = at === 'c' ? (bar ? bar.offsetHeight + 8 : 60) : 120;
+  const top = el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - off;
   sc.scrollTop = Math.max(0, top); if (at === 'c') return null; if (!quiet) flash(el); return el;
 }
 function flash(el) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 2300); }

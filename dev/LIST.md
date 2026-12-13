@@ -415,3 +415,16 @@
 - IM tab: green AIM buddy box replaced with iMessage-style chat list: picture (fav pixel heart on the corner, green/yellow status dot), name (moon if away), time of last message + chevron, gray last-message preview (Photo / Voice message / Video message / file name / text), thin lines between rows. Chats newest first, then friends with no chat (online first). Message requests at the top with Decline / Accept. Desk buddy list unchanged. LIVE.
 - Pull down to refresh (ref: her Google app screenshot): gray iOS spinner, page moves down, reloads that screen, stays on it. Home, Boards, IM list, Activity, blog, Read feed. Not inside an open chat, sheet, the article reader or the editor. LIVE.
 - WAITING on her: Edit Profile 3 lines (keep/move/swap); Activity top-right picture (coordinator asked).
+
+## Dec 13 batch (her "Yes, fix it" 20:39 + 20:41/20:42 messages; phone only unless noted)
+- IM chat list: white page behind the list (names were dark on plum), profile pictures show (were collapsed). 
+- Read comments jump: "N Comments" lands at the top under the bar, stays there while pictures above it load (they used to push it down).
+- Blog back button: its own row above the page, never on top of the content.
+- Blog = the desk's own blog page (away://blog): picture, "X's Blog", N entries, where they live, Online/Away/Last Login + friends + status on the right, "This is your page" (yours), entries. Your own blog keeps the entry form at the top. Before this, the phone blog was the desk PROFILE page (wrong page).
+- Activity / overview blog tap opens that blog scrolled to that exact entry (stays there while pictures load).
+- Profile page copy (About/Friends/Photos/Likes/Comments): About box, links and Activity only under About (desk has them in a side column beside every tab; stacked on phone they sat above every tab). Not opened from anywhere right now; asked where it should open from.
+- + menu rows 62px apart like her ref. Profile sheet grabber = gray line.
+- #37 offline rule (phone + desk board profile panel): seen more than 30 min ago = offline, no away message. Away only while seen in the last 30 min.
+- Read feed cards: only the start (about 45 words, one page) then Keep reading / N min read. Was up to 8 pages = the whole article.
+- Articles set to disappear: they now go away when their time is up (feed, archive, search, profiles, Activity, overview, desk follow alerts). Label said "disappears in 1m" forever because a past time counted as 1 minute. The writer still sees theirs marked "disappeared".
+- Found, not changed: the Settings preview text "The bus was late again... grey-pink thing" (she called it cheesy).
