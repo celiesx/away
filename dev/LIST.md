@@ -454,4 +454,8 @@
 - Heart on the round pic in the chat header sits fully inside the header now (was cut off at the top).
 - A time line with no messages under it (after Delete for you) goes away, like iMessage. Kimchi's test bubble wasn't a bug: she deleted it.
 - (her 22:37) No group chats in IM on purpose (groups are boards, DRRR style). The + menu has a Group chat row that opens a New board sheet with private already ticked. The phone had no make-a-board screen, so the sheet is a plain copy of the desk's form (Name, About, Rules, Tags, Colour, Profile tag, keep, private). Not copied: the profile tag badge upload (desk only for now).
-- (her 22:37) "add people even if they're not friends": NOT built yet. How it works today: there's no way to add or invite anyone to a private board. People find it in the board list and ask to join; only the board's maker can say yes or no. Asking isn't limited to friends. Waiting on her answer about people with friends-only on.
+- (her 22:37-22:38) Add people to a private board, friends or not, and they get an invite first (her "get an invite first and then join"). Before this there was no way to add anyone: people could only ask to join and the maker said yes or no (not limited to friends).
+  - Phone: board info (maker of a private board) has Add people (search everyone on Away) and an Invited list with cancel. Making a board from Group chat opens Add people right after.
+  - Invite shows on phone Home overview (top of Messages, Join / ×) and on the desk bell > Friend requests under "Board invites" (Join / ×), counted in the bell number. The desk's locked private board also says "[maker] invited you. join / no thanks".
+  - Database: new status 'invited', invite_to_board (maker only) and answer_invite (the invited person only). If someone already asked to join, adding them just lets them in. The maker's yes button no longer applies to invites.
+  - Not done: an Add people button on the desk board (phone only for now).

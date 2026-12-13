@@ -743,28 +743,35 @@ body.th-pen .cmp{background:var(--cmpb)}body.th-pen .cmp .ib:not(.snd){color:var
 #imc .impill .imsm svg{width:24px;height:24px}
 #imc .impill .imsend{margin-left:4px}
 /* New board sheet: plain copy of the desk's make-a-board form. The + menu's Group chat opens it with private ticked (no group chats in IM on purpose, groups are boards) */
-#bnw{position:fixed;inset:0;z-index:9600;opacity:0;transition:opacity .18s}
-#bnw.on{opacity:1}
-#bnw .hxbg{position:absolute;inset:0;background:rgba(0,0,0,.25)}
-#bnw .bns{position:absolute;left:0;right:0;bottom:0;max-height:86vh;overflow:auto;background:#fff;border-radius:18px 18px 0 0;padding:14px 18px calc(var(--safe-b) + 12px);box-sizing:border-box;transform:translateY(20px);transition:transform .2s}
-#bnw.on .bns{transform:none}
-#bnw .bnh{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}
-#bnw .bnh b{font-size:17px;color:#1c1c1e}
-#bnw .bnh button{font-size:16px;color:#8e8e93;padding:4px 0}
-#bnw .bnn{font-size:13px;color:#8e8e93;margin:0 0 10px}
-#bnw label{display:block;font-size:13px;color:#3a3a3c;margin:10px 0 0}
-#bnw label small{color:#8e8e93}
-#bnw input[type=text],#bnw textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;border:1px solid #d1d1d6;border-radius:10px;padding:9px 11px;font:16px/20px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#1c1c1e;background:#fff}
-#bnw textarea{height:64px;resize:none}
-#bnw .bnsw{display:inline-block;width:20px;height:20px;border-radius:50%;vertical-align:middle;margin-left:8px;box-shadow:0 0 0 .5px rgba(0,0,0,.15)}
-#bnw .bnpal{display:none;margin-top:6px}
-#bnw .bnpal.on{display:block}
-#bnw .bnpal small{display:block;font-size:11px;color:#8e8e93;margin:6px 0 3px}
-#bnw .bnpal i{display:inline-block;width:26px;height:26px;border-radius:50%;margin:0 6px 4px 0;box-shadow:0 0 0 .5px rgba(0,0,0,.12)}
-#bnw .bnpal i.on{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #1c1c1e}
-#bnw label.bnck{display:flex;align-items:flex-start;gap:8px;font-size:15px;color:#1c1c1e;margin-top:12px}
-#bnw label.bnck input{margin-top:3px}
-#bnw .bnsave{display:block;width:100%;margin-top:16px;padding:12px;border-radius:12px;background:var(--mp1,#c06c8e);color:#fff;font-size:16px;font-weight:600;text-align:center}
+:is(#bnw,#bnad){position:fixed;inset:0;z-index:9600;opacity:0;transition:opacity .18s}
+:is(#bnw,#bnad).on{opacity:1}
+:is(#bnw,#bnad) .hxbg{position:absolute;inset:0;background:rgba(0,0,0,.25)}
+:is(#bnw,#bnad) .bns{position:absolute;left:0;right:0;bottom:0;max-height:86vh;overflow:auto;background:#fff;border-radius:18px 18px 0 0;padding:14px 18px calc(var(--safe-b) + 12px);box-sizing:border-box;transform:translateY(20px);transition:transform .2s}
+:is(#bnw,#bnad).on .bns{transform:none}
+:is(#bnw,#bnad) .bnh{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}
+:is(#bnw,#bnad) .bnh b{font-size:17px;color:#1c1c1e}
+:is(#bnw,#bnad) .bnh button{font-size:16px;color:#8e8e93;padding:4px 0}
+:is(#bnw,#bnad) .bnn{font-size:13px;color:#8e8e93;margin:0 0 10px}
+:is(#bnw,#bnad) label{display:block;font-size:13px;color:#3a3a3c;margin:10px 0 0}
+:is(#bnw,#bnad) label small{color:#8e8e93}
+:is(#bnw,#bnad) input[type=text],#bnw textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;border:1px solid #d1d1d6;border-radius:10px;padding:9px 11px;font:16px/20px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#1c1c1e;background:#fff}
+:is(#bnw,#bnad) textarea{height:64px;resize:none}
+:is(#bnw,#bnad) .bnsw{display:inline-block;width:20px;height:20px;border-radius:50%;vertical-align:middle;margin-left:8px;box-shadow:0 0 0 .5px rgba(0,0,0,.15)}
+:is(#bnw,#bnad) .bnpal{display:none;margin-top:6px}
+:is(#bnw,#bnad) .bnpal.on{display:block}
+:is(#bnw,#bnad) .bnpal small{display:block;font-size:11px;color:#8e8e93;margin:6px 0 3px}
+:is(#bnw,#bnad) .bnpal i{display:inline-block;width:26px;height:26px;border-radius:50%;margin:0 6px 4px 0;box-shadow:0 0 0 .5px rgba(0,0,0,.12)}
+:is(#bnw,#bnad) .bnpal i.on{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #1c1c1e}
+:is(#bnw,#bnad) label.bnck{display:flex;align-items:flex-start;gap:8px;font-size:15px;color:#1c1c1e;margin-top:12px}
+:is(#bnw,#bnad) label.bnck input{margin-top:3px}
+:is(#bnw,#bnad) .bnsave{display:block;width:100%;margin-top:16px;padding:12px;border-radius:12px;background:var(--mp1,#c06c8e);color:#fff;font-size:16px;font-weight:600;text-align:center}
+#bnad .bnq{display:block;width:100%;box-sizing:border-box;margin:0 0 8px;border:1px solid #d1d1d6;border-radius:10px;padding:9px 11px;font:16px/20px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+#bnad .bns{height:80vh}
+#bnad .bnr{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:.5px solid #e5e5ea}
+#bnad .bnr .fpic{width:36px;height:36px;border-radius:50%;flex:none;background:#ddd center/cover no-repeat}
+#bnad .bnr b{flex:1;min-width:0;font-weight:500;font-size:16px;color:#1c1c1e;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bnad .bnadd{border-radius:14px;padding:6px 14px;font:600 14px -apple-system,system-ui,sans-serif;background:var(--mp1,#c06c8e);color:#fff}
+#bnad .bnin{font-size:14px;color:#8e8e93}
 /* hold a message: emoji bar + menu over a soft blurred tint of your theme color */
 #hx{position:fixed;inset:0;z-index:9500;opacity:0;transition:opacity .18s;-webkit-user-select:none;user-select:none;--mb:color-mix(in srgb,var(--mp2,#eba0bf) 36%,#fff);--tb:color-mix(in srgb,var(--op2,#c7c7cc) 14%,#f2f2f5)}
 #hx.on{opacity:1}
@@ -1408,7 +1415,8 @@ async function overview(){const since=new Date(Date.now()-48*3600e3).toISOString
   FOLS.length?sb.from('blog_posts').select('id,uid,title,created_at').in('uid',FOLS).gt('created_at',since).order('created_at',{ascending:false}).limit(6):{data:[]},
   FOLS.length?sb.from('articles').select('id,uid,title,published_at').in('uid',FOLS).eq('status','live').or('expires_at.is.null,expires_at.gt.'+new Date().toISOString()).eq('kind','article').gt('published_at',since).order('published_at',{ascending:false}).limit(6):{data:[]},
   sb.from('dm_requests').select('id,sender,body,created_at').eq('recipient',ME.id).eq('status','pending').order('created_at',{ascending:false}).limit(10)]);
- const ids=new Set();((rq&&rq.data)||[]).forEach(m=>ids.add(m.sender));(msg.data||[]).forEach(m=>ids.add(m.sender));(bp.data||[]).forEach(m=>ids.add(m.uid));(ar.data||[]).forEach(m=>ids.add(m.uid));
+ let INV=[];try{const b=await sb.from('board_members').select('channel,created_at').eq('member',ME.id).eq('status','invited').order('created_at',{ascending:false}).limit(10);const L=(b&&b.data)||[];if(L.length){const c=await sb.from('channels').select('id,name,created_by').in('id',L.map(x=>x.channel));const C=new Map(((c&&c.data)||[]).map(x=>[x.id,x]));INV=L.map(x=>Object.assign({},x,{ch:C.get(x.channel)})).filter(x=>x.ch)}}catch(e){}
+ const ids=new Set();INV.forEach(x=>ids.add(x.ch.created_by));((rq&&rq.data)||[]).forEach(m=>ids.add(m.sender));(msg.data||[]).forEach(m=>ids.add(m.sender));(bp.data||[]).forEach(m=>ids.add(m.uid));(ar.data||[]).forEach(m=>ids.add(m.uid));
  const prof=new Map();if(ids.size){const{data}=await sb.from('profiles').select('id,sn,avatar').in('id',[...ids]);(data||[]).forEach(p=>prof.set(p.id,p))}
  const av=async(el,p)=>{const u=p&&await picUrl(p.avatar);if(u)el.style.backgroundImage='url("'+u+'")'};
  const fill=(box,rows,empty)=>{box.innerHTML=rows.length?rows.map(r=>r.h).join(''):'<div class="none">'+empty+'</div>';box.querySelectorAll('.av[data-u]').forEach(e=>av(e,prof.get(e.dataset.u)))};
@@ -1416,7 +1424,9 @@ async function overview(){const since=new Date(Date.now()-48*3600e3).toISOString
  const per=new Map();(msg.data||[]).forEach(m=>{if(!per.has(m.sender))per.set(m.sender,{m,n:0});per.get(m.sender).n++});
  const mr=[...per.values()].slice(0,4).map(({m,n})=>{const p=prof.get(m.sender)||{};const txt=m.kind==='msg'?(m.body==='(voicemail)'?'Voice message':m.body):(m.body||'Sent something');return {h:'<div class="row tap" data-im="'+esc(m.sender)+'"><i class="av" data-u="'+esc(m.sender)+'"></i><div><b>'+esc(p.sn||'someone')+(n>1?' <span style="color:#8e8e93;font-weight:400">· '+n+'</span>':'')+'</b><p>'+esc(txt||'')+'</p></div><time>'+ago(m.created_at)+'</time></div>'}});
  const RQ=(rq&&rq.data)||[],rqr=RQ.map(r=>{const p=prof.get(r.sender)||{};return {h:'<div class="row rq" data-rq="'+esc(r.id)+'" data-u="'+esc(r.sender)+'"><i class="av" data-u="'+esc(r.sender)+'"></i><div><b>'+esc(p.sn||'someone')+' <span style="color:#8e8e93;font-weight:400">· message request</span></b><p>'+esc(r.body||'')+'</p></div><span class="rqb"><button class="rqa">Accept</button><button class="rqd" aria-label="Decline">×</button></span></div>'}});
- fill($('ovMsg'),rqr.concat(mr),'No new messages');const nm=(msg.data||[]).length+RQ.length;
+ const ivr=INV.map(x=>{const p=prof.get(x.ch.created_by)||{};return {h:'<div class="row rq" data-inv="'+esc(x.channel)+'"><i class="av" data-u="'+esc(x.ch.created_by)+'"></i><div><b>'+esc(p.sn||'someone')+' <span style="color:#8e8e93;font-weight:400">· board invite</span></b><p>invited you to '+esc(bnm(x.ch.name))+' (private board)</p></div><span class="rqb"><button class="rqa">Join</button><button class="rqd" aria-label="No thanks">×</button></span></div>'}});
+ fill($('ovMsg'),ivr.concat(rqr,mr),'No new messages');const nm=(msg.data||[]).length+RQ.length+INV.length;
+ $('ovMsg').querySelectorAll('[data-inv]').forEach(el=>{const id=el.dataset.inv;const act=async ok=>{el.querySelectorAll('button').forEach(b=>b.disabled=true);const{error}=await sb.rpc('answer_invite',{p_channel:id,p_ok:ok});if(error){el.querySelectorAll('button').forEach(b=>b.disabled=false);toast('That didn\u2019t go through');return}el.querySelector('.rqb').remove();el.querySelector('p').textContent=ok?'You joined':'No thanks';if(ok){try{await boardsLoad()}catch(e){}openBoard(id)}};el.querySelector('.rqa').onclick=()=>act(true);el.querySelector('.rqd').onclick=()=>act(false)});
  $('ovMsg').querySelectorAll('.rq').forEach(el=>{const r=RQ.find(x=>String(x.id)===el.dataset.rq);if(!r)return;const n=(prof.get(r.sender)||{}).sn||'them';
   const act=async ok=>{el.querySelectorAll('button').forEach(b=>b.disabled=true);const{error}=await sb.from('dm_requests').update({status:ok?'accepted':'denied'}).eq('id',r.id);
    if(error){el.querySelectorAll('button').forEach(b=>b.disabled=false);toast('That didn\u2019t go through');return}
@@ -1521,6 +1531,7 @@ function bxDrop(k){
  if(k==='pins')return BX.pins.map(p=>'<div class="bxpp"><div>'+bxWho(p.author)+'<small>'+bxD(p.created_at)+'</small><a class="bxun" data-unpin="'+esc(p.id)+'">unpin</a></div>'+(p.body?'<p>'+fmt(p.body).tx+'</p>':'')+(p.image?'<img class="bxpi" data-pimg="'+esc(p.image)+'" alt="">':'')+'</div>').join('')||'<div class="bxpe">nothing pinned</div>';
  if(k==='links')return bxLinks().map(x=>'<div class="bxpl2"><a href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.u)+'</a><small>'+esc(bxSn(x.m.sender))+' · '+bxD(x.m.created_at)+'</small></div>').join('')||'<div class="bxpe">no links yet</div>';
  if(k==='files')return bxFiles().map(m=>'<div class="bxpl2"><a data-file="'+esc(m.image)+'" target="_blank" rel="noopener">'+esc(m.file_name||'photo')+'</a><small>'+esc(bxSn(m.sender))+' · '+bxD(m.created_at)+'</small></div>').join('')||'<div class="bxpe">no files yet</div>';
+ if(k==='inv')return BX.bm.filter(x=>x.status==='invited').map(x=>'<div class="bxpr">'+bxAv(x.member,'bxsi')+bxWho(x.member)+'<small>invited, waiting <a class="bxno" data-no="'+esc(x.member)+'">cancel</a></small></div>').join('')||'<div class="bxpe">no one yet</div>';
  if(k==='reqs')return BX.bm.filter(x=>x.status==='pending').map(x=>'<div class="bxpr">'+bxAv(x.member,'bxsi')+bxWho(x.member)+'<small><a class="bxyes" data-ok="'+esc(x.member)+'">yes</a> &nbsp;<a class="bxno" data-no="'+esc(x.member)+'">no</a></small></div>').join('');return ''}
 function bxProf(u){const P=bxP(u),seen=BX.seen.find(x=>x.member===u),sub=BX.subs.some(x=>x.member===u),ls=P.last_seen?Date.now()-new Date(P.last_seen).getTime():1e12,here=(seen&&bxHere(seen))||ls<5*60e3,st=PRES?pcSt(u,P):(here||ls<30*60e3)?(P.away_on?'away':here?'on':'idle'):'off',col=bxCol(u),pc=bxPc(u);
  const ico=st==='away'?'<svg viewBox="0 0 24 24" class="bxmoon"><path fill="#f2b84b" d="M21 14.2A9 9 0 0 1 9.8 3 9 9 0 1 0 21 14.2z"/></svg>':'<i class="bxsq '+st+'"></i>';
@@ -1530,6 +1541,7 @@ function bxDraw(){const c=BX.ch||{},own=!!c.created_by&&c.created_by===ME.id,act
  let h='';if(BX.who)h=bxProf(BX.who);else{
   if(c.announce||own)h+='<div class="bxbox"><div class="bxbh"><span>Announcements</span>'+(own?'<a data-ann="1">'+(c.announce?'edit':'post one')+'</a>':'')+'</div>'+(c.announce?'<div class="bxann">'+bxAv(c.created_by,'bxav')+'<p>'+fmt(c.announce).tx+'</p></div><div class="bxannd">'+bxWho(c.created_by)+' '+(c.announce_at?bxD(c.announce_at):'')+'</div>':'')+'</div>';
   if(reqs.length)h+='<div class="bxbox">'+row('reqs','Asking to join',reqs.length)+'</div>';
+  if(own&&c.private)h+='<div class="bxbox"><a class="bxrow" data-addp="1"><span>Add people</span><b></b><i>+</i></a>'+row('inv','Invited',BX.bm.filter(x=>x.status==='invited').length)+'</div>';
   h+='<div class="bxbox">'+row('act','Activity',act.length)+(act.length?'<div class="bxacts">'+act.slice(0,10).map(x=>bxAv(x.member,'bxsi'+(bxHere(x)?' here':''))).join('')+'</div>':'')+row('pins','Pins',BX.pins.length)+row('links','Links',bxLinks().length)+row('files','Files',bxFiles().length)+'</div>'}
  const el=$('bxIn');el.innerHTML=h;bxWire(el)}
 function bxWire(el){
@@ -1542,6 +1554,7 @@ function bxWire(el){
  const uw=el.querySelector('[data-unwho]');if(uw)uw.onclick=()=>{BX.who=null;bxDraw()};
  el.querySelectorAll('[data-unpin]').forEach(a=>a.onclick=async()=>{const{data,error}=await sb.rpc('unpin',{p_pin:a.dataset.unpin});if(error)toast('Couldn’t unpin that');else if(data&&typeof data==='string')sb.storage.from('media').remove([data]).catch(()=>{});if(await bxLoad())bxDraw()});
  el.querySelectorAll('[data-ok],[data-no]').forEach(b=>b.onclick=async()=>{const{error}=await sb.rpc('answer_join',{p_channel:BX.ch.id,p_member:b.dataset.ok||b.dataset.no,p_ok:!!b.dataset.ok});if(error)toast('Couldn’t do that');if(await bxLoad())bxDraw()});
+ const ap=el.querySelector('[data-addp]');if(ap)ap.onclick=()=>bnAdd(BX.ch.id);
  const an=el.querySelector('[data-ann]');if(an)an.onclick=()=>{const box=an.closest('.bxbox');if(box.querySelector('textarea'))return;const c=BX.ch,t=document.createElement('div');t.className='bxanned';t.innerHTML='<textarea maxlength="600"></textarea><div><a data-s="1">post</a><a data-c="1">cancel</a>'+(c.announce?'<a data-r="1">remove</a>':'')+'</div>';box.append(t);const ta=t.querySelector('textarea');ta.value=c.announce||'';ta.focus();
   const save=async v=>{const{error}=await sb.from('channels').update({announce:v||null}).eq('id',c.id);if(error)toast('Couldn’t save that');if(await bxLoad())bxDraw()};t.querySelector('[data-s]').onclick=()=>save(ta.value.trim());t.querySelector('[data-c]').onclick=()=>t.remove();const rm=t.querySelector('[data-r]');if(rm)rm.onclick=()=>save('')}}
 async function bxOpen(on){const w=$('bxW'),bg=$('bxBg');if(on===BX.on)return;BX.on=on;
@@ -2172,6 +2185,16 @@ document.querySelectorAll('#imc .imlinks [data-l]').forEach(a=>a.onclick=()=>{co
  document.addEventListener('pointerdown',e=>{if(!e.target.closest('#imc .implm,#imPlus'))plClose()},true);
  fi.onchange=()=>{const f=fi.files[0];fi.value='';imFile(f)}}
 /* phone voice, video and Shared stuff messages (same as desk: media bucket, then a message row) */
+/* Add people to a private board (anyone on Away, friends or not). They get an invite on Home and only join after they say yes */
+async function bnAdd(ch){if(!ch||$('bnad'))return;const ov=document.createElement('div');ov.id='bnad';
+ ov.innerHTML='<div class="hxbg"></div><div class="bns"><div class="bnh"><b>Add people</b><button class="x">Done</button></div><p class="bnn">Anyone on Away, friends or not. They get an invite and join once they say yes.</p><input type="text" class="bnq" placeholder="Search names"><div class="bnl"><div class="bnn">Loading&hellip;</div></div></div>';
+ document.body.append(ov);requestAnimationFrame(()=>ov.classList.add('on'));const cl=()=>{ov.classList.remove('on');setTimeout(()=>ov.remove(),200);try{bxLoad().then(ok=>{if(ok)bxDraw()})}catch(e){}};ov.querySelector('.hxbg').onclick=cl;ov.querySelector('.x').onclick=cl;
+ const[pr,bm]=await Promise.all([sb.from('profiles').select('id,sn,avatar').order('sn').limit(400),sb.from('board_members').select('member,status').eq('channel',ch)]);
+ const ST=new Map(((bm&&bm.data)||[]).map(x=>[x.member,x.status]));const P=((pr&&pr.data)||[]).filter(x=>x.id!==ME.id&&x.sn);const L=ov.querySelector('.bnl'),q=ov.querySelector('.bnq');
+ const lab=u=>{const t=ST.get(u);return t==='approved'?'<span class="bnin">in</span>':t==='invited'?'<span class="bnin">invited</span>':'<button class="bnadd">Add</button>'};
+ const draw=()=>{const k=q.value.trim().toLowerCase(),R=P.filter(x=>!k||String(x.sn).toLowerCase().includes(k)).slice(0,60);L.innerHTML=R.length?R.map(x=>'<div class="bnr" data-u="'+esc(x.id)+'"><span class="fpic" data-pic="'+esc(x.avatar||'')+'"></span><b>'+esc(x.sn)+'</b>'+lab(x.id)+'</div>').join(''):'<div class="bnn">No one by that name</div>';try{pcPics(L)}catch(e){}
+  L.querySelectorAll('.bnadd').forEach(b=>b.onclick=async()=>{const u=b.closest('.bnr').dataset.u;b.disabled=true;const{data,error}=await sb.rpc('invite_to_board',{p_channel:ch,p_member:u});if(error){b.disabled=false;toast('That didn\u2019t go through');return}ST.set(u,data==='approved'||data==='already'?'approved':'invited');draw()})};
+ q.oninput=draw;draw()}
 /* New board (copy of the desk's make-a-board form: name, about, rules, tags, colour, profile tag, keep, private) */
 const BN_PAL={'cherry latte':['#E2B8AD','#87564B','#6D322A','#D2BDAB','#CFA195','#A59383','#C6B8AB'],'sunset field':['#CEB6C0','#BB998B','#BFB7D4','#5B6A57','#ECDCD1','#E8D0DC','#A9AC83'],'matcha strawberry':['#C66F80','#F4C7D0','#FCEBF1','#4A6644','#9FAA74','#D7DAB3','#ECE3D2'],'hello kitty':['#E6D18C','#798E61','#9FB279','#D7ACA7','#A13C36','#C1645B','#E6D2D0'],'morning mint':['#EEF1DE','#E9ECCF','#D9E4E0','#F1F0C8','#ECE9BE','#C3C7A6','#D7C59F'],'pink latte':['#FCF1F5','#F0DDE5','#F9E0EA','#FAE4E2','#FBEBF9','#FBE9F3'],'nothing hill':['#D6B1BB','#CFDBE7','#9EBDB8','#E0DABA','#C6C5DD','#9CABC8'],'kuromi':['#2B1E3D','#A38FBE','#CEB7E1','#4F2956','#3C2857','#E5CBD8'],'orange tree':['#CE6539','#86843B','#D38562','#B1B262','#9CA6D8','#CF9691'],'minty bloom':['#D8C6A0','#40413C','#ACBDB7','#676D6B','#ECE9BE','#E8D1DC'],'strawberry milk':['#F5C089','#FB8CAC','#FDA8BF','#FDC3D1','#FE4EC0','#7A3B52'].map((c,i)=>['#F5C89B','#FB8CAC','#FDA8BF','#FDC3D1','#FEE4EC','#7A3B52'][i])};
 function bnNew(o){o=o||{};if($('bnw'))return;let col='#7fbfba';const ov=document.createElement('div');ov.id='bnw';
@@ -2190,7 +2213,7 @@ function bnNew(o){o=o||{};if($('bnw'))return;let col='#7fbfba';const ov=document
   const tags=v('tags').split(',').map(x=>x.trim().slice(0,16)).filter(Boolean).slice(0,4);
   const row={name,private:q('priv').checked,topic:v('about').slice(0,500)||'',rules:v('rules').slice(0,500)||null,tags,color:col,tag_text:v('ptag').slice(0,5)||null,tag_badge:null,keep:q('keep').checked};
   const r=await sb.from('channels').insert(row).select('id').maybeSingle();if(r.error){toast(/12/.test(r.error.message||'')?'There can only be 12 boards right now.':'Couldn\u2019t save the board.');return}
-  cl();try{if(IM.u)imClose()}catch(e){}try{await boardsLoad()}catch(e){}if(r.data&&r.data.id)openBoard(r.data.id)}}
+  cl();try{if(IM.u)imClose()}catch(e){}try{await boardsLoad()}catch(e){}if(r.data&&r.data.id){openBoard(r.data.id);if(row.private)setTimeout(()=>bnAdd(r.data.id),450)}}}
 const PLI={g:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="16.5" cy="9.5" r="2.6"/><path d="M15.8 14.2c2.4-.2 4.2 1.4 4.7 4.3"/></svg>',f:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 15.5l-5-4.5-8 8"/></svg>',
  s:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 012-2h4l2 2.2h7a2 2 0 012 2V17a2 2 0 01-2 2h-13a2 2 0 01-2-2z"/></svg>',
  v:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v2.5"/></svg>',

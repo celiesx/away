@@ -8620,7 +8620,7 @@ const NOTIF=[];let ntSeen=false;let ntSub=LIVE?{}:{Blakey:1};
 const NBELL='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" shape-rendering="crispEdges"><path fill="#1b1b1b" d="M5 0h2v1h1v1h1v4h1v2h1v1H1V8h1V6h1V2h1V1h1zM4 10h4v1H7v1H5v-1H4z"/><path fill="#ffd34a" d="M5 1h2v1h1v4h1v2h1v1H2V8h1V6h1V2h1z"/><path fill="#fff6c2" d="M5 2h1v3H5zM4 3h1v3H4z"/></svg>');
 window.NTX={bc:0,be:0,bcSeen:0,beSeen:0,kin:0,kinSeen:0,kinQ:null};
 try{NTX.bcSeen=+(localStorage.getItem('am.nt.bc')||0);NTX.beSeen=+(localStorage.getItem('am.nt.be')||0)}catch(e){}
-function ntFrReq(){const q=((window.DMRQ&&DMRQ.got)||[]).length;try{const S=siteWin().AM.S;let k=0;S.fr.forEach(v=>{if(v&&v.st==='got')k++});return k+q}catch(e){return q}}
+function ntFrReq(){const q=((window.DMRQ&&DMRQ.got)||[]).length+((window.DMRQ&&DMRQ.inv)||[]).length;try{const S=siteWin().AM.S;let k=0;S.fr.forEach(v=>{if(v&&v.st==='got')k++});return k+q}catch(e){return q}}
 function ntBdays(){try{return bdayPeople().filter(x=>!x.me).length}catch(e){return 0}}
 function ntKind(k){return NOTIF.filter(x=>!x.read&&x.kind===k).length}
 async function ntPoll(){try{const sb=DSB(),me=bMine();if(!sb||!me)return;
@@ -10753,7 +10753,7 @@ PAGES.bv=()=>{const e=bEsc,c=BV.ch,me=bvMe();setTimeout(bvWire,0);
   +'<div class="bvst"><a class="bvstar'+(subd?' on':'')+'" data-sub="1" title="'+(subd?'Unsubscribe':'Subscribe')+'">★</a><b>'+BV.subs.length+'</b>&nbsp;subs<span class="bvsep"></span><svg viewBox="0 0 16 16" width="13" height="13"><path d="M8 3.5C4.6 3.5 2 8 2 8s2.6 4.5 6 4.5S14 8 14 8s-2.6-4.5-6-4.5z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="8" r="1.8" fill="currentColor"/></svg><b>'+(c.views||0)+'</b>&nbsp;views</div>'
   +(BV.subs.length?'<div class="bvsubs">'+BV.subs.slice(0,18).map(x=>bvAv(x.member,'bvsi')).join('')+'<a class="bvplus" data-pop="subs" title="Everyone subscribed">+</a></div>':'')
   +'<div class="bvln"></div>'
-  +(canRead?'<div class="bvlog">'+BV.msgs.map((m,i)=>bvMsg(m,BV.msgs[i-1])).join('')+'</div>':'<div class="bvlock">this board is private. '+(mine&&mine.status==='pending'?'waiting on '+e(bvSn(c.created_by))+' to say yes':'<a data-join="1">ask to join</a>')+'</div>')
+  +(canRead?'<div class="bvlog">'+BV.msgs.map((m,i)=>bvMsg(m,BV.msgs[i-1])).join('')+'</div>':'<div class="bvlock">this board is private. '+(mine&&mine.status==='pending'?'waiting on '+e(bvSn(c.created_by))+' to say yes':mine&&mine.status==='invited'?e(bvSn(c.created_by))+' invited you. <a data-inv="1">join</a> &nbsp;<a data-inv="0">no thanks</a>':'<a data-join="1">ask to join</a>')+'</div>')
   +(canRead?'<div class="bvcw">'+(BV.re?'<div class="bvrep"><span><b>replying to @'+e(BV.re.sn)+'</b> '+e(BV.re.b)+'</span><a data-unre="1" title="Cancel">×</a></div>':'')
    +'<div class="bvcomp"><button class="vcplus bvpl" title="File, voice message or emotes"><svg class="pp" viewBox="0 0 9 9" width="9" height="9" shape-rendering="crispEdges"><path d="M3 0h3v3h3v3H6v3H3V6H0V3h3z"/></svg></button><div class="bvin" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Message" spellcheck="true"></div><input type="file" class="bvfi" hidden></div></div>':'')
   +'</div>'+(BV.infoOff?'':'<div class="bvr">'+(BV.who?bvProfPanel(BV.who):(''
@@ -10815,6 +10815,7 @@ function bvWire(){const ov=$('pageOv');const R=ov&&ov.querySelector('.bv');if(!R
  try{if(EMOTES&&EMOTES.length)R.querySelectorAll('.bvdrop .bvpp p').forEach(emoteify)}catch(_){}
  const uw=R.querySelector('[data-unwho]');if(uw)uw.onclick=()=>{BV.who=null;bvRedraw('bv')};
  const jn=R.querySelector('[data-join]');if(jn)jn.onclick=async()=>{const {error}=await sb.rpc('request_join',{p_channel:c.id});if(error)tip('Couldn\'t ask.');bvLoad(c.id)};
+ R.querySelectorAll('[data-inv]').forEach(a=>a.onclick=async()=>{const {error}=await sb.rpc('answer_invite',{p_channel:c.id,p_ok:a.dataset.inv==='1'});if(error)tip('That didn\'t go through.');try{DMRQ.inv=(DMRQ.inv||[]).filter(y=>y.channel!==c.id);ntUI()}catch(e){}bvLoad(c.id)});
  const an=R.querySelector('[data-ann]');if(an)an.onclick=()=>{const box=an.closest('.bvbox');if(box.querySelector('textarea'))return;const t=document.createElement('div');t.className='bvanned';t.innerHTML='<textarea maxlength="600"></textarea><div><a data-s="1">post</a><a data-c="1">cancel</a>'+(c.announce?'<a data-r="1">remove</a>':'')+'</div>';box.append(t);const ta=t.querySelector('textarea');ta.value=c.announce||'';ta.focus();
   const save=async v=>{const {error}=await sb.from('channels').update({announce:v||null}).eq('id',c.id);if(error)tip('Couldn\'t save that.');bvLoad(c.id)};t.querySelector('[data-s]').onclick=()=>save(ta.value.trim());t.querySelector('[data-c]').onclick=()=>t.remove();const rm=t.querySelector('[data-r]');if(rm)rm.onclick=()=>save('')};
  const ed=R.querySelector('[data-edit]');if(ed)ed.onclick=()=>{BV.mk=Object.assign({},c);goUrl('away://boards')};
@@ -11509,7 +11510,7 @@ function frPop(){let p=$('frPop');if(p){p.remove();return}p=document.createEleme
  p.innerHTML='<div class="frh"><b>Friend requests</b><button title="Close">×</button></div><div class="frl"></div>';p.querySelector('.frh button').onclick=()=>p.remove();document.body.append(p);
  const draw=()=>{const L=p.querySelector('.frl');L.innerHTML='';let W,S;try{W=siteWin();S=W.AM.S}catch(e){}
   const reqs=S?[...S.profiles].filter(([id])=>{const f=W.AM.frOf(id);return f&&f.st==='got'}):[];
-  if(!reqs.length&&!((window.DMRQ&&DMRQ.got)||[]).length){L.innerHTML='<div class="fre">No friend requests right now</div>';return}
+  if(!reqs.length&&!((window.DMRQ&&DMRQ.got)||[]).length&&!((window.DMRQ&&DMRQ.inv)||[]).length){L.innerHTML='<div class="fre">No friend requests right now</div>';return}
   reqs.forEach(([id,pr])=>{const d=document.createElement('div');d.className='frr';d.innerHTML='<span class="frp"></span><b></b><button class="fra">Accept</button><button class="frd" title="Decline">×</button>';
    const pic=picOf(pr.sn);if(pic)d.querySelector('.frp').style.backgroundImage='url("'+String(pic).replace(/"/g,'%22')+'")';d.querySelector('b').textContent=pr.sn;d.querySelector('b').onclick=()=>{try{openPeer(pr.sn)}catch(e){}};
    const act=async ok=>{d.querySelectorAll('button').forEach(x=>x.disabled=true);try{await W.AM.friendAct(id,ok)}catch(e){}d.innerHTML='<span class="fre">'+(ok?'You and '+bEsc(pr.sn)+' are friends now':'Declined')+'</span>';try{ntUI()}catch(e){}};
@@ -11519,12 +11520,21 @@ function frPop(){let p=$('frPop');if(p){p.remove();return}p=document.createEleme
 /* message requests: with "Friends only" on, a message from someone who isn't a friend lands here. Accept opens a chat until midnight, × tells them you aren't taking new messages */
 window.DMRQ=window.DMRQ||{got:[],sb:null,ch:null};
 function dmrName(id){try{const p=siteWin().AM.S.profiles.get(id);if(p&&p.sn)return p.sn}catch(e){}for(const k in REALIDS)if(REALIDS[k]===id)return k;return 'Someone'}
-async function dmrLoad(){const sb=ASB(),me=window.deskUid;if(!sb||!me)return;try{const r=await sb.from('dm_requests').select('id,sender,body,created_at').eq('recipient',me).eq('status','pending').order('created_at',{ascending:false}).limit(30);if(!r.error){DMRQ.got=r.data||[];try{ntUI()}catch(e){}}}catch(e){}}
+async function dmrLoad(){const sb=ASB(),me=window.deskUid;if(!sb||!me)return;try{const r=await sb.from('dm_requests').select('id,sender,body,created_at').eq('recipient',me).eq('status','pending').order('created_at',{ascending:false}).limit(30);if(!r.error){DMRQ.got=r.data||[];try{ntUI()}catch(e){}}}catch(e){}
+ /* private board invites: they join only after they say yes */
+ try{const b=await sb.from('board_members').select('channel,created_at').eq('member',me).eq('status','invited').order('created_at',{ascending:false}).limit(20);const L=(b&&b.data)||[];let C=new Map();if(L.length){const c=await sb.from('channels').select('id,name,created_by').in('id',L.map(x=>x.channel));C=new Map(((c&&c.data)||[]).map(x=>[x.id,x]))}DMRQ.inv=L.map(x=>Object.assign({},x,{ch:C.get(x.channel)})).filter(x=>x.ch);try{ntUI()}catch(e){}}catch(e){}}
 function dmrWire(){const sb=ASB(),me=window.deskUid;if(!sb||!me||DMRQ.sb===sb)return;try{if(DMRQ.ch&&DMRQ.sb)DMRQ.sb.removeChannel(DMRQ.ch)}catch(e){}DMRQ.sb=sb;dmrLoad();
  try{DMRQ.ch=sb.channel('dmr-'+me).on('postgres_changes',{event:'INSERT',schema:'public',table:'dm_requests',filter:'recipient=eq.'+me},p=>{const r=p&&p.new;if(!r||r.status!=='pending')return;DMRQ.got=[r].concat(DMRQ.got.filter(x=>x.id!==r.id));try{tip(dmrName(r.sender)+' sent you a message request')}catch(e){}try{ntUI()}catch(e){}})
   .on('postgres_changes',{event:'UPDATE',schema:'public',table:'dm_requests',filter:'sender=eq.'+me},p=>{const r=p&&p.new;if(!r)return;const n=dmrName(r.recipient),t=r.status==='denied'?n+" isn't taking new messages right now":r.status==='accepted'?n+' accepted your message request. You can chat until midnight.':'';if(!t)return;const dw=wins['dm_'+n.replace(/\W/g,'')];if(dw&&dw._sysl)dw._sysl(t,r.status==='denied');else tip(t)}).subscribe()}catch(e){}}
 setInterval(()=>{try{if(window.deskUid)dmrWire()}catch(e){}},3000);setInterval(()=>{if(!document.hidden)dmrLoad()},60000);
-function dmrRows(L){const got=(window.DMRQ&&DMRQ.got)||[];if(!got.length)return;const hd=document.createElement('div');hd.className='frs';hd.textContent='Message requests';L.append(hd);
+function binvRows(L){const inv=(window.DMRQ&&DMRQ.inv)||[];if(!inv.length)return;const hd=document.createElement('div');hd.className='frs';hd.textContent='Board invites';L.append(hd);
+ inv.forEach(x=>{const n=dmrName(x.ch.created_by),d=document.createElement('div');d.className='frr';d.innerHTML='<span class="frp"></span><div class="frt"><b></b><small class="frq"></small></div><button class="fra">Join</button><button class="frd" title="No thanks">×</button>';
+  const pic=picOf(n);if(pic)d.querySelector('.frp').style.backgroundImage='url("'+String(pic).replace(/"/g,'%22')+'")';d.querySelector('b').textContent=n;d.querySelector('.frq').textContent='invited you to #'+(x.ch.name||'')+' (private board)';
+  const act=async ok=>{d.querySelectorAll('button').forEach(b=>b.disabled=true);let err=null;try{const r=await ASB().rpc('answer_invite',{p_channel:x.channel,p_ok:ok});err=r.error}catch(e){err=e}
+   if(err){d.querySelectorAll('button').forEach(b=>b.disabled=false);tip("That didn't go through, try again");return}
+   DMRQ.inv=DMRQ.inv.filter(y=>y.channel!==x.channel);d.innerHTML='<span class="fre">'+(ok?'You joined #'+bEsc(x.ch.name||''):'No thanks')+'</span>';try{ntUI()}catch(e){}if(ok)try{openBoard(x.channel)}catch(e){}};
+  d.querySelector('.fra').onclick=()=>act(true);d.querySelector('.frd').onclick=()=>act(false);L.append(d)})}
+function dmrRows(L){binvRows(L);const got=(window.DMRQ&&DMRQ.got)||[];if(!got.length)return;const hd=document.createElement('div');hd.className='frs';hd.textContent='Message requests';L.append(hd);
  got.forEach(r=>{const n=dmrName(r.sender),d=document.createElement('div');d.className='frr';d.innerHTML='<span class="frp"></span><div class="frt"><b></b><small class="frq"></small></div><button class="fra">Accept</button><button class="frd" title="Decline">×</button>';
   const pic=picOf(n);if(pic)d.querySelector('.frp').style.backgroundImage='url("'+String(pic).replace(/"/g,'%22')+'")';d.querySelector('b').textContent=n;d.querySelector('b').onclick=()=>{try{openPeer(n)}catch(e){}};d.querySelector('.frq').textContent=r.body||'';
   const act=async ok=>{d.querySelectorAll('button').forEach(x=>x.disabled=true);let err=null;try{const res=await ASB().from('dm_requests').update({status:ok?'accepted':'denied'}).eq('id',r.id);err=res.error}catch(e){err=e}
