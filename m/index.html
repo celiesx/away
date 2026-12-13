@@ -795,7 +795,18 @@ body.th-pen .cmp{background:var(--cmpb)}body.th-pen .cmp .ib:not(.snd){color:var
 #hx .hxm>button svg{width:24px;height:24px;flex:none}
 #hx .hxm>button.red{color:#c6323b}
 /* time lines in the chat, Read/Delivered, select mode (More) */
+/* the site's pop-up, copied from the desk engine */
+.a98ov{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:transparent}
+.a98{background:#c0c0c0;color:#000;font:12px Tahoma,'MS Sans Serif',sans-serif;box-shadow:inset -1px -1px #000,inset 1px 1px #dfdfdf,inset -2px -2px #808080,inset 2px 2px #fff;padding:3px;min-width:280px;max-width:min(92vw,380px)}
+.a98t{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font-weight:bold;padding:2px 3px 2px 4px}
+.a98x{width:16px;height:14px;padding:0;border:0;border-radius:0;background:#c0c0c0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='14' shape-rendering='crispEdges'%3E%3Cpath d='M4 3h2v1h1v1h2V4h1V3h2v1h-1v1h-1v1H9v2h1v1h1v1h1v1h-2v-1H9V9H7v1H6v1H4v-1h1V9h1V8h1V6H6V5H5V4H4z' fill='%23000'/%3E%3C/svg%3E") center/16px 14px no-repeat;box-shadow:inset -1px -1px #000,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf;cursor:pointer}
+.a98ic{width:32px;height:32px;flex:none}.a98m{display:flex;gap:12px;align-items:flex-start;padding:14px 12px 8px}.a98m p{margin:2px 0 8px;line-height:1.4}
+.a98i{flex:none;width:32px;height:32px;border-radius:50%;background:#fff;border:2px solid #000080;color:#000080;font:bold 20px/28px 'Times New Roman',serif;font-style:normal;text-align:center}.a98i.w{border-radius:0;border:0;background:none;width:0;height:0;border-left:17px solid transparent;border-right:17px solid transparent;border-bottom:30px solid #ffd800;position:relative;color:#000;font:bold 16px/1 Tahoma;text-indent:-4px;line-height:36px}
+.a98in{width:100%;box-sizing:border-box;font:12px Tahoma;padding:2px 3px;border:0;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff,inset 2px 2px #000,inset -2px -2px #dfdfdf;background:#fff;color:#000;border-radius:0}
+.a98f{display:flex;justify-content:center;gap:6px;padding:4px 8px 8px}
+.a98b{min-width:75px;height:23px;font:12px Tahoma;color:#000;background:#c0c0c0;border:0;border-radius:0;box-shadow:inset -1px -1px #000,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf;cursor:pointer;padding:0 10px}.a98b.def{outline:1px solid #000;outline-offset:0}.a98b:active{box-shadow:inset 1px 1px #000,inset -1px -1px #fff,inset 2px 2px #808080}.a98b:hover{outline:1px solid #000}
 #imc .imin.offl .impill{background:#f2f2f7}
+#imc .imnote{text-align:center;font:400 11px/1.3 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;color:#8e8e93;margin:10px 0 4px}
 #imc .imin.offl textarea::placeholder{color:#aeaeb2}
 #imc .imts{text-align:center;font:400 11px/1.3 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;color:#8e8e93;margin:12px 0 6px}#imc .imts b{font-weight:600}
 #imc .imseen{font:400 11px/1.3 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;color:#8e8e93;padding:3px 4px 0}#imc .imseen b{font-weight:600}
@@ -2061,7 +2072,7 @@ function imTsTxt(d){const t=d.toLocaleTimeString([],{hour:'numeric',minute:'2-di
 function imTs(at){const l=$('imLog'),d=at?new Date(at):new Date();if(isNaN(d))return;const last=+(l.dataset.lt||0);if(!last||d.getTime()-last>36e5){const x=document.createElement('div');x.className='imts';x.innerHTML=imTsTxt(d);l.append(x)}l.dataset.lt=Math.max(last,d.getTime())}
 /* a time line with no messages left under it (after Delete for you) goes away, like iMessage */
 function imTsTidy(){const l=$('imLog');if(!l)return;l.querySelectorAll('.imts').forEach(t=>{let n=t.nextElementSibling;while(n&&!n.classList.contains('imr')&&!n.classList.contains('imts'))n=n.nextElementSibling;if(!n||!n.classList.contains('imr'))t.remove()});const R=l.querySelectorAll('.imr'),z=R[R.length-1];l.dataset.lt=z&&z.dataset.at?new Date(z.dataset.at).getTime()||0:0}
-function imPut(r){const l=$('imLog');l.querySelectorAll('.imseen').forEach(x=>x.remove());imTs(r.dataset.at);l.append(r);l.scrollTop=l.scrollHeight;imMarks()}
+function imPut(r){const l=$('imLog');l.querySelectorAll('.imseen').forEach(x=>x.remove());imTs(r.dataset.at);l.append(r);{const n=l.querySelector('.imnote.offn');if(n)l.append(n)}l.scrollTop=l.scrollHeight;imMarks()}
 function imQuote(b,re){if(!re||!re.b&&!re.sn)return;const q=document.createElement('div');q.className='bq';q.innerHTML='<b>'+esc(re.sn||'')+'</b>'+(fmt(re.b||'').tx||esc(re.b||'photo'));q.onclick=()=>{const t=$('imLog').querySelector('.imr[data-id="'+String(re.id).replace(/[^\w-]/g,'')+'"]');if(!t){toast('That message is gone now');return}t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.remove('imflash');void t.offsetWidth;t.classList.add('imflash')};b.append(q)}
 function imLine(who,mine,t,css,m){const l=$('imLog');if(/^\/me\s+/i.test(t)){const d=document.createElement('div');d.className='imact';d.dataset.mine=mine?'1':'';d.style.color=mine?'color-mix(in srgb,var(--mp1) 80%,#000)':'#8e8e93';d.textContent='* '+who+' '+t.replace(/^\/me\s+/i,'');imTs(m&&m.created_at);l.append(d);l.scrollTop=l.scrollHeight;return d}
  const[r,b]=imRowEl(mine);imQuote(b,m&&m.style&&m.style.re);const sp=document.createElement('span');sp.className='bt';sp.innerHTML=fmt(t).tx||esc(t);if(css)sp.style.cssText=css;b.append(sp);if(m&&m.id!=null){r.dataset.id=m.id;r.dataset.at=m.created_at||''}imPut(r);imRxDraw(r);return r}
@@ -2117,8 +2128,11 @@ function hold(box,sel,skip,fn){if(!box)return;let t=0,x0=0,y0=0,fired=false;cons
 async function fwOpen(text){const TX=(Array.isArray(text)?text:[text]).filter(Boolean).map(x=>String(x).slice(0,300));if(!TX.length){toast('Only messages with words can be forwarded for now');return}if(!IM.list.length)try{await imLoad()}catch(e){}const L=IM.list.slice().sort((x,y)=>String(x.sn).toLowerCase()<String(y.sn).toLowerCase()?-1:1);
  const ov=document.createElement('div');ov.id='hxf';ov.innerHTML='<div class="hxbg"></div><div class="fws"><b>Forward to</b>'+(L.length?L.map(p=>'<button data-u="'+esc(p.id)+'"'+'><span class="fpic" data-pic="'+esc(p.avatar||'')+'"></span>'+esc(p.sn||'')+'</button>').join(''):'<p>No friends yet.</p>')+'<button class="x">Cancel</button></div>';document.body.append(ov);try{pcPics(ov)}catch(e){}requestAnimationFrame(()=>ov.classList.add('on'));
  const cl=()=>{ov.classList.remove('on');setTimeout(()=>ov.remove(),200)};ov.querySelector('.hxbg').onclick=cl;ov.querySelector('.x').onclick=cl;
- ov.querySelectorAll('[data-u]').forEach(b=>b.onclick=async()=>{cl();const to=b.dataset.u,p=IM.list.find(x=>x.id===to)||{},nm=p.sn||'them';for(const body of TX){
-  const{data,error}=await sb.from('messages').insert({recipient:to,kind:'msg',body}).select(IMCOLS).single();if(error){if(/row-level|policy|42501/i.test((error.message||'')+(error.code||''))){const r=await dmReq(to,body,nm);toast(r.req?r.note:r.error);return}toast('That didn’t go through');return}
+ ov.querySelectorAll('[data-u]').forEach(b=>b.onclick=async()=>{cl();const to=b.dataset.u,p=IM.list.find(x=>x.id===to)||{},nm=p.sn||'them';let EX='',OFF=false;if(pcSt(to,p)==='off'){let used=false;try{const pr=await sb.from('profiles').select('last_seen').eq('id',to).maybeSingle();const ls=(pr&&pr.data&&pr.data.last_seen)||'1970-01-01T00:00:00Z';const q=await sb.from('messages').select('id').eq('sender',ME.id).eq('recipient',to).is('channel',null).eq('style->>off','1').gt('created_at',ls).limit(1);used=!!(q&&q.data&&q.data.length)}catch(e){}
+  if(used){toast(nm+' is offline. You already sent your 1 message.');return}
+  const v=await ask98(nm+' is offline. You can only send 1 message until they come on, so this forward is it. Add a message if you want:',{input:true,ok:'Send',ph:'Add a message (optional)'});if(v===null)return;EX=String(v||'').trim().slice(0,300);OFF=true}
+  const ALL=TX.map(b=>({body:b,fw:1})).concat(EX?[{body:EX}]:[]);for(const it of ALL){const body=it.body,style=OFF?(it.fw?{off:1,fw:1}:{off:1}):(it.fw?{fw:1}:null);
+  const{data,error}=await sb.from('messages').insert(Object.assign({recipient:to,kind:'msg',body},style?{style}:{})).select(IMCOLS).single();if(error){if(/row-level|policy|42501/i.test((error.message||'')+(error.code||''))){const r=await dmReq(to,body,nm);toast(r.req?r.note:r.error);return}toast('That didn’t go through');return}
   if(IM.u===to&&$('imc').classList.contains('on'))imAdd(data)}
   toast('Sent to '+nm)})}
 function imHold(b){if($('imc').classList.contains('selm'))return;const r=b.closest('.imr');if(!r||!r.dataset.id)return;const id=r.dataset.id,m=IM.msg.get(String(id))||{},mine=r.classList.contains('mine'),txt=m.image&&!m.body?'':String(m.body||'');
@@ -2148,15 +2162,44 @@ function imRrOn(){return !ME||ME.read_receipts!==false}
 function imRdGet(){try{return JSON.parse(localStorage.getItem('im.rd')||'{}')||{}}catch(e){return {}}}
 function imRdSet(u){if(!u)return;const R=imRdGet(),was=R[u];R[u]=new Date().toISOString();try{localStorage.setItem('im.rd',JSON.stringify(R))}catch(e){}if(!was||Date.now()-new Date(was).getTime()>2000)ovSoon()}
 function imMark(){const u=IM.u;if(u&&ME&&!document.hidden&&$('imc').classList.contains('on'))imRdSet(u);if(!u||!ME||!imRrOn()||document.hidden||!$('imc').classList.contains('on'))return;const now=Date.now();if(IM.mk===u&&now-(IM.mt||0)<15000)return;IM.mk=u;IM.mt=now;sb.from('dm_seen').upsert({peer:u,seen_at:new Date().toISOString()},{onConflict:'reader,peer'}).then(()=>{},()=>{})}
-function imSeenDraw(){const l=$('imLog');if(!l)return;imMarks();l.querySelectorAll('.imseen').forEach(x=>x.remove());const last=[...l.children].filter(x=>!x.classList.contains('imsys')&&!x.classList.contains('imts')).pop();
+function imSeenDraw(){const l=$('imLog');if(!l)return;imMarks();l.querySelectorAll('.imseen').forEach(x=>x.remove());const last=[...l.children].filter(x=>!x.classList.contains('imsys')&&!x.classList.contains('imts')&&!x.classList.contains('imnote')).pop();
  if(!last||!last.classList.contains('mine')||!last.dataset.id)return;const rd=IM.seen&&IM.myLast&&new Date(IM.seen)>=new Date(IM.myLast)-2000;const d=document.createElement('div');d.className='imseen';const sentOnly=!rd&&pcSt(IM.u,IM.p||{})==='off'&&IM.myLast&&new Date(IM.myLast).getTime()>imTheirLast();d.innerHTML=rd?'<b>Read</b> '+new Date(IM.seen).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):sentOnly?'Sent':'Delivered';l.append(d);l.scrollTop=l.scrollHeight}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)imMark()});
 function imClose(){imSelEnd();IM.u=null;$('imTa').blur();show('im');imLoad()}
 function imOff(){const p=IM.p||{};if(pcSt(IM.u,p)!=='off')return false;imSys((p.sn||'They')+' is not available.',1);return true}
+/* the site's pop-up (same one as "This file can only be opened once..."), copied from the desk engine */
+const h98 = (t, a, ...k) => {
+  const e = document.createElement(t);
+  for (const [n, v] of Object.entries(a || {})) {
+    if (v == null || v === false) continue;
+    if (n === 'class') e.className = v;
+    else if (n === 'style') e.style.cssText = v;
+    else if (n.startsWith('on')) e.addEventListener(n.slice(2), v);
+    else e.setAttribute(n, v === true ? '' : v);
+  }
+  for (const c of k.flat()) { if (c == null || c === false) continue; e.append(c.nodeType ? c : document.createTextNode(String(c))); }
+  return e;
+};
+function ask98(msg, o) {
+  o = o || {};
+  return new Promise(res => {
+    const prev = document.activeElement;
+    const inp = o.input ? h98('input', { class: 'a98in', value: o.val || '', maxlength: '200', placeholder: o.ph || null }) : null;
+    const done = v => { ov.remove(); document.removeEventListener('keydown', key, true); try { prev && prev.focus && prev.focus(); } catch {} res(v); };
+    const key = e => { if (e.key === 'Escape') { e.preventDefault(); done(o.input ? null : false); } else if (e.key === 'Enter') { e.preventDefault(); done(o.input ? inp.value : true); } };
+    const ok = h98('button', { class: 'a98b def', type: 'button', onclick: () => done(o.input ? inp.value : true) }, o.ok || 'OK');
+    const ov = h98('div', { class: 'a98ov' }, h98('div', { class: 'a98', role: 'dialog', 'aria-modal': 'true' },
+      h98('div', { class: 'a98t' }, h98('span', {}, o.title || 'Away Message'), h98('button', { class: 'a98x', type: 'button', 'aria-label': 'Close', onclick: () => done(o.input ? null : false) })),
+      h98('div', { class: 'a98m' }, o.input ? null : h98('img', { class: 'a98ic', alt: '', src: o.warn ? "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Cpath%20d%3D%27M16%202%2031%2029H1z%27%20fill%3D%27%23ffd800%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.5%27%20stroke-linejoin%3D%27round%27/%3E%3Crect%20x%3D%2714.5%27%20y%3D%2710%27%20width%3D%273%27%20height%3D%2711%27%20fill%3D%27%23000%27/%3E%3Crect%20x%3D%2714.5%27%20y%3D%2723%27%20width%3D%273%27%20height%3D%273%27%20fill%3D%27%23000%27/%3E%3C/svg%3E" : "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2716%27%20r%3D%2714%27%20fill%3D%27%23fff%27%20stroke%3D%27%23000080%27%20stroke-width%3D%272%27/%3E%3Ctext%20x%3D%2716%27%20y%3D%2723%27%20font-family%3D%27Times%20New%20Roman%2Cserif%27%20font-weight%3D%27bold%27%20font-size%3D%2720%27%20text-anchor%3D%27middle%27%20fill%3D%27%23000080%27%3E%3F%3C/text%3E%3C/svg%3E" }), h98('div', {}, h98('p', {}, msg), inp)),
+      h98('div', { class: 'a98f' }, ok, h98('button', { class: 'a98b', type: 'button', onclick: () => done(o.input ? null : false) }, o.input ? 'Cancel' : (o.no || 'Cancel')))));
+    document.body.append(ov); document.addEventListener('keydown', key, true); setTimeout(() => (inp || ok).focus(), 30); if (inp) inp.select();
+  });
+}
 /* phone only: you can leave ONE message for someone who's offline. It says Sent until they come on (then Delivered, then Read) */
 function imTheirLast(){const p=IM.p||{};return Math.max(p.last_seen?new Date(p.last_seen).getTime():0,IM.onAt||0)}
 function imOffUsed(){const me=String(ME.id),t=imTheirLast();for(const m of IM.msg.values()){if(String(m.sender)===me&&m.style&&m.style.off&&new Date(m.created_at).getTime()>t)return true}return false}
-function imBar(){const ta=$('imTa'),bx=document.querySelector('#imc .imin');if(!ta||!bx||!IM.u)return;const p=IM.p||{},off=pcSt(IM.u,p)==='off',lock=off&&imOffUsed();bx.classList.toggle('offl',lock);ta.disabled=lock;ta.placeholder=lock?(p.sn||'They')+' is offline':off?'1 message while '+(p.sn||'they')+' is offline':'Type a message...';if(lock){ta.value='';imGrow()}}
+function imBar(){const ta=$('imTa'),bx=document.querySelector('#imc .imin');if(!ta||!bx||!IM.u)return;const p=IM.p||{},off=pcSt(IM.u,p)==='off',lock=off&&imOffUsed();bx.classList.toggle('offl',lock);ta.disabled=lock;ta.placeholder=lock?(p.sn||'They')+' is offline':'Type a message...';if(lock){ta.value='';imGrow()}
+ const l=$('imLog');if(l){let n=l.querySelector('.imnote.offn');if(off&&!lock){if(!n){n=document.createElement('div');n.className='imnote offn';n.textContent='Offline \u00b7 1 message only'}l.append(n);l.scrollTop=l.scrollHeight}else if(n)n.remove()}}
 /* message requests: they only take messages from friends, so it waits in their requests */
 async function dmReq(to,text,nm){nm=nm||'They';let{error}=await sb.from('dm_requests').insert({recipient:to,body:String(text).slice(0,300)});
  if(error&&error.code==='23505'){const{data:ex}=await sb.from('dm_requests').select('id,status').eq('sender',ME.id).eq('recipient',to).maybeSingle();
@@ -2164,7 +2207,7 @@ async function dmReq(to,text,nm){nm=nm||'They';let{error}=await sb.from('dm_requ
   if(ex&&ex.status==='accepted'){await sb.from('dm_requests').delete().eq('id',ex.id);({error}=await sb.from('dm_requests').insert({recipient:to,body:String(text).slice(0,300)}))}}
  if(error)return{error:nm+' only takes messages from friends.'};return{req:true,note:nm+' only takes messages from friends, so this went to their message requests.'}}
 async function imReqOr(d,error,text){if(/row-level|policy|42501/i.test((error.message||'')+(error.code||''))){const r=await dmReq(IM.u,text,(IM.p&&IM.p.sn)||'They');if(r.req){d.classList.remove('pend');imSys(r.note);return}d.classList.add('fail');imSys(r.error,1);return}d.classList.add('fail');imSys('That did not go through. Try again in a moment.',1)}
-async function imSend(){const ta=$('imTa');let t=ta.value.trim();if(!t||!IM.u)return;const offNow=pcSt(IM.u,IM.p||{})==='off';if(offNow&&imOffUsed()){imBar();return}ta.value='';imGrow();t=t.slice(0,300);let kind='msg',body=t;if(/^\/me\s+/i.test(t)){kind='me';body=t.replace(/^\/me\s+/i,'')}if(!body)return;
+async function imSend(){const ta=$('imTa');let t=ta.value.trim();if(!t||!IM.u)return;const offNow=pcSt(IM.u,IM.p||{})==='off';if(offNow&&imOffUsed()){imBar();return}if(offNow){const n0=(IM.p&&IM.p.sn)||'They';ta.blur();if(!(await ask98(n0+' is offline. You can only send 1 message until they come on. Send it now?',{ok:'Send'})))return;if(!IM.u)return}ta.value='';imGrow();t=t.slice(0,300);let kind='msg',body=t;if(/^\/me\s+/i.test(t)){kind='me';body=t.replace(/^\/me\s+/i,'')}if(!body)return;
  const row={recipient:IM.u,kind,body};if(IM.re&&kind==='msg')row.style={re:IM.re};if(offNow)row.style=Object.assign({},row.style||{},{off:1});imReClear();imGrow();const d=imLine(ME.sn||'me',true,(kind==='me'?'/me ':'')+body,'',{style:row.style});d.classList.add('pend');
  const{data,error}=await sb.from('messages').insert(row).select('id,created_at').single();if(error){imReqOr(d,error,(kind==='me'?'/me ':'')+body);return}
  d.classList.remove('pend');if(data)imSent(d,data,row);else IM.myLast=new Date().toISOString();imBar()}
