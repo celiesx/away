@@ -387,12 +387,52 @@ async function writer(u) {
   else main.innerHTML = '<div class="col wp" style="' + accVars(u) + '">' + (p.banner && mediaOK(p.banner) ? '<div class="wban" style="background-image:url(\'' + esc(p.banner) + '\')"></div>' : '') + avs(u, 80, 'av wav') + '<h1>' + esc(nm(u)) + '</h1>' + (p.bio ? '<div class="wbio">' + esc(String(p.bio).replace(/<[^>]+>/g, '')) + '</div>' : '') + (u === ME ? '<button class="btn sm" data-new>' + ic('edit') + 'Write</button>' : '') + '<div id="wl"><div class="empty">Loading…</div></div></div><aside class="side"></aside>';
   const nb = $('[data-new]', main); if (nb) nb.onclick = () => go('new');
   if (INAWAY) { phWire(); const sw = $('[data-shw]', main); if (sw) sw.onclick = async () => { const l = location.origin + location.pathname + '#@' + encodeURIComponent(nm(u)); if (navigator.share) { try { await navigator.share({ title: nm(u), url: l }); } catch (e) {} return; } try { await navigator.clipboard.writeText(l); toast('Link copied'); } catch (e) {} }; }
+  if (INAWAY) return phWriter(u);
   const r = await sb.from('articles').select('id,uid,title,subtitle,cover,words,status,published_at,created_at,updated_at,expires_at').eq('uid', u).neq('kind', 'post').order('updated_at', { ascending: false }).limit(300);
   const all = (r.data || []).filter(a => u === ME || !gone(a)); all.forEach(a => { A[a.id] = Object.assign(A[a.id] || {}, a); });
   const live = all.filter(a => a.status === 'live').sort((x, y) => new Date(y.published_at) - new Date(x.published_at)), dr = all.filter(a => a.status !== 'live');
   const card = a => '<div class="gi" data-id="' + a.id + '" data-d="' + (a.status !== 'live' ? 1 : '') + '">' + (a.cover && mediaOK(a.cover) ? '<div class="gc" style="background-image:url(\'' + esc(a.cover) + '\')"></div>' : '<div class="gc txt">' + esc(a.title || 'Untitled') + '</div>') + '<h5>' + esc(a.title || 'Untitled') + '</h5><small>' + (a.status === 'live' ? esc(ago(a.published_at)) + (a.words ? ' · ' + mins(a.words) + ' min read' : '') : 'Draft · edited ' + esc(ago(a.updated_at))) + '</small></div>';
   $('#wl').innerHTML = (live.length ? '<div class="lbl">Articles</div><div class="grid">' + live.map(card).join('') + '</div>' : '<div class="empty"><b>No articles yet</b>' + (u === ME ? 'Your articles will show here.' : esc(nm(u)) + ' hasn’t posted one yet.') + '</div>') + (dr.length ? '<div class="lbl" style="margin-top:24px">Drafts (only you see these)</div><div class="grid">' + dr.map(card).join('') + '</div>' : '');
   $$('#wl .gi').forEach(e => e.onclick = () => go((e.dataset.d ? 'e-' : 'p-') + e.dataset.id));
+}
+
+/* phone profile: Activity / Posts / Replies / Likes, like her Substack photos (IMG_4398, IMG_4403) */
+let WTAB = 'act';
+async function phWriter(u) {
+  const box = $('#wl'); if (!box) return;
+  const bio = $('.phw .wbio', main);
+  if (bio) { bio.classList.add('cl'); requestAnimationFrame(() => { if (bio.scrollHeight > bio.clientHeight + 2) { const b = document.createElement('button'); b.className = 'smore wsm'; b.textContent = 'See more'; b.onclick = () => { bio.classList.remove('cl'); b.remove(); }; bio.after(b); } }); }
+  box.insertAdjacentHTML('beforebegin', '<div class="tabs wtabs"><button data-w="act">Activity</button><button data-w="posts">Posts</button><button data-w="rep">Replies</button><button data-w="likes">Likes</button></div>');
+  const [ar, rr, cr, lr] = await Promise.all([
+    sb.from('articles').select(COLS).eq('uid', u).order('updated_at', { ascending: false }).limit(300),
+    sb.from('article_restacks').select('article_id,uid,created_at').eq('uid', u).order('created_at', { ascending: false }).limit(100),
+    sb.from('article_comments').select('id,article_id,uid,body,created_at,parent_id').eq('uid', u).order('created_at', { ascending: false }).limit(100),
+    sb.from('article_likes').select('article_id,uid,created_at').eq('uid', u).order('created_at', { ascending: false }).limit(100)]);
+  const mine = (ar.data || []).filter(a => u === ME || (a.status === 'live' && !gone(a))); mine.forEach(a => { A[a.id] = Object.assign(A[a.id] || {}, a); });
+  const need = [...new Set([...(rr.data || []), ...(cr.data || []), ...(lr.data || [])].map(x => x.article_id).filter(id => !A[id] || !A[id].kind))];
+  if (need.length) { const m = await sb.from('articles').select(COLS).in('id', need); (m.data || []).forEach(x => A[x.id] = Object.assign(A[x.id] || {}, x)); }
+  const ok = a => a && a.status === 'live' && !gone(a);
+  const live = mine.filter(ok), dr = mine.filter(a => a.status !== 'live' && a.kind !== 'post');
+  const actI = live.map(a => ({ a, t: a.published_at })); (rr.data || []).forEach(x => { if (ok(A[x.article_id])) actI.push({ a: A[x.article_id], t: x.created_at, by: x.uid }); }); actI.sort((p, q) => new Date(q.t) - new Date(p.t));
+  const likeI = (lr.data || []).filter(x => ok(A[x.article_id])).map(x => ({ a: A[x.article_id], t: x.created_at }));
+  const reps = (cr.data || []).filter(x => ok(A[x.article_id]));
+  mergeC(await counts([...new Set([...actI, ...likeI].map(x => x.a.id).concat(reps.map(x => x.article_id)))]));
+  const none = (t, s) => '<div class="empty"><b>' + t + '</b>' + s + '</div>', who = u === ME ? 'You haven’t' : esc(nm(u)) + ' hasn’t';
+  const draw = () => {
+    $$('.wtabs button', main).forEach(b => b.classList.toggle('on', b.dataset.w === WTAB));
+    let h = '';
+    if (WTAB === 'act') h = actI.length ? actI.map(postHtml).join('') : none('Nothing yet', who + ' posted or restacked anything yet.');
+    if (WTAB === 'posts') { const arts = live.filter(a => a.kind !== 'post'); h = (arts.length ? arts.map(rowHtml).join('') : none('No articles yet', who + ' published an article yet.')) + (dr.length ? '<div class="lbl" style="margin-top:20px">Drafts (only you see these)</div>' + dr.map(a => '<div class="arow phr" data-e="' + a.id + '"><div class="ab"><div class="at"><h3>' + esc(a.title || 'Untitled') + '</h3><div class="am"><span>Draft · edited ' + esc(ago(a.updated_at)) + '</span></div></div></div></div>').join('') : ''); }
+    if (WTAB === 'rep') h = reps.length ? reps.map(c => { const a = A[c.article_id]; return '<div class="wrep" data-go="p-' + a.id + '-c">' + avs(u, 40) + '<div class="wrb"><div class="wrh"><b>' + esc(nm(u)) + '</b><span>' + ago(c.created_at) + '</span></div><div class="wrt">Replying to ' + esc(a.kind === 'post' ? nm(a.uid) + '’s note' : (a.title || 'Untitled')) + '</div><div class="wrx">' + esc(c.body || '') + '</div></div></div>'; }).join('') : none('No replies yet', who + ' replied to anything yet.');
+    if (WTAB === 'likes') h = likeI.length ? likeI.map(postHtml).join('') : none('No likes yet', who + ' liked anything yet.');
+    box.innerHTML = h;
+    $$('.post', box).forEach(wirePost);
+    $$('.arow[data-id]', box).forEach(e => e.onclick = () => go('p-' + e.dataset.id));
+    $$('.arow[data-e]', box).forEach(e => e.onclick = () => go('e-' + e.dataset.e));
+    $$('.wrep', box).forEach(e => e.onclick = () => go(e.dataset.go));
+  };
+  $$('.wtabs button', main).forEach(b => b.onclick = () => { WTAB = b.dataset.w; draw(); });
+  draw();
 }
 
 /* ---------- activity ---------- */

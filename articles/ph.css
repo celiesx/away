@@ -188,3 +188,14 @@ body.inaway .tabs button.on{background:#fff;color:#1c1c1e;font-weight:500;box-sh
 .prre{background:rgba(255,255,255,.2);color:#fff;flex:0 0 34%!important}
 body.inaway .acts .on{color:var(--org)}
 body.inaway .acts .rsd{color:#3cb371}
+.phw .wbio.cl{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;white-space:normal}
+.phw .wsm{display:block;margin:2px 0 0;color:#6e6e73;font-size:15px}
+.phw .wtabs{margin:14px 0 6px}
+.wrep{display:flex;gap:10px;padding:14px 0;border-bottom:1px solid #ececf0;cursor:pointer}
+.wrep .av{width:40px!important;height:40px!important;flex:none}
+.wrb{flex:1;min-width:0}
+.wrh{display:flex;gap:6px;align-items:baseline}
+.wrh b{font:600 16px/20px var(--sans);color:#1c1c1e}
+.wrh span{font:13px/16px var(--sans);color:#8e8e93}
+.wrt{font:13px/18px var(--sans);color:#8e8e93;margin-top:1px}
+.wrx{font:16px/22px var(--sans);color:#1c1c1e;margin-top:4px;white-space:pre-wrap;word-wrap:break-word}
