@@ -459,3 +459,4 @@
   - Invite shows on phone Home overview (top of Messages, Join / ×) and on the desk bell > Friend requests under "Board invites" (Join / ×), counted in the bell number. The desk's locked private board also says "[maker] invited you. join / no thanks".
   - Database: new status 'invited', invite_to_board (maker only) and answer_invite (the invited person only). If someone already asked to join, adding them just lets them in. The maker's yes button no longer applies to invites.
   - Not done: an Add people button on the desk board (phone only for now).
+- (her 22:44 IMG_4551) Bug: Home Overview kept showing kimchi · 2 with a red 2 after she read the chat. Cause: Overview listed every IM from the last 2 days, read or not. Now it only counts and shows messages newer than when you last had that chat open (kept on the phone even with read receipts off; also uses the read time from another device when read receipts are on). Opening the chat clears it right away.
