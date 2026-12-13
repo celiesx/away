@@ -795,6 +795,8 @@ body.th-pen .cmp{background:var(--cmpb)}body.th-pen .cmp .ib:not(.snd){color:var
 #hx .hxm>button svg{width:24px;height:24px;flex:none}
 #hx .hxm>button.red{color:#c6323b}
 /* time lines in the chat, Read/Delivered, select mode (More) */
+#imc .imin.offl .impill{background:#f2f2f7}
+#imc .imin.offl textarea::placeholder{color:#aeaeb2}
 #imc .imts{text-align:center;font:400 11px/1.3 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;color:#8e8e93;margin:12px 0 6px}#imc .imts b{font-weight:600}
 #imc .imseen{font:400 11px/1.3 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;color:#8e8e93;padding:3px 4px 0}#imc .imseen b{font-weight:600}
 #imc .imsx{display:none;position:absolute;right:12px;top:calc(var(--safe-t) + 22px);font-size:16px;color:var(--mp1);background:none;border:0;padding:4px}
@@ -2040,7 +2042,7 @@ function imList(){const box=$('imList');if(!box)return;box.classList.add('cl');$
   el.querySelector('.rqa').onclick=e=>{e.stopPropagation();act(true)};el.querySelector('.rqd').onclick=e=>{e.stopPropagation();act(false)}});
  pcPics(box)}
 /* the IM window */
-function imHead(){imTheme();const p=IM.p||{},s=pcSt(IM.u,p),n=p.sn||'someone';$('imPic').style.backgroundImage='';$('imPic').style.backgroundColor=p.avatar?'#ccc':(imAc(p)||'#aab');if(p.avatar)picUrl(p.avatar).then(u=>{if(u&&IM.p===p)$('imPic').style.backgroundImage='url("'+u.replace(/["\\]/g,encodeURIComponent)+'")'});
+function imHead(){try{if(PRES&&IM.u&&PRES.has(IM.u))IM.onAt=Date.now()}catch(e){}setTimeout(()=>{try{imBar();imSeenDraw()}catch(e){}},0);imTheme();const p=IM.p||{},s=pcSt(IM.u,p),n=p.sn||'someone';$('imPic').style.backgroundImage='';$('imPic').style.backgroundColor=p.avatar?'#ccc':(imAc(p)||'#aab');if(p.avatar)picUrl(p.avatar).then(u=>{if(u&&IM.p===p)$('imPic').style.backgroundImage='url("'+u.replace(/["\\]/g,encodeURIComponent)+'")'});
  favMarkM(n,1);const nm=$('imNm');nm.style.color=imAc(p)||'#888';nm.innerHTML=(s==='away'?IMMOON:'')+esc(n);$('imSt').textContent=p.mood||'\u00a0';
  const f=IM.fr,a=$('imAdd');a.innerHTML=f==null||f==='friend'?'':f==='sent'?'<span class="imadd">Request sent</span>':f==='got'?'<a class="imadd">Accept friend</a>':'<a class="imadd">+ Add Friend</a>';$('imDd').hidden=true;$('imDd').parentNode.classList.remove('dd');const ad=a.querySelector('a.imadd');if(ad)ad.onclick=imFriend}
 function hx6(v){return /^#[0-9a-f]{6}$/i.test(v||'')}
@@ -2133,7 +2135,7 @@ $('imSbD').onclick=()=>{const S=[...(IM.sel||[])];S.forEach(id=>{hidAdd('im.hid'
 $('imSbF').onclick=()=>{const S=IM.sel||new Set();const T=[...$('imLog').querySelectorAll('.imr[data-id]')].filter(r=>S.has(String(r.dataset.id))).map(r=>{const m=IM.msg.get(String(r.dataset.id))||{};return m.image&&!m.body?'':String(m.body||'')}).filter(Boolean);imSelEnd();fwOpen(T)};
 function imReply(m,mine){IM.re={id:m.id,sn:(mine?ME.sn:(IM.p&&IM.p.sn))||'',b:String(m.body||(m.image?'photo':'')).slice(0,60)};$('imReT').innerHTML='Replying to <b>'+esc(IM.re.sn)+'</b>';$('imRe').hidden=false;$('imTa').focus()}
 function imReClear(){IM.re=null;$('imRe').hidden=true}
-async function imOpen(u){if(!u||!ME)return;if(String(u)===String(ME.id)){pcOpen(u);return}IM.u=String(u);IM.ids=new Set();IM.msg=new Map();IM.rx=[];IM.pk=[];IM.fr=null;IM.seen=null;IM.myLast=null;IM.fmt=imFmt();imReClear();imRxWatch();emotes().then(()=>{if(IM.u===String(u))imRxAll()},()=>{});
+async function imOpen(u){if(!u||!ME)return;if(String(u)===String(ME.id)){pcOpen(u);return}IM.u=String(u);IM.ids=new Set();IM.msg=new Map();IM.rx=[];IM.pk=[];IM.fr=null;IM.seen=null;IM.myLast=null;IM.onAt=0;IM.fmt=imFmt();imReClear();imRxWatch();emotes().then(()=>{if(IM.u===String(u))imRxAll()},()=>{});
  IM.p=Object.assign({id:IM.u},IM.list.find(x=>x.id===IM.u)||BX.prof[IM.u]||{});imHead();imFmtUi();imSelEnd();$('imLog').innerHTML='';delete $('imLog').dataset.lt;$('imTa').value='';imGrow();show('imc');
  const me=ME.id,uu=IM.u;
  sb.from('profiles').select(IMPCOLS).eq('id',uu).maybeSingle().then(r=>{if(r.data&&IM.u===uu){IM.p=Object.assign(IM.p,r.data,{id:uu});imHead()}},()=>{});
@@ -2147,10 +2149,14 @@ function imRdGet(){try{return JSON.parse(localStorage.getItem('im.rd')||'{}')||{
 function imRdSet(u){if(!u)return;const R=imRdGet(),was=R[u];R[u]=new Date().toISOString();try{localStorage.setItem('im.rd',JSON.stringify(R))}catch(e){}if(!was||Date.now()-new Date(was).getTime()>2000)ovSoon()}
 function imMark(){const u=IM.u;if(u&&ME&&!document.hidden&&$('imc').classList.contains('on'))imRdSet(u);if(!u||!ME||!imRrOn()||document.hidden||!$('imc').classList.contains('on'))return;const now=Date.now();if(IM.mk===u&&now-(IM.mt||0)<15000)return;IM.mk=u;IM.mt=now;sb.from('dm_seen').upsert({peer:u,seen_at:new Date().toISOString()},{onConflict:'reader,peer'}).then(()=>{},()=>{})}
 function imSeenDraw(){const l=$('imLog');if(!l)return;imMarks();l.querySelectorAll('.imseen').forEach(x=>x.remove());const last=[...l.children].filter(x=>!x.classList.contains('imsys')&&!x.classList.contains('imts')).pop();
- if(!last||!last.classList.contains('mine')||!last.dataset.id)return;const rd=IM.seen&&IM.myLast&&new Date(IM.seen)>=new Date(IM.myLast)-2000;const d=document.createElement('div');d.className='imseen';d.innerHTML=rd?'<b>Read</b> '+new Date(IM.seen).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):'Delivered';l.append(d);l.scrollTop=l.scrollHeight}
+ if(!last||!last.classList.contains('mine')||!last.dataset.id)return;const rd=IM.seen&&IM.myLast&&new Date(IM.seen)>=new Date(IM.myLast)-2000;const d=document.createElement('div');d.className='imseen';const sentOnly=!rd&&pcSt(IM.u,IM.p||{})==='off'&&IM.myLast&&new Date(IM.myLast).getTime()>imTheirLast();d.innerHTML=rd?'<b>Read</b> '+new Date(IM.seen).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):sentOnly?'Sent':'Delivered';l.append(d);l.scrollTop=l.scrollHeight}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)imMark()});
 function imClose(){imSelEnd();IM.u=null;$('imTa').blur();show('im');imLoad()}
 function imOff(){const p=IM.p||{};if(pcSt(IM.u,p)!=='off')return false;imSys((p.sn||'They')+' is not available.',1);return true}
+/* phone only: you can leave ONE message for someone who's offline. It says Sent until they come on (then Delivered, then Read) */
+function imTheirLast(){const p=IM.p||{};return Math.max(p.last_seen?new Date(p.last_seen).getTime():0,IM.onAt||0)}
+function imOffUsed(){const me=String(ME.id),t=imTheirLast();for(const m of IM.msg.values()){if(String(m.sender)===me&&m.style&&m.style.off&&new Date(m.created_at).getTime()>t)return true}return false}
+function imBar(){const ta=$('imTa'),bx=document.querySelector('#imc .imin');if(!ta||!bx||!IM.u)return;const p=IM.p||{},off=pcSt(IM.u,p)==='off',lock=off&&imOffUsed();bx.classList.toggle('offl',lock);ta.disabled=lock;ta.placeholder=lock?(p.sn||'They')+' is offline':off?'1 message while '+(p.sn||'they')+' is offline':'Type a message...';if(lock){ta.value='';imGrow()}}
 /* message requests: they only take messages from friends, so it waits in their requests */
 async function dmReq(to,text,nm){nm=nm||'They';let{error}=await sb.from('dm_requests').insert({recipient:to,body:String(text).slice(0,300)});
  if(error&&error.code==='23505'){const{data:ex}=await sb.from('dm_requests').select('id,status').eq('sender',ME.id).eq('recipient',to).maybeSingle();
@@ -2158,10 +2164,10 @@ async function dmReq(to,text,nm){nm=nm||'They';let{error}=await sb.from('dm_requ
   if(ex&&ex.status==='accepted'){await sb.from('dm_requests').delete().eq('id',ex.id);({error}=await sb.from('dm_requests').insert({recipient:to,body:String(text).slice(0,300)}))}}
  if(error)return{error:nm+' only takes messages from friends.'};return{req:true,note:nm+' only takes messages from friends, so this went to their message requests.'}}
 async function imReqOr(d,error,text){if(/row-level|policy|42501/i.test((error.message||'')+(error.code||''))){const r=await dmReq(IM.u,text,(IM.p&&IM.p.sn)||'They');if(r.req){d.classList.remove('pend');imSys(r.note);return}d.classList.add('fail');imSys(r.error,1);return}d.classList.add('fail');imSys('That did not go through. Try again in a moment.',1)}
-async function imSend(){const ta=$('imTa');let t=ta.value.trim();if(!t||!IM.u)return;if(imOff())return;ta.value='';imGrow();t=t.slice(0,300);let kind='msg',body=t;if(/^\/me\s+/i.test(t)){kind='me';body=t.replace(/^\/me\s+/i,'')}if(!body)return;
- const row={recipient:IM.u,kind,body};if(IM.re&&kind==='msg')row.style={re:IM.re};imReClear();imGrow();const d=imLine(ME.sn||'me',true,(kind==='me'?'/me ':'')+body,'',{style:row.style});d.classList.add('pend');
+async function imSend(){const ta=$('imTa');let t=ta.value.trim();if(!t||!IM.u)return;const offNow=pcSt(IM.u,IM.p||{})==='off';if(offNow&&imOffUsed()){imBar();return}ta.value='';imGrow();t=t.slice(0,300);let kind='msg',body=t;if(/^\/me\s+/i.test(t)){kind='me';body=t.replace(/^\/me\s+/i,'')}if(!body)return;
+ const row={recipient:IM.u,kind,body};if(IM.re&&kind==='msg')row.style={re:IM.re};if(offNow)row.style=Object.assign({},row.style||{},{off:1});imReClear();imGrow();const d=imLine(ME.sn||'me',true,(kind==='me'?'/me ':'')+body,'',{style:row.style});d.classList.add('pend');
  const{data,error}=await sb.from('messages').insert(row).select('id,created_at').single();if(error){imReqOr(d,error,(kind==='me'?'/me ':'')+body);return}
- d.classList.remove('pend');if(data)imSent(d,data,row);else IM.myLast=new Date().toISOString()}
+ d.classList.remove('pend');if(data)imSent(d,data,row);else IM.myLast=new Date().toISOString();imBar()}
 async function imPoke(){const now=Date.now();if(IM.pk.length&&now-IM.pk[IM.pk.length-1]<500)return;IM.pk=IM.pk.filter(x=>now-x<30000);if(IM.pk.length>=5)return;IM.pk.push(now);if(IM.pk.length===5)setTimeout(()=>imSys('hey stop that >:(',1),300);if(imOff())return;
  const d=imLine(ME.sn||'me',true,'*poke*');d.classList.add('pend');const{data,error}=await sb.from('messages').insert({recipient:IM.u,kind:'msg',body:'*poke*'}).select('id,created_at').single();if(error){imReqOr(d,error,'*poke*');return}d.classList.remove('pend');if(data)imSent(d,data,{recipient:IM.u,kind:'msg',body:'*poke*'})}
 async function imFriend(){const u=IM.u,n=(IM.p&&IM.p.sn)||'them',was=IM.fr;let error;if(was==='got'&&IM.frRow)({error}=await sb.from('friendships').update({status:'accepted'}).eq('id',IM.frRow.id));else({error}=await sb.from('friendships').insert({addressee:u}));if(IM.u!==u)return;if(error){imSys('That did not go through.',1);return}
