@@ -264,6 +264,7 @@ input{font:inherit;color:inherit}
 .atop{text-align:center;font-size:14px;color:#8e8e93;margin:0 0 14px}
 .pvl{font-size:13px;color:#8e8e93;margin-bottom:8px}
 .tbrow{display:flex;align-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:.5px solid var(--line);width:100%;text-align:left}
+.tbrow .cbi{width:20px;height:20px;flex:none;margin:-1px}.sprev .tbrow .cbi{color:var(--ri)}.tbrow+.tbrow{margin-top:0;padding-top:12px}
 .tbrow .cw{width:18px;height:18px;border-radius:50%;background:conic-gradient(#ff6b8a,#ffd166,#6be3a1,#5aa9ff,#b67cff,#ff6b8a);flex:none}
 .tbrow b{font-size:16px;font-weight:600;display:block}.tbrow small{font-size:13px;color:#8e8e93}.tbrow em{margin-left:auto;font-style:normal;color:#c7c7cc;font-size:20px}
 .sprev .pvl,.sprev .tbrow small,.sprev .tbrow em{color:color-mix(in srgb,var(--ri) 60%,var(--rb))}.sprev .tbrow b{color:var(--ri)}.sprev .tbrow{border-top-color:color-mix(in srgb,var(--ri) 16%,transparent)}
@@ -301,6 +302,8 @@ body.th-dark .sw button{box-shadow:0 0 0 1px rgba(255,255,255,.22) inset}body.th
 /* the phone's own themes */
 body.th-dark{--fg:#f2f2f7;--sub:#98989d;--line:rgba(255,255,255,.12)}
 body.th-dark .tabs{background:rgba(30,30,32,.8)}body.th-dark .tabs button{color:#c7c7cc}body.th-dark .tabs button.on{color:#fff}
+/* IM list is white like iMessage, so the tab bar stays light there like iOS */
+body.on-im .tabs,body.th-dark.on-im .tabs{background:rgba(250,250,252,.78)}body.on-im .tabs button,body.th-dark.on-im .tabs button{color:#3a3a3c}body.on-im .tabs button.on,body.th-dark.on-im .tabs button.on{color:#1c1c1e;background:rgba(120,120,128,.14)}
 body.th-dark .hd time{background:rgba(255,255,255,.12)}
 body.th-dark .cmp{background:color-mix(in srgb,var(--card) 96%,transparent)}body.th-dark .cmp textarea{background:color-mix(in srgb,var(--card) 70%,#000);border-color:#3a3a3c;color:#fff}body.th-dark .pick{background:var(--card)}body.th-dark .pick .rail{background:#2c2c2e}
 body.th-dark .wk .td{background:#2c2c2e}body.th-dark .wk b{color:#e5e5ea}body.th-dark .wk .td b,body.th-dark .wk .td small{color:#fff}body.th-dark .row:active,body.th-dark .bli:active{background:#2c2c2e}
@@ -665,6 +668,20 @@ body.th-pen .cmp{background:var(--cmpb)}body.th-pen .cmp .ib:not(.snd){color:var
 #imc .imh{background:var(--imhd,#fdf7fa);border-bottom:1px solid color-mix(in srgb,var(--mp1) 12%,#fff)}
 #imc .imbk{color:var(--mp1)}
 #imc .imlinks a{color:var(--mp1)}
+/* iMessage-style header: round picture centered, name under it; tap the name for Blog / Poke / Call */
+#imc .imh{display:block;padding:calc(var(--safe-t) + 6px) 8px 6px;text-align:center;background:color-mix(in srgb,var(--imhd,#fdf7fa) 55%,rgba(249,249,249,.94));-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-bottom:.5px solid rgba(0,0,0,.12)}
+#imc .imbk{position:absolute;left:4px;top:calc(var(--safe-t) + 14px);width:36px;height:40px;margin:0}
+#imc .imbk svg{width:24px;height:24px}
+#imc .imwho{display:inline-flex;flex-direction:column;align-items:center;gap:3px;max-width:70%;padding:0;background:none;border:0;color:inherit}
+#imc .imwho .impic{width:50px;height:50px;border:0;border-radius:50%}
+#imc .imwho b.imname{display:block;max-width:100%;font-size:11.5px;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#imc .imwho b.imname::after{content:"\203A";display:inline-block;margin-left:3px;color:#8e8e93;font-size:13px;transition:transform .15s}
+#imc .imh.dd .imwho b.imname::after{transform:rotate(90deg)}
+#imc .imdd{padding:6px 4px 2px}
+#imc .imdd small{display:block;color:#8e8e93;font-style:normal;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#imc .imdd .imlinks{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:6px}
+#imc .imdd .imlinks a,#imc .imdd .imlinks span.imadd{padding:6px 16px;border-radius:999px;background:rgba(118,118,128,.12);font-size:14px;color:var(--mp1)}
+#imc .imdd #imAdd:empty{display:none}#imc .imdd #imAdd{display:contents}
 #imc .imfmt{display:none}
 #imc .imlog{margin:0;border:0;padding:12px 12px 10px;background:#fff;font:16px/1.3 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #imc .imr{display:flex;align-items:center;justify-content:flex-start;gap:7px;margin-top:4px}
@@ -733,6 +750,8 @@ body.th-pen .cmp{background:var(--cmpb)}body.th-pen .cmp .ib:not(.snd){color:var
 #hx .hxm>button{display:flex;align-items:center;gap:14px;width:100%;padding:11px 20px;font-size:17px;color:#3a3a3c;text-align:left}
 #hx .hxm>button svg{width:24px;height:24px;flex:none}
 #hx .hxm>button.red{color:#c6323b}
+#hx .hxm>button.hxmo{border-top:1px solid #ececf0;margin-top:4px}#hx .hxm>button.hxmo em{margin-left:auto;font-style:normal;font-size:22px;line-height:1;color:#b8b8bd}
+#hx .hxi{display:flex;justify-content:space-between;gap:16px;padding:9px 20px;font-size:16px;color:#3a3a3c}#hx .hxi b{font-weight:500;color:#8e8e93}
 #hx .hxm>button:active{background:#f2f2f5}
 #hx .hxm p{padding:0 20px 6px;font-size:14px;color:#6b6b70;max-width:240px;margin:0}
 #hxf{position:fixed;inset:0;z-index:9600;opacity:0;transition:opacity .18s}
@@ -971,7 +990,7 @@ html:root body #bgv .bgl>.fbp{min-height:100%;padding-bottom:calc(var(--safe-b) 
 .bgl .bbo{width:100%;height:160px;font:15px -apple-system,sans-serif;border:1px solid #ddd;border-radius:8px;padding:8px;resize:vertical}
 .bgl .bpv img{max-width:100%;max-height:220px;border-radius:6px;margin-top:6px}
 .bgl .bfb{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}.bgl .bform .bfb .bno{background:#eee;color:#333}
-.bgl .bpost.hl{box-shadow:0 0 0 2px var(--bg2,#eba0bf)}
+.bgl .bpost.hl{animation:bphl 2.2s ease}@keyframes bphl{0%,60%{box-shadow:0 0 0 2px var(--bg2,#eba0bf)}100%{box-shadow:0 0 0 2px transparent}}
 /* phone Activity (Twitter-style list of blog entries + articles) */
 #act .acth{display:flex;align-items:center;gap:10px;padding:calc(var(--safe-t) + 14px) 18px 8px}
 #act .acth h1{flex:1;margin:0;font-size:34px;font-weight:700;letter-spacing:-.5px}
@@ -1152,12 +1171,11 @@ html:root body #bgv .bgl>.fbp{min-height:100%;padding-bottom:calc(var(--safe-b) 
   <div class="cell r4"><button class="rb" id="sOut" aria-label="Sign out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 012 2v12a2 2 0 01-2 2h-4M10 16l-4-4 4-4M6 12h10"/></svg></button><small>Sign out</small></div>
   <div class="cap" style="grid-column:3;grid-row:5">Text Size <b id="sSzN">15</b></div><div class="cap" style="grid-column:4;grid-row:5">Brightness</div>
  </div>
- <button class="chlb" id="sChl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 4c4.7 0 8.5 3 8.5 6.8s-3.8 6.8-8.5 6.8c-.9 0-1.8-.1-2.6-.3L5 19.5l1.2-3.6C4.6 14.6 3.5 12.8 3.5 10.8 3.5 7 7.3 4 12 4z"/></svg><span><b>Chat look</b><small>Bubble color and chat background</small></span><em>&rsaquo;</em></button>
- <div class="szpv"><p id="szPv">The bus was late again, so I sat on the bench.</p></div>
+ <div class="szpv"><p id="szPv">The quick brown fox jumps over the lazy dog.</p></div>
 </div>
 <div id="adv" class="scr">
  <div class="snav"><button class="snb" data-back="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Settings</button><h1>Text</h1></div>
- <div class="sprev"><div class="pvl">Preview</div><p id="apv">The bus was late again, so I sat on the bench and wrote this on my phone. The sky had that grey-pink thing going on.</p><button class="tbrow" id="aTB"><i class="cw"></i><span><b>Text &amp; Background</b><small>Create your perfect reading palette.</small></span><em>&rsaquo;</em></button></div>
+ <div class="sprev"><div class="pvl">Preview</div><p id="apv">The quick brown fox jumps over the lazy dog.</p><button class="tbrow" id="aTB"><i class="cw"></i><span><b>Text &amp; Background</b><small>Create your perfect reading palette.</small></span><em>&rsaquo;</em></button><button class="tbrow" id="sChl"><svg class="cbi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 4c4.7 0 8.5 3 8.5 6.8s-3.8 6.8-8.5 6.8c-.9 0-1.8-.1-2.6-.3L5 19.5l1.2-3.6C4.6 14.6 3.5 12.8 3.5 10.8 3.5 7 7.3 4 12 4z"/></svg><span><b>Chat look</b><small>Bubble color and chat background</small></span><em>&rsaquo;</em></button></div>
  <h4 class="ah4">Select Font</h4>
  <div class="fonts" id="aF"></div>
  <h4 class="ah4">Font Weight</h4>
@@ -1169,12 +1187,12 @@ html:root body #bgv .bgl>.fbp{min-height:100%;padding-bottom:calc(var(--safe-b) 
 </div>
 <div id="tbg" class="scr">
  <div class="snav"><button class="snb" data-back="adv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Text</button><h1>Text &amp; Background</h1></div>
- <div class="sprev"><div class="pvl">Preview</div><p>The bus was late again, so I sat on the bench and wrote this on my phone. The sky had that grey-pink thing going on.</p></div>
+ <div class="sprev"><div class="pvl">Preview</div><p>The quick brown fox jumps over the lazy dog.</p></div>
  <h4 class="ah4">Background</h4><div class="sw" id="tBg"></div>
  <h4 class="ah4">Text</h4><div class="sw" id="tInk"></div>
 </div>
 <div id="chl" class="scr">
- <div class="snav"><button class="snb" data-back="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Settings</button><h1>Chat look</h1></div>
+ <div class="snav"><button class="snb" data-back="adv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Text</button><h1>Chat look</h1></div>
  <div class="chpv" id="chPv"><div class="pvl">Only you see this</div><div class="imr"><div class="bub">are u awake</div></div><div class="imr mine"><div class="bub">I'm awake</div></div><div class="imr mine"><div class="bub">Pay attention to me</div></div></div>
  <h4 class="ah4">Your bubbles</h4><div class="sw" id="chB"></div>
  <h4 class="ah4">Chat background</h4><div class="sw" id="chG"></div>
@@ -1194,7 +1212,7 @@ html:root body #bgv .bgl>.fbp{min-height:100%;padding-bottom:calc(var(--safe-b) 
 <div id="dim"></div>
 <div id="im" class="scr"><h1 class="lt">IM</h1><div class="flist" id="imList"><div class="fnone">Loading&hellip;</div></div></div>
 <div id="imc" class="scr"><div class="im">
- <div class="imh"><button class="imbk" id="imBk" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="impic" id="imPic"></span><div><b class="imname" id="imNm"></b><small id="imSt">&nbsp;</small><div class="imlinks"><a data-l="blog">Blog</a> | <a data-l="poke">Poke</a> | <a data-l="call">Call</a><span id="imAdd"></span></div></div></div>
+ <div class="imh"><button class="imbk" id="imBk" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="imwho" id="imWho" aria-label="Show Blog, Poke and Call"><span class="impic" id="imPic"></span><b class="imname" id="imNm"></b></button><div class="imdd" id="imDd" hidden><small id="imSt">&nbsp;</small><div class="imlinks"><a data-l="blog">Blog</a><a data-l="poke">Poke</a><a data-l="call">Call</a><span id="imAdd"></span></div></div></div>
  <div class="imlogw"><div class="imlog" id="imLog"></div></div>
  <div class="imfmt"><select class="imf" id="imF"><option value="Tahoma">Tahoma</option><option value="Arial">Arial</option><option value="Verdana">Verdana</option><option value="Trebuchet MS">Trebuchet</option><option value="Comic Sans MS">Comic Sans</option><option value="Courier New">Courier</option><option value="Georgia">Georgia</option></select><select class="ims" id="imS"><option>12</option><option>14</option><option>16</option><option>20</option></select><button data-k="b" title="Bold"><b>B</b></button><button data-k="i" title="Italic"><i>I</i></button><button data-k="u" title="Underline"><u>U</u></button><span class="imcol"><button id="imCb" title="Text color" style="color:#d33">A&#9662;</button><input type="color" id="imC" value="#222222"></span><button class="imemo" id="imEmo" title="Emotes"><svg viewBox="0 0 11 11" width="15" height="15" shape-rendering="crispEdges"><path fill="#f5c542" d="M3 0h5v1h2v2h1v5h-1v2H8v1H3v-1H1V8H0V3h1V1h2z"/><path fill="#5a3b00" d="M3 0h5v1H3zM1 1h2v1H1zM8 1h2v1H8zM0 3h1v5H0zM10 3h1v5h-1zM1 8h1v2H1zM9 8h1v2H9zM3 10h5v1H3zM3 4h1v2H3zM7 4h1v2H7zM3 7h1v1H3zM7 7h1v1H7zM4 8h3v1H4z"/></svg></button></div>
  <div class="imre" id="imRe" hidden><span id="imReT"></span><button id="imReX" aria-label="Cancel reply">&#x2715;</button></div>
@@ -1226,7 +1244,7 @@ try{window.R2WRAP&&window.R2WRAP(sb)}catch(e){}
 let ME=null,toastT=0;
 function topTint(c){try{let m=document.querySelector('meta[name=theme-color]');if(!m)return;if(!c){const id=(document.querySelector('.scr.on')||{}).id;const p=document.createElement('i');p.style.cssText='position:absolute;width:0;height:0;background-color:'+(id==='board'?'var(--bc,#1e5c8e)':id==='imc'?'var(--imhd,#fdf7fa)':id==='read'?'var(--rb,#ffffff)':/^(set|adv|tbg|chl|boards|im)$/.test(id)?'var(--tint)':'var(--bg)');(id==='board'?$('board'):id==='imc'?$('imc'):document.body).appendChild(p);c=getComputedStyle(p).backgroundColor;p.remove()}m.setAttribute('content',c)}catch(e){}}
 themeApply=(f=>function(){const r=f.apply(this,arguments);topTint();return r})(themeApply);
-function show(id){try{if(LASTS.includes(id))keepLast({s:id,b:id==='board'?BD.cur:null})}catch(e){}if(id==='set')setTimeout(()=>{try{pushState()}catch(e){}},50);document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('tabs').hidden=!(id==='home'||id==='boards'||id==='im'||id==='act');$('tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',(b.dataset.t==='home'&&id==='home')||(b.dataset.t==='boards'&&id==='boards')||(b.dataset.t==='im'&&id==='im')||(b.dataset.t==='act'&&id==='act')));topTint()}
+function show(id){document.body.classList.toggle('on-im',id==='im');try{if(LASTS.includes(id))keepLast({s:id,b:id==='board'?BD.cur:null})}catch(e){}if(id==='set')setTimeout(()=>{try{pushState()}catch(e){}},50);document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('tabs').hidden=!(id==='home'||id==='boards'||id==='im'||id==='act');$('tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',(b.dataset.t==='home'&&id==='home')||(b.dataset.t==='boards'&&id==='boards')||(b.dataset.t==='im'&&id==='im')||(b.dataset.t==='act'&&id==='act')));topTint()}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2200)}
 function friendly(e){const m=(e&&e.message)||'';
  if(m==='__sn')return 'Screen name needs 2 to 20 letters, numbers, dots, dashes or underscores.';
@@ -1395,7 +1413,7 @@ function bPaint(first){
 function bHold(el){const id=el.dataset.m,m=BD.msgs.find(x=>String(x.id)===String(id));if(!m)return;const p=PROF.get(m.sender)||{},mine=m.sender===ME.id,txt=String(m.body||''),f=fmt(m.body);
  const c=document.createElement('div');c.className='bub hxb';c.innerHTML='<b>'+esc(p.sn||'someone')+'</b>'+(f.tx||(m.image?'photo':''));const rx=el.querySelector('.rx');if(rx){const k=document.createElement('div');k.className='rxc';k.innerHTML=rx.innerHTML;c.append(k)}
  const items=['re'];if(txt)items.push('fw','cp');items.push('dl');if(!mine)items.push('rp');const t=myTh();
- hxOpen({src:el.querySelector('.tx,.md')||el,mine:false,at:m.created_at,clone:c,vars:'--mp1:'+t.p1+';--mp2:'+t.p2,my:(BD.rx||[]).filter(r=>String(r.message_id)===String(id)&&r.user_id===ME.id).map(r=>r.emoji),uid:m.sender,text:txt,items,
+ hxOpen({src:el.querySelector('.tx,.md')||el,mine:false,at:m.created_at,clone:c,info:()=>[['Sent by',p.sn||'someone'],['Sent',hxT(m.created_at)]],vars:'--mp1:'+t.p1+';--mp2:'+t.p2,my:(BD.rx||[]).filter(r=>String(r.message_id)===String(id)&&r.user_id===ME.id).map(r=>r.emoji),uid:m.sender,text:txt,items,
   react:e=>react(id,e),act:k=>{if(k==='re'){const b=$('bLog').querySelector('[data-rp="'+String(id).replace(/[^\w-]/g,'')+'"]');if(b)b.click()}else if(k==='fw')fwOpen(txt);else if(k==='cp')cpTxt(txt);else if(k==='dl'){hidAdd('bd.hid',id);bPaint()}}})}
 function bPinImg(){try{return JSON.parse(LS.get('bd.pinimg')||'{}')||{}}catch(e){return {}}}
 function bPin(m){if(m.body)return (BD.pins||[]).find(p=>p.body===m.body&&p.author===m.sender)||null;const k=bPinImg()[m.id];return k?(BD.pins||[]).find(p=>String(p.id)===String(k))||null:null}
@@ -1941,7 +1959,7 @@ function imList(){const box=$('imList');if(!box)return;box.classList.add('cl');$
 /* the IM window */
 function imHead(){imTheme();const p=IM.p||{},s=pcSt(IM.u,p),n=p.sn||'someone';$('imPic').style.backgroundImage='';$('imPic').style.backgroundColor=p.avatar?'#ccc':(imAc(p)||'#aab');if(p.avatar)picUrl(p.avatar).then(u=>{if(u&&IM.p===p)$('imPic').style.backgroundImage='url("'+u.replace(/["\\]/g,encodeURIComponent)+'")'});
  favMarkM(n,1);const nm=$('imNm');nm.style.color=imAc(p)||'#888';nm.innerHTML=(s==='away'?IMMOON:'')+esc(n);$('imSt').textContent=p.mood||'\u00a0';
- const f=IM.fr,a=$('imAdd');a.innerHTML=f==null||f==='friend'?'':f==='sent'?' | <span class="imadd">Request sent</span>':f==='got'?' | <a class="imadd">Accept friend</a>':' | <a class="imadd">+ Add Friend</a>';const ad=a.querySelector('a.imadd');if(ad)ad.onclick=imFriend}
+ const f=IM.fr,a=$('imAdd');a.innerHTML=f==null||f==='friend'?'':f==='sent'?'<span class="imadd">Request sent</span>':f==='got'?'<a class="imadd">Accept friend</a>':'<a class="imadd">+ Add Friend</a>';$('imDd').hidden=true;$('imDd').parentNode.classList.remove('dd');const ad=a.querySelector('a.imadd');if(ad)ad.onclick=imFriend}
 function hx6(v){return /^#[0-9a-f]{6}$/i.test(v||'')}
 function myTh(){const t=(ME&&ME.theme)||{};return{p1:hx6(t.p1)?t.p1:'#6a2a4a',p2:hx6(t.p2)?t.p2:hx6(t.p1)?t.p1:'#eba0bf'}}
 function imTheme(){const c=$('imc'),m=myTh(),o=(IM.p&&IM.p.theme)||{},o2=hx6(o.p2)?o.p2:hx6(o.p1)?o.p1:'';c.style.setProperty('--mp1',m.p1);c.style.setProperty('--mp2',m.p2);if(o2)c.style.setProperty('--op2',o2);else c.style.removeProperty('--op2');c.style.setProperty('--imhd',mixHex(m.p1,.06,'#ffffff'));chlApply();if(c.classList.contains('on'))topTint()}
@@ -1978,24 +1996,29 @@ let IMRW=null;function imRxWatch(){if(IMRW||!ME)return;try{IMRW=sb.channel('mimr
 /* hold a message (IM or board): emoji bar on top, the message, then Reply / Forward / Copy / Delete for you / Report */
 let HX=null,HXCB=null;
 const HXE=['\u{1F497}','\u{1F436}','\u{1F380}','\u{1F45B}','\u{1F9C1}','\u{1F495}'];
-const HXL={re:'Reply',fw:'Forward',cp:'Copy',dl:'Delete for you',rp:'Report'};
+const HXL={re:'Reply',fw:'Forward',cp:'Copy',dl:'Delete for you',rp:'Report',mo:'More'};
 const HXI={re:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6L4 11.5 9.5 17"/><path d="M4 11.5h10.5A5.5 5.5 0 0120 17v1.5"/></svg>',
  fw:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M21 3.5L3 8.5l7.5 3.8L14.8 20z"/><path d="M10.5 12.3L21 3.5" stroke-linecap="round"/></svg>',
  cp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="8.5" y="3" width="11" height="14.5" rx="2.2"/><path d="M15.5 17.5v1.3a2.2 2.2 0 01-2.2 2.2H6.7a2.2 2.2 0 01-2.2-2.2V9.2A2.2 2.2 0 016.7 7h1.8"/></svg>',
  dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16M9.5 6.5V4h5v2.5"/><path d="M6 6.5l1 13.5h10l1-13.5"/></svg>',
- rp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 3.5h14a2 2 0 012 2v10a2 2 0 01-2 2h-5l-2 3-2-3H5a2 2 0 01-2-2v-10a2 2 0 012-2z"/><path d="M12 7v5" stroke-linecap="round"/><circle cx="12" cy="14.6" r=".9" fill="currentColor" stroke="none"/></svg>'};
+ rp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 3.5h14a2 2 0 012 2v10a2 2 0 01-2 2h-5l-2 3-2-3H5a2 2 0 01-2-2v-10a2 2 0 012-2z"/><path d="M12 7v5" stroke-linecap="round"/><circle cx="12" cy="14.6" r=".9" fill="currentColor" stroke="none"/></svg>',
+ mo:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg>'};
 function hxDate(iso){const d=new Date(iso||'');if(!iso||isNaN(d))return '';return (d.getDate()+' '+['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][d.getMonth()]+' AT '+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})).toUpperCase()}
 function hxClose(){if(!HX)return;const x=HX;HX=null;x.classList.remove('on');setTimeout(()=>x.remove(),200)}
 function hxSafeT(){const p=document.createElement('i');p.style.cssText='position:fixed;top:0;height:var(--safe-t,0px);width:0';document.body.append(p);const h=p.offsetHeight;p.remove();return h}
 function hxOpen(o){hxClose();const ov=document.createElement('div');ov.id='hx';if(o.mine)ov.className='mine';ov.setAttribute('style',(o.vars||'')+';--hxt:'+myTh().p2);
- ov.innerHTML='<div class="hxbg"></div><div class="hxc"><div class="hxbar">'+HXE.map(e=>'<button data-e="'+e+'"'+(o.my.includes(e)?' class="on"':'')+'>'+e+'</button>').join('')+'<button class="hxp" aria-label="More reactions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="hxcl"></div><div class="hxm">'+(o.at?'<div class="hxd">'+esc(hxDate(o.at))+'</div>':'')+o.items.map(k=>'<button data-k="'+k+'"'+(k==='rp'?' class="red"':'')+'>'+HXI[k]+'<span>'+HXL[k]+'</span></button>').join('')+'</div></div>';
+ ov.innerHTML='<div class="hxbg"></div><div class="hxc"><div class="hxbar">'+HXE.map(e=>'<button data-e="'+e+'"'+(o.my.includes(e)?' class="on"':'')+'>'+e+'</button>').join('')+'<button class="hxp" aria-label="More reactions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="hxcl"></div><div class="hxm">'+(o.at?'<div class="hxd">'+esc(hxDate(o.at))+'</div>':'')+o.items.concat(o.info?['mo']:[]).map(k=>'<button data-k="'+k+'"'+(k==='rp'?' class="red"':k==='mo'?' class="hxmo"':'')+'>'+HXI[k]+'<span>'+HXL[k]+'</span>'+(k==='mo'?'<em>&rsaquo;</em>':'')+'</button>').join('')+'</div></div>';
  const cl=ov.querySelector('.hxcl');cl.append(o.clone);if(o.clone.querySelector('.rxc'))cl.classList.add('rx');o.clone.querySelectorAll('button,a').forEach(x=>x.setAttribute('tabindex','-1'));document.body.append(ov);HX=ov;
  const c=ov.querySelector('.hxc'),r=o.src.getBoundingClientRect(),bh=ov.querySelector('.hxbar').offsetHeight+10,H=c.offsetHeight,t0=hxSafeT()+12;let top=r.top-bh;if(top+H>innerHeight-16)top=innerHeight-16-H;if(top<t0)top=t0;c.style.top=top+'px';
  requestAnimationFrame(()=>ov.classList.add('on'));
  let dn=false;ov.addEventListener('pointerdown',()=>{dn=true},true);ov.addEventListener('click',e=>{if(!dn){e.stopPropagation();e.preventDefault();return}if(!e.target.closest('.hxbar,.hxm'))hxClose()},true);
  ov.querySelectorAll('.hxbar [data-e]').forEach(b=>b.onclick=()=>{hxClose();o.react(b.dataset.e)});
  ov.querySelector('.hxp').onclick=()=>{hxClose();HXCB=o.react;pick(true,'hrx')};
- ov.querySelectorAll('.hxm [data-k]').forEach(b=>b.onclick=()=>{if(b.dataset.k==='rp'){hxReport(ov,o);return}hxClose();o.act(b.dataset.k)})}
+ ov.querySelectorAll('.hxm [data-k]').forEach(b=>b.onclick=()=>{if(b.dataset.k==='rp'){hxReport(ov,o);return}if(b.dataset.k==='mo'){hxMore(ov,o);return}hxClose();o.act(b.dataset.k)})}
+/* More: the message's details (when it was sent, and for your own IMs whether it was read) */
+function hxMore(ov,o){const m=ov.querySelector('.hxm'),L=o.info();m.innerHTML='<div class="hxd">MESSAGE DETAILS</div>'+L.map(x=>'<div class="hxi"><span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>').join('')+'<button data-n><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6L8.5 12l6 6"/></svg><span>Back</span></button>';
+ m.querySelector('[data-n]').onclick=()=>hxOpen(o)}
+function hxT(iso){const d=new Date(iso||'');return isNaN(d)?'':d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
 function hxReport(ov,o){const m=ov.querySelector('.hxm');m.innerHTML='<div class="hxd">REPORT THIS MESSAGE?</div><p>Only mods and the admin see reports.</p><button data-y class="red">'+HXI.rp+'<span>Report</span></button><button data-n>'+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Cancel</span></button>';
  m.querySelector('[data-n]').onclick=hxClose;m.querySelector('[data-y]').onclick=async()=>{hxClose();const{error}=await sb.rpc('file_report',{p_target:o.uid,p_kind:'report',p_comment:('Message: '+(o.text||'(picture)')).slice(0,200)});if(error){toast(/already_today/.test(error.message||'')?'You already reported them today':'That didn’t go through');return}toast('Report sent. Only mods and the admin see it.')}}
 function hold(box,sel,skip,fn){if(!box)return;let t=0,x0=0,y0=0,fired=false;const stop=()=>clearTimeout(t);
@@ -2012,7 +2035,7 @@ async function fwOpen(text){if(!text){toast('Only messages with words can be for
   toast('Sent to '+nm);if(IM.u===to&&$('imc').classList.contains('on'))imAdd(data)})}
 function imHold(b){const r=b.closest('.imr');if(!r||!r.dataset.id)return;const id=r.dataset.id,m=IM.msg.get(String(id))||{},mine=r.classList.contains('mine'),txt=m.image&&!m.body?'':String(m.body||'');
  const items=['re'];if(txt)items.push('fw','cp');items.push('dl');if(!mine)items.push('rp');
- hxOpen({src:b,mine,at:m.created_at||r.dataset.at,clone:b.cloneNode(true),vars:$('imc').style.cssText,my:(IM.rx||[]).filter(x=>String(x.message_id)===String(id)&&x.user_id===ME.id).map(x=>x.emoji),uid:m.sender,text:txt,items,
+ const at=m.created_at||r.dataset.at;hxOpen({src:b,mine,at,clone:b.cloneNode(true),info:()=>{const L=[['Sent',hxT(at)]];if(mine)L.push(['Read',IM.seen&&new Date(IM.seen)>=new Date(at)-2000?hxT(IM.seen):'Not yet']);return L},vars:$('imc').style.cssText,my:(IM.rx||[]).filter(x=>String(x.message_id)===String(id)&&x.user_id===ME.id).map(x=>x.emoji),uid:m.sender,text:txt,items,
   react:e=>imReact(id,e),act:k=>{if(k==='re')imReply(m,mine);else if(k==='fw')fwOpen(txt);else if(k==='cp')cpTxt(txt);else if(k==='dl'){hidAdd('im.hid',id);r.remove();imSeenDraw()}}})}
 function imReply(m,mine){IM.re={id:m.id,sn:(mine?ME.sn:(IM.p&&IM.p.sn))||'',b:String(m.body||(m.image?'photo':'')).slice(0,60)};$('imReT').innerHTML='Replying to <b>'+esc(IM.re.sn)+'</b>';$('imRe').hidden=false;$('imTa').focus()}
 function imReClear(){IM.re=null;$('imRe').hidden=true}
@@ -2063,6 +2086,7 @@ $('imEmo').onclick=e=>{e.stopPropagation();$('imTa').blur();pick(true,'im')};$('
 function imGrow(){const t=$('imTa');t.style.height='';if(t.value)t.style.height=Math.min(110,t.scrollHeight)+'px'}
 $('imTa').addEventListener('input',imGrow);
 hold($('imLog'),'.bub','a,audio,.rxc,.bq',imHold);
+$('imWho').onclick=()=>{const d=$('imDd');d.hidden=!d.hidden;d.parentNode.classList.toggle('dd',!d.hidden)};
 document.querySelectorAll('#imc .imlinks [data-l]').forEach(a=>a.onclick=()=>{const l=a.dataset.l;if(l==='blog')blogOpen(IM.u);else if(l==='poke')imPoke();else toast('Calls are on the computer for now')});
 {const pl=$('imPlus'),fi=$('imFile'),plClose=()=>{const m=document.querySelector('#imc .implm');if(m)m.remove();pl.classList.remove('on')};
  pl.onclick=e=>{e.stopPropagation();if(pl.classList.contains('on')){plClose();return}pl.classList.add('on');const m=document.createElement('div');m.className='implm';m.innerHTML=[['f','Files'],['s','From Shared stuff'],['v','Voice message'],['vid','Video message']].map(x=>'<button data-a="'+x[0]+'">'+PLI[x[0]]+'<span>'+x[1]+'</span></button>').join('');   m.querySelector('[data-a=f]').onclick=()=>{plClose();fi.click()};m.querySelector('[data-a=s]').onclick=()=>{plClose();imShared()};m.querySelector('[data-a=v]').onclick=()=>{plClose();imVoice()};m.querySelector('[data-a=vid]').onclick=()=>{plClose();imVideo()};document.querySelector('#imc .imin').append(m)};
@@ -2291,7 +2315,7 @@ async function actLoad(){const L=$('actL');picUrl(ME.avatar).then(x=>{if(x){$('a
  const items=[...B.map(r=>({k:'blog',id:r.id,u:r.uid,at:r.created_at,t:r.title||'',x:String(r.body||'').replace(/<\/?[biu]>/gi,'').replace(/\s+/g,' ').slice(0,220),pic:r.image,f:(kud[r.id]||0)+' Kudos \u00b7 '+(cnt[r.id]||0)+' Comment'+(cnt[r.id]===1?'':'s')})),...A.map(r=>({k:'article',id:r.id,u:r.uid,at:r.published_at,t:r.title||'',x:r.subtitle||'',pic:r.cover,f:Math.max(1,Math.round((r.words||0)/238))+' min read'}))].sort((a,b)=>new Date(b.at)-new Date(a.at)).slice(0,50);
  if(!items.length){L.innerHTML='<div class="none" style="padding:16px">Nothing posted yet</div>';return}
  L.innerHTML=items.map(i=>{const p=prof.get(i.u)||{};return '<div class="acti" role="button" data-k="'+i.k+'" data-id="'+esc(i.id)+'" data-u="'+esc(i.u)+'"><i class="av" data-pic="'+esc(p.avatar||'')+'"></i><div class="ab"><div class="aw"><b>'+esc(p.sn||'someone')+'</b> '+(i.k==='blog'?'posted on their blog!':'published an article!')+' <time>\u00b7 '+ago(i.at)+'</time></div>'+(i.t?'<h4>'+esc(i.t)+'</h4>':'')+(i.x?'<p>'+esc(i.x)+'</p>':'')+(i.pic?'<div class="apic" data-pic="'+esc(i.pic)+'"></div>':'')+'<div class="af">'+esc(i.f)+'</div></div></div>'}).join('');
- pcPics(L);L.querySelectorAll('.acti').forEach(el=>el.onclick=ev=>{if(ev.target.closest('.av')){pcOpen(el.dataset.u);return}if(el.dataset.k==='article')openArt(el.dataset.id);else blogOpen(el.dataset.u,el.dataset.id)})}
+ pcPics(L);L.querySelectorAll('.acti').forEach(el=>el.onclick=ev=>{if(ev.target.closest('.av')){if(el.dataset.k==='blog')blogOpen(el.dataset.u);else blogOpen(el.dataset.u,null,'page');return}if(el.dataset.k==='article')openArt(el.dataset.id);else blogOpen(el.dataset.u,el.dataset.id)})}
 $('actMe').onclick=()=>pcOpen(ME.id);$('actW').onclick=()=>blogOpen(ME.id,'new');
 /* Read tab: the articles app (our Substack copy) full screen, in your colors */
 function readOpen(){show('read');const f=$('rdF');if(!f.dataset.on){f.dataset.on=1;f.src='../articles/?m=1&in=1&c='+myTh().p1.replace('#','')+'#home'}}

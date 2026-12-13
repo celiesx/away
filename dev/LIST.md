@@ -428,3 +428,12 @@
 - Read feed cards: only the start (about 45 words, one page) then Keep reading / N min read. Was up to 8 pages = the whole article.
 - Articles set to disappear: they now go away when their time is up (feed, archive, search, profiles, Activity, overview, desk follow alerts). Label said "disappears in 1m" forever because a past time counted as 1 minute. The writer still sees theirs marked "disappeared".
 - Found, not changed: the Settings preview text "The bus was late again... grey-pink thing" (she called it cheesy).
+
+## Dec 13 second batch (her "Yes pls and can u pls do iMessage" 21:12 + Activity detail 21:13; phone only)
+- Settings > Aa Text: sample text in the previews is now "The quick brown fox jumps over the lazy dog." Chat look moved under Text (its own row there, back goes to Text). Test article text left alone (kimchi's).
+- Activity: blog item ICON opens their blog at the top, posts underneath. Tapping the POST opens their blog scrolled to that entry with a short highlight (ring fades after ~2s). Article item icon opens their profile page.
+- IM chat header like iMessage: round picture centered, name under it with a small arrow. Tap the name: drops down their mood plus Blog / Poke / Call (and Add Friend when not friends) as pill buttons. Back arrow on the left.
+- IM list tab bar: stays light while on the IM list even in dark theme (iOS light bar on the white list).
+- Hold menu (IM + boards): last row "... More >" like her ref 59e50df7. More shows the message details: when it was sent, and on your own IMs whether they read it (uses read receipts). Back returns to the menu.
+- iMessage refs used: 3f395d1c (bubbles, + bar), 59e50df7 (tapback bar, hold menu with More), cab80ca3 (reaction on bubble). No iMessage chat list or chat header picture among the 107 uploads.
+- Read feed card: NOT changed. Desk and phone run the same code (art.js buildPages): cover, then the text page, then Keep reading / 1 min read further right. Desk at full width also shows cover + cut-off text page until you swipe (screens 7a/7b). Asked her what's different.
