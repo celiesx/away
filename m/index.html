@@ -674,7 +674,7 @@ body.th-pen .cmp{background:var(--cmpb)}body.th-pen .cmp .ib:not(.snd){color:var
 #imc .imbk svg{width:24px;height:24px}
 #imc .imwho{display:inline-flex;flex-direction:column;align-items:center;gap:3px;max-width:70%;padding:0;background:none;border:0;color:inherit}
 #imc .imwho .impic{width:50px;height:50px;border:0;border-radius:50%}
-#imc .imwho b.imname{display:block;max-width:100%;font-size:11.5px;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#imc .imwho b.imname{display:block;max-width:100%;font-size:11.5px;font-weight:400;color:#1c1c1e!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #imc .imwho b.imname::after{content:"\203A";display:inline-block;margin-left:3px;color:#8e8e93;font-size:13px;transition:transform .15s}
 #imc .imh.dd .imwho b.imname::after{transform:rotate(90deg)}
 #imc .imdd{padding:6px 4px 2px}
@@ -2018,7 +2018,7 @@ function hxOpen(o){hxClose();const ov=document.createElement('div');ov.id='hx';i
 /* More: the message's details (when it was sent, and for your own IMs whether it was read) */
 function hxMore(ov,o){const m=ov.querySelector('.hxm'),L=o.info();m.innerHTML='<div class="hxd">MESSAGE DETAILS</div>'+L.map(x=>'<div class="hxi"><span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>').join('')+'<button data-n><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6L8.5 12l6 6"/></svg><span>Back</span></button>';
  m.querySelector('[data-n]').onclick=()=>hxOpen(o)}
-function hxT(iso){const d=new Date(iso||'');return isNaN(d)?'':d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
+function hxT(iso){const d=new Date(iso||'');if(isNaN(d))return '';const t=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});return d.toDateString()===new Date().toDateString()?'Today '+t:d.toLocaleDateString([],{month:'short',day:'numeric'})+', '+t}
 function hxReport(ov,o){const m=ov.querySelector('.hxm');m.innerHTML='<div class="hxd">REPORT THIS MESSAGE?</div><p>Only mods and the admin see reports.</p><button data-y class="red">'+HXI.rp+'<span>Report</span></button><button data-n>'+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Cancel</span></button>';
  m.querySelector('[data-n]').onclick=hxClose;m.querySelector('[data-y]').onclick=async()=>{hxClose();const{error}=await sb.rpc('file_report',{p_target:o.uid,p_kind:'report',p_comment:('Message: '+(o.text||'(picture)')).slice(0,200)});if(error){toast(/already_today/.test(error.message||'')?'You already reported them today':'That didn’t go through');return}toast('Report sent. Only mods and the admin see it.')}}
 function hold(box,sel,skip,fn){if(!box)return;let t=0,x0=0,y0=0,fired=false;const stop=()=>clearTimeout(t);
