@@ -445,3 +445,4 @@
 - Boards hold menu: no More row now (select mode is IM only; boards wasn't asked).
 - Report row: shows on other people's messages (not your own, the database refuses self reports). Now has an optional comment box; goes to the same reports log as before (reports table, admin/mods), max one report per person per day, nothing happens to them automatically.
 - Reaction on the bubble: smaller white circle on the bottom corner overlapping the bubble's edge, measured from IMG_4522 (about 21px, ~6px overlap).
+- Checked in the cloud browser (screens in checks/2026-12-13c): time line + Delivered (1), select mode with 2 picked (2). First select-mode check found a bug (picked message turned into a big dark box, class name clashed with the emoji picker); fixed in 5afffa9 and rechecked. Report screen and the reaction corner: code only, because no message from another person is open right now (IM only loads 24h, lounge has only her posts).
