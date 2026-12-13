@@ -137,9 +137,9 @@ body.inaway .tabs button.on{background:#fff;color:#1c1c1e;font-weight:500;box-sh
 .pcr svg.i{width:27px;height:27px;stroke-width:1.9}
 .pctl{position:absolute;left:0;right:0;bottom:0;display:flex;gap:12px;padding:0 16px calc(env(safe-area-inset-bottom) + 16px);transition:bottom .15s}
 .pctl.kb{padding-bottom:0}
-.pctl button{flex:0 0 calc((100% - 24px) / 3);height:72px;border-radius:22px;background:#f2f2f4;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:12px 14px;color:#1c1c1e}
+.pctl button{flex:0 0 calc((100% - 24px) / 3);height:72px;border-radius:22px;background:#f2f2f4;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:12px 12px;text-align:left;color:#1c1c1e}
 .pctl svg.i{width:20px;height:20px;stroke-width:2}
-.pctl b{font:600 17px/20px var(--sans)}
+.pctl b{font:600 15px/18px var(--sans);white-space:nowrap;text-align:left}
 /* Drafts (IMG_4408 / IMG_4409) */
 #pdr{position:fixed;inset:0;z-index:96;background:rgba(0,0,0,0);transition:background .25s;display:flex;align-items:flex-end}
 #pdr.on{background:rgba(0,0,0,.2)}

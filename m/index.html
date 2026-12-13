@@ -2496,7 +2496,7 @@ async function actLoad(){const L=$('actL');picUrl(ME.avatar).then(x=>{if(x){$('a
  pcPics(L);L.querySelectorAll('.acti').forEach(el=>el.onclick=ev=>{if(ev.target.closest('.av')){if(el.dataset.k==='blog')blogOpen(el.dataset.u);else blogOpen(el.dataset.u,null,'page');return}if(el.dataset.k==='article')openArt(el.dataset.id);else blogOpen(el.dataset.u,el.dataset.id)})}
 $('actMe').onclick=()=>pcOpen(ME.id);$('actW').onclick=()=>blogOpen(ME.id,'new');
 /* Read tab: the articles app (our Substack copy) full screen, in your colors */
-function readOpen(){show('read');const f=$('rdF');if(!f.dataset.on){f.dataset.on=1;f.src='../articles/?m=1&in=1&v=ph2&c='+myTh().p1.replace('#','')+'#home'}}
+function readOpen(){show('read');const f=$('rdF');if(!f.dataset.on){f.dataset.on=1;f.src='../articles/?m=1&in=1&v=ph3&c='+myTh().p1.replace('#','')+'#home'}}
 window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.t==='artHome')show('home')});
 
 /* pull down to refresh (iOS style gray spinner, ref: her Google app screenshot) */
