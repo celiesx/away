@@ -453,3 +453,5 @@
 - Forward works to people who are offline too (was blocked before). Sending a normal IM to an offline person is still blocked like real AIM (not changed).
 - Heart on the round pic in the chat header sits fully inside the header now (was cut off at the top).
 - A time line with no messages under it (after Delete for you) goes away, like iMessage. Kimchi's test bubble wasn't a bug: she deleted it.
+- (her 22:37) No group chats in IM on purpose (groups are boards, DRRR style). The + menu has a Group chat row that opens a New board sheet with private already ticked. The phone had no make-a-board screen, so the sheet is a plain copy of the desk's form (Name, About, Rules, Tags, Colour, Profile tag, keep, private). Not copied: the profile tag badge upload (desk only for now).
+- (her 22:37) "add people even if they're not friends": NOT built yet. How it works today: there's no way to add or invite anyone to a private board. People find it in the board list and ask to join; only the board's maker can say yes or no. Asking isn't limited to friends. Waiting on her answer about people with friends-only on.

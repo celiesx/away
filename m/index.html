@@ -742,6 +742,29 @@ body.th-pen .cmp{background:var(--cmpb)}body.th-pen .cmp .ib:not(.snd){color:var
 #imc .impill .imsm{width:30px;height:37px;margin-left:4px;color:#8e8e93}
 #imc .impill .imsm svg{width:24px;height:24px}
 #imc .impill .imsend{margin-left:4px}
+/* New board sheet: plain copy of the desk's make-a-board form. The + menu's Group chat opens it with private ticked (no group chats in IM on purpose, groups are boards) */
+#bnw{position:fixed;inset:0;z-index:9600;opacity:0;transition:opacity .18s}
+#bnw.on{opacity:1}
+#bnw .hxbg{position:absolute;inset:0;background:rgba(0,0,0,.25)}
+#bnw .bns{position:absolute;left:0;right:0;bottom:0;max-height:86vh;overflow:auto;background:#fff;border-radius:18px 18px 0 0;padding:14px 18px calc(var(--safe-b) + 12px);box-sizing:border-box;transform:translateY(20px);transition:transform .2s}
+#bnw.on .bns{transform:none}
+#bnw .bnh{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}
+#bnw .bnh b{font-size:17px;color:#1c1c1e}
+#bnw .bnh button{font-size:16px;color:#8e8e93;padding:4px 0}
+#bnw .bnn{font-size:13px;color:#8e8e93;margin:0 0 10px}
+#bnw label{display:block;font-size:13px;color:#3a3a3c;margin:10px 0 0}
+#bnw label small{color:#8e8e93}
+#bnw input[type=text],#bnw textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;border:1px solid #d1d1d6;border-radius:10px;padding:9px 11px;font:16px/20px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#1c1c1e;background:#fff}
+#bnw textarea{height:64px;resize:none}
+#bnw .bnsw{display:inline-block;width:20px;height:20px;border-radius:50%;vertical-align:middle;margin-left:8px;box-shadow:0 0 0 .5px rgba(0,0,0,.15)}
+#bnw .bnpal{display:none;margin-top:6px}
+#bnw .bnpal.on{display:block}
+#bnw .bnpal small{display:block;font-size:11px;color:#8e8e93;margin:6px 0 3px}
+#bnw .bnpal i{display:inline-block;width:26px;height:26px;border-radius:50%;margin:0 6px 4px 0;box-shadow:0 0 0 .5px rgba(0,0,0,.12)}
+#bnw .bnpal i.on{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #1c1c1e}
+#bnw label.bnck{display:flex;align-items:flex-start;gap:8px;font-size:15px;color:#1c1c1e;margin-top:12px}
+#bnw label.bnck input{margin-top:3px}
+#bnw .bnsave{display:block;width:100%;margin-top:16px;padding:12px;border-radius:12px;background:var(--mp1,#c06c8e);color:#fff;font-size:16px;font-weight:600;text-align:center}
 /* hold a message: emoji bar + menu over a soft blurred tint of your theme color */
 #hx{position:fixed;inset:0;z-index:9500;opacity:0;transition:opacity .18s;-webkit-user-select:none;user-select:none;--mb:color-mix(in srgb,var(--mp2,#eba0bf) 36%,#fff);--tb:color-mix(in srgb,var(--op2,#c7c7cc) 14%,#f2f2f5)}
 #hx.on{opacity:1}
@@ -2145,11 +2168,30 @@ hold($('imLog'),'.bub','a,audio,.rxc,.bq',imHold);
 $('imWho').onclick=()=>{const d=$('imDd');d.hidden=!d.hidden;d.parentNode.classList.toggle('dd',!d.hidden)};
 document.querySelectorAll('#imc .imlinks [data-l]').forEach(a=>a.onclick=()=>{const l=a.dataset.l;if(l==='blog')blogOpen(IM.u);else if(l==='poke')imPoke();else toast('Calls are on the computer for now')});
 {const pl=$('imPlus'),fi=$('imFile'),plClose=()=>{const m=document.querySelector('#imc .implm');if(m)m.remove();pl.classList.remove('on')};
- pl.onclick=e=>{e.stopPropagation();if(pl.classList.contains('on')){plClose();return}pl.classList.add('on');const m=document.createElement('div');m.className='implm';m.innerHTML=[['f','Files'],['s','From Shared stuff'],['v','Voice message'],['vid','Video message']].map(x=>'<button data-a="'+x[0]+'"><span class="plic">'+PLI[x[0]]+'</span><span>'+x[1]+'</span></button>').join('');   m.querySelector('[data-a=f]').onclick=()=>{plClose();fi.click()};m.querySelector('[data-a=s]').onclick=()=>{plClose();imShared()};m.querySelector('[data-a=v]').onclick=()=>{plClose();imVoice()};m.querySelector('[data-a=vid]').onclick=()=>{plClose();imVideo()};document.querySelector('#imc .imin').append(m)};
+ pl.onclick=e=>{e.stopPropagation();if(pl.classList.contains('on')){plClose();return}pl.classList.add('on');const m=document.createElement('div');m.className='implm';m.innerHTML=[['f','Files'],['s','From Shared stuff'],['v','Voice message'],['vid','Video message'],['g','Group chat']].map(x=>'<button data-a="'+x[0]+'"><span class="plic">'+PLI[x[0]]+'</span><span>'+x[1]+'</span></button>').join('');   m.querySelector('[data-a=f]').onclick=()=>{plClose();fi.click()};m.querySelector('[data-a=s]').onclick=()=>{plClose();imShared()};m.querySelector('[data-a=v]').onclick=()=>{plClose();imVoice()};m.querySelector('[data-a=vid]').onclick=()=>{plClose();imVideo()};m.querySelector('[data-a=g]').onclick=()=>{plClose();bnNew({priv:true})};document.querySelector('#imc .imin').append(m)};
  document.addEventListener('pointerdown',e=>{if(!e.target.closest('#imc .implm,#imPlus'))plClose()},true);
  fi.onchange=()=>{const f=fi.files[0];fi.value='';imFile(f)}}
 /* phone voice, video and Shared stuff messages (same as desk: media bucket, then a message row) */
-const PLI={f:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 15.5l-5-4.5-8 8"/></svg>',
+/* New board (copy of the desk's make-a-board form: name, about, rules, tags, colour, profile tag, keep, private) */
+const BN_PAL={'cherry latte':['#E2B8AD','#87564B','#6D322A','#D2BDAB','#CFA195','#A59383','#C6B8AB'],'sunset field':['#CEB6C0','#BB998B','#BFB7D4','#5B6A57','#ECDCD1','#E8D0DC','#A9AC83'],'matcha strawberry':['#C66F80','#F4C7D0','#FCEBF1','#4A6644','#9FAA74','#D7DAB3','#ECE3D2'],'hello kitty':['#E6D18C','#798E61','#9FB279','#D7ACA7','#A13C36','#C1645B','#E6D2D0'],'morning mint':['#EEF1DE','#E9ECCF','#D9E4E0','#F1F0C8','#ECE9BE','#C3C7A6','#D7C59F'],'pink latte':['#FCF1F5','#F0DDE5','#F9E0EA','#FAE4E2','#FBEBF9','#FBE9F3'],'nothing hill':['#D6B1BB','#CFDBE7','#9EBDB8','#E0DABA','#C6C5DD','#9CABC8'],'kuromi':['#2B1E3D','#A38FBE','#CEB7E1','#4F2956','#3C2857','#E5CBD8'],'orange tree':['#CE6539','#86843B','#D38562','#B1B262','#9CA6D8','#CF9691'],'minty bloom':['#D8C6A0','#40413C','#ACBDB7','#676D6B','#ECE9BE','#E8D1DC'],'strawberry milk':['#F5C089','#FB8CAC','#FDA8BF','#FDC3D1','#FE4EC0','#7A3B52'].map((c,i)=>['#F5C89B','#FB8CAC','#FDA8BF','#FDC3D1','#FEE4EC','#7A3B52'][i])};
+function bnNew(o){o=o||{};if($('bnw'))return;let col='#7fbfba';const ov=document.createElement('div');ov.id='bnw';
+ ov.innerHTML='<div class="hxbg"></div><div class="bns"><div class="bnh"><b>New board</b><button class="x">Cancel</button></div>'+(o.priv?'<p class="bnn">IM is one on one. For a group, make a private board and let people in.</p>':'')
+ +'<label>Name<input type="text" name="name" maxlength="40"></label><label>About<textarea name="about" maxlength="500"></textarea></label><label>Rules<textarea name="rules" maxlength="500"></textarea></label><label>Tags <small>up to 4, commas between</small><input type="text" name="tags" maxlength="80"></label>'
+ +'<label class="bncl">Colour <span class="bnsw"></span></label><div class="bnpal">'+Object.entries(BN_PAL).map(([n,L])=>'<small>'+esc(n)+'</small>'+L.map(h=>'<i data-c="'+h+'" style="background:'+h+'"></i>').join('')).join('')+'</div>'
+ +'<label>Profile tag <small>people who subscribe can wear it next to their name, up to 5 letters</small><input type="text" name="ptag" maxlength="5" placeholder="TAG"></label>'
+ +'<label class="bnck"><input type="checkbox" name="keep" checked><span>keep this board <small>(unticked, it closes itself after 3 days)</small></span></label>'
+ +'<label class="bnck"><input type="checkbox" name="priv"'+(o.priv?' checked':'')+'><span>private <small>(people ask to join and you say yes or no)</small></span></label>'
+ +'<button class="bnsave">Save</button></div>';
+ document.body.append(ov);requestAnimationFrame(()=>ov.classList.add('on'));const F=ov.querySelector('.bns'),q=k=>F.querySelector('[name="'+k+'"]');
+ const cl=()=>{ov.classList.remove('on');setTimeout(()=>ov.remove(),200)};ov.querySelector('.hxbg').onclick=cl;ov.querySelector('.x').onclick=cl;
+ const sw=F.querySelector('.bnsw'),pp=F.querySelector('.bnpal');sw.style.background=col;F.querySelector('.bncl').onclick=e=>{e.preventDefault();pp.classList.toggle('on')};
+ pp.querySelectorAll('[data-c]').forEach(i=>i.onclick=()=>{col=i.dataset.c;sw.style.background=col;pp.querySelectorAll('i.on').forEach(x=>x.classList.remove('on'));i.classList.add('on')});
+ F.querySelector('.bnsave').onclick=async()=>{const v=k=>q(k).value.trim(),name=v('name').slice(0,40);if(!name){q('name').focus();return}
+  const tags=v('tags').split(',').map(x=>x.trim().slice(0,16)).filter(Boolean).slice(0,4);
+  const row={name,private:q('priv').checked,topic:v('about').slice(0,500)||'',rules:v('rules').slice(0,500)||null,tags,color:col,tag_text:v('ptag').slice(0,5)||null,tag_badge:null,keep:q('keep').checked};
+  const r=await sb.from('channels').insert(row).select('id').maybeSingle();if(r.error){toast(/12/.test(r.error.message||'')?'There can only be 12 boards right now.':'Couldn\u2019t save the board.');return}
+  cl();try{if(IM.u)imClose()}catch(e){}try{await boardsLoad()}catch(e){}if(r.data&&r.data.id)openBoard(r.data.id)}}
+const PLI={g:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="16.5" cy="9.5" r="2.6"/><path d="M15.8 14.2c2.4-.2 4.2 1.4 4.7 4.3"/></svg>',f:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 15.5l-5-4.5-8 8"/></svg>',
  s:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 012-2h4l2 2.2h7a2 2 0 012 2V17a2 2 0 01-2 2h-13a2 2 0 01-2-2z"/></svg>',
  v:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v2.5"/></svg>',
  vid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="6.5" width="13" height="11" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3z"/></svg>'};
