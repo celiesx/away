@@ -34,6 +34,13 @@ const I = {
   fwd: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
   pop: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
   expand: '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  gal: '<rect x="7" y="3" width="14" height="14" rx="2.5"/><path d="M3 7v11.5A2.5 2.5 0 0 0 5.5 21H17"/><circle cx="11.5" cy="7.5" r="1.4"/><path d="m21 13-3.5-3.5L10 17"/>',
+  cam: '<path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.6-2h6.2l1.6 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/>',
+  vid: '<path d="m16 13 5.2 3.1a.5.5 0 0 0 .8-.4V8.3a.5.5 0 0 0-.8-.4L16 11"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
+  vidoff: '<path d="m16 13 5.2 3.1a.5.5 0 0 0 .8-.4V8.3a.5.5 0 0 0-.8-.4L16 11"/><path d="M10.7 6H14a2 2 0 0 1 2 2v3.3M16 16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h1"/><path d="m2 2 20 20"/>',
+  flip: '<path d="M20 11a8 8 0 0 0-14.7-4.3L4 8.5"/><path d="M4 4v4.5h4.5"/><path d="M4 13a8 8 0 0 0 14.7 4.3l1.3-1.8"/><path d="M20 20v-4.5h-4.5"/>',
+  doc: '<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h4"/>',
   hour: '<path d="M5 22h14M5 2h14M17 22v-4.2a2 2 0 0 0-.6-1.4L12 12l-4.4 4.4a2 2 0 0 0-.6 1.4V22M7 2v4.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V2"/>'
 };
 const ic = n => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + (I[n] || '') + '</svg>';
@@ -146,7 +153,8 @@ const go = h => { if (location.hash.slice(1) === h) route(); else location.hash 
 /* ---------- home feed ---------- */
 async function home() {
   setNav('home');
-  main.innerHTML = '<div class="col"><div class="top"><div class="compose" data-new>' + avs(ME, 32) + '<span class="cph">What\u2019s on your mind?</span></div><div class="lbl">For you</div></div><div id="feed"><div class="empty">Loading…</div></div></div><aside class="side" id="side"></aside>';
+  main.innerHTML = '<div class="col">' + (INAWAY ? phTop('feed') + '<div class="wrow" id="wrow"></div>' : '') + '<div class="top"><div class="compose" data-new>' + avs(ME, 32) + '<span class="cph">What\u2019s on your mind?</span></div>' + (INAWAY ? '' : '<div class="lbl">For you</div>') + '</div><div id="feed"><div class="empty">Loading…</div></div></div><aside class="side" id="side"></aside>';
+  if (INAWAY) phWire();
   $('.compose', main).onclick = () => openPostBox();
   const [a, r] = await Promise.all([
     sb.from('articles').select(COLS).eq('status', 'live').order('published_at', { ascending: false }).limit(30),
@@ -158,9 +166,10 @@ async function home() {
   const items = arts.map(x => ({ a: x, t: x.published_at }));
   rs.forEach(x => { if (A[x.article_id]) items.push({ a: A[x.article_id], t: x.created_at, by: x.uid }); });
   items.sort((p, q) => new Date(q.t) - new Date(p.t));
+  if (INAWAY && FEED === 'fol') { const F = await follows(); for (let i = items.length - 1; i >= 0; i--) { const it = items[i]; if (!F.has(it.by || it.a.uid)) items.splice(i, 1); } }
   const ids = [...new Set(items.map(x => x.a.id))]; mergeC(await counts(ids));
   const f = $('#feed'); if (!f) return;
-  if (!items.length) { f.innerHTML = '<div class="empty"><b>Nothing here yet</b>Articles people write show up here.</div>'; side(arts.filter(x => x.kind !== 'post')); return; }
+  if (!items.length) { f.innerHTML = INAWAY && FEED === 'fol' ? '<div class="empty"><b>Nothing from people you follow</b>Posts and articles from people you follow on Away show up here.</div>' : '<div class="empty"><b>Nothing here yet</b>Articles people write show up here.</div>'; side(arts.filter(x => x.kind !== 'post')); return; }
   f.innerHTML = items.map(postHtml).join('');
   $$('.post', f).forEach(wirePost);
   side(arts.filter(x => x.kind !== 'post'));
@@ -176,8 +185,8 @@ function postHtml(it) {
 }
 function noteHtml(a) {
   const d = document.createElement('div'); d.innerHTML = clean(bodyOf(a).html);
-  const imgs = $$('img', d).map(i => i.getAttribute('src')).filter(mediaOK); $$('figure', d).forEach(f => f.remove()); $$('img', d).forEach(i => i.remove());
-  return '<div class="ntext" data-open>' + d.innerHTML + '</div>' + (imgs.length ? '<div class="nimgs n' + Math.min(imgs.length, 4) + '">' + imgs.slice(0, 4).map(u => '<img src="' + esc(u) + '" alt="" loading="lazy">').join('') + '</div>' : '');
+  const imgs = $$('img', d).map(i => i.getAttribute('src')).filter(mediaOK), vids = $$('video', d).map(v => v.getAttribute('src') || ($('source', v) || { getAttribute: () => '' }).getAttribute('src')).filter(mediaOK), auds = $$('figure.aud', d).map(f => f.getAttribute('data-src') || ($('audio', f) || { getAttribute: () => '' }).getAttribute('src')).filter(mediaOK); $$('figure', d).forEach(f => f.remove()); $$('img,video,audio', d).forEach(i => i.remove());
+  return '<div class="ntext' + (INAWAY ? ' cl' : '') + '" data-open>' + d.innerHTML + '</div>' + (vids.length ? vids.slice(0, 1).map(u => '<div class="nvid"><video src="' + esc(u) + '" controls playsinline preload="metadata"></video></div>').join('') : '') + (auds.length ? '<div class="nvid na"><audio src="' + esc(auds[0]) + '" controls preload="metadata"></audio></div>' : '') + (imgs.length ? '<div class="nimgs n' + Math.min(imgs.length, 4) + '">' + imgs.slice(0, 4).map(u => '<img src="' + esc(u) + '" alt="" loading="lazy">').join('') + '</div>' : '');
 }
 function coverCard(a) {
   const cv = a.cover && mediaOK(a.cover);
@@ -194,7 +203,9 @@ function wirePost(el) {
   const id = +el.dataset.id, a = A[id];
   wireActs(el, id);
   $('[data-m]', el).onclick = e => { e.stopPropagation(); postMenu(e.currentTarget, a); };
-  if (a.kind === 'post') { $$('[data-open],.nimgs img', el).forEach(x => x.onclick = e => { if (e.target.closest('a[href]')) return; go('p-' + id); }); return; }
+  if (a.kind === 'post') { $$('[data-open],.nimgs img', el).forEach(x => x.onclick = e => { if (e.target.closest('a[href]')) return; go('p-' + id); });
+    const nt = $('.ntext.cl', el); if (nt) requestAnimationFrame(() => { if (nt.scrollHeight > nt.clientHeight + 2) { const b = document.createElement('button'); b.className = 'smore'; b.textContent = 'See more'; b.onclick = e => { e.stopPropagation(); nt.classList.remove('cl'); b.remove(); }; nt.after(b); } });
+    return; }
   buildPages(el, a);
   const trk = $('.trk', el), nx = $('.carn.next', el), pv = $('.carn.prev', el);
   const step = () => ($('.card', trk) || {}).offsetWidth + 10 || 340;
@@ -280,7 +291,8 @@ let MENU = null;
 function closeMenu() { if (MENU) { MENU.remove(); MENU = null; } }
 document.addEventListener('mousedown', e => { if (MENU && !MENU.contains(e.target) && !(MENU._t && MENU._t.contains(e.target))) closeMenu(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (MENU) closeMenu(); else if (!rd.hidden) closeReader(); } });
-function menu(btn, items) {
+function menu(btn, items, sh) {
+  if (PHONE && sh) return sheetMenu(items, sh);
   if (MENU && MENU._t === btn) { closeMenu(); return; }
   closeMenu(); const m = document.createElement('div'); m.className = 'menu'; m._t = btn;
   m.innerHTML = items.map((it, i) => it === '-' ? '<hr>' : '<button data-k="' + i + '" class="' + (it.red ? 'red' : '') + '">' + ic(it.i) + '<span>' + esc(it.t) + '</span></button>').join('');
@@ -294,7 +306,7 @@ function postMenu(btn, a) {
   const it = [{ i: 'link', t: 'Copy link', fn: () => share(a.id) }];
   if (a.kind !== 'post') it.push({ i: 'file', t: 'Save as PDF', fn: () => { go('p-' + a.id); setTimeout(() => window.print(), 700); } });
   if (a.uid === ME) it.push('-', { i: 'edit', t: 'Edit', fn: () => go('e-' + a.id) }, delItem(a));
-  menu(btn, it);
+  menu(btn, it, { t: 'Options', s: nm(a.uid) + '\u2019s ' + (a.kind === 'post' ? 'note' : 'article') });
 }
 function delItem(a) {
   return { i: 'trash', t: 'Delete', red: 1, keep: 1, fn: async b => {
@@ -310,6 +322,7 @@ async function side(arts) {
   const s = $('#side'); if (!s) return;
   const by = {}; arts.forEach(a => by[a.uid] = (by[a.uid] || 0) + 1);
   const ws = Object.keys(by).sort((x, y) => by[y] - by[x]).slice(0, 8);
+  const wr = $('#wrow'); if (wr) { const all = Object.keys(by).sort((x, y) => by[y] - by[x]).slice(0, 24); wr.innerHTML = all.map(u => '<a href="#@' + esc(nm(u)) + '">' + avs(u, 72, 'wri') + '<span>' + esc(nm(u)) + '</span></a>').join(''); wr.hidden = !all.length; }
   let q = '';
   const pool = []; arts.forEach(a => { const d = blocksEl(a); $$('blockquote,.poem', d).forEach(b => { if (b.textContent.trim().length > 20 && b.parentElement === d) pool.push({ a, bi: +b.dataset.bi, t: b.textContent.trim() }); }); if (!pool.some(p => p.a === a)) { const p = $$(':scope>p', d).find(x => x.textContent.trim().length > 60); if (p) { const t = p.textContent.trim(); const m = t.match(/[^.!?]{40,220}[.!?]/); pool.push({ a, bi: +p.dataset.bi, t: m ? m[0].trim() : t.slice(0, 200) + '…' }); } } });
   if (pool.length) { const p = pool[Math.floor(Math.random() * pool.length)]; q = '<div class="box" style="' + accVars(p.a.uid) + '"><h4>A line from</h4><div class="qt" data-go="p-' + p.a.id + '-' + p.bi + '"><p>“' + esc(p.t.length > 260 ? p.t.slice(0, 257) + '…' : p.t) + '”</p><small>' + esc(nm(p.a.uid)) + ' · ' + esc(p.a.title || 'Untitled') + '</small></div></div>'; }
@@ -321,7 +334,7 @@ async function side(arts) {
 let ARCH = 'latest';
 async function archive() {
   setNav('archive');
-  main.innerHTML = '<div class="col"><div class="top"><div class="htitle">Archive</div><div class="tabs"><button data-t="latest">Latest</button><button data-t="top">Top</button><button data-t="talk">Discussions</button></div></div><div id="arch"><div class="empty">Loading…</div></div></div><aside class="side"></aside>';
+  main.innerHTML = '<div class="col">' + (INAWAY ? phTop('t', 'Archive') : '') + '<div class="top"><div class="htitle">Archive</div><div class="tabs"><button data-t="latest">Latest</button><button data-t="top">Top</button><button data-t="talk">Discussions</button></div></div><div id="arch"><div class="empty">Loading…</div></div></div><aside class="side"></aside>';
   const r = await sb.from('articles').select('id,uid,title,subtitle,cover,words,published_at,expires_at').eq('status', 'live').neq('kind', 'post').order('published_at', { ascending: false }).limit(500);
   const arts = (r.data || []).filter(a => !gone(a)); arts.forEach(a => { A[a.id] = Object.assign(A[a.id] || {}, a); });
   mergeC(await counts(arts.map(a => a.id)));
@@ -334,7 +347,11 @@ async function archive() {
   $$('.tabs button', main).forEach(b => b.onclick = () => { ARCH = b.dataset.t; draw(); });
   draw();
 }
+const shortD = t => { const d = new Date(t), o = { month: 'short', day: 'numeric' }; if (d.getFullYear() !== new Date().getFullYear()) o.year = 'numeric'; return d.toLocaleDateString('en-US', o); };
 function rowHtml(a) {
+  if (INAWAY) return '<div class="arow phr" data-id="' + a.id + '" style="' + accVars(a.uid) + '"><div class="an">' + avs(a.uid, 20) + '<span>' + esc(nm(a.uid)) + '</span><i></i><time>' + esc(shortD(a.published_at || a.created_at)) + '</time></div><div class="ab"><div class="at"><h3>' + esc(a.title || 'Untitled') + '</h3>' + (a.subtitle ? '<p>' + esc(a.subtitle) + '</p>' : '') +
+    '<div class="am">' + (a.words ? '<span>' + mins(a.words) + 'm read</span>' : '') + '<span>' + ic('heart') + fmtN(CNT.lk[a.id] || 0) + '</span>' + (CNT.cm[a.id] ? '<span>' + ic('msg') + fmtN(CNT.cm[a.id]) + '</span>' : '') + (a.expires_at ? '<span>' + ic('hour') + expLbl(a.expires_at) + '</span>' : '') + '</div></div>' +
+    (a.cover && mediaOK(a.cover) ? '<img class="ath" src="' + esc(a.cover) + '" alt="">' : '') + '</div></div>';
   return '<div class="arow" data-id="' + a.id + '" style="' + accVars(a.uid) + '"><div class="at"><div class="an">' + esc(nm(a.uid)) + '</div><h3>' + esc(a.title || 'Untitled') + '</h3>' + (a.subtitle ? '<p>' + esc(a.subtitle) + '</p>' : '') +
     '<div class="am"><span>' + esc(longDate(a.published_at || a.created_at)) + '</span><span>' + ic('heart') + fmtN(CNT.lk[a.id] || 0) + '</span><span>' + ic('msg') + fmtN(CNT.cm[a.id] || 0) + '</span>' + (a.expires_at ? '<span>' + ic('hour') + expLbl(a.expires_at) + '</span>' : '') + '</div></div>' +
     (a.cover && mediaOK(a.cover) ? '<img class="ath" src="' + esc(a.cover) + '" alt="">' : '') + '</div>';
@@ -347,7 +364,8 @@ function ago2(t) { const s = (new Date(t) - Date.now()) / 1000; if (s < 3600) re
 /* ---------- search ---------- */
 async function search() {
   setNav('search');
-  main.innerHTML = '<div class="col"><div class="top"><div class="htitle">Search</div><label class="srch">' + ic('search') + '<input id="sq" placeholder="Search articles and writers" autocomplete="off"></label></div><div id="sres"></div></div><aside class="side"></aside>';
+  main.innerHTML = INAWAY ? '<div class="col"><div class="phtop phs"><button class="phbk" data-bk aria-label="Back">' + ic('chl') + '</button><label class="srch">' + ic('search') + '<input id="sq" placeholder="Search..." autocomplete="off"></label></div><div id="sres"></div></div>' : '<div class="col"><div class="top"><div class="htitle">Search</div><label class="srch">' + ic('search') + '<input id="sq" placeholder="Search articles and writers" autocomplete="off"></label></div><div id="sres"></div></div><aside class="side"></aside>';
+  if (INAWAY) phWire();
   const r = await sb.from('articles').select('id,uid,title,subtitle,cover,words,published_at,expires_at').eq('status', 'live').neq('kind', 'post').order('published_at', { ascending: false }).limit(500);
   const arts = (r.data || []).filter(a => !gone(a)); const inp = $('#sq'); inp.focus();
   const draw = () => {
@@ -365,8 +383,10 @@ async function search() {
 async function writer(u) {
   setNav(u === ME ? 'me' : '');
   const p = P[u] || {};
-  main.innerHTML = '<div class="col wp" style="' + accVars(u) + '">' + (p.banner && mediaOK(p.banner) ? '<div class="wban" style="background-image:url(\'' + esc(p.banner) + '\')"></div>' : '') + avs(u, 80, 'av wav') + '<h1>' + esc(nm(u)) + '</h1>' + (p.bio ? '<div class="wbio">' + esc(String(p.bio).replace(/<[^>]+>/g, '')) + '</div>' : '') + (u === ME ? '<button class="btn sm" data-new>' + ic('edit') + 'Write</button>' : '') + '<div id="wl"><div class="empty">Loading…</div></div></div><aside class="side"></aside>';
+  if (INAWAY) main.innerHTML = '<div class="col wp phw" style="' + accVars(u) + '">' + phTop('back') + '<div class="whd"><div class="whn"><h1>' + esc(nm(u)) + '</h1>' + (p.bio ? '<div class="wbio">' + esc(String(p.bio).replace(/<[^>]+>/g, '')) + '</div>' : '') + '</div>' + avs(u, 64) + '</div><div class="wbt"><button class="btn" data-shw>Share</button>' + (u === ME ? '<button class="btn g" data-new>Write</button>' : '') + '</div><div id="wl"><div class="empty">Loading…</div></div></div>';
+  else main.innerHTML = '<div class="col wp" style="' + accVars(u) + '">' + (p.banner && mediaOK(p.banner) ? '<div class="wban" style="background-image:url(\'' + esc(p.banner) + '\')"></div>' : '') + avs(u, 80, 'av wav') + '<h1>' + esc(nm(u)) + '</h1>' + (p.bio ? '<div class="wbio">' + esc(String(p.bio).replace(/<[^>]+>/g, '')) + '</div>' : '') + (u === ME ? '<button class="btn sm" data-new>' + ic('edit') + 'Write</button>' : '') + '<div id="wl"><div class="empty">Loading…</div></div></div><aside class="side"></aside>';
   const nb = $('[data-new]', main); if (nb) nb.onclick = () => go('new');
+  if (INAWAY) { phWire(); const sw = $('[data-shw]', main); if (sw) sw.onclick = async () => { const l = location.origin + location.pathname + '#@' + encodeURIComponent(nm(u)); if (navigator.share) { try { await navigator.share({ title: nm(u), url: l }); } catch (e) {} return; } try { await navigator.clipboard.writeText(l); toast('Link copied'); } catch (e) {} }; }
   const r = await sb.from('articles').select('id,uid,title,subtitle,cover,words,status,published_at,created_at,updated_at,expires_at').eq('uid', u).neq('kind', 'post').order('updated_at', { ascending: false }).limit(300);
   const all = (r.data || []).filter(a => u === ME || !gone(a)); all.forEach(a => { A[a.id] = Object.assign(A[a.id] || {}, a); });
   const live = all.filter(a => a.status === 'live').sort((x, y) => new Date(y.published_at) - new Date(x.published_at)), dr = all.filter(a => a.status !== 'live');
@@ -378,7 +398,7 @@ async function writer(u) {
 /* ---------- activity ---------- */
 async function activity() {
   setNav('activity');
-  main.innerHTML = '<div class="col"><div class="top"><div class="htitle">Activity</div></div><div id="act"><div class="empty">Loading…</div></div></div><aside class="side"></aside>';
+  main.innerHTML = '<div class="col">' + (INAWAY ? phTop('t', 'Activity') : '') + '<div class="top"><div class="htitle">Activity</div></div><div id="act"><div class="empty">Loading…</div></div></div><aside class="side"></aside>';
   const mine = await sb.from('articles').select('id,title').eq('uid', ME).limit(500);
   const ids = (mine.data || []).map(a => a.id), T = {}; (mine.data || []).forEach(a => T[a.id] = a.title);
   const myC = await sb.from('article_comments').select('id,article_id').eq('uid', ME).limit(500);
@@ -579,8 +599,9 @@ function wireForm(f, a, pid) {
 }
 
 /* ---------- + : write a post or an article ---------- */
-document.addEventListener('click', e => { const n = e.target.closest('#nav a.new'); if (!n) return; e.preventDefault(); e.stopPropagation(); menu(n, [{ i: 'edit', t: 'Post', fn: () => openPostBox() }, { i: 'file', t: 'Article', fn: () => go('new') }]); }, true);
+document.addEventListener('click', e => { const n = e.target.closest('#nav a.new'); if (!n) return; e.preventDefault(); e.stopPropagation(); if (PHONE) { openComposer(); return; } menu(n, [{ i: 'edit', t: 'Post', fn: () => openPostBox() }, { i: 'file', t: 'Article', fn: () => go('new') }]); }, true);
 function openPostBox() {
+  if (PHONE) { openComposer(); return; }
   closeMenu(); let ov = $('#pbox'); if (ov) ov.remove();
   ov = document.createElement('div'); ov.id = 'pbox';
   ov.innerHTML = '<div class="pbw"><div class="pbh"><button class="ib" data-x title="Close">' + ic('x') + '</button><b>New post</b><span></span></div><div class="pbb">' + avs(ME, 40) + '<div class="pbt" contenteditable="true" data-ph="What’s on your mind?"></div></div><div class="pbi"></div><div class="pbf"><button class="ib" data-img title="Add pictures"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></button><span class="sp"></span><button class="btn" data-post disabled>Post</button></div></div>';
@@ -601,6 +622,154 @@ function openPostBox() {
     close(); toast('Posted'); main.dataset.v = ''; if ((location.hash.slice(1) || 'home') === 'home') route(); else location.hash = 'home';
   };
   setTimeout(() => t.focus(), 30);
+}
+
+/* ---------- phone Read tab: copied from her Substack phone photos (IMG_4395-4416, 4566, 4567) ---------- */
+let FEED = 'you', FOL = null;
+async function follows() { if (FOL) return FOL; const r = await sb.from('follows').select('followee').eq('follower', ME); FOL = new Set((r.data || []).map(x => x.followee)); return FOL; }
+function phTop(k, t) {
+  const pill = '<div class="phpill"><a href="#search" aria-label="Search">' + ic('search') + '</a><a href="#me" aria-label="Your profile">' + avs(ME, 30) + '</a></div>';
+  if (k === 'feed') return '<div class="phtop"><button class="phlogo" data-feed aria-label="For you or Following"><img src="../icon-64.png" alt=""></button><span class="sp"></span>' + pill + '</div>';
+  if (k === 'back') return '<div class="phtop"><button class="phbk" data-bk aria-label="Back">' + ic('chl') + '</button><span class="sp"></span>' + pill + '</div>';
+  return '<div class="phtop"><h1 class="pht">' + esc(t) + '</h1><span class="sp"></span>' + pill + '</div>';
+}
+function phWire() {
+  const b = $('[data-feed]', main);
+  if (b) b.onclick = e => {
+    e.stopPropagation(); let d = $('.phdd'); if (d) { d.remove(); return; }
+    d = document.createElement('div'); d.className = 'phdd';
+    d.innerHTML = [['you', 'For you'], ['fol', 'Following']].map(([k, l]) => '<button data-k="' + k + '">' + (FEED === k ? ic('check') : '<i></i>') + '<span>' + l + '</span></button>').join('');
+    document.body.appendChild(d);
+    const off = ev => { if (!d.contains(ev.target)) { d.remove(); document.removeEventListener('click', off, true); } };
+    setTimeout(() => document.addEventListener('click', off, true), 0);
+    $$('button', d).forEach(x => x.onclick = () => { d.remove(); document.removeEventListener('click', off, true); if (FEED !== x.dataset.k) { FEED = x.dataset.k; main.dataset.v = ''; route(); } });
+  };
+  const bk = $('[data-bk]', main); if (bk) bk.onclick = () => { if (history.length > 1) history.back(); else go('home'); };
+}
+/* the 3 dots on a post: bottom sheet like her IMG_4414 (Options / "x's note" / X) */
+function sheetMenu(items, o) {
+  closeMenu(); const w = document.createElement('div'); w.className = 'psheet';
+  w.innerHTML = '<div class="psb"><i class="grab"></i><div class="psh"><div><b>' + esc(o.t) + '</b><small>' + esc(o.s || '') + '</small></div><button class="psx" aria-label="Close">' + ic('x') + '</button></div>' +
+    items.map((it, i) => it === '-' ? '<hr>' : '<button data-k="' + i + '" class="' + (it.red ? 'red' : '') + '">' + ic(it.i) + '<span>' + esc(it.t) + '</span></button>').join('') + '</div>';
+  document.body.appendChild(w); MENU = w; requestAnimationFrame(() => w.classList.add('on'));
+  w.onclick = e => { if (e.target === w) closeMenu(); }; $('.psx', w).onclick = () => closeMenu();
+  $$('button[data-k]', w).forEach(b => b.onclick = () => { const it = items[+b.dataset.k]; if (it.keep) { if (b.dataset.sure !== '1') { b.dataset.sure = '1'; $('span', b).textContent = 'Tap again to delete for good'; return; } } closeMenu(); it.fn(b); });
+}
+/* note drafts: kept on this phone (Substack keeps note drafts too); article drafts are the real ones from the editor */
+const ndKey = () => 'art.nd.' + ME;
+const ndGet = () => { try { return JSON.parse(localStorage.getItem(ndKey()) || '[]'); } catch (e) { return []; } };
+const ndSet = l => { try { localStorage.setItem(ndKey(), JSON.stringify(l.slice(0, 30))); } catch (e) {} };
+const edDate = t => 'Edited ' + new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ' at ' + new Date(t).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+/* the post box, copied from IMG_4567 / IMG_4407 in the light look: Cancel and Drafts on top, you, "What's on your mind?", picture + camera, Write an article / Record above the keyboard */
+function openComposer(from) {
+  closeMenu(); let ov = $('#pcm'); if (ov) ov.remove();
+  ov = document.createElement('div'); ov.id = 'pcm';
+  ov.innerHTML = '<div class="pct"><button class="pcp" data-x>Cancel</button><span class="sp"></span><button class="pcp" data-dr>Drafts</button><button class="pcp go" data-post hidden>Post</button></div>' +
+    '<div class="pcu">' + avs(ME, 32) + '<b>' + esc(nm(ME)) + '</b></div><textarea class="pctx" placeholder="What’s on your mind?" rows="1"></textarea><div class="pci"></div>' +
+    '<div class="pcr"><button data-gal aria-label="Pictures">' + ic('gal') + '</button><button data-cam aria-label="Camera">' + ic('cam') + '</button></div>' +
+    '<div class="pctl"><button data-art>' + ic('doc') + '<b>Write an article</b></button><button data-rec>' + ic('vid') + '<b>Record</b></button></div>';
+  document.body.appendChild(ov);
+  const t = $('.pctx', ov), pb = $('[data-post]', ov), dr = $('[data-dr]', ov), box = $('.pci', ov), imgs = [];
+  let did = from && from.id || null;
+  if (from) { t.value = from.text || ''; (from.imgs || []).forEach(u => addThumb(u)); }
+  function addThumb(u) { imgs.push(u); const d = document.createElement('div'); d.innerHTML = '<img src="' + esc(u) + '" alt=""><button aria-label="Remove">×</button>'; box.appendChild(d); $('button', d).onclick = () => { imgs.splice(imgs.indexOf(u), 1); d.remove(); ok(); }; }
+  const ok = () => { const has = !!(t.value.trim() || imgs.length); pb.hidden = !has; dr.hidden = has; pb.disabled = !!box.querySelector('.up'); t.style.height = 'auto'; t.style.height = Math.min(innerHeight * .4, t.scrollHeight) + 'px'; };
+  t.oninput = ok; ok();
+  const vv = window.visualViewport, place = () => { const tl = $('.pctl', ov); if (!tl) return; const kb = vv ? Math.max(0, innerHeight - vv.height - vv.offsetTop) : 0; tl.style.bottom = (kb ? kb + 8 : 0) + 'px'; tl.classList.toggle('kb', !!kb); };
+  if (vv) { vv.addEventListener('resize', place); vv.addEventListener('scroll', place); } place();
+  const close = () => { if (vv) { vv.removeEventListener('resize', place); vv.removeEventListener('scroll', place); } ov.classList.remove('on'); setTimeout(() => ov.remove(), 250); };
+  $('[data-x]', ov).onclick = () => {
+    const has = t.value.trim() || imgs.length, l = ndGet().filter(x => x.id !== did);
+    if (has) { l.unshift({ id: did || Date.now(), text: t.value, imgs: imgs.slice(), t: Date.now() }); toast('Saved to Drafts'); }
+    ndSet(l); close();
+  };
+  dr.onclick = () => openDrafts(d => { close(); setTimeout(() => openComposer(d), 260); });
+  const pick = cap => { if (imgs.length >= 4) { toast('Up to 4 pictures'); return; } const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; if (cap) i.capture = 'environment'; else i.multiple = true; i.onchange = async () => { for (const f of [...i.files].slice(0, 4 - imgs.length)) { const d = document.createElement('div'); d.className = 'up'; d.textContent = '…'; box.appendChild(d); ok(); try { const u = await window.edUpload(f); d.remove(); addThumb(u); } catch (er) { d.remove(); toast('Upload failed'); } ok(); } }; i.click(); };
+  $('[data-gal]', ov).onclick = () => pick(false);
+  $('[data-cam]', ov).onclick = () => pick(true);
+  $('[data-art]', ov).onclick = () => { close(); go('new'); };
+  $('[data-rec]', ov).onclick = () => openRecord(() => close());
+  pb.onclick = async () => {
+    pb.disabled = true; pb.textContent = 'Posting…';
+    const r = await postNote(t.value, imgs.map(u => '<figure><img src="' + esc(u) + '" alt=""></figure>').join(''));
+    if (!r) { pb.disabled = false; pb.textContent = 'Post'; return; }
+    if (did) ndSet(ndGet().filter(x => x.id !== did));
+    close();
+  };
+  requestAnimationFrame(() => ov.classList.add('on')); setTimeout(() => t.focus(), 60);
+}
+async function postNote(text, extra) {
+  const paras = String(text || '').replace(/\r/g, '').split(/\n{2,}/).map(x => x.trim()).filter(Boolean).map(x => '<p>' + esc(x).replace(/\n/g, '<br>') + '</p>').join('');
+  const html = clean(paras + (extra || '')), words = String(text || '').trim().split(/\s+/).filter(Boolean).length, now = new Date().toISOString();
+  const r = await sb.from('articles').insert({ kind: 'post', status: 'live', title: '', subtitle: '', body: { html }, words, published_at: now, updated_at: now }).select('id').single();
+  if (r.error) { toast('Couldn’t post that'); return false; }
+  toast('Posted'); main.dataset.v = ''; if ((location.hash.slice(1) || 'home') === 'home') route(); else location.hash = 'home';
+  return true;
+}
+/* Drafts sheet, copied from IMG_4408 / IMG_4409: Cancel, Drafts, Notes / Articles */
+async function openDrafts(useNote) {
+  let w = $('#pdr'); if (w) w.remove(); w = document.createElement('div'); w.id = 'pdr';
+  w.innerHTML = '<div class="pdb"><div class="pdh"><button class="pcp" data-x>Cancel</button><b>Drafts</b><span></span></div><div class="pseg"><button data-t="n" class="on">Notes</button><button data-t="a">Articles</button></div><div class="pdl"></div></div>';
+  document.body.appendChild(w); requestAnimationFrame(() => w.classList.add('on'));
+  const close = () => { w.classList.remove('on'); setTimeout(() => w.remove(), 260); };
+  $('[data-x]', w).onclick = close; w.onclick = e => { if (e.target === w) close(); };
+  const r = await sb.from('articles').select('id,title,updated_at,status,kind').eq('uid', ME).neq('status', 'live').neq('kind', 'post').order('updated_at', { ascending: false }).limit(100);
+  const AD = r.data || [];
+  const row = (k, id, title, t, empty) => '<div class="pdi" data-k="' + k + '" data-id="' + id + '"><span class="pdic">' + ic('doc') + '</span><div class="pdt"><b class="' + (empty ? 'em' : '') + '">' + esc(title) + '</b><small>' + ic('clock') + esc(edDate(t)) + '</small></div><button class="pdm" aria-label="More">' + ic('more') + '</button></div>';
+  const draw = k => {
+    $$('.pseg button', w).forEach(b => b.classList.toggle('on', b.dataset.t === k));
+    const l = $('.pdl', w), N = ndGet();
+    if (k === 'n') l.innerHTML = N.length ? '<div class="pdc">' + N.map(d => row('n', d.id, (d.text || '').trim().split('\n')[0].slice(0, 60) || 'Empty Draft', d.t, !(d.text || '').trim())).join('') + '</div>' : '<div class="pde">' + ic('doc') + '<b>No note drafts</b><span>Your note drafts will appear here</span></div>';
+    else l.innerHTML = AD.length ? '<div class="pdc">' + AD.map(a => row('a', a.id, a.title || 'Empty Draft', a.updated_at, !a.title)).join('') + '</div>' : '<div class="pde">' + ic('doc') + '<b>No article drafts</b><span>Your article drafts will appear here</span></div>';
+    $$('.pdi', l).forEach(e => {
+      e.onclick = ev => { if (ev.target.closest('.pdm')) return; if (e.dataset.k === 'a') { close(); const c = $('#pcm'); if (c) c.remove(); go('e-' + e.dataset.id); } else { const d = N.find(x => String(x.id) === e.dataset.id); if (d) { close(); useNote(d); } } };
+      $('.pdm', e).onclick = ev => { ev.stopPropagation(); sheetMenu([{ i: 'trash', t: 'Delete draft', red: 1, keep: 1, fn: async () => { if (e.dataset.k === 'n') ndSet(ndGet().filter(x => String(x.id) !== e.dataset.id)); else { const q = await sb.from('articles').delete().eq('id', +e.dataset.id); if (q.error) { toast('Couldn’t delete'); return; } AD.splice(AD.findIndex(a => String(a.id) === e.dataset.id), 1); } draw(k); } }], { t: 'Draft', s: $('b', e).textContent }); };
+    });
+  };
+  $$('.pseg button', w).forEach(b => b.onclick = () => draw(b.dataset.t)); draw('n');
+}
+/* Record, copied from IMG_4566: X, Preview mode, flip camera, camera on/off, Add a title..., Next. Next starts it, then Stop, then Post as a note with the video */
+async function openRecord(done) {
+  let w = $('#prec'); if (w) w.remove(); w = document.createElement('div'); w.id = 'prec';
+  w.innerHTML = '<video playsinline muted autoplay></video><div class="prt"><button data-x aria-label="Close">' + ic('x') + '</button><span class="prm">Preview mode</span><div class="prs"><button data-flip aria-label="Flip camera">' + ic('flip') + '</button><button data-cv aria-label="Camera on or off">' + ic('vid') + '</button></div></div><div class="prb"><input class="prti" placeholder="Add a title..." maxlength="120"><div class="prbb"><button class="prre" data-re hidden>Retake</button><button class="prgo" data-go>Next</button></div></div>';
+  document.body.appendChild(w);
+  const v = $('video', w), go1 = $('[data-go]', w), re = $('[data-re]', w), pm = $('.prm', w);
+  let st = null, face = 'user', camOn = true, rec = null, parts = [], blob = null, url = null, tm = null, t0 = 0, state = 'pre';
+  const stop = () => { if (st) st.getTracks().forEach(x => x.stop()); st = null; };
+  const start = async () => {
+    stop(); try { st = await navigator.mediaDevices.getUserMedia({ audio: true, video: camOn ? { facingMode: face, width: { ideal: 720 }, height: { ideal: 1280 } } : false }); } catch (e) { toast('Camera or mic is blocked. Allow it in Settings.'); return false; }
+    v.srcObject = st; v.muted = true; v.loop = false; v.controls = false; v.classList.toggle('mir', face === 'user' && camOn); v.classList.toggle('off', !camOn); try { await v.play(); } catch (e) {} return true;
+  };
+  const close = () => { stop(); clearInterval(tm); if (url) URL.revokeObjectURL(url); w.remove(); };
+  $('[data-x]', w).onclick = close;
+  $('[data-flip]', w).onclick = async () => { if (state !== 'pre') return; face = face === 'user' ? 'environment' : 'user'; await start(); };
+  $('[data-cv]', w).onclick = async e => { if (state !== 'pre') return; camOn = !camOn; e.currentTarget.innerHTML = ic(camOn ? 'vid' : 'vidoff'); await start(); };
+  re.onclick = async () => { blob = null; if (url) URL.revokeObjectURL(url); url = null; v.removeAttribute('src'); state = 'pre'; pm.textContent = 'Preview mode'; go1.textContent = 'Next'; re.hidden = true; w.classList.remove('rec'); await start(); };
+  go1.onclick = async () => {
+    if (state === 'pre') {
+      if (!st && !(await start())) return;
+      const types = ['video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'], at = ['audio/mp4', 'audio/webm'];
+      const mt = (camOn ? types : at).find(x => window.MediaRecorder && MediaRecorder.isTypeSupported(x)) || '';
+      try { rec = new MediaRecorder(st, mt ? { mimeType: mt } : undefined); } catch (e) { toast('Recording isn’t supported here'); return; }
+      parts = []; rec.ondataavailable = e => { if (e.data && e.data.size) parts.push(e.data); };
+      rec.onstop = () => { blob = new Blob(parts, { type: rec.mimeType || mt || 'video/mp4' }); stop(); url = URL.createObjectURL(blob); v.srcObject = null; v.src = url; v.muted = false; v.loop = true; v.classList.remove('mir'); v.play().catch(() => {}); state = 'done'; pm.textContent = 'Preview'; go1.textContent = 'Post'; re.hidden = false; w.classList.remove('rec'); };
+      rec.start(500); state = 'rec'; w.classList.add('rec'); go1.textContent = 'Stop'; t0 = Date.now();
+      const tick = () => { const s = Math.floor((Date.now() - t0) / 1000); pm.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); if (s >= 120 && rec && rec.state === 'recording') rec.stop(); };
+      tick(); tm = setInterval(tick, 500); return;
+    }
+    if (state === 'rec') { clearInterval(tm); if (rec && rec.state === 'recording') rec.stop(); return; }
+    if (state === 'done' && blob) {
+      go1.disabled = true; go1.textContent = 'Posting…';
+      const isA = /^audio/.test(blob.type), ext = /mp4/.test(blob.type) ? (isA ? 'm4a' : 'mp4') : 'webm';
+      try {
+        const u = await window.edUpload(new File([blob], 'recording.' + ext, { type: isA ? (ext === 'm4a' ? 'audio/mp4' : 'audio/webm') : (ext === 'mp4' ? 'video/mp4' : 'video/webm') }));
+        const ok = await postNote($('.prti', w).value, isA ? '<figure class="aud" data-src="' + esc(u) + '" data-title="' + esc($('.prti', w).value || 'Recording') + '"><audio src="' + esc(u) + '" controls></audio></figure>' : '<figure><video src="' + esc(u) + '" controls playsinline preload="metadata"></video></figure>');
+        if (ok) { close(); if (done) done(); return; }
+      } catch (e) { toast('Upload failed'); }
+      go1.disabled = false; go1.textContent = 'Post';
+    }
+  };
+  start();
 }
 
 /* ---------- start ---------- */
