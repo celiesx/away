@@ -1294,7 +1294,7 @@ function drawLogin(m){mode=m||mode;const b=$('lgMode');
   }catch(e){er.textContent=friendly(e)}finally{go.disabled=false}}}
 function help(on){const h=$('hs');if(on){h.hidden=false;requestAnimationFrame(()=>h.classList.add('on'))}else{h.classList.remove('on');setTimeout(()=>h.hidden=true,420)}}
 $('hlpBtn').onclick=()=>help(true);$('hsX').onclick=()=>help(false);
-$('clOut').onclick=async()=>{try{await sb.auth.signOut()}catch(e){}drawLogin('in');show('login')};
+$('clOut').onclick=async()=>{presLeave();try{await sb.auth.signOut()}catch(e){}drawLogin('in');show('login')};
 /* ---------- who's signed in ---------- */
 function hasSignIn(){try{return Object.keys(localStorage).some(k=>/^sb-.+-auth-token$/.test(k))}catch(e){return false}}
 async function route(n){n=n||0;const again=()=>{if(n<8){setTimeout(()=>route(n+1),n<3?1200:3000);return true}return false};let session=null,err=null;try{const r=await sb.auth.getSession();session=r.data&&r.data.session;err=r.error}catch(e){err=e}
@@ -1302,9 +1302,16 @@ async function route(n){n=n||0;const again=()=>{if(n<8){setTimeout(()=>route(n+1
  let p=null;try{const r=await sb.from('profiles').select('id,sn,avatar,theme,role,location,read_receipts').eq('id',session.user.id).maybeSingle();if(r.error)throw r.error;p=r.data}catch(e){if(again())return;toast('Couldn’t reach Away, check your connection');return}
  if(!p){drawLogin('new');show('login');return}
  ME=p;if(p.role!=='admin'){show('closed');return}
- setPull();home();try{localStorage.removeItem('m.last')}catch(e){}show('home');seenPing()}
+ setPull();home();try{localStorage.removeItem('m.last')}catch(e){}show('home');seenPing();presJoin()}
 /* tell Away you're on (same touch_seen the desk chat app sends), so your dot shows online while the phone app is open */
 function seenPing(){const go=()=>{if(ME&&!document.hidden)sb.rpc('touch_seen').then(()=>{},()=>{})};go();if(seenPing.t)return;seenPing.t=setInterval(go,4*60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()})}
+/* show as online on the desk too: join the same presence the desk chat app uses (am-presence), drop off when the phone app is closed or hidden */
+function presJoin(){if(!ME||presJoin.c)return;let c;try{c=sb.channel('am-presence',{config:{presence:{key:ME.id}}})}catch(e){return}presJoin.c=c;let ok=false;
+ const st=()=>{let v='on';try{if(localStorage.getItem('am.invis')==='1')v='invis';else if(localStorage.getItem('am.dnd')==='1')v='dnd'}catch(e){}return v};
+ const tr=()=>{if(ok&&!document.hidden)c.track({t:Date.now(),st:st(),np:null}).catch(()=>{})};
+ c.subscribe(s=>{if(s==='SUBSCRIBED'){ok=true;tr()}});
+ document.addEventListener('visibilitychange',()=>{if(!ok)return;if(document.hidden)c.untrack().catch(()=>{});else tr()})}
+function presLeave(){const c=presJoin.c;presJoin.c=null;if(c)try{sb.removeChannel(c)}catch(e){}}
 /* when the iPhone reloads the Home Screen app, come back to the screen you were on (if it was in the last half hour) */
 const LASTS=['home','boards','board','set','adv','tbg','chl','alr','im'];
 function keepLast(o){if(!ME)return;try{const L=JSON.parse(LS.get('m.last')||'{}');Object.assign(L,o,{t:Date.now()});LS.set('m.last',JSON.stringify(L))}catch(e){}}
@@ -1896,7 +1903,7 @@ async function peEmAdd(){if(PE.emBusy)return;peEmErr('');const fi=$('emFile'),f=
  document.addEventListener('pointerdown',e=>{if(r.classList.contains('on')&&!e.target.closest('#peRail'))r.classList.remove('on')},true)}
 
 $('hGear').onclick=()=>show('set');$('sHelp').onclick=()=>help2(true);$('hs2X').onclick=()=>help2(false);$('sProf').onclick=()=>peOpen();
-$('sOut').onclick=async()=>{try{await sb.auth.signOut()}catch(e){}drawLogin('in');show('login')};
+$('sOut').onclick=async()=>{presLeave();try{await sb.auth.signOut()}catch(e){}drawLogin('in');show('login')};
 $('sSnd').onclick=()=>{SET.snd=!SET.snd;setSave();toast(SET.snd?'Sounds on':'Sounds off')};
 function help2(on){const h=$('hs2');if(on){h.hidden=false;requestAnimationFrame(()=>h.classList.add('on'))}else{h.classList.remove('on');setTimeout(()=>h.hidden=true,420)}}
 /* phone alerts: same push alerts as before (DMs + @mentions). iPhone only allows them from the Home Screen app */
