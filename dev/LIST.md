@@ -446,3 +446,10 @@
 - Report row: shows on other people's messages (not your own, the database refuses self reports). Now has an optional comment box; goes to the same reports log as before (reports table, admin/mods), max one report per person per day, nothing happens to them automatically.
 - Reaction on the bubble: smaller white circle on the bottom corner overlapping the bubble's edge, measured from IMG_4522 (about 21px, ~6px overlap).
 - Checked in the cloud browser (screens in checks/2026-12-13c): time line + Delivered (1), select mode with 2 picked (2). First select-mode check found a bug (picked message turned into a big dark box, class name clashed with the emoji picker); fixed in 5afffa9 and rechecked. Report screen and the reaction corner: code only, because no message from another person is open right now (IM only loads 24h, lounge has only her posts).
+- Online status is one shared list now: the phone joins the same live online list the desk uses, and reads it too (her "Online should sync don't make it separate"). Away/idle/invisible carry over.
+- Home Overview updates live when a new IM comes in, and again when you come back to Home (her "what's the point of overview if it doesn't show there").
+- Message bar like iPhone Messages (IMG_4548): + in its own gray circle, round pill with the text, emoji button inside the pill on the right, pink up-arrow send shows inside the pill only while typing. No mic in the bar (her 22:33).
+- + menu like iPhone's (IMG_4549): big rounded light panel pops up over the + from the bottom left, one row per item with a round theme-tint icon and a big label. Our items only: Files, From Shared stuff, Voice message, Video message.
+- Forward works to people who are offline too (was blocked before). Sending a normal IM to an offline person is still blocked like real AIM (not changed).
+- Heart on the round pic in the chat header sits fully inside the header now (was cut off at the top).
+- A time line with no messages under it (after Delete for you) goes away, like iMessage. Kimchi's test bubble wasn't a bug: she deleted it.
