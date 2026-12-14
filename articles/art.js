@@ -132,6 +132,7 @@ $$('#nav i[data-i]').forEach(e => e.outerHTML = ic(e.dataset.i));
 function setNav(k) { $$('#nav a[data-go]').forEach(a => a.classList.toggle('on', a.dataset.go === k)); }
 async function route() {
   const h = decodeURIComponent(location.hash.slice(1)) || 'home';
+  stkNote(h);
   const m = h.match(/^p-(\d+)(?:-(\d+|c))?$/);
   if (m) { if (!SOLO && !main.dataset.v) await show(BASE); if (SOLO) { try { await openReader(+m[1], m[2] == null ? null : m[2] === 'c' ? 'c' : +m[2]); if (!rd.hidden) window.parent.postMessage({ t: 'artOk' }, location.origin); else closeReader(); } catch (e) { closeReader(); } return; } openReader(+m[1], m[2] == null ? null : m[2] === 'c' ? 'c' : +m[2]); return; }
   if (h === 'new' || /^e-\d+$/.test(h)) { if (!main.dataset.v) await show(BASE); closeReader(true); if (window.openEditor) window.openEditor(h === 'new' ? null : +h.slice(2)); return; }
@@ -149,7 +150,22 @@ async function show(h) {
   if (h[0] === '@') { const u = Object.keys(P).find(k => (P[k].sn || '').toLowerCase() === h.slice(1).toLowerCase()); return u ? writer(u) : (main.innerHTML = '<div class="col"><div class="empty"><b>No one here</b>That name isn’t on Away.</div></div>'); }
   return home();
 }
-const go = h => { if (location.hash.slice(1) === h) route(); else location.hash = h; };
+/* phone Read tab: every move swaps the address in place (no browser history entries, so Safari's back never lands on a blank page),
+   and our own list remembers where you came from so the back arrow always goes one real step back, never in a loop */
+let STK = [], NBK = false;
+const ROOTS = /^(home|archive|activity)$/;
+function stkNote(h) { if (!INAWAY) return; if (NBK) { NBK = false; return; } if (ROOTS.test(h)) { STK = [h]; return; } if (STK[STK.length - 1] !== h) STK.push(h); }
+function curH() { return decodeURIComponent(location.hash.slice(1)) || 'home'; }
+function setH(h) { if (!INAWAY) { location.hash = h; return; } if (curH() === h) { route(); return; } location.replace('#' + h); }
+function navBack() {
+  if (!INAWAY) { if (history.length > 1) history.back(); else go('home'); return; }
+  let to;
+  if (STK.length > 1) { STK.pop(); to = STK[STK.length - 1]; }
+  else { STK = ['home']; to = 'home'; let out = false; try { out = !!window.parent.readBack(); } catch (e) {} if (out) { main.dataset.v = ''; } }
+  if (curH() === to) { NBK = false; route(); return; }
+  NBK = true; location.replace('#' + to);
+}
+const go = h => { if (location.hash.slice(1) === h) route(); else setH(h); };
 
 /* ---------- home feed ---------- */
 async function home() {
@@ -384,7 +400,7 @@ async function search() {
 async function writer(u) {
   setNav(u === ME ? 'me' : '');
   const p = P[u] || {};
-  if (INAWAY) main.innerHTML = '<div class="col wp phw" style="' + accVars(u) + '"><div class="phtop pwt"><button class="phbk" data-bk aria-label="Back">' + ic('chl') + '</button><span class="sp"></span>' + (p.banner && mediaOK(p.banner) ? '<span class="pwban" style="background-image:url(\'' + esc(p.banner) + '\')"></span>' : '') + '<span class="sp"></span><div class="phpill"><a href="#search" aria-label="Search">' + ic('search') + '</a><button data-pwm aria-label="More">' + ic('more') + '</button></div></div>' +
+  if (INAWAY) main.innerHTML = '<div class="col wp phw" style="' + accVars(u) + '"><div class="phtop pwt"><button class="phbk" data-bk aria-label="Back">' + ic('chl') + '</button><span class="sp"></span><div class="phpill"><a href="#search" aria-label="Search">' + ic('search') + '</a><button data-pwm aria-label="More">' + ic('more') + '</button></div></div>' +
     '<div class="whd"><div class="whn"><h1>' + esc(nm(u)) + '</h1><div class="wh2">@' + esc(nm(u)) + '</div><div class="wh2" id="wfol">&nbsp;</div></div>' + avs(u, 72) + '</div>' + (p.bio ? '<div class="wbio">' + esc(String(p.bio).replace(/<[^>]+>/g, '')) + '</div>' : '') +
     '<div class="wbt">' + (u === ME ? '<button class="btn" data-shw>Share</button><button class="btn g" data-new>Write</button>' : '<button class="btn" data-fol>Follow</button><button class="btn g sq" data-shw aria-label="Share">' + ic('send') + '</button>') + '</div><button class="wrec" id="wrec" hidden></button><div id="wl"><div class="empty">Loading…</div></div></div>';
   else main.innerHTML = '<div class="col wp" style="' + accVars(u) + '">' + (p.banner && mediaOK(p.banner) ? '<div class="wban" style="background-image:url(\'' + esc(p.banner) + '\')"></div>' : '') + avs(u, 80, 'av wav') + '<h1>' + esc(nm(u)) + '</h1>' + (p.bio ? '<div class="wbio">' + esc(String(p.bio).replace(/<[^>]+>/g, '')) + '</div>' : '') + (u === ME ? '<button class="btn sm" data-new>' + ic('edit') + 'Write</button>' : '') + '<div id="wl"><div class="empty">Loading…</div></div></div><aside class="side"></aside>';
@@ -514,7 +530,7 @@ async function openReader(id, at) {
   closeMenu();
   if (window.closeEditor) window.closeEditor(true);
   const a = await getArticle(id);
-  if (!a) { toast('That article is gone'); if (SOLO) { closeReader(); return; } location.hash = BASE; return; }
+  if (!a) { toast('That article is gone'); if (SOLO) { closeReader(); return; } if (INAWAY) navBack(); else location.hash = BASE; return; }
   if (RA === id && !rd.hidden) { if (at != null) jump(at); return; }
   RA = id; { const fresh = rd.hidden || rd.classList.contains('rout'); rd.classList.remove('rout'); rd.hidden = false; if (fresh) rd.classList.add('rin'); } document.body.style.overflow = 'hidden'; try { rd.classList.toggle('big', !SOLO && localStorage.getItem('art.big') === '1'); } catch (e) {}
   if (CNT.lk[id] == null) mergeC(await counts([id]));
@@ -582,7 +598,7 @@ function closeReader(silent) {
   if (rd.hidden || rd.classList.contains('rout')) return; RA = null; document.body.style.overflow = '';
   const done = () => { if (RA !== null) return; rd.hidden = true; rd.innerHTML = ''; rd.classList.remove('rout', 'rin'); };
   if (silent) done(); else { rd.classList.remove('rin'); rd.classList.add('rout'); setTimeout(done, 230); }
-  if (!silent) location.hash = BASE;
+  if (!silent) { if (INAWAY) navBack(); else location.hash = BASE; }
 }
 
 /* audio cards, video, polls inside the article */
@@ -699,7 +715,7 @@ function openPostBox() {
     const words = t.innerText.trim().split(/\s+/).filter(Boolean).length, now = new Date().toISOString();
     const r = await sb.from('articles').insert({ kind: 'post', status: 'live', title: '', subtitle: '', body: { html }, words, published_at: now, updated_at: now }).select('id').single();
     if (r.error) { toast('Couldn’t post that'); pb.disabled = false; pb.textContent = 'Post'; return; }
-    close(); toast('Posted'); main.dataset.v = ''; if ((location.hash.slice(1) || 'home') === 'home') route(); else location.hash = 'home';
+    close(); toast('Posted'); main.dataset.v = ''; if ((location.hash.slice(1) || 'home') === 'home') route(); else setH('home');
   };
   setTimeout(() => t.focus(), 30);
 }
@@ -724,7 +740,7 @@ function phWire() {
     setTimeout(() => document.addEventListener('click', off, true), 0);
     $$('button', d).forEach(x => x.onclick = () => { d.remove(); document.removeEventListener('click', off, true); if (FEED !== x.dataset.k) { FEED = x.dataset.k; main.dataset.v = ''; route(); } });
   };
-  const bk = $('[data-bk]', main); if (bk) bk.onclick = () => { if (history.length > 1) history.back(); else go('home'); };
+  const bk = $('[data-bk]', main); if (bk) bk.onclick = () => navBack();
 }
 /* the 3 dots on a post: bottom sheet like her IMG_4414 (Options / "x's note" / X) */
 function sheetMenu(items, o) {
@@ -783,7 +799,7 @@ async function postNote(text, extra) {
   const html = clean(paras + (extra || '')), words = String(text || '').trim().split(/\s+/).filter(Boolean).length, now = new Date().toISOString();
   const r = await sb.from('articles').insert({ kind: 'post', status: 'live', title: '', subtitle: '', body: { html }, words, published_at: now, updated_at: now }).select('id').single();
   if (r.error) { toast('Couldn’t post that'); return false; }
-  toast('Posted'); main.dataset.v = ''; if ((location.hash.slice(1) || 'home') === 'home') route(); else location.hash = 'home';
+  toast('Posted'); main.dataset.v = ''; if ((location.hash.slice(1) || 'home') === 'home') route(); else setH('home');
   return true;
 }
 /* Drafts sheet, copied from IMG_4408 / IMG_4409: Cancel, Drafts, Notes / Articles */
@@ -862,8 +878,13 @@ async function boot() {
   const [pr, pf] = await Promise.all([sb.from('profiles').select('id,sn,avatar,bio,banner').limit(1000), sb.from('article_prefs').select('uid,header,footer,accent')]);
   (pr.data || []).forEach(p => P[p.id] = p); (pf.data || []).forEach(x => PREF[x.uid] = x);
   if (!P[ME]) { gate('Members only', 'This is only for people on Away.'); return; }
-  window.ART = { sb, W, ME, P, PREF, A, ic, esc, toast, go, clean, mediaOK, menu, closeMenu, avs, nm, accVars, accOf, bodyOf, route, refresh: () => { main.dataset.v = ''; route(); } };
+  window.ART = { sb, W, ME, P, PREF, A, ic, esc, toast, go, back: navBack, setH, clean, mediaOK, menu, closeMenu, avs, nm, accVars, accOf, bodyOf, route, refresh: () => { main.dataset.v = ''; route(); } };
   addEventListener('hashchange', route);
+  /* phone: links inside Read swap the address in place too, and the phone app can reset the back list when it opens a page here */
+  if (INAWAY) {
+    document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || a.target) return; const h = decodeURIComponent(a.getAttribute('href').slice(1)); if (!h) return; e.preventDefault(); setH(h); });
+    window.rdIn = h => { STK = [h]; NBK = false; };
+  }
   if (INAWAY) { document.body.classList.add('ptrok'); ptr(main, () => { main.dataset.v = ''; return route(); }, () => rd.hidden && !/^#(new|e-)/.test(location.hash), () => (document.scrollingElement || document.documentElement).scrollTop); }
   await route();
   if (window.edReady) window.edReady();

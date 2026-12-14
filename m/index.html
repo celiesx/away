@@ -1408,8 +1408,9 @@ function geoHere(){return new Promise(res=>{if(!navigator.geolocation)return res
 async function wxWhere(){let sv=null;try{sv=JSON.parse(LS.get('m.wxloc2')||'null')}catch(e){}if(sv&&Date.now()-(sv.at||0)<6*3600e3)return sv;
  let w=await geoHere();if(!w&&ME.location){const city=String(ME.location).split(',')[0].trim();if(city&&!STATES.test(city)){try{const g=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&name='+encodeURIComponent(city)).then(r=>r.json());const x=g&&g.results&&g.results[0];if(x)w={lat:x.latitude,lon:x.longitude,pl:x.name}}catch(e){}}}
  if(!w)w=sv||{lat:38.58,lon:-121.49,pl:'Sacramento'};w.at=Date.now();LS.set('m.wxloc2',JSON.stringify(w));return w}
-async function weather(){const W0=await wxWhere();const lat=W0.lat,lon=W0.lon;WXPL=W0.pl||'Sacramento';
- try{const j=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=auto&forecast_days=7').then(r=>r.json());
+const WXDEMO=/[?&]wxdemo=1/.test(location.search),WXD={current:{temperature_2m:57,weather_code:0,is_day:1},daily:{time:[0,1,2,3,4,5,6].map(i=>new Date(Date.now()+i*864e5).toISOString().slice(0,10)),weather_code:[3,3,2,61,61,3,0],temperature_2m_max:[58,60,61,57,55,59,62],temperature_2m_min:[44,45,47,48,46,44,43],precipitation_probability_max:[5,10,10,70,60,20,0]}};
+async function weather(){const W0=WXDEMO?{lat:38.58,lon:-121.49,pl:'Sacramento'}:await wxWhere();const lat=W0.lat,lon=W0.lon;WXPL=W0.pl||'Sacramento';
+ try{const j=WXDEMO?WXD:await fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=auto&forecast_days=7').then(r=>r.json());
   const cur=j.current,dl=j.daily,w=wcode(cur.weather_code,cur.is_day),t=Math.round(cur.temperature_2m),hi=Math.round(dl.temperature_2m_max[0]);
   const today=wcode(dl.weather_code[0],1).t;$('wx').className='wx '+w.k;
   $('gms').textContent=(today==='Clear'?'Clear skies today':today==='Partly cloudy'?'Partly cloudy today':today==='Cloudy'?'Cloudy today':today+' today')+'. It’s currently '+t+'°; the high will be '+hi+'°.';
@@ -1464,9 +1465,10 @@ function voiceWatch(){if(VOX.ch)return;try{const c=sb.channel('vc-hangout',{conf
 setInterval(()=>{if(ME&&!document.hidden&&$('home').classList.contains('on'))busyNow()},30000);
 function wxBox(){const b=$('wxBig'),w=$('wsm'),B=b.getBoundingClientRect(),r=w.getBoundingClientRect(),c=(v,m)=>Math.max(0,Math.min(m,v));const t=c(r.top-B.top,B.height-1),l=c(r.left-B.left,B.width-1),rt=c(B.right-r.right,B.width-1-l),bt=c(B.bottom-r.bottom,B.height-1-t);return 'inset('+t+'px '+rt+'px '+bt+'px '+l+'px round '+(parseFloat(getComputedStyle(w).borderTopLeftRadius)||22)+'px)'}
 function wxClip(b,v){b.style.clipPath=v;b.style.webkitClipPath=v}
-function wxOpen(on){const o=$('wxOv'),b=$('wxBig');clearTimeout(wxOpen.t);if(on){o.hidden=b.hidden=false;b.scrollTop=0;b.style.transition='none';wxClip(b,wxBox());void b.offsetWidth;b.style.transition='';requestAnimationFrame(()=>{o.classList.add('on');b.classList.add('on');wxClip(b,'inset(0px 0px 0px 0px round 28px)')})}else{o.classList.remove('on');b.classList.remove('on');b.scrollTop=0;wxClip(b,wxBox());wxOpen.t=setTimeout(wxGone,420)}}
+function wxOpen(on){const o=$('wxOv'),b=$('wxBig');clearTimeout(wxOpen.t);wxOpen.g=(wxOpen.g||0)+1;if(on){b.style.opacity='';b.style.webkitBackdropFilter=b.style.backdropFilter='';o.hidden=b.hidden=false;b.scrollTop=0;b.style.transition='none';wxClip(b,wxBox());void b.offsetWidth;b.style.transition='';requestAnimationFrame(()=>{o.classList.add('on');b.classList.add('on');wxClip(b,'inset(0px 0px 0px 0px round 28px)')})}else{o.classList.remove('on');b.classList.remove('on');b.scrollTop=0;wxClip(b,wxBox());wxOpen.t=setTimeout(wxGone,420)}}
 /* the big card must never stay up behind the small one (it did once on her phone): hide it whenever it isn't open */
-function wxGone(){const b=$('wxBig');if(b.classList.contains('on'))return;$('wxOv').hidden=b.hidden=true;wxClip(b,'')}
+function wxGone(){const b=$('wxBig');if(b.classList.contains('on')||b.hidden)return;const g=wxOpen.g;b.style.opacity='0';b.style.webkitBackdropFilter=b.style.backdropFilter='none';$('wxOv').hidden=true;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{if(wxOpen.g!==g||b.classList.contains('on'))return;b.hidden=true;wxClip(b,'');b.style.opacity='';b.style.webkitBackdropFilter=b.style.backdropFilter=''}))}
 document.addEventListener('visibilitychange',wxGone);window.addEventListener('pageshow',wxGone);$('wxBig').addEventListener('transitionend',wxGone);
 $('wsm').onclick=()=>wxOpen(true);$('wxX').onclick=$('wxOv').onclick=()=>wxOpen(false);
 /* ---------- boards ---------- */
@@ -2499,7 +2501,13 @@ async function actLoad(){const L=$('actL');picUrl(ME.avatar).then(x=>{if(x){$('a
  pcPics(L);L.querySelectorAll('.acti').forEach(el=>el.onclick=ev=>{if(ev.target.closest('.av')){if(el.dataset.k==='blog')blogOpen(el.dataset.u);else readOpen('@'+encodeURIComponent(el.dataset.n||''));return}if(el.dataset.k==='article')openArt(el.dataset.id);else blogOpen(el.dataset.u,el.dataset.id)})}
 $('actMe').onclick=()=>pcOpen(ME.id);$('actW').onclick=()=>blogOpen(ME.id,'new');
 /* Read tab: the articles app (our Substack copy) full screen, in your colors */
-function readOpen(h){show('read');const f=$('rdF');h=h||'home';if(!f.dataset.on){f.dataset.on=1;f.src='../articles/?m=1&in=1&v=ph6&c='+myTh().p1.replace('#','')+'#'+h}else if(h!=='home'){try{f.contentWindow.location.hash=h}catch(e){}}}
+/* RDFROM = the screen you were on when something outside Read (Activity, IM...) opened a page in it, so Read's back arrow can take you back there.
+   Read never adds browser history entries (the iframe swaps its address in place), so Safari's own back can't land on a blank page */
+let RDFROM=null;
+function readOpen(h){const cur=(document.querySelector('.scr.on')||{}).id;h=h||'home';if(h!=='home'){if(cur&&cur!=='read')RDFROM=cur}else RDFROM=null;show('read');const f=$('rdF');
+ if(!f.dataset.on){f.dataset.on=1;const u='../articles/?m=1&in=1&v=ph7&c='+myTh().p1.replace('#','')+'#'+h;try{f.contentWindow.location.replace(new URL(u,location.href).href)}catch(e){f.src=u}}
+ else if(h!=='home'){try{const w=f.contentWindow;if(w.rdIn)w.rdIn(decodeURIComponent(h));w.location.replace(w.location.href.split('#')[0]+'#'+h)}catch(e){}}}
+function readBack(){const s=RDFROM;RDFROM=null;if(!s)return false;show(s);return true}
 window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.t==='artHome')show('home')});
 
 /* pull down to refresh (iOS style gray spinner, ref: her Google app screenshot) */

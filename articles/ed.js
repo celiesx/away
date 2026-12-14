@@ -29,14 +29,14 @@ window.closeEditor = silent => {
   if (ed.hidden) return; closePop();
   if (E && E.dirty) save();
   ed.hidden = true; ed.innerHTML = ''; document.body.style.overflow = ''; E = null;
-  if (!silent) { if (history.length > 1) history.back(); else location.hash = 'me'; }
+  if (!silent) { const A = R(); if (A && A.back && /[?&]in=1/.test(location.search)) A.back(); else if (history.length > 1) history.back(); else location.hash = 'me'; }
 };
 window.openEditor = async id => {
   const A = R(); if (!A) return;
   let a;
   if (id) {
     const r = await A.sb.from('articles').select('*').eq('id', id).maybeSingle(); a = r.data;
-    if (!a || a.uid !== A.ME) { A.toast('You can only edit your own articles'); location.hash = 'home'; return; }
+    if (!a || a.uid !== A.ME) { A.toast('You can only edit your own articles'); if (A.setH) A.setH('home'); else location.hash = 'home'; return; }
   } else a = { id: null, uid: A.ME, title: '', subtitle: '', body: { html: '' }, byline: [], cover: null, expires_at: null, status: 'draft' };
   E = { id: a.id, a, dirty: false, lastVer: 0, notes: {}, saving: null };
   draw();
