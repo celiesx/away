@@ -186,6 +186,7 @@ async function home() {
     sb.from('articles').select(COLS).eq('status', 'live').order('published_at', { ascending: false }).limit(30),
     sb.from('article_restacks').select('article_id,uid,created_at').order('created_at', { ascending: false }).limit(30)]);
   const arts = (a.data || []).filter(x => !gone(x)); arts.forEach(x => A[x.id] = x);
+  if (INAWAY) storyRow(arts);
   const rs = (r.data || []).filter(x => x.uid !== ME || true);
   const miss = [...new Set(rs.map(x => x.article_id).filter(id => !A[id]))];
   if (miss.length) { const m = await sb.from('articles').select(COLS).in('id', miss); (m.data || []).filter(x => !gone(x)).forEach(x => A[x.id] = x); }
@@ -202,7 +203,7 @@ async function home() {
 }
 function postHtml(it) {
   const a = it.a, old = Date.now() - new Date(a.published_at) > 30 * 864e5;
-  const lab = it.by ? '<div class="rs">' + ic('restack') + esc(it.by === ME ? 'You' : nm(it.by)) + ' restacked</div>' : old ? '<div class="rs">' + ic('clock') + 'From the archives</div>' : '';
+  const lab = it.lab ? it.lab : it.by ? '<div class="rs">' + ic('restack') + esc(it.by === ME ? 'You' : nm(it.by)) + ' restacked</div>' : old ? '<div class="rs">' + ic('clock') + 'From the archives</div>' : '';
   return '<div class="postw" style="' + accVars(a.uid) + '">' + lab + '<article class="post" data-id="' + a.id + '" style="' + (lab ? 'padding-top:0;' : '') + '">' +
     '<a class="pav" href="#@' + esc(nm(a.uid)) + '">' + avs(a.uid, 40) + '</a><div class="pb">' +
     '<div class="ph"><a class="pn" href="#@' + esc(nm(a.uid)) + '">' + esc(nm(a.uid)) + '</a><span class="pd">' + ago(a.published_at) + '</span><span class="sp"></span><button class="pm" data-m title="More">' + ic('more') + '</button></div>' +
@@ -343,12 +344,22 @@ function delItem(a) {
   } };
 }
 
+/* Read home: the row of rounded-square tiles under the top bar (her IMG_4613). Substack shows the places you subscribe to;
+   here it is the people you follow (everyone who writes if you follow no one yet), newest first, with a dot when they posted since you last opened their page */
+async function storyRow(arts) {
+  const wr = $('#wrow'); if (!wr) return;
+  const last = {}; arts.forEach(a => { if (a.uid !== ME && !last[a.uid]) last[a.uid] = a.published_at; });
+  const F = await follows();
+  let list = [...F].filter(u => P[u]); if (!list.length) list = Object.keys(last);
+  list.sort((x, y) => new Date(last[y] || 0) - new Date(last[x] || 0));
+  wr.innerHTML = list.slice(0, 30).map(u => { const nw = last[u] && new Date(last[u]) > pvGet(u); return '<a href="#@' + esc(nm(u)) + '"><i class="wrq">' + avs(u, 72, 'wri') + (nw ? '<b class="wdot"></b>' : '') + '</i><span>' + esc(nm(u)) + '</span></a>'; }).join('');
+  wr.hidden = !list.length;
+}
 /* ---------- right column ---------- */
 async function side(arts) {
   const s = $('#side'); if (!s) return;
   const by = {}; arts.forEach(a => by[a.uid] = (by[a.uid] || 0) + 1);
   const ws = Object.keys(by).sort((x, y) => by[y] - by[x]).slice(0, 8);
-  const wr = $('#wrow'); if (wr) { const all = Object.keys(by).sort((x, y) => by[y] - by[x]).slice(0, 24); wr.innerHTML = all.map(u => '<a href="#@' + esc(nm(u)) + '">' + avs(u, 72, 'wri') + '<span>' + esc(nm(u)) + '</span></a>').join(''); wr.hidden = !all.length; }
   let q = '';
   const pool = []; arts.forEach(a => { const d = blocksEl(a); $$('blockquote,.poem', d).forEach(b => { if (b.textContent.trim().length > 20 && b.parentElement === d) pool.push({ a, bi: +b.dataset.bi, t: b.textContent.trim() }); }); if (!pool.some(p => p.a === a)) { const p = $$(':scope>p', d).find(x => x.textContent.trim().length > 60); if (p) { const t = p.textContent.trim(); const m = t.match(/[^.!?]{40,220}[.!?]/); pool.push({ a, bi: +p.dataset.bi, t: m ? m[0].trim() : t.slice(0, 200) + '…' }); } } });
   if (pool.length) { const p = pool[Math.floor(Math.random() * pool.length)]; q = '<div class="box" style="' + accVars(p.a.uid) + '"><h4>A line from</h4><div class="qt" data-go="p-' + p.a.id + '-' + p.bi + '"><p>“' + esc(p.t.length > 260 ? p.t.slice(0, 257) + '…' : p.t) + '”</p><small>' + esc(nm(p.a.uid)) + ' · ' + esc(p.a.title || 'Untitled') + '</small></div></div>'; }
@@ -374,8 +385,8 @@ async function archive() {
   draw();
 }
 const shortD = t => { const d = new Date(t), o = { month: 'short', day: 'numeric' }; if (d.getFullYear() !== new Date().getFullYear()) o.year = 'numeric'; return d.toLocaleDateString('en-US', o); };
-function rowHtml(a) {
-  if (INAWAY) return '<div class="arow phr" data-id="' + a.id + '" style="' + accVars(a.uid) + '"><div class="an">' + avs(a.uid, 20) + '<span>' + esc(nm(a.uid)) + '</span><i></i><time>' + esc(shortD(a.published_at || a.created_at)) + '</time></div><div class="ab"><div class="at"><h3>' + esc(a.title || 'Untitled') + '</h3>' + (a.subtitle ? '<p>' + esc(a.subtitle) + '</p>' : '') +
+function rowHtml(a, nw) {
+  if (INAWAY) return '<div class="arow phr" data-id="' + a.id + '" style="' + accVars(a.uid) + '"><div class="an">' + (nw === true ? '<b class="udot"></b>' : '') + avs(a.uid, 20) + '<span>' + esc(nm(a.uid)) + '</span><i></i><time>' + esc(shortD(a.published_at || a.created_at)) + '</time></div><div class="ab"><div class="at"><h3>' + esc(a.title || 'Untitled') + '</h3>' + (a.subtitle ? '<p>' + esc(a.subtitle) + '</p>' : '') +
     '<div class="am">' + (a.words ? '<span>' + mins(a.words) + 'm read</span>' : '') + '<span>' + ic('heart') + fmtN(CNT.lk[a.id] || 0) + '</span>' + (CNT.cm[a.id] ? '<span>' + ic('msg') + fmtN(CNT.cm[a.id]) + '</span>' : '') + (a.expires_at ? '<span>' + ic('hour') + expLbl(a.expires_at) + '</span>' : '') + '</div></div>' +
     (a.cover && mediaOK(a.cover) ? '<img class="ath" src="' + esc(a.cover) + '" alt="">' : '') + '</div></div>';
   return '<div class="arow" data-id="' + a.id + '" style="' + accVars(a.uid) + '"><div class="at"><div class="an">' + esc(nm(a.uid)) + '</div><h3>' + esc(a.title || 'Untitled') + '</h3>' + (a.subtitle ? '<p>' + esc(a.subtitle) + '</p>' : '') +
@@ -409,13 +420,13 @@ async function search() {
 async function writer(u) {
   setNav(u === ME ? 'me' : '');
   const p = P[u] || {};
-  if (INAWAY) main.innerHTML = '<div class="col wp phw" style="' + accVars(u) + '"><div class="phtop pwt"><button class="phbk" data-bk aria-label="Back">' + ic('chl') + '</button><span class="sp"></span><div class="phpill"><a href="#search" aria-label="Search">' + ic('search') + '</a><button data-pwm aria-label="More">' + ic('more') + '</button></div></div>' +
+  if (INAWAY) main.innerHTML = '<div class="col wp phw" style="' + accVars(u) + '"><div class="phtop pwt"><button class="phbk" data-bk aria-label="Back">' + ic('chl') + '</button><button class="pwpill" data-pwtop>' + avs(u, 24, 'av pwsq') + '<span>' + esc(nm(u)) + '</span></button><span class="sp"></span><div class="phpill pwrt"><a href="#search" aria-label="Search">' + ic('search') + '</a><button data-pwm aria-label="More">' + ic('more') + '</button></div>' + (u === ME ? '' : '<button class="pwfol" data-fol hidden>Follow</button>') + '</div>' +
     '<div class="whd"><div class="whn"><h1>' + esc(nm(u)) + '</h1><div class="wh2">@' + esc(nm(u)) + '</div><div class="wh2" id="wfol">&nbsp;</div></div>' + avs(u, 72) + '</div>' + (p.bio ? '<div class="wbio">' + esc(String(p.bio).replace(/<[^>]+>/g, '')) + '</div>' : '') +
     '<div class="wbt">' + (u === ME ? '<button class="btn" data-shw>Share</button><button class="btn g" data-new>Write</button>' : '<button class="btn" data-fol>Follow</button><button class="btn g sq" data-shw aria-label="Share">' + ic('send') + '</button>') + '</div><button class="wrec" id="wrec" hidden></button><div id="wl"><div class="empty">Loading…</div></div></div>';
   else main.innerHTML = '<div class="col wp" style="' + accVars(u) + '">' + (p.banner && mediaOK(p.banner) ? '<div class="wban" style="background-image:url(\'' + esc(p.banner) + '\')"></div>' : '') + avs(u, 80, 'av wav') + '<h1>' + esc(nm(u)) + '</h1>' + (p.bio ? '<div class="wbio">' + esc(String(p.bio).replace(/<[^>]+>/g, '')) + '</div>' : '') + (u === ME ? '<button class="btn sm" data-new>' + ic('edit') + 'Write</button>' : '') + '<div id="wl"><div class="empty">Loading…</div></div></div><aside class="side"></aside>';
   const nb = $('[data-new]', main); if (nb) nb.onclick = () => go('new');
   if (INAWAY) { phWire(); const sw = $('[data-shw]', main); if (sw) sw.onclick = async () => { const l = location.origin + location.pathname + '#@' + encodeURIComponent(nm(u)); if (navigator.share) { try { await navigator.share({ title: nm(u), url: l }); } catch (e) {} return; } try { await navigator.clipboard.writeText(l); toast('Link copied'); } catch (e) {} }; }
-  if (INAWAY) return phWriter(u);
+  if (INAWAY) { const pv = pvGet(u); pvSet(u); return phWriter(u, pv); }
   const r = await sb.from('articles').select('id,uid,title,subtitle,cover,words,status,published_at,created_at,updated_at,expires_at').eq('uid', u).neq('kind', 'post').order('updated_at', { ascending: false }).limit(300);
   const all = (r.data || []).filter(a => u === ME || !gone(a)); all.forEach(a => { A[a.id] = Object.assign(A[a.id] || {}, a); });
   const live = all.filter(a => a.status === 'live').sort((x, y) => new Date(y.published_at) - new Date(x.published_at)), dr = all.filter(a => a.status !== 'live');
@@ -425,10 +436,32 @@ async function writer(u) {
 }
 
 /* phone profile: Activity / Posts / Replies / Likes, like her Substack photos (IMG_4398, IMG_4403) */
-let WTAB = 'act';
-async function phWriter(u) {
+let WTAB = 'act', PSORT = 'latest';
+/* when you last opened someone's page (for the unread dots, like the dots in her IMG_4611 and IMG_4613) */
+const pvGet = u => { try { return new Date(+localStorage.getItem('art.pv.' + ME + '.' + u) || Date.now() - 7 * 864e5); } catch (e) { return new Date(); } };
+const pvSet = u => { try { localStorage.setItem('art.pv.' + ME + '.' + u, String(Date.now())); } catch (e) {} };
+const pvHas = u => { try { return localStorage.getItem('art.pv.' + ME + '.' + u) != null; } catch (e) { return true; } };
+/* scrolled past the Follow button: the search/... pill turns into a Follow pill (her IMG_4609-4610 vs IMG_4611) */
+function pwScroll() {
+  const w = $('.phw', main), fb = $('[data-fol].pwfol', main), rt = $('.pwrt', main), big = $('.wbt', main), tp = $('[data-pwtop]', main);
+  if (tp) tp.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (!w || !fb || !rt || !big) return;
+  const on = () => { if (!w.isConnected) { window.removeEventListener('scroll', on); return; } const past = big.getBoundingClientRect().bottom < 56; fb.hidden = !past; rt.hidden = past; };
+  window.addEventListener('scroll', on, { passive: true }); on();
+}
+/* a reply on someone's profile, like her IMG_4610: who, when, "Replying to @name", the reply, then what it answers in a box */
+function pwRep(u, c, par, nl, mine) {
+  const a = A[c.article_id], to = par ? par.uid : a.uid;
+  const q = par ? '<div class="wqh">' + avs(par.uid, 20) + '<b>' + esc(nm(par.uid)) + '</b><span>' + esc(shortD(par.created_at)) + '</span></div>' + (par.parent_id || to !== a.uid ? '' : '') + '<div class="wqx">' + esc(par.body || '') + '</div>'
+    : '<div class="wqh">' + avs(a.uid, 20) + '<b>' + esc(nm(a.uid)) + '</b><span>' + esc(shortD(a.published_at)) + '</span></div>' + (a.kind === 'post' ? '<div class="wqx">' + esc(txtOf(a).slice(0, 400)) + '</div>' : '<div class="wqt">' + esc(a.title || 'Untitled') + '</div>' + (a.subtitle ? '<div class="wqx">' + esc(a.subtitle) + '</div>' : ''));
+  return '<div class="wrep" data-go="p-' + a.id + '-c" data-c="' + c.id + '" data-a="' + a.id + '" style="' + accVars(u) + '"><div class="wrh">' + avs(u, 40) + '<div><b>' + esc(nm(u)) + '</b><span>' + ago(c.created_at) + '</span></div></div>' +
+    '<div class="wrt">Replying to <b>@' + esc(nm(to)) + '</b></div><div class="wrx">' + esc(c.body || '') + '</div><div class="wq">' + q + '</div>' +
+    '<div class="acts"><button data-cl class="' + (mine ? 'on' : '') + '">' + ic('heart') + '<span>' + (nl || '') + '</span></button><a href="#p-' + a.id + '-c" data-cm>' + ic('msg') + '</a><button data-sh>' + ic('share') + '</button></div></div>';
+}
+function txtOf(a) { const d = document.createElement('div'); d.innerHTML = clean(bodyOf(a).html); return (d.textContent || '').replace(/\s+/g, ' ').trim(); }
+async function phWriter(u, pv) {
   const box = $('#wl'); if (!box) return;
-  pwHead(u);
+  pwHead(u); pwScroll();
   const bio = $('.phw .wbio', main);
   if (bio) { bio.classList.add('cl'); requestAnimationFrame(() => { if (bio.scrollHeight > bio.clientHeight + 2) { const b = document.createElement('button'); b.className = 'smore wsm'; b.textContent = 'See more'; b.onclick = () => { bio.classList.remove('cl'); b.remove(); }; bio.after(b); } }); }
   box.insertAdjacentHTML('beforebegin', '<div class="tabs wtabs"><button data-w="act">Activity</button><button data-w="posts">Posts</button><button data-w="rep">Replies</button><button data-w="likes">Likes</button></div>');
@@ -445,21 +478,28 @@ async function phWriter(u) {
   const actI = live.map(a => ({ a, t: a.published_at })); (rr.data || []).forEach(x => { if (ok(A[x.article_id])) actI.push({ a: A[x.article_id], t: x.created_at, by: x.uid }); }); actI.sort((p, q) => new Date(q.t) - new Date(p.t));
   const likeI = (lr.data || []).filter(x => ok(A[x.article_id])).map(x => ({ a: A[x.article_id], t: x.created_at }));
   const reps = (cr.data || []).filter(x => ok(A[x.article_id]));
+  /* replies: the comment each one answers (or the post itself), and the hearts on each reply */
+  const pids = [...new Set(reps.map(c => c.parent_id).filter(Boolean))], PC = {}, CL = {}, myCL = new Set();
+  const [pc, cl] = await Promise.all([pids.length ? sb.from('article_comments').select('id,article_id,uid,body,created_at,parent_id').in('id', pids) : { data: [] }, reps.length ? sb.from('article_comment_likes').select('comment_id,uid').in('comment_id', reps.map(c => c.id)) : { data: [] }]);
+  (pc.data || []).forEach(c => PC[c.id] = c); (cl.data || []).forEach(x => { CL[x.comment_id] = (CL[x.comment_id] || 0) + 1; if (x.uid === ME) myCL.add(x.comment_id); });
   mergeC(await counts([...new Set([...actI, ...likeI].map(x => x.a.id).concat(reps.map(x => x.article_id)))]));
   const none = (t, s) => '<div class="empty"><b>' + t + '</b>' + s + '</div>', who = u === ME ? 'You haven’t' : esc(nm(u)) + ' hasn’t';
   const draw = () => {
     $$('.wtabs button', main).forEach(b => b.classList.toggle('on', b.dataset.w === WTAB));
     let h = '';
     if (WTAB === 'act') h = actI.length ? actI.map(it => it.a.kind === 'post' || it.by ? postHtml(it) : pwArt(it.a)).join('') : none('Nothing yet', who + ' posted or restacked anything yet.');
-    if (WTAB === 'posts') { const arts = live.filter(a => a.kind !== 'post'); h = (arts.length ? arts.map(rowHtml).join('') : none('No articles yet', who + ' published an article yet.')) + (dr.length ? '<div class="lbl" style="margin-top:20px">Drafts (only you see these)</div>' + dr.map(a => '<div class="arow phr" data-e="' + a.id + '"><div class="ab"><div class="at"><h3>' + esc(a.title || 'Untitled') + '</h3><div class="am"><span>Draft · edited ' + esc(ago(a.updated_at)) + '</span></div></div></div></div>').join('') : ''); }
-    if (WTAB === 'rep') h = reps.length ? reps.map(c => { const a = A[c.article_id]; return '<div class="wrep" data-go="p-' + a.id + '-c">' + avs(u, 40) + '<div class="wrb"><div class="wrh"><b>' + esc(nm(u)) + '</b><span>' + ago(c.created_at) + '</span></div><div class="wrt">Replying to ' + esc(a.kind === 'post' ? nm(a.uid) + '’s note' : (a.title || 'Untitled')) + '</div><div class="wrx">' + esc(c.body || '') + '</div></div></div>'; }).join('') : none('No replies yet', who + ' replied to anything yet.');
-    if (WTAB === 'likes') h = likeI.length ? likeI.map(postHtml).join('') : none('No likes yet', who + ' liked anything yet.');
+    if (WTAB === 'posts') { const arts = live.filter(a => a.kind !== 'post'); if (PSORT === 'top') arts.sort((x, y) => (CNT.lk[y.id] || 0) - (CNT.lk[x.id] || 0)); h = '<button class="pwsort" data-sort>' + (PSORT === 'top' ? 'Top' : 'Latest') + ic('chd') + '</button>' + (arts.length ? arts.map(a => rowHtml(a, u !== ME && new Date(a.published_at) > pv)).join('') : none('No articles yet', who + ' published an article yet.')) + (dr.length ? '<div class="lbl" style="margin-top:20px">Drafts (only you see these)</div>' + dr.map(a => '<div class="arow phr" data-e="' + a.id + '"><div class="ab"><div class="at"><h3>' + esc(a.title || 'Untitled') + '</h3><div class="am"><span>Draft · edited ' + esc(ago(a.updated_at)) + '</span></div></div></div></div>').join('') : ''); }
+    if (WTAB === 'rep') h = reps.length ? reps.map(c => pwRep(u, c, PC[c.parent_id], CL[c.id] || 0, myCL.has(c.id))).join('') : none('No replies yet', who + ' replied to anything yet.');
+    if (WTAB === 'likes') h = likeI.length ? likeI.map(it => postHtml(Object.assign({ lab: '<div class="rs">' + ic('heart') + esc(u === ME ? 'You' : nm(u)) + ' liked</div>' }, it))).join('') : none('No likes yet', who + ' liked anything yet.');
     box.innerHTML = h;
     $$('.post', box).forEach(wirePost);
     $$('.arow[data-id]', box).forEach(e => e.onclick = () => go('p-' + e.dataset.id));
     $$('.arow[data-e]', box).forEach(e => e.onclick = () => go('e-' + e.dataset.e));
-    $$('.wrep', box).forEach(e => e.onclick = () => go(e.dataset.go));
-    $$('.wart', box).forEach(e => { wireActs(e, +e.dataset.id); $$('[data-open]', e).forEach(x => x.onclick = () => go('p-' + e.dataset.id)); });
+    $$('.wrep', box).forEach(e => { e.onclick = ev => { if (ev.target.closest('a[href],button')) return; go(e.dataset.go); };
+      const lb = $('[data-cl]', e); if (lb) lb.onclick = async ev => { ev.stopPropagation(); const id = +e.dataset.c, on = myCL.has(id); on ? myCL.delete(id) : myCL.add(id); CL[id] = Math.max(0, (CL[id] || 0) + (on ? -1 : 1)); lb.classList.toggle('on', !on); $('span', lb).textContent = CL[id] || ''; const r2 = on ? await sb.from('article_comment_likes').delete().eq('comment_id', id).eq('uid', ME) : await sb.from('article_comment_likes').insert({ comment_id: id }); if (r2.error) toast('Couldn’t save that'); };
+      const sh = $('[data-sh]', e); if (sh) sh.onclick = ev => { ev.stopPropagation(); share(+e.dataset.a); }; });
+    const so = $('[data-sort]', box); if (so) so.onclick = ev => { ev.stopPropagation(); sheetMenu([{ i: PSORT === 'latest' ? 'check' : 'x0', t: 'Latest', fn: () => { PSORT = 'latest'; draw(); } }, { i: PSORT === 'top' ? 'check' : 'x0', t: 'Top', fn: () => { PSORT = 'top'; draw(); } }], { t: 'Sort posts', s: nm(u) }); };
+    $$('.wart', box).forEach(e => { wireActs(e, +e.dataset.id); e.onclick = ev => { if (ev.target.closest('.acts,a[href],button')) return; go('p-' + e.dataset.id); }; });
   };
   $$('.wtabs button', main).forEach(b => b.onclick = () => { WTAB = b.dataset.w; draw(); });
   draw();
@@ -469,9 +509,12 @@ async function phWriter(u) {
 function pwArt(a) {
   const d = new Date(a.published_at), y = new Date(); y.setDate(y.getDate() - 1);
   const when = (d.toDateString() === new Date().toDateString() ? 'Today' : d.toDateString() === y.toDateString() ? 'Yesterday' : shortD(a.published_at)) + ' at ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
-  return '<div class="wart" data-id="' + a.id + '" style="' + accVars(a.uid) + '"><h2 data-open>' + esc(a.title || 'Untitled') + '</h2>' + (a.subtitle ? '<p class="wsub" data-open>' + esc(a.subtitle) + '</p>' : '') +
-    '<div class="wby">' + avs(a.uid, 38) + '<div><b>' + esc(nm(a.uid)) + '</b><span>' + esc(when) + '</span></div></div>' +
-    (a.cover && mediaOK(a.cover) ? '<img class="wcv" data-open src="' + esc(a.cover) + '" alt="">' : '') + actsHtml(a) + '</div>';
+  const bd = document.createElement('div'); bd.innerHTML = clean(bodyOf(a).html);
+  const im = a.cover && mediaOK(a.cover) ? a.cover : ($$('img', bd).map(i => i.getAttribute('src')).find(mediaOK) || '');
+  const p1 = ($$('p', bd).map(x => x.textContent.trim()).find(Boolean) || '');
+  return '<div class="wart" data-id="' + a.id + '" data-open style="' + accVars(a.uid) + '"><h2>' + esc(a.title || 'Untitled') + '</h2>' + (a.subtitle ? '<p class="wsub">' + esc(a.subtitle) + '</p>' : '') +
+    '<div class="wby">' + avs(a.uid, 40) + '<div><b>' + esc(nm(a.uid)) + '</b><span>' + esc(when) + '</span></div></div>' +
+    (im ? '<img class="wcv" src="' + esc(im) + '" alt="">' : '') + '<div class="wtap">' + (p1 ? '<div class="wfade">' + esc(p1.slice(0, 160)) + '</div>' : '') + '<span>Tap anywhere to read' + ic('chd') + '</span></div>' + actsHtml(a) + '</div>';
 }
 /* profile head: followers line, Follow, the Following row (where Substack has Recommendations) and the ... menu */
 async function pwHead(u) {
@@ -482,10 +525,10 @@ async function pwHead(u) {
     sb.from('follows').select('follower', { count: 'exact', head: true }).eq('followee', u),
     sb.from('follows').select('followee').eq('follower', u).limit(200)]);
   const n = fr.count || 0, fl = $('#wfol'); if (fl) fl.textContent = fmtN(n) + (n === 1 ? ' follower' : ' followers');
-  const fb = $('[data-fol]', main);
-  if (fb) {
-    const F = await follows(); const paint = () => { const on = F.has(u); fb.textContent = on ? 'Following' : 'Follow'; fb.classList.toggle('g', on); }; paint();
-    fb.onclick = async () => { const on = F.has(u); on ? F.delete(u) : F.add(u); paint(); const r = on ? await sb.from('follows').delete().eq('followee', u) : await sb.from('follows').insert({ followee: u }); if (r.error) { on ? F.add(u) : F.delete(u); paint(); toast(on ? 'Couldn’t unfollow, try again' : 'Couldn’t follow, try again'); } };
+  const fbs = $$('[data-fol]', main);
+  if (fbs.length) {
+    const F = await follows(); const paint = () => { const on = F.has(u); fbs.forEach(fb => { fb.textContent = on ? 'Following' : 'Follow'; fb.classList.toggle('g', on); }); }; paint();
+    fbs.forEach(fb => fb.onclick = async () => { const on = F.has(u); on ? F.delete(u) : F.add(u); paint(); const r = on ? await sb.from('follows').delete().eq('followee', u) : await sb.from('follows').insert({ followee: u }); if (r.error) { on ? F.add(u) : F.delete(u); paint(); toast(on ? 'Couldn’t unfollow, try again' : 'Couldn’t follow, try again'); } });
   }
   const gl = (gr.data || []).map(x => x.followee).filter(x => P[x]); const rb = $('#wrec');
   if (rb && gl.length) {

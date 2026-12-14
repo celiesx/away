@@ -1721,9 +1721,9 @@ let gt=0,gtm=0;async function gifs(q){const my=++gt,g=$('pkG');g.innerHTML='<div
 $('pkQ').oninput=()=>{clearTimeout(gtm);gtm=setTimeout(()=>gifs($('pkQ').value.trim()),350)};
 $('bEmo').onclick=()=>{if($('bEmo').dataset.k){pick(false);bIn.focus();return}pick(true,'emo')};$('pkH').onclick=()=>pick(false);bIn.addEventListener('focus',()=>{if($('pk').classList.contains('dock')&&$('pk').classList.contains('on'))pick(false)});$('pkX').onclick=$('pkBg').onclick=()=>pick(false);
 function openArt(id){keepLast({a:String(id).replace(/\D/g,'')});clearTimeout(openArt.t);openArt.t=setTimeout(()=>{if($('art').hidden)return;let ok=false;try{const d=$('artF').contentDocument,r=d&&d.getElementById('rd');ok=!!(r&&!r.hidden&&r.innerHTML.trim())}catch(e){ok=true}if(!ok){closeArt();toast('Couldn\u2019t open that')}},9000);const a=$('art'),f=$('artF'),n=String(id).replace(/\D/g,'');ARTT0=Date.now();let w=null;try{w=f.contentWindow;if(!(w&&w.rdOpen&&/solo=1/.test(w.location.search))||/cold=1/.test(location.search))w=null}catch(e){w=null}
- if(w)w.rdOpen(n);else{const u=new URL('../articles/?solo=1&m=1&v=s2#p-'+n,location.href).href;try{f.contentWindow.location.replace(u)}catch(e){f.src=u}}a.hidden=false;requestAnimationFrame(()=>a.classList.add('on'))}
+ if(w)w.rdOpen(n);else{const u=new URL('../articles/?solo=1&m=1&v=s3#p-'+n,location.href).href;try{f.contentWindow.location.replace(u)}catch(e){f.src=u}}a.hidden=false;requestAnimationFrame(()=>a.classList.add('on'))}
 /* warm the article window in the background once you're signed in, so the first article opens without loading a whole page */
-let ARTT0=0;function artWarm(){const f=$('artF');if(/cold=1/.test(location.search)||!f||!$('art').hidden)return;try{if(f.contentWindow&&f.contentWindow.rdOpen)return;f.contentWindow.location.replace(new URL('../articles/?solo=1&m=1&v=s2',location.href).href)}catch(e){}}
+let ARTT0=0;function artWarm(){const f=$('artF');if(/cold=1/.test(location.search)||!f||!$('art').hidden)return;try{if(f.contentWindow&&f.contentWindow.rdOpen)return;f.contentWindow.location.replace(new URL('../articles/?solo=1&m=1&v=s3',location.href).href)}catch(e){}}
 function closeArt(){clearTimeout(openArt.t);keepLast({a:null});const a=$('art');a.classList.remove('on');setTimeout(()=>{a.hidden=true;try{const w=$('artF').contentWindow;if(w&&w.ART&&w.document.getElementById('rd')){const v=w.document.querySelectorAll('video,audio');v.forEach(x=>{try{x.pause()}catch(e){}})}}catch(e){}},420)}
 window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.t==='artClose')closeArt();if(e.origin===location.origin&&e.data&&e.data.t==='artOk'){clearTimeout(openArt.t);if(/dbg=1/.test(location.search)&&ARTT0)toast('article open '+(Date.now()-ARTT0)+' ms')}});
 /* photos in boards: shrink big phone photos, upload, then post */
@@ -2508,7 +2508,7 @@ $('actMe').onclick=()=>pcOpen(ME.id);$('actW').onclick=()=>blogOpen(ME.id,'new')
    Read never adds browser history entries (the iframe swaps its address in place), so Safari's own back can't land on a blank page */
 let RDFROM=null;
 function readOpen(h){const cur=(document.querySelector('.scr.on')||{}).id;h=h||'home';if(h!=='home'){if(cur&&cur!=='read')RDFROM=cur}else RDFROM=null;show('read');const f=$('rdF');
- if(!f.dataset.on){f.dataset.on=1;const u='../articles/?m=1&in=1&v=ph8&c='+myTh().p1.replace('#','')+'#'+h;try{f.contentWindow.location.replace(new URL(u,location.href).href)}catch(e){f.src=u}}
+ if(!f.dataset.on){f.dataset.on=1;const u='../articles/?m=1&in=1&v=ph9&c='+myTh().p1.replace('#','')+'#'+h;try{f.contentWindow.location.replace(new URL(u,location.href).href)}catch(e){f.src=u}}
  else if(h!=='home'){try{const w=f.contentWindow;if(w.rdIn)w.rdIn(decodeURIComponent(h));w.location.replace(w.location.href.split('#')[0]+'#'+h)}catch(e){}}}
 function readBack(){const s=RDFROM;RDFROM=null;if(!s)return false;show(s);return true}
 window.readBack=readBack;
