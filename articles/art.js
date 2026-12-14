@@ -120,17 +120,26 @@ async function counts(ids) {
 }
 let CNT = { lk: {}, myLk: new Set(), cm: {}, rs: {}, myRs: new Set() };
 const mergeC = o => { ['lk', 'cm', 'rs'].forEach(k => Object.assign(CNT[k], o[k])); o.myLk.forEach(x => CNT.myLk.add(x)); o.myRs.forEach(x => CNT.myRs.add(x)); };
-async function getArticle(id) {
-  if (A[id] && A[id].body) return gone(A[id]) && A[id].uid !== ME ? null : A[id];
-  const r = await sb.from('articles').select(COLS).eq('id', id).maybeSingle();
-  if (gone(r.data) && r.data.uid !== ME) return null;
-  if (r.data) A[id] = r.data; return r.data;
+const AP = {};
+function getArticle(id) {
+  if (A[id] && A[id].body) return Promise.resolve(gone(A[id]) && A[id].uid !== ME ? null : A[id]);
+  if (AP[id]) return AP[id];
+  AP[id] = (async () => {
+    const r = await sb.from('articles').select(COLS).eq('id', id).maybeSingle();
+    if (r.data) { A[id] = r.data; warmPics(r.data); }
+    if (gone(r.data) && r.data.uid !== ME) return null;
+    return r.data;
+  })().finally(() => { delete AP[id]; });
+  return AP[id];
 }
+/* start downloading an article's pictures the moment its text arrives, before the page is drawn */
+function warmPics(a) { try { const h = (bodyOf(a).html || '') + ''; const u = [a.cover].concat([...h.matchAll(/<img[^>]+src="([^"]+)"/g)].map(m => m[1])).filter(x => x && mediaOK(x)); u.slice(0, 8).forEach(x => { const i = new Image(); i.decoding = 'async'; i.src = x; }); } catch (e) {} }
 
 /* ---------- nav / router ---------- */
 $$('#nav i[data-i]').forEach(e => e.outerHTML = ic(e.dataset.i));
 function setNav(k) { $$('#nav a[data-go]').forEach(a => a.classList.toggle('on', a.dataset.go === k)); }
 async function route() {
+  if (SOLO && !location.hash.slice(1)) return; /* the phone's article window warming up in the background: nothing to show yet */
   const h = decodeURIComponent(location.hash.slice(1)) || 'home';
   stkNote(h);
   const m = h.match(/^p-(\d+)(?:-(\d+|c))?$/);
@@ -533,7 +542,7 @@ async function openReader(id, at) {
   if (!a) { toast('That article is gone'); if (SOLO) { closeReader(); return; } if (INAWAY) navBack(); else location.hash = BASE; return; }
   if (RA === id && !rd.hidden) { if (at != null) jump(at); return; }
   RA = id; { const fresh = rd.hidden || rd.classList.contains('rout'); rd.classList.remove('rout'); rd.hidden = false; if (fresh) rd.classList.add('rin'); } document.body.style.overflow = 'hidden'; try { rd.classList.toggle('big', !SOLO && localStorage.getItem('art.big') === '1'); } catch (e) {}
-  if (CNT.lk[id] == null) mergeC(await counts([id]));
+  const needC = CNT.lk[id] == null;
   const b = bodyOf(a), d = blocksEl(a), pr = PREF[a.uid] || {};
   const by = [a.uid].concat((a.byline || []).filter(u => u !== a.uid && P[u]));
   const heads = $$(':scope>h2,:scope>h3', d);
@@ -557,6 +566,8 @@ async function openReader(id, at) {
   $('[data-more]', rd).onclick = e => { const it = [{ i: 'link', t: 'Copy link', fn: () => share(id) }]; if (a.kind !== 'post') it.push({ i: 'file', t: 'Open as PDF', fn: () => window.print() }); if (a.uid === ME) it.push('-', { i: 'edit', t: 'Edit', fn: () => go('e-' + id) }, delItem(a)); menu(e.currentTarget, it); };
   const vb = $('[data-voice]', rd); if (vb) vb.onclick = () => playFloat(b.voice.src, a.title, nm(a.uid), P[a.uid] && P[a.uid].avatar);
   wireActs($('.rbot', rd), id);
+  if (needC) counts([id]).then(o => { mergeC(o); if (RA !== id) return; const bt = $('.rbot', rd); if (!bt) return; const L = $('[data-like]', bt), C = $('[data-cm]', bt), R = $('[data-rs]', bt);
+    if (L) { L.classList.toggle('on', CNT.myLk.has(id)); $('span', L).textContent = fmtN(CNT.lk[id] || 0); } if (C) $('span', C).textContent = fmtN(CNT.cm[id] || 0); if (R) { R.classList.toggle('rsd', CNT.myRs.has(id)); $('span', R).textContent = fmtN(CNT.rs[id] || 0); } }).catch(() => {});
   $('.rbot [data-cm]', rd).onclick = () => $('#cmts').scrollIntoView({ behavior: 'smooth' });
   $('[data-sh2]', rd).onclick = () => share(id);
   $('[data-gocm]', rd).onclick = () => { $('#cmts').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => { const t = $('#cmts textarea'); if (t) t.focus(); }, 500); };
@@ -874,12 +885,13 @@ async function boot() {
   const g = await sb.auth.getSession(); const ses = g && g.data && g.data.session;
   if (!ses) { gate('Sign in on Away first', 'Articles uses your Away account. Sign in there, then come back.'); return; }
   ME = ses.user.id;
-  if (SOLO) { document.title = 'Article'; }
+  if (SOLO) { document.title = 'Article'; const pm = /^#p-(\d+)/.exec(location.hash); if (pm) getArticle(+pm[1]).catch(() => {}); }
   const [pr, pf] = await Promise.all([sb.from('profiles').select('id,sn,avatar,bio,banner').limit(1000), sb.from('article_prefs').select('uid,header,footer,accent')]);
   (pr.data || []).forEach(p => P[p.id] = p); (pf.data || []).forEach(x => PREF[x.uid] = x);
   if (!P[ME]) { gate('Members only', 'This is only for people on Away.'); return; }
   window.ART = { sb, W, ME, P, PREF, A, ic, esc, toast, go, back: navBack, setH, clean, mediaOK, menu, closeMenu, avs, nm, accVars, accOf, bodyOf, route, refresh: () => { main.dataset.v = ''; route(); } };
   addEventListener('hashchange', route);
+  if (SOLO) window.rdOpen = async id => { RA = null; try { history.replaceState(null, '', '#p-' + id); } catch (e) {} await openReader(+id, null); if (!rd.hidden) { const sc = $('.rscroll', rd); if (sc) sc.scrollTop = 0; window.parent.postMessage({ t: 'artOk' }, location.origin); } };
   /* phone: links inside Read swap the address in place too, and the phone app can reset the back list when it opens a page here */
   if (INAWAY) {
     document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || a.target) return; const h = decodeURIComponent(a.getAttribute('href').slice(1)); if (!h) return; e.preventDefault(); setH(h); });
