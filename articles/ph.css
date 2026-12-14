@@ -228,7 +228,7 @@ body.inaway .acts .rsd{color:#3cb371}
 /* ===== Dec 14: profile + Read home copied from her photos IMG_4609-4613 (402 pt wide phone, 1 pt = 1 px) ===== */
 body.inaway{--pt:#1c1c1e;--pt2:#8e8e93;--pln:#e5e5ea;--pband:#f2f2f4;--pchip:#f2f2f4;--pbd:#d1d1d6;--plt:color-mix(in srgb,var(--org) 30%,#fff)}
 /* top bar: back circle, center pill (small square pic + name), search/... pill or Follow pill; floats over the page as you scroll */
-body.inaway .phw .pwt{position:sticky;top:0;z-index:20;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) 0 8px;margin:0 -16px;padding-left:16px;padding-right:16px;pointer-events:none}
+body.inaway .phw .pwt{position:sticky;top:0;z-index:20;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) 0 8px;margin:0 -16px;padding-left:16px;padding-right:16px;pointer-events:none;background:var(--bg,#fff)}
 body.inaway .phw .pwt>*{pointer-events:auto}
 body.inaway .phw .pwt .phbk{width:44px;height:44px}
 .pwpill{display:flex;align-items:center;gap:8px;height:44px;max-width:204px;min-width:0;border-radius:22px;background:var(--glass);box-shadow:var(--gsh);padding:0 16px 0 10px;border:0;color:var(--pt);font:600 16px/20px var(--sans);cursor:pointer}
@@ -281,7 +281,7 @@ body.inaway .phw .wby b{font:500 17px/21px var(--sans);color:var(--pt)}
 body.inaway .phw .wby span{font:17px/21px var(--sans);color:var(--pt2)}
 body.inaway .phw .wcv{border-radius:0;margin:0;max-height:330px;width:100%;object-fit:cover}
 .wtap{position:relative;padding:14px 0 2px}
-.wfade{font:16px/20px var(--sans);color:var(--pt2);opacity:.35;white-space:nowrap;overflow:hidden;text-align:center;-webkit-mask-image:linear-gradient(transparent,#000 40%,transparent);mask-image:linear-gradient(transparent,#000 40%,transparent);height:20px;margin-bottom:-12px}
+.wfade{font:16px/20px var(--sans);color:var(--pt2);opacity:.18;white-space:nowrap;overflow:hidden;text-align:center;-webkit-mask-image:linear-gradient(transparent,#000 40%,transparent);mask-image:linear-gradient(transparent,#000 40%,transparent);height:20px;margin-bottom:-6px}
 .wtap span{display:inline-flex;align-items:center;gap:8px;font:17px/22px var(--sans);color:var(--org);position:relative}
 .wtap svg.i{width:20px;height:20px;stroke-width:2.2}
 body.inaway .phw .wart .acts,body.inaway .phw .wrep .acts{margin:12px 0 6px -8px;gap:22px}
