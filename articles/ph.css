@@ -89,16 +89,41 @@ body.inaway .tabs button.on{background:#fff;color:#1c1c1e;font-weight:500;box-sh
 .phs .srch{flex:1;margin:0;height:46px;border:0;border-radius:23px;background:var(--glass);box-shadow:var(--gsh);padding:0 16px}
 .phs .srch input{font:17px/22px var(--sans)}
 .phs .srch svg.i{width:22px;height:22px;color:#3a3a3c}
-/* writer page like her profile photo (IMG_4403): name big, picture right, Share + Write */
+/* writer page copied from her Substack profile photo IMG_4585, at its sizes (1 photo pt = 1 px) */
 .phw{padding-top:0}
-.phw .whd{display:flex;gap:12px;align-items:flex-start;margin-top:6px}
+.pwt{min-height:0;padding-bottom:6px}
+.pwt .phbk{width:44px;height:44px}
+.pwban{width:99px;height:39px;border-radius:7px;border:2px solid #fff;box-shadow:var(--gsh);background:#e5e5ea center/cover;flex:none}
+.pwt .phpill{height:44px;padding:0 12px;gap:18px}
+.pwt .phpill a,.pwt .phpill button{display:grid;place-items:center;height:44px;background:none;border:0;padding:0;color:#1c1c1e}
+.phw .whd{display:flex;gap:12px;align-items:flex-start;margin-top:12px}
 .phw .whn{flex:1;min-width:0}
-.phw .whd h1{font:700 28px/34px var(--disp);margin:0;color:#1c1c1e}
-.phw .whd .av{width:64px!important;height:64px!important}
-.phw .wbio{font:15px/20px var(--sans);color:#6e6e73;margin:4px 0 0}
-.phw .wbt{display:flex;gap:8px;margin:14px 0 6px}
-.phw .wbt .btn{flex:1;height:42px;border-radius:12px;font:600 17px/22px var(--sans)}
+.phw .whd h1{font:700 24px/30px var(--sans);margin:0;color:#1c1c1e}
+.phw .wh2{font:16px/21px var(--sans);color:#8e8e93}
+.phw .whd .av{width:72px!important;height:72px!important}
+.phw .wbio{font:16px/20px var(--sans);color:#1c1c1e;margin:10px 0 0;white-space:pre-line}
+.phw .wbt{display:flex;gap:8px;margin:14px 0 0}
+.phw .wbt .btn{flex:1;height:38px;border-radius:12px;font:600 16px/20px var(--sans)}
 .phw .wbt .btn.g{background:#f2f2f4;color:#1c1c1e}
+.phw .wbt .btn.sq{flex:0 0 39px;width:39px;height:39px;border-radius:10px;padding:0;background:#fff;border:1px solid #d9d9de;display:grid;place-items:center}
+.phw .wbt .btn.sq svg.i{width:20px;height:20px;margin:0}
+.wrec{display:flex;align-items:center;gap:10px;width:100%;margin:12px 0 0;padding:12px;border:1px solid #e5e5ea;border-radius:12px;background:#fff;text-align:left;cursor:pointer}
+.wrec[hidden]{display:none}
+.wrt2{flex:1;min-width:0}
+.wrt2 b{display:block;font:600 15px/18px var(--sans);color:#1c1c1e}
+.wrt2 small{display:block;font:13px/16px var(--sans);color:#8e8e93}
+.wav3{display:flex}
+.wav3 .av{width:30px!important;height:30px!important;border:2px solid #fff;margin-left:-8px}
+.wrec>svg.i{width:18px;height:18px;color:#8e8e93}
+.wfl a{display:flex;align-items:center;gap:12px;padding:10px 20px;color:#1c1c1e;font:600 16px/20px var(--sans);text-decoration:none}
+.wart{padding:18px 0;border-bottom:1px solid #ececf0}
+.wart h2{font:700 24px/28px var(--serif);margin:0;color:#1c1c1e;cursor:pointer}
+.wart .wsub{font:18px/23px var(--serif);color:#6e6e73;margin:6px 0 0;cursor:pointer}
+.wby{display:flex;align-items:center;gap:10px;margin:14px 0 12px}
+.wby .av{width:38px!important;height:38px!important}
+.wby b{display:block;font:500 17px/21px var(--sans);color:#1c1c1e}
+.wby span{display:block;font:16px/20px var(--sans);color:#8e8e93}
+.wcv{display:block;width:100%;border-radius:4px;margin:0 0 10px;cursor:pointer}
 /* Options sheet (IMG_4414) */
 .psheet{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,0);transition:background .25s;display:flex;align-items:flex-end}
 .psheet.on{background:rgba(0,0,0,.25)}
@@ -189,8 +214,8 @@ body.inaway .tabs button.on{background:#fff;color:#1c1c1e;font-weight:500;box-sh
 body.inaway .acts .on{color:var(--org)}
 body.inaway .acts .rsd{color:#3cb371}
 .phw .wbio.cl{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
-.phw .wsm{display:block;margin:2px 0 0;color:#6e6e73;font-size:15px}
-.phw .wtabs{margin:14px 0 6px}
+.phw .wsm{display:block;margin:0;padding:0;border:0;background:none;color:#8e8e93;font:16px/20px var(--sans)}
+.phw .wtabs{margin:16px 0 6px}
 .wrep{display:flex;gap:10px;padding:14px 0;border-bottom:1px solid #ececf0;cursor:pointer}
 .wrep .av{width:40px!important;height:40px!important;flex:none}
 .wrb{flex:1;min-width:0}
@@ -199,3 +224,4 @@ body.inaway .acts .rsd{color:#3cb371}
 .wrh span{font:13px/16px var(--sans);color:#8e8e93}
 .wrt{font:13px/18px var(--sans);color:#8e8e93;margin-top:1px}
 .wrx{font:16px/22px var(--sans);color:#1c1c1e;margin-top:4px;white-space:pre-wrap;word-wrap:break-word}
+.phw .wtabs button{height:31px;padding:0 13px;font-size:15px}

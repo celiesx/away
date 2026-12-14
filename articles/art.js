@@ -26,6 +26,7 @@ const I = {
   chr: '<path d="m9 18 6-6-6-6"/>', chl: '<path d="m15 18-6-6 6-6"/>', chd: '<path d="m6 9 6 6 6-6"/>',
   mark: '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  send: '<path d="M21 3 10 14"/><path d="M21 3 14 21l-4-7-7-4z"/>',
   link: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
   file: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/>',
   edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
@@ -383,7 +384,9 @@ async function search() {
 async function writer(u) {
   setNav(u === ME ? 'me' : '');
   const p = P[u] || {};
-  if (INAWAY) main.innerHTML = '<div class="col wp phw" style="' + accVars(u) + '">' + phTop('back') + '<div class="whd"><div class="whn"><h1>' + esc(nm(u)) + '</h1>' + (p.bio ? '<div class="wbio">' + esc(String(p.bio).replace(/<[^>]+>/g, '')) + '</div>' : '') + '</div>' + avs(u, 64) + '</div><div class="wbt"><button class="btn" data-shw>Share</button>' + (u === ME ? '<button class="btn g" data-new>Write</button>' : '') + '</div><div id="wl"><div class="empty">Loading…</div></div></div>';
+  if (INAWAY) main.innerHTML = '<div class="col wp phw" style="' + accVars(u) + '"><div class="phtop pwt"><button class="phbk" data-bk aria-label="Back">' + ic('chl') + '</button><span class="sp"></span>' + (p.banner && mediaOK(p.banner) ? '<span class="pwban" style="background-image:url(\'' + esc(p.banner) + '\')"></span>' : '') + '<span class="sp"></span><div class="phpill"><a href="#search" aria-label="Search">' + ic('search') + '</a><button data-pwm aria-label="More">' + ic('more') + '</button></div></div>' +
+    '<div class="whd"><div class="whn"><h1>' + esc(nm(u)) + '</h1><div class="wh2">@' + esc(nm(u)) + '</div><div class="wh2" id="wfol">&nbsp;</div></div>' + avs(u, 72) + '</div>' + (p.bio ? '<div class="wbio">' + esc(String(p.bio).replace(/<[^>]+>/g, '')) + '</div>' : '') +
+    '<div class="wbt">' + (u === ME ? '<button class="btn" data-shw>Share</button><button class="btn g" data-new>Write</button>' : '<button class="btn" data-fol>Follow</button><button class="btn g sq" data-shw aria-label="Share">' + ic('send') + '</button>') + '</div><button class="wrec" id="wrec" hidden></button><div id="wl"><div class="empty">Loading…</div></div></div>';
   else main.innerHTML = '<div class="col wp" style="' + accVars(u) + '">' + (p.banner && mediaOK(p.banner) ? '<div class="wban" style="background-image:url(\'' + esc(p.banner) + '\')"></div>' : '') + avs(u, 80, 'av wav') + '<h1>' + esc(nm(u)) + '</h1>' + (p.bio ? '<div class="wbio">' + esc(String(p.bio).replace(/<[^>]+>/g, '')) + '</div>' : '') + (u === ME ? '<button class="btn sm" data-new>' + ic('edit') + 'Write</button>' : '') + '<div id="wl"><div class="empty">Loading…</div></div></div><aside class="side"></aside>';
   const nb = $('[data-new]', main); if (nb) nb.onclick = () => go('new');
   if (INAWAY) { phWire(); const sw = $('[data-shw]', main); if (sw) sw.onclick = async () => { const l = location.origin + location.pathname + '#@' + encodeURIComponent(nm(u)); if (navigator.share) { try { await navigator.share({ title: nm(u), url: l }); } catch (e) {} return; } try { await navigator.clipboard.writeText(l); toast('Link copied'); } catch (e) {} }; }
@@ -400,6 +403,7 @@ async function writer(u) {
 let WTAB = 'act';
 async function phWriter(u) {
   const box = $('#wl'); if (!box) return;
+  pwHead(u);
   const bio = $('.phw .wbio', main);
   if (bio) { bio.classList.add('cl'); requestAnimationFrame(() => { if (bio.scrollHeight > bio.clientHeight + 2) { const b = document.createElement('button'); b.className = 'smore wsm'; b.textContent = 'See more'; b.onclick = () => { bio.classList.remove('cl'); b.remove(); }; bio.after(b); } }); }
   box.insertAdjacentHTML('beforebegin', '<div class="tabs wtabs"><button data-w="act">Activity</button><button data-w="posts">Posts</button><button data-w="rep">Replies</button><button data-w="likes">Likes</button></div>');
@@ -421,7 +425,7 @@ async function phWriter(u) {
   const draw = () => {
     $$('.wtabs button', main).forEach(b => b.classList.toggle('on', b.dataset.w === WTAB));
     let h = '';
-    if (WTAB === 'act') h = actI.length ? actI.map(postHtml).join('') : none('Nothing yet', who + ' posted or restacked anything yet.');
+    if (WTAB === 'act') h = actI.length ? actI.map(it => it.a.kind === 'post' || it.by ? postHtml(it) : pwArt(it.a)).join('') : none('Nothing yet', who + ' posted or restacked anything yet.');
     if (WTAB === 'posts') { const arts = live.filter(a => a.kind !== 'post'); h = (arts.length ? arts.map(rowHtml).join('') : none('No articles yet', who + ' published an article yet.')) + (dr.length ? '<div class="lbl" style="margin-top:20px">Drafts (only you see these)</div>' + dr.map(a => '<div class="arow phr" data-e="' + a.id + '"><div class="ab"><div class="at"><h3>' + esc(a.title || 'Untitled') + '</h3><div class="am"><span>Draft · edited ' + esc(ago(a.updated_at)) + '</span></div></div></div></div>').join('') : ''); }
     if (WTAB === 'rep') h = reps.length ? reps.map(c => { const a = A[c.article_id]; return '<div class="wrep" data-go="p-' + a.id + '-c">' + avs(u, 40) + '<div class="wrb"><div class="wrh"><b>' + esc(nm(u)) + '</b><span>' + ago(c.created_at) + '</span></div><div class="wrt">Replying to ' + esc(a.kind === 'post' ? nm(a.uid) + '’s note' : (a.title || 'Untitled')) + '</div><div class="wrx">' + esc(c.body || '') + '</div></div></div>'; }).join('') : none('No replies yet', who + ' replied to anything yet.');
     if (WTAB === 'likes') h = likeI.length ? likeI.map(postHtml).join('') : none('No likes yet', who + ' liked anything yet.');
@@ -430,9 +434,45 @@ async function phWriter(u) {
     $$('.arow[data-id]', box).forEach(e => e.onclick = () => go('p-' + e.dataset.id));
     $$('.arow[data-e]', box).forEach(e => e.onclick = () => go('e-' + e.dataset.e));
     $$('.wrep', box).forEach(e => e.onclick = () => go(e.dataset.go));
+    $$('.wart', box).forEach(e => { wireActs(e, +e.dataset.id); $$('[data-open]', e).forEach(x => x.onclick = () => go('p-' + e.dataset.id)); });
   };
   $$('.wtabs button', main).forEach(b => b.onclick = () => { WTAB = b.dataset.w; draw(); });
   draw();
+}
+
+/* article in a profile's Activity, like IMG_4585: big serif title, subtitle, writer + date, cover */
+function pwArt(a) {
+  const d = new Date(a.published_at), y = new Date(); y.setDate(y.getDate() - 1);
+  const when = (d.toDateString() === new Date().toDateString() ? 'Today' : d.toDateString() === y.toDateString() ? 'Yesterday' : shortD(a.published_at)) + ' at ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  return '<div class="wart" data-id="' + a.id + '" style="' + accVars(a.uid) + '"><h2 data-open>' + esc(a.title || 'Untitled') + '</h2>' + (a.subtitle ? '<p class="wsub" data-open>' + esc(a.subtitle) + '</p>' : '') +
+    '<div class="wby">' + avs(a.uid, 38) + '<div><b>' + esc(nm(a.uid)) + '</b><span>' + esc(when) + '</span></div></div>' +
+    (a.cover && mediaOK(a.cover) ? '<img class="wcv" data-open src="' + esc(a.cover) + '" alt="">' : '') + actsHtml(a) + '</div>';
+}
+/* profile head: followers line, Follow, the Following row (where Substack has Recommendations) and the ... menu */
+async function pwHead(u) {
+  const link = location.origin + location.pathname + '#@' + encodeURIComponent(nm(u));
+  const mb = $('[data-pwm]', main);
+  if (mb) mb.onclick = () => sheetMenu([{ i: 'link', t: 'Copy link', fn: async () => { try { await navigator.clipboard.writeText(link); toast('Link copied'); } catch (e) {} } }].concat(u === ME ? [{ i: 'edit', t: 'Write an article', fn: () => go('new') }, { i: 'doc', t: 'Drafts', fn: () => openDrafts() }] : []), { t: nm(u), s: '@' + nm(u) });
+  const [fr, gr] = await Promise.all([
+    sb.from('follows').select('follower', { count: 'exact', head: true }).eq('followee', u),
+    sb.from('follows').select('followee').eq('follower', u).limit(200)]);
+  const n = fr.count || 0, fl = $('#wfol'); if (fl) fl.textContent = fmtN(n) + (n === 1 ? ' follower' : ' followers');
+  const fb = $('[data-fol]', main);
+  if (fb) {
+    const F = await follows(); const paint = () => { const on = F.has(u); fb.textContent = on ? 'Following' : 'Follow'; fb.classList.toggle('g', on); }; paint();
+    fb.onclick = async () => { const on = F.has(u); on ? F.delete(u) : F.add(u); paint(); const r = on ? await sb.from('follows').delete().eq('followee', u) : await sb.from('follows').insert({ followee: u }); if (r.error) { on ? F.add(u) : F.delete(u); paint(); toast(on ? 'Couldn’t unfollow, try again' : 'Couldn’t follow, try again'); } };
+  }
+  const gl = (gr.data || []).map(x => x.followee).filter(x => P[x]); const rb = $('#wrec');
+  if (rb && gl.length) {
+    rb.hidden = false;
+    rb.innerHTML = '<div class="wrt2"><b>Following</b><small>' + gl.length + (gl.length === 1 ? ' person' : ' people') + '</small></div><span class="wav3">' + gl.slice(0, 3).map(x => avs(x, 30)).join('') + '</span>' + ic('chr');
+    rb.onclick = () => {
+      closeMenu(); const w = document.createElement('div'); w.className = 'psheet';
+      w.innerHTML = '<div class="psb"><i class="grab"></i><div class="psh"><div><b>Following</b><small>' + esc(nm(u)) + '</small></div><button class="psx" aria-label="Close">' + ic('x') + '</button></div><div class="wfl">' + gl.map(x => '<a href="#@' + esc(nm(x)) + '">' + avs(x, 40) + '<span>' + esc(nm(x)) + '</span></a>').join('') + '</div></div>';
+      document.body.appendChild(w); MENU = w; requestAnimationFrame(() => w.classList.add('on'));
+      w.onclick = e => { if (e.target === w || e.target.closest('a')) closeMenu(); }; $('.psx', w).onclick = () => closeMenu();
+    };
+  }
 }
 
 /* ---------- activity ---------- */
