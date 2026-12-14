@@ -55,14 +55,15 @@ if (PHONE) { try { const M = JSON.parse(localStorage.getItem('m.set') || '{}'), 
   const mixH = (c, p, b) => { const h = x => { x = String(x).replace('#', ''); if (x.length === 3) x = x.replace(/./g, '$&$&'); return [0, 2, 4].map(i => parseInt(x.substr(i, 2), 16) || 0); }, A = h(c), B = h(b); return '#' + A.map((v, i) => Math.round(v * p + B[i] * (1 - p)).toString(16).padStart(2, '0')).join(''); };
   const bg = M.bg || (M.th === 'pen' && M.abg ? mixH(M.abg, thDark ? .35 : .14, thDark ? '#000000' : '#f7f7f9') : M.th === 'navy' ? '#101a2e' : thDark ? '#000' : M.th === 'cream' ? '#fffaf1' : ''), dark = !!bg && lum(bg) < .5, ink = M.ink || (dark ? '#e5e5ea' : '');
   const st = document.createElement('style'); st.textContent = '.abody{' + (M.font != null && F[M.font] ? 'font-family:' + F[M.font] + '!important;' : '') + (M.size ? 'font-size:' + (M.size + 2) + 'px!important;line-height:1.6!important;' : '') + (M.w ? 'font-weight:' + M.w + '!important;' : '') + (M.al ? 'text-align:' + M.al + '!important;' : '') + (M.lig === false ? 'font-variant-ligatures:none!important;' : '') + (ink ? 'color:' + ink + '!important;' : '') + '}' + (bg ? '#rd,#rd .rd,#rd .col{background:' + bg + '!important}' : '') + (dark ? '#rd,#rd h1,#rd h2,#rd .rt,#rd .rsub,#rd .bn{color:#e5e5ea!important}' : '');
-  document.head.append(st); } catch (e) {} }
+  document.head.append(st); window.__rdLight = !!bg && !dark; } catch (e) {} }
 const INDESK = (() => { try { return !SOLO && window.top !== window && typeof window.top.openArtWin === 'function'; } catch (e) { return false; } })();
 if (SOLO) document.body.classList.add('solo');
 // inside the phone's Read tab: your theme color instead of orange, and the "Away" item goes back to the phone's home
 const INAWAY = PHONE && !SOLO && /[?&]in=1/.test(location.search) && window.parent !== window;
 if (INAWAY) { document.body.classList.add('inaway'); const c = (/[?&]c=([0-9a-f]{6})(?:&|#|$)/i.exec(location.search) || [])[1]; if (c) document.documentElement.style.setProperty('--org', '#' + c); const bk = document.querySelector('#nav a.back'); if (bk) bk.addEventListener('click', e => { e.preventDefault(); try { window.parent.postMessage({ t: 'artHome' }, location.origin); } catch (x) {} }); }
 /* on the phone, Read and the article window follow the phone's Appearance setting (dark when Away's own page is dark) */
-if (PHONE && window.parent !== window) { const dk = () => { let on = false; try { on = window.parent.document.body.classList.contains('th-dark'); } catch (e) {} document.body.classList.toggle('dk', on); }; dk(); try { new MutationObserver(dk).observe(window.parent.document.body, { attributes: true, attributeFilter: ['class'] }); } catch (e) {} }
+if (PHONE && window.parent !== window) { const dk = () => { let on = false; try { on = window.parent.document.body.classList.contains('th-dark'); } catch (e) {} // your own Text & Background color wins on the article page itself (it is your reading setting); dark mode covers the rest
+  const r = document.getElementById('rd'); if (on && window.__rdLight && (SOLO || (r && !r.hidden))) on = false; document.body.classList.toggle('dk', on); }; dk(); try { new MutationObserver(dk).observe(window.parent.document.body, { attributes: true, attributeFilter: ['class'] }); } catch (e) {} try { new MutationObserver(dk).observe(document.getElementById('rd'), { attributes: true, attributeFilter: ['hidden'] }); } catch (e) {} }
 let ME = null, P = {}, PREF = {}, BASE = 'home';
 const A = {};   // article cache by id
 
