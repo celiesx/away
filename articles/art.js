@@ -61,6 +61,8 @@ if (SOLO) document.body.classList.add('solo');
 // inside the phone's Read tab: your theme color instead of orange, and the "Away" item goes back to the phone's home
 const INAWAY = PHONE && !SOLO && /[?&]in=1/.test(location.search) && window.parent !== window;
 if (INAWAY) { document.body.classList.add('inaway'); const c = (/[?&]c=([0-9a-f]{6})(?:&|#|$)/i.exec(location.search) || [])[1]; if (c) document.documentElement.style.setProperty('--org', '#' + c); const bk = document.querySelector('#nav a.back'); if (bk) bk.addEventListener('click', e => { e.preventDefault(); try { window.parent.postMessage({ t: 'artHome' }, location.origin); } catch (x) {} }); }
+/* on the phone, Read and the article window follow the phone's Appearance setting (dark when Away's own page is dark) */
+if (PHONE && window.parent !== window) { const dk = () => { let on = false; try { on = window.parent.document.body.classList.contains('th-dark'); } catch (e) {} document.body.classList.toggle('dk', on); }; dk(); try { new MutationObserver(dk).observe(window.parent.document.body, { attributes: true, attributeFilter: ['class'] }); } catch (e) {} }
 let ME = null, P = {}, PREF = {}, BASE = 'home';
 const A = {};   // article cache by id
 
@@ -436,7 +438,7 @@ async function writer(u) {
 }
 
 /* phone profile: Activity / Posts / Replies / Likes, like her Substack photos (IMG_4398, IMG_4403) */
-let WTAB = 'act', PSORT = 'latest';
+let WTAB = 'act', PSORT = 'latest', WU = null;
 /* when you last opened someone's page (for the unread dots, like the dots in her IMG_4611 and IMG_4613) */
 const pvGet = u => { try { return new Date(+localStorage.getItem('art.pv.' + ME + '.' + u) || Date.now() - 7 * 864e5); } catch (e) { return new Date(); } };
 const pvSet = u => { try { localStorage.setItem('art.pv.' + ME + '.' + u, String(Date.now())); } catch (e) {} };
@@ -461,6 +463,7 @@ function pwRep(u, c, par, nl, mine) {
 function txtOf(a) { const d = document.createElement('div'); d.innerHTML = clean(bodyOf(a).html); return (d.textContent || '').replace(/\s+/g, ' ').trim(); }
 async function phWriter(u, pv) {
   const box = $('#wl'); if (!box) return;
+  if (WU !== u) { WU = u; WTAB = 'act'; PSORT = 'latest'; }
   pwHead(u); pwScroll();
   const bio = $('.phw .wbio', main);
   if (bio) { bio.classList.add('cl'); requestAnimationFrame(() => { if (bio.scrollHeight > bio.clientHeight + 2) { const b = document.createElement('button'); b.className = 'smore wsm'; b.textContent = 'See more'; b.onclick = () => { bio.classList.remove('cl'); b.remove(); }; bio.after(b); } }); }
@@ -490,7 +493,7 @@ async function phWriter(u, pv) {
     if (WTAB === 'act') h = actI.length ? actI.map(it => it.a.kind === 'post' || it.by ? postHtml(it) : pwArt(it.a)).join('') : none('Nothing yet', who + ' posted or restacked anything yet.');
     if (WTAB === 'posts') { const arts = live.filter(a => a.kind !== 'post'); if (PSORT === 'top') arts.sort((x, y) => (CNT.lk[y.id] || 0) - (CNT.lk[x.id] || 0)); h = '<button class="pwsort" data-sort>' + (PSORT === 'top' ? 'Top' : 'Latest') + ic('chd') + '</button>' + (arts.length ? arts.map(a => rowHtml(a, u !== ME && new Date(a.published_at) > pv)).join('') : none('No articles yet', who + ' published an article yet.')) + (dr.length ? '<div class="lbl" style="margin-top:20px">Drafts (only you see these)</div>' + dr.map(a => '<div class="arow phr" data-e="' + a.id + '"><div class="ab"><div class="at"><h3>' + esc(a.title || 'Untitled') + '</h3><div class="am"><span>Draft · edited ' + esc(ago(a.updated_at)) + '</span></div></div></div></div>').join('') : ''); }
     if (WTAB === 'rep') h = reps.length ? reps.map(c => pwRep(u, c, PC[c.parent_id], CL[c.id] || 0, myCL.has(c.id))).join('') : none('No replies yet', who + ' replied to anything yet.');
-    if (WTAB === 'likes') h = likeI.length ? likeI.map(it => postHtml(Object.assign({ lab: '<div class="rs">' + ic('heart') + esc(u === ME ? 'You' : nm(u)) + ' liked</div>' }, it))).join('') : none('No likes yet', who + ' liked anything yet.');
+    if (WTAB === 'likes') h = likeI.length ? likeI.map(it => postHtml(Object.assign({ lab: '<div class="rs rsl">' + ic('heart') + esc(u === ME ? 'You' : nm(u)) + ' liked</div>' }, it))).join('') : none('No likes yet', who + ' liked anything yet.');
     box.innerHTML = h;
     $$('.post', box).forEach(wirePost);
     $$('.arow[data-id]', box).forEach(e => e.onclick = () => go('p-' + e.dataset.id));

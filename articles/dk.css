@@ -1,0 +1,150 @@
+/* phone Read tab in dark: follows the phone's Appearance (black / dark blue / dark picked color), colors from her dark Substack photos IMG_4609-4613.
+   Made from art.css, ed.css and ph.css by swapping each light color for its dark one. */
+body.dk{--bg:#161718;--ink:#e7e7e8;--mut:#9b9ca0;--mut2:#8e8e93;--line:rgba(255,255,255,.12);--chip:#262729;--soft:#1e1f21;--glass:rgba(36,37,39,.88);--gsh:0 2px 14px rgba(0,0,0,.4),0 0 0 .5px rgba(255,255,255,.08);--pt:#e7e7e8;--pt2:#9b9ca0;--pln:#2e2f30;--pband:#232525;--pchip:#232525;--pbd:#3a3b3c;--plt:color-mix(in srgb,var(--org) 45%,#fff);color-scheme:dark;background:#161718}
+body.inaway.dk .pwfol,body.inaway.dk .phw .wbt .btn:not(.g):not(.sq){color:#1c1c1e}
+body.inaway.dk .phpill svg.i,body.inaway.dk .pwt .phpill a,body.inaway.dk .pwt .phpill button,body.inaway.dk .phbk{color:#e7e7e8}
+body.dk #nav a{color:#9b9ca0}
+body.dk #nav a.on{color:#e7e7e8}
+body.dk .top{background:rgba(30,31,33,0.92)}
+body.dk .av{background:#262729}
+body.dk .cv .cvb{background:rgba(30,31,33,0.18)}
+body.dk .pg{background:color-mix(in srgb,var(--wacc,var(--acc)) 5%,#1e1f21)}
+body.dk .pgf figcaption{color:#9b9ca0}
+body.dk .kr{background:color-mix(in srgb,var(--wacc,var(--acc)) 12%,#1e1f21)}
+body.dk .arow .ath{background:#262729}
+body.dk .wp .wban{background:#262729 center/cover}
+body.dk .wp .wav{border:4px solid #303133}
+body.dk #rd{background:#1e1f21}
+body.dk .rbar{background:#1e1f21}
+body.dk .rby .avs img{border:2px solid #303133}
+body.dk .exp{background:color-mix(in srgb,var(--wacc,var(--acc)) 10%,#1e1f21)}
+body.dk .abody{color:#e7e7e8}
+body.dk .abody figcaption{color:#9b9ca0}
+body.dk .abody pre{background:#262729}
+body.dk .abody code{background:#262729}
+body.dk .abody mark{background:color-mix(in srgb,var(--wacc,var(--acc)) 18%,#1e1f21)}
+body.dk .fns{color:#9b9ca0}
+body.dk .aud .abar{background:#262729}
+body.dk .poll button.po i{background:color-mix(in srgb,var(--wacc,var(--acc)) 14%,#1e1f21)}
+body.dk .bio .bt{background:#262729}
+body.dk .bio .bt:hover{background:#262729}
+body.dk .rbot{background:rgba(30,31,33,0.80)}
+body.dk .toc .tl{background:#1e1f21}
+body.dk .menu{background:#1e1f21}
+body.dk .cmts select{background:#1e1f21}
+body.dk .cm .kids{border-left:2px solid #303133}
+body.dk .lw{border:1px solid color-mix(in srgb,var(--wacc,var(--acc)) 20%,#303133)}
+body.dk #aplayer{background:#1e1f21}
+body.dk #aplayer .r2 .bar{background:#262729}
+body.dk .nimgs img{background:#262729}
+body.dk #pbox{background:rgba(255,255,255,0.30)}
+body.dk #pbox .pbw{background:#1e1f21}
+body.dk #pbox .pbi>div{background:#262729}
+body.dk #pbox .pbi button{background:rgba(255,255,255,0.30)}
+body.dk #rd .rbar .ib{background:#262729}
+body.dk .bio .bt:hover{background:#262729}
+body.dk #ed{background:#1e1f21}
+body.dk .etool button{color:#e7e7e8}
+body.dk .etool button.act{background:#262729;color:#e7e7e8}
+body.dk .ehead{border:1px dashed #303133}
+body.dk .eblk{background:#262729}
+body.dk .eblk .bx:hover{background:#262729}
+body.dk .eblk input{background:#1e1f21}
+body.dk .ebody .poem{border-left:2px dotted #303133}
+body.dk .ebody sup.fn{background:color-mix(in srgb,var(--wacc,var(--acc)) 12%,#1e1f21)}
+body.dk .enote div{border-bottom:1px solid #303133}
+body.dk .efoot{border:1px dashed #303133}
+body.dk .pop{background:#1e1f21}
+body.dk .pop .sw button{border:1px solid rgba(255,255,255,0.16)}
+body.dk .sheet{background:#1e1f21}
+body.dk .covs button{background:#262729 center/cover}
+body.dk .covs button.up{border:1px dashed #303133}
+body.dk .tog .tk{background:#262729}
+body.dk .tog .tk::after{background:#1e1f21}
+body.dk .seg button.on{background:#1e1f21}
+body.dk .accs button{border:2px solid #303133}
+body.dk .prevw{background:#262729}
+body.dk .prevw .pf{background:#1e1f21}
+body.dk .upl i{background:#262729}
+body.dk .ebody figure .szb{background:#1e1f21}
+body.dk .ebody figure .szb button{color:#9b9ca0}
+body.dk .ebody figure .szb button:hover{background:#262729;color:#e7e7e8}
+body.dk .ebody figure .szb button.on{background:#262729;color:#e7e7e8}
+body.dk .phpill svg.i{color:#e7e7e8}
+body.dk .pht{color:#e7e7e8}
+body.dk .phdd{background:rgba(30,31,33,0.94)}
+body.dk .phdd button{color:#e7e7e8}
+body.dk .wrow .wri{background:#262729}
+body.dk .wrow span{color:#e7e7e8}
+body.inaway.dk .postw{border-bottom:8px solid #303133}
+body.inaway.dk .post .ph .pn{color:#e7e7e8}
+body.inaway.dk .post .ph .pd{color:#9b9ca0}
+body.inaway.dk .rs{color:#9b9ca0}
+body.inaway.dk .ntext{color:#e7e7e8}
+body.inaway.dk .acts button,body.inaway.dk .acts a{color:#9b9ca0}
+body.inaway.dk #nav a{color:#e7e7e8}
+body.inaway.dk .tabs button{color:#9b9ca0}
+body.inaway.dk .tabs button.on{background:#1e1f21;color:#e7e7e8}
+body.dk .arow.phr .an{color:#9b9ca0}
+body.dk .arow.phr .an time{color:#9b9ca0}
+body.dk .arow.phr h3{color:#e7e7e8}
+body.dk .arow.phr .am{color:#9b9ca0}
+body.dk .phs .srch svg.i{color:#e7e7e8}
+body.dk .pwban{border:2px solid #303133;background:#262729 center/cover}
+body.dk .pwt .phpill a,body.dk .pwt .phpill button{color:#e7e7e8}
+body.dk .phw .whd h1{color:#e7e7e8}
+body.dk .phw .wh2{color:#9b9ca0}
+body.dk .phw .wbio{color:#e7e7e8}
+body.dk .phw .wbt .btn.g{background:#262729;color:#e7e7e8}
+body.dk .phw .wbt .btn.sq{background:#1e1f21;border:1px solid #303133}
+body.dk .wrec{border:1px solid #303133;background:#1e1f21}
+body.dk .wrt2 b{color:#e7e7e8}
+body.dk .wrt2 small{color:#9b9ca0}
+body.dk .wav3 .av{border:2px solid #303133}
+body.dk .wrec>svg.i{color:#9b9ca0}
+body.dk .wfl a{color:#e7e7e8}
+body.dk .wart{border-bottom:1px solid #303133}
+body.dk .wart h2{color:#e7e7e8}
+body.dk .wart .wsub{color:#9b9ca0}
+body.dk .wby b{color:#e7e7e8}
+body.dk .wby span{color:#9b9ca0}
+body.dk .psheet{background:rgba(255,255,255,0.00)}
+body.dk .psheet.on{background:rgba(255,255,255,0.30)}
+body.dk .psb{background:#1e1f21}
+body.dk .psb .grab{background:#262729}
+body.dk .psh b{color:#e7e7e8}
+body.dk .psh small{color:#9b9ca0}
+body.dk .psx{background:#262729;color:#e7e7e8}
+body.dk .psb>button{color:#e7e7e8}
+body.dk .psb hr{border-top:1px solid #303133}
+body.dk #pcm{background:#1e1f21}
+body.dk .pcp{background:rgba(30,31,33,0.90);color:#e7e7e8}
+body.dk .pcu b{color:#e7e7e8}
+body.dk .pctx{color:#e7e7e8}
+body.dk .pci>div{background:#262729;color:#9b9ca0}
+body.dk .pci button{background:rgba(255,255,255,0.30)}
+body.dk .pcr button{color:#e7e7e8}
+body.dk .pctl button{background:#262729;color:#e7e7e8}
+body.dk #pdr{background:rgba(255,255,255,0.00)}
+body.dk #pdr.on{background:rgba(255,255,255,0.24)}
+body.dk .pdb{background:#262729}
+body.dk .pdh .pcp{background:#1e1f21}
+body.dk .pdh b{color:#e7e7e8}
+body.dk .pseg{background:#262729}
+body.dk .pseg button{color:#e7e7e8}
+body.dk .pseg button.on{background:#1e1f21}
+body.dk .pdc{background:#1e1f21}
+body.dk .pdic{border:1px solid #303133;color:#9b9ca0}
+body.dk .pdt b{color:#e7e7e8}
+body.dk .pdt small{color:#9b9ca0}
+body.dk .pdm{color:#e7e7e8}
+body.dk .pde{color:#e7e7e8}
+body.dk .pde b{color:#e7e7e8}
+body.dk .pde span{color:#9b9ca0}
+body.dk .prre{background:rgba(30,31,33,0.20)}
+body.dk .phw .wsm{color:#9b9ca0}
+body.dk .wrep{border-bottom:1px solid #303133}
+body.dk .wrh b{color:#e7e7e8}
+body.dk .wrh span{color:#9b9ca0}
+body.dk .wrt{color:#9b9ca0}
+body.dk .wrx{color:#e7e7e8}
