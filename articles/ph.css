@@ -316,3 +316,36 @@ body.inaway .phw .wrep [data-cl].on svg.i{fill:currentColor}
 .wrow .wri{width:71px!important;height:71px!important;border-radius:20px!important}
 .wdot{position:absolute;top:-1px;right:-1px;width:15px;height:15px;border-radius:50%;background:var(--org);border:2.5px solid var(--bg);box-sizing:border-box}
 .wrow span{font:13px/16px var(--sans);color:var(--pt);max-width:71px}
+/* Dec 14 (2): text sizes re-measured from the letter heights in IMG_4609-4613 (her phone = 402 pt wide, 1 pt = 1 px here) */
+body.inaway .pwpill{font:600 13px/17px var(--sans)}
+body.inaway .phw .wh2{font:14px/19px var(--sans)}
+body.inaway .phw #wfol{font:13px/19px var(--sans);margin-top:3px}
+body.inaway .phw .wbio{font:15px/20px var(--sans);margin-top:12px}
+body.inaway .phw .wsm{font:15px/20px var(--sans)}
+body.inaway .phw .wbt{margin-top:12px}
+body.inaway .phw .wbt .btn,body.inaway .pwfol{font:600 15px/20px var(--sans)}
+body.inaway .phw .wrt2 b{font:600 13px/17px var(--sans)}
+body.inaway .phw .wrt2 small{font:12px/16px var(--sans)}
+body.inaway .phw .wtabs button{font:500 13px/17px var(--sans);padding:0 12px}
+body.inaway .pwsort{font:600 13.5px/17px var(--sans)}
+body.inaway .phw .arow.phr .an,body.inaway .phw .arow.phr .an time{font:13.5px/18px var(--sans)}
+body.inaway .phw .arow.phr h3{font:600 15px/20px var(--sans)}
+body.inaway .phw .arow.phr .am{font:13px/18px var(--sans)}
+body.inaway .phw .arow.phr .am svg.i{width:14px;height:14px}
+body.inaway .phw .wart h2{font:800 23px/29px var(--sans)}
+body.inaway .phw .wart .wsub{font:16px/21px var(--sans)}
+body.inaway .phw .wby b,body.inaway .phw .wby span{font-size:15px;line-height:19px}
+body.inaway .wtap span{font:14.5px/19px var(--sans)}
+body.inaway .wtap svg.i{width:17px;height:17px}
+body.inaway .wfade{font:15px/19px var(--sans)}
+body.inaway .phw .rs{font:14px/18px var(--sans)}
+body.inaway .phw .rs svg.i{width:16px;height:16px}
+body.inaway .phw .wrep .wrh b{font:500 15px/19px var(--sans)}
+body.inaway .phw .wrep .wrh span{font:12px/16px var(--sans)}
+body.inaway .phw .wrep .wrt{font:13px/17px var(--sans)}
+body.inaway .phw .wrep .wrx{font:15px/20px var(--sans)}
+body.inaway .wqh b{font:600 13px/18px var(--sans)}
+body.inaway .wqh span{font:13px/18px var(--sans)}
+body.inaway .wqt{font:600 15px/20px var(--sans)}
+body.inaway .wqx{font:15px/20px var(--sans)}
+body.inaway .wrow span{font:11px/14px var(--sans)}
