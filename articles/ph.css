@@ -352,3 +352,8 @@ body.inaway .wrow span{font:11px/14px var(--sans)}
 body.inaway .phw .wart{padding-top:17px}
 body.inaway .phw .wart .wsub{margin-top:7px}
 body.inaway .phw .wby{margin:11px 0 14px}
+/* Read feed + Likes posts: sizes from IMG_4613 / IMG_4609 letter heights */
+body.inaway .post .ph .pn{font:600 16px/20px var(--sans)}
+body.inaway .post .ph .pd{font:12px/17px var(--sans)}
+body.inaway .ntext{font:15px/20px var(--sans);margin-top:10px}
+body.inaway .smore{font:15px/20px var(--sans)}
