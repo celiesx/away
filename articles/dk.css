@@ -1,7 +1,7 @@
 /* phone Read tab in dark: follows the phone's Appearance (black / dark blue / dark picked color), colors from her dark Substack photos IMG_4609-4613.
    Made from art.css, ed.css and ph.css by swapping each light color for its dark one. */
 body.dk{--bg:#161718;--ink:#e7e7e8;--mut:#9b9ca0;--mut2:#8e8e93;--line:rgba(255,255,255,.12);--chip:#262729;--soft:#1e1f21;--glass:rgba(36,37,39,.88);--gsh:0 2px 14px rgba(0,0,0,.4),0 0 0 .5px rgba(255,255,255,.08);--pt:#e7e7e8;--pt2:#9b9ca0;--pln:#2e2f30;--pband:#232525;--pchip:#232525;--pbd:#3a3b3c;--plt:color-mix(in srgb,var(--org) 45%,#fff);color-scheme:dark;background:#161718}
-body.inaway.dk .pwfol,body.inaway.dk .phw .wbt .btn:not(.g):not(.sq){color:#1c1c1e}
+body.inaway.dk .pwfol:not(.g),body.inaway.dk .phw .wbt .btn:not(.g):not(.sq){color:#1c1c1e}
 body.inaway.dk .phpill svg.i,body.inaway.dk .pwt .phpill a,body.inaway.dk .pwt .phpill button,body.inaway.dk .phbk{color:#e7e7e8}
 body.dk #nav a{color:#9b9ca0}
 body.dk #nav a.on{color:#e7e7e8}
