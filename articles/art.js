@@ -161,7 +161,7 @@ function navBack() {
   if (!INAWAY) { if (history.length > 1) history.back(); else go('home'); return; }
   let to;
   if (STK.length > 1) { STK.pop(); to = STK[STK.length - 1]; }
-  else { STK = ['home']; to = 'home'; let out = false; try { out = !!window.parent.readBack(); } catch (e) {} if (out) { main.dataset.v = ''; } }
+  else { STK = ['home']; to = 'home'; let out = false; let er = ""; try { out = !!window.parent.readBack(); } catch (e) { er = String(e); } if (/dbg=1/.test(location.search) || /dbg=1/.test(window.parent.location.search)) toast("dbg " + typeof window.parent.readBack + " " + out + " " + er); if (out) { main.dataset.v = ''; } }
   if (curH() === to) { NBK = false; route(); return; }
   NBK = true; location.replace('#' + to);
 }
