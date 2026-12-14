@@ -2505,9 +2505,10 @@ $('actMe').onclick=()=>pcOpen(ME.id);$('actW').onclick=()=>blogOpen(ME.id,'new')
    Read never adds browser history entries (the iframe swaps its address in place), so Safari's own back can't land on a blank page */
 let RDFROM=null;
 function readOpen(h){const cur=(document.querySelector('.scr.on')||{}).id;h=h||'home';if(h!=='home'){if(cur&&cur!=='read')RDFROM=cur}else RDFROM=null;show('read');const f=$('rdF');
- if(!f.dataset.on){f.dataset.on=1;const u='../articles/?m=1&in=1&v=ph7&c='+myTh().p1.replace('#','')+'#'+h;try{f.contentWindow.location.replace(new URL(u,location.href).href)}catch(e){f.src=u}}
+ if(!f.dataset.on){f.dataset.on=1;const u='../articles/?m=1&in=1&v=ph8&c='+myTh().p1.replace('#','')+'#'+h;try{f.contentWindow.location.replace(new URL(u,location.href).href)}catch(e){f.src=u}}
  else if(h!=='home'){try{const w=f.contentWindow;if(w.rdIn)w.rdIn(decodeURIComponent(h));w.location.replace(w.location.href.split('#')[0]+'#'+h)}catch(e){}}}
 function readBack(){const s=RDFROM;RDFROM=null;if(!s)return false;show(s);return true}
+window.readBack=readBack;
 window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.t==='artHome')show('home')});
 
 /* pull down to refresh (iOS style gray spinner, ref: her Google app screenshot) */
