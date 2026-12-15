@@ -182,9 +182,9 @@ const go = h => { if (location.hash.slice(1) === h) route(); else setH(h); };
 /* ---------- home feed ---------- */
 async function home() {
   setNav('home');
-  main.innerHTML = '<div class="col">' + (INAWAY ? phTop('feed') + '<div class="wrow" id="wrow"></div>' : '') + '<div class="top"><div class="compose" data-new>' + avs(ME, 32) + '<span class="cph">What\u2019s on your mind?</span></div>' + (INAWAY ? '' : '<div class="lbl">For you</div>') + '</div><div id="feed"><div class="empty">Loading…</div></div></div><aside class="side" id="side"></aside>';
+  main.innerHTML = '<div class="col">' + (INAWAY ? phTop('feed') + '<div class="wrow" id="wrow"></div>' : '') + (INAWAY ? '' : '<div class="top"><div class="compose" data-new>' + avs(ME, 32) + '<span class="cph">What\u2019s on your mind?</span></div><div class="lbl">For you</div></div>') + '<div id="feed"><div class="empty">Loading…</div></div></div><aside class="side" id="side"></aside>';
   if (INAWAY) phWire();
-  $('.compose', main).onclick = () => openPostBox();
+  { const cb = $('.compose', main); if (cb) cb.onclick = () => openPostBox(); }
   const [a, r] = await Promise.all([
     sb.from('articles').select(COLS).eq('status', 'live').order('published_at', { ascending: false }).limit(30),
     sb.from('article_restacks').select('article_id,uid,created_at').order('created_at', { ascending: false }).limit(30)]);

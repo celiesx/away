@@ -487,3 +487,4 @@
 - No Away version, left out: pin icon, bookmark/archive buttons, Listen, substack badge, Subscribe, restack on replies, Upgrade/paywall. Dots and pills use her theme color.
 - Notes in Home Overview > New posts (her 21:57), not in Activity. Code-checked only: nobody she follows posted a note in the last 2 days.
 - Read + profiles follow Settings appearance (dark theme -> dark Read). Article page keeps her own Text & Background color (gray #c2c2c2 + plum text) because that setting is on; dark mode covers the rest.
+- Dec 15 (her 21:04): "What's on your mind?" box taken off the phone Read home completely. Posting a note is only through + now. Desk articles page keeps its box.
