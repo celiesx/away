@@ -255,7 +255,7 @@ function publishSheet() {
   const imgs = $$('.ebody img', ed).map(i => i.getAttribute('src')).filter(A.mediaOK);
   let cover = a.cover || null, exp = !!a.expires_at, dur = 7, voice = (A.bodyOf(a).voice || null);
   if (a.expires_at && a.published_at) dur = Math.max(1, Math.round((new Date(a.expires_at) - new Date(a.published_at)) / 864e5)) <= 1 ? 1 : 7;
-  const ACC = ['#9b1c47', '#d6336c', '#e8590c', '#c08a00', '#2b8a3e', '#0c8599', '#1c63c9', '#6741d9', '#862e9c', '#363737'];
+  const ACC = ['#ff6719', '#9b1c47', '#d6336c', '#e8590c', '#c08a00', '#2b8a3e', '#0c8599', '#1c63c9', '#6741d9', '#862e9c', '#363737'];
   const s = sheet(live ? 'Update' : 'Publish', '', '<button class="btn" data-go>' + (live ? 'Update' : 'Publish now') + '</button>');
   const draw2 = () => {
     $('.shi', s).innerHTML =

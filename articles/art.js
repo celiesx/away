@@ -58,6 +58,7 @@ if (PHONE) { try { const M = JSON.parse(localStorage.getItem('m.set') || '{}'), 
   document.head.append(st); window.__rdLight = !!bg && !dark; } catch (e) {} }
 const INDESK = (() => { try { return !SOLO && window.top !== window && typeof window.top.openArtWin === 'function'; } catch (e) { return false; } })();
 if (SOLO) document.body.classList.add('solo');
+if (PHONE) document.body.classList.add('mph');
 // inside the phone's Read tab: your theme color instead of orange, and the "Away" item goes back to the phone's home
 const INAWAY = PHONE && !SOLO && /[?&]in=1/.test(location.search) && window.parent !== window;
 if (INAWAY) { document.body.classList.add('inaway'); const c = (/[?&]c=([0-9a-f]{6})(?:&|#|$)/i.exec(location.search) || [])[1]; if (c) document.documentElement.style.setProperty('--org', '#' + c); const bk = document.querySelector('#nav a.back'); if (bk) bk.addEventListener('click', e => { e.preventDefault(); try { window.parent.postMessage({ t: 'artHome' }, location.origin); } catch (x) {} }); }
@@ -74,7 +75,10 @@ const longDate = t => new Date(t).toLocaleDateString('en-US', { month: 'short', 
 const mins = w => (w ? Math.max(1, Math.round(w / 238)) : 0);
 const nm = u => (P[u] && P[u].sn) || 'someone';
 const avs = (u, sz = 40, cls = 'av') => { const p = P[u] || {}; return p.avatar ? '<img class="' + cls + '" src="' + esc(p.avatar) + '" width="' + sz + '" height="' + sz + '" style="width:' + sz + 'px;height:' + sz + 'px" alt="">' : '<span class="' + cls + '" style="width:' + sz + 'px;height:' + sz + 'px;display:grid;place-items:center;font:600 ' + Math.round(sz * .4) + 'px var(--sans);color:#8a8588">' + esc((nm(u)[0] || '?').toUpperCase()) + '</span>'; };
-const accOf = u => (PREF[u] && PREF[u].accent) || '#9b1c47';
+const accOf = u => (PREF[u] && PREF[u].accent) || '#ff6719'; /* Dec 15: default is Substack orange; each person picks their own (article_prefs.accent) */
+/* phone: Read and the article page use your own colour for the buttons, the + and the bookmark (orange until you pick one) */
+const ownAcc = () => { if (PHONE && window.parent !== window) document.documentElement.style.setProperty('--org', accOf(ME)); };
+window.rdAcc = c => { if (!ME) return; PREF[ME] = Object.assign(PREF[ME] || { uid: ME }, { accent: c || null }); ownAcc(); if (INAWAY) { main.dataset.v = ''; route(); } };
 const accVars = u => { const a = accOf(u); return '--wacc:' + a + ';--accd:color-mix(in srgb,' + a + ' 55%,#000)'; };
 const fmtN = n => n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, '') + 'K' : String(n || 0);
 const mediaOK = u => typeof u === 'string' && (u.startsWith(W + '/') || u.startsWith(location.origin + '/') || /^data:image\//.test(u) || /^blob:/.test(u));
@@ -783,7 +787,7 @@ let FEED = 'you', FOL = null;
 async function follows() { if (FOL) return FOL; const r = await sb.from('follows').select('followee').eq('follower', ME); FOL = new Set((r.data || []).map(x => x.followee)); return FOL; }
 function phTop(k, t) {
   const pill = '<div class="phpill"><a href="#search" aria-label="Search">' + ic('search') + '</a><a href="#me" aria-label="Your profile">' + avs(ME, 30) + '</a></div>';
-  if (k === 'feed') return '<div class="phtop"><button class="phlogo" data-feed aria-label="For you or Following"><img src="../icon-64.png" alt=""></button><span class="sp"></span>' + pill + '</div>';
+  if (k === 'feed') return '<div class="phtop"><button class="phlogo" data-feed aria-label="For you or Following"><svg class="bmk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h14v2.6H5zM5 7.9h14v2.6H5zM5 12.3h14v8.6l-7-3.9-7 3.9z"/></svg></button><span class="sp"></span>' + pill + '</div>';
   if (k === 'back') return '<div class="phtop"><button class="phbk" data-bk aria-label="Back">' + ic('chl') + '</button><span class="sp"></span>' + pill + '</div>';
   return '<div class="phtop"><h1 class="pht">' + esc(t) + '</h1><span class="sp"></span>' + pill + '</div>';
 }
@@ -935,6 +939,7 @@ async function boot() {
   if (SOLO) { document.title = 'Article'; const pm = /^#p-(\d+)/.exec(location.hash); if (pm) getArticle(+pm[1]).catch(() => {}); }
   const [pr, pf] = await Promise.all([sb.from('profiles').select('id,sn,avatar,bio,banner').limit(1000), sb.from('article_prefs').select('uid,header,footer,accent')]);
   (pr.data || []).forEach(p => P[p.id] = p); (pf.data || []).forEach(x => PREF[x.uid] = x);
+  ownAcc();
   if (!P[ME]) { gate('Members only', 'This is only for people on Away.'); return; }
   window.ART = { sb, W, ME, P, PREF, A, ic, esc, toast, go, back: navBack, setH, clean, mediaOK, menu, closeMenu, avs, nm, accVars, accOf, bodyOf, route, refresh: () => { main.dataset.v = ''; route(); } };
   addEventListener('hashchange', route);

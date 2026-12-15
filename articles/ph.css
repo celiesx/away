@@ -357,3 +357,9 @@ body.inaway .post .ph .pn{font:600 16px/20px var(--sans)}
 body.inaway .post .ph .pd{font:12px/17px var(--sans)}
 body.inaway .ntext{font:15px/20px var(--sans);margin-top:10px}
 body.inaway .smore{font:15px/20px var(--sans)}
+/* Dec 15: phone voiceover player sits above the home bar and above the bar under it (nav pill in Read, like/comment bar in an article), so the iPhone's round corners don't cut it */
+body.mph.solo #aplayer{bottom:75px}
+body.inaway #aplayer{bottom:calc(env(safe-area-inset-bottom,0px) + 82px)}
+
+/* Dec 15: Read home top-left = bookmark in your own colour (Substack orange by default) */
+.phlogo .bmk{width:22px;height:22px;fill:var(--org)}

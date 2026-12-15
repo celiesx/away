@@ -488,3 +488,10 @@
 - Notes in Home Overview > New posts (her 21:57), not in Activity. Code-checked only: nobody she follows posted a note in the last 2 days.
 - Read + profiles follow Settings appearance (dark theme -> dark Read). Article page keeps her own Text & Background color (gray #c2c2c2 + plum text) because that setting is on; dark mode covers the rest.
 - Dec 15 (her 21:04): "What's on your mind?" box taken off the phone Read home completely. Posting a note is only through + now. Desk articles page keeps its box.
+
+## Dec 15 batch (her yes 21:11 "do all of it" + 21:13 bookmark/colors)
+- Phone Edit profile: rail is now My page, Blog profile, Emotes, Health, Privacy. Blog profile = copy of desk Edit Profile > Blog profile (blog name, bio, banner + drag, avatar, Accent, Background pattern/picture + dimming). Health = copy of desk (birthday, Health stuff 200 chars, Health tracker on/off + habits, saves to health_log _cfg straight away like desk). Saves to the same profiles fields as desk.
+- Phone voiceover player sits higher (above the like/comment bar in an article, above the nav in Read) so the round corners don't cut it.
+- Phone profiles: Now playing from Last.fm, copy of desk (profiles.lastfm, every 25 s, skips when invisible or Spotify is playing on the desk, sends it live to others, saves song_title/song_url). Shows art, title (links to Last.fm), artist, "now playing"; otherwise the old saved song.
+- Desk article preview Desktop/Phone toggle: already there since Dec 9 (editor > Preview, top toggle). No change.
+- Read home top-left = Substack-style bookmark in your own color. Default for articles + Read = Substack orange (#ff6719, was crimson for article tints). Each person picks theirs: phone Settings > Text > Read color, same setting (article_prefs.accent) as "Your colour" in the computer's publish sheet (orange added there first). Phone Read no longer uses the profile color.
