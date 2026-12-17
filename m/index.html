@@ -826,7 +826,7 @@ img.emoi{height:1.25em;width:auto;vertical-align:-.28em;display:inline}
 #bnad .bnin{font-size:14px;color:#8e8e93}
 /* hold a message: emoji bar + menu over a soft blurred tint of your theme color */
 #hx{position:fixed;inset:0;z-index:9500;opacity:0;transition:opacity .18s;-webkit-user-select:none;user-select:none;--mb:color-mix(in srgb,var(--mp2,#eba0bf) 36%,#fff);--tb:color-mix(in srgb,var(--op2,#c7c7cc) 14%,#f2f2f5)}
-#hx.on{opacity:1}
+#hx.on{opacity:1}#hx.out{transition:opacity .12s;opacity:0;pointer-events:none}#hx.out .hxc{transform:scale(.97);transition:transform .12s}
 #hx .hxbg{position:absolute;inset:0;background:color-mix(in srgb,var(--hxt,#eba0bf) 28%,rgba(255,255,255,.6));-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3)}
 #hx .hxc{position:absolute;left:14px;right:14px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;transform:scale(.94);transform-origin:50% 30%;transition:transform .22s cubic-bezier(.3,1.4,.5,1)}
 #hx.on .hxc{transform:none}
@@ -1286,7 +1286,7 @@ html body .a98b.def{background:var(--fg);color:var(--bg)}
 .callnm{font:600 24px -apple-system,BlinkMacSystemFont,sans-serif;margin-top:8px}.callst{font-size:15px;color:var(--sub);font-variant-numeric:tabular-nums;text-align:center;padding:0 30px}
 .callbt{display:flex;gap:40px;margin-top:40px}.callbt button{width:70px;height:70px;border-radius:50%;border:0;display:grid;place-items:center}
 .callmu{background:rgba(118,118,128,.18);color:var(--fg)}.callmu svg{width:30px;height:30px}.callmu .slash{display:none}.callmu.on{background:var(--fg);color:var(--bg)}.callmu.on .slash{display:inline}
-.callend{background:#ff3b30;color:#fff}.callend svg{width:34px;height:34px}.callok{background:#34c759;color:#fff}.callact{background:rgba(118,118,128,.18)!important;color:var(--fg);display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:70px;height:70px;padding:0!important}.callact svg{display:block;margin:0}.callact small{line-height:1;display:block}.callact svg{width:26px;height:26px}.callact small{font-size:11px}.callact.again{background:#34c759!important;color:#fff}.callok svg{width:30px;height:30px}.callin .callbt{gap:70px!important}
+.callend{background:#ff3b30;color:#fff}.callend svg{width:34px;height:34px}.callok{background:#34c759;color:#fff}.callact{background:rgba(118,118,128,.18)!important;color:var(--fg);display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:70px;height:70px;padding:0!important}.callact svg{display:block;margin:0}.callact small{line-height:1;display:block}.callact svg{width:26px;height:26px}.callact small{font-size:11px}.callact.again{background:#34c759!important;color:#fff}#callv .callbt:has(.callact){gap:14px}.imvml{font-size:12px;font-weight:600;opacity:.75;margin:0 0 4px}.callok svg{width:30px;height:30px}.callin .callbt{gap:70px!important}
 .calldf{background:rgba(118,118,128,.18);color:var(--fg)}.calldf svg{width:28px;height:28px}.calldf .slash{display:none}.calldf.on{background:var(--fg);color:var(--bg)}.calldf.on .slash{display:inline}.callbt{gap:26px!important}
 .callv.mini{inset:auto 12px calc(var(--safe-b) + 92px) auto;width:auto;height:auto;padding:8px 10px;flex-direction:row;gap:10px;border-radius:30px;box-shadow:0 8px 24px rgba(0,0,0,.2);background:var(--card)}
 .callv.mini .callpf{width:36px;height:36px;box-shadow:none}.callv.mini .callnm{font-size:14px;margin:0}.callv.mini .callst{font-size:12px;padding:0}.callv.mini .callbt{margin:0;gap:8px}.callv.mini .callbt button{width:40px;height:40px}.callv.mini .callbt svg{width:20px;height:20px}.callv.mini .callmin{position:static;width:36px;height:36px;transform:rotate(180deg)}
@@ -1317,6 +1317,111 @@ html body .bgl .brxb.on{background:#fde7ef;border-color:#e0517a;color:#b02a58}
 body.th-dark .cmp .rin{background:color-mix(in srgb,var(--card) 70%,#000);border-color:#3a3a3c;color:#fff}
 #imc .imin .rin{min-height:20px;max-height:110px;padding:10px 4px;font:16px/20px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#1c1c1e}
 #imc .impill .rin{min-height:21px;max-height:110px;padding:8px 0;font:17px/21px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#1c1c1e}
+
+/* Activity = the computer's activity page (away://blogs), copied */
+#act .bon.aw{color:#a8761c!important}
+#act .bon.aw i{background:#f2b84b!important;box-shadow:0 0 0 1px #b5832a!important}
+#act .mspf{height:100%;overflow:auto;background:#dfe4ef;padding:0 0 26px}
+#act .mspw{max-width:820px;margin:0 auto;padding:0 10px}
+#act .mspbar{display:flex;align-items:center;gap:10px;background:#2b55a4;border:1px solid #16306a;color:#fff;padding:6px 10px;margin:10px 0 0}
+#act .mspbar .mspl{display:flex;align-items:center;gap:7px;font:bold 17px Tahoma,sans-serif}
+#act .mspbar .mspl img{width:19px;height:19px;image-rendering:pixelated}
+#act .mspbar .mspl i{font:normal 10px Tahoma,sans-serif;color:#cfe0ff;align-self:flex-end;padding-bottom:2px}
+#act .mspbar .mspn{margin-left:auto;display:flex;gap:10px}
+#act .mspbar .mspn a{color:#fff;font:11px Tahoma,sans-serif;text-decoration:underline;cursor:pointer}
+#act .msptabs{display:flex;align-items:center;gap:12px;background:#dfe6f3;border:1px solid #16306a;border-top:0;padding:4px 10px}
+#act .msptabs a{font:11px Tahoma,sans-serif;color:#1b3f8f;text-decoration:underline;cursor:pointer}
+#act .msptabs a.on{font-weight:bold;color:#13245c;text-decoration:none}
+#act .mspf .bfl{background:transparent;padding:0}
+#act .mspc{background:#fff;border:1px solid #16306a;border-top:0;margin:0 0 12px}
+#act .mspc.msnon{padding:16px;font:12px Tahoma,sans-serif;color:#33406b}
+#act .mspc.msnon h3{margin:0 0 4px;font:bold 14px Tahoma,sans-serif}
+#act .mspin{padding:9px 11px 11px;font-family:"Courier New",Courier,monospace}
+#act .msphd{display:flex;align-items:flex-start;gap:9px}
+#act .mspav{width:54px;height:54px;flex:0 0 54px;border:1px solid #9aa6c2;background:#e6e9f2 50%/cover no-repeat;cursor:pointer}
+#act .mspwho{flex:1 1 auto;min-width:0;line-height:1.35}
+#act .mspwho .bfname{display:block;font:bold 15px "Courier New",monospace;color:#2a3fb0;cursor:pointer;text-decoration:none}
+#act .mspwho .bfname:hover{text-decoration:underline}
+#act .mspwho .msploc{display:block;font:13px "Courier New",monospace;color:#111}
+#act .mspwho .bon{display:inline-flex;align-items:center;gap:4px;font:bold 12px "Courier New",monospace;color:#0f9a3b}
+#act .mspwho .bon i{width:9px;height:9px;border-radius:50%;background:#28c04e;box-shadow:0 0 0 1px #0f7a30 inset}
+#act .mspwho .bon.aw{color:#c98318}
+#act .mspwho .bon.aw i{background:#f0b23c;box-shadow:0 0 0 1px #a8761a inset}
+#act .mspwho .bon.off{color:#8a8a8a}
+#act .mspwho .bon.off i{background:#cfcfcf;box-shadow:0 0 0 1px #9b9b9b inset}
+#act .mspmeta{flex:0 0 auto;text-align:right;font:13px "Courier New",monospace;color:#111;line-height:1.35}
+#act .mspmeta span{display:block;color:#111}
+#act .mspmeta b{display:block;font-weight:bold}
+#act .mspph{margin:9px 0 0;padding:5px;background:#fff;border:1px solid #c7cddc;text-align:center}
+#act .mspph img{max-width:100%;max-height:400px;object-fit:contain;display:block;margin:0 auto;cursor:pointer}
+#act .mspact{display:flex;gap:18px;align-items:center;margin:8px 0 0;padding:6px 2px 7px;border-top:1px solid #d6dae7;border-bottom:1px solid #d6dae7;background:rgba(255,255,255,.72)}
+#act .mspact a,#act .mspact .mspok{display:inline-flex;align-items:center;gap:6px;font:bold 13px "Courier New",monospace;color:#2a3fb0;cursor:pointer;text-decoration:none}
+#act .mspact a:hover{text-decoration:underline}
+#act .mspact .mspok{color:#0f7a30;cursor:default}
+#act .mspact i{width:14px;height:11px;flex:0 0 14px;display:inline-block;background:50%/contain no-repeat}
+#act .mspact .mi-ms{background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 12'%3E%3Crect x='.5' y='.5' width='15' height='11' fill='%23fff' stroke='%232a3fb0'/%3E%3Cpath d='M.5 .5L8 7 15.5 .5M.5 11.5L6 6M15.5 11.5L10 6' fill='none' stroke='%232a3fb0'/%3E%3C/svg%3E")}
+#act .mspact .mi-ad{height:13px;background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 13'%3E%3Ccircle cx='9' cy='4' r='3' fill='none' stroke='%232a3fb0'/%3E%3Cpath d='M4 12.5c0-3 2.3-5 5-5s5 2 5 5' fill='none' stroke='%232a3fb0'/%3E%3Cpath d='M2.5 4.5v5M0 7h5' stroke='%232a3fb0'/%3E%3C/svg%3E")}
+#act .mspact .mi-ok{height:13px;background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 13'%3E%3Cpath d='M2 7l4 4 8-9' fill='none' stroke='%230f7a30' stroke-width='2.2'/%3E%3C/svg%3E")}
+#act .mspact .mi-pg{height:13px;background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 13'%3E%3Crect x='1.5' y='.5' width='13' height='12' fill='%23fff' stroke='%232a3fb0'/%3E%3Cpath d='M3.5 3.5h9M3.5 6h9M3.5 8.5h6' stroke='%232a3fb0'/%3E%3C/svg%3E")}
+#act .mspcap{margin:8px 0 0;font:13px "Courier New",monospace;color:#111;line-height:1.45}
+#act .mspcap .bftitle{display:block;font:bold 14px "Courier New",monospace;color:#2a3fb0;cursor:pointer;text-decoration:none;margin:0 0 2px}
+#act .mspcap .bftitle:hover{text-decoration:underline}
+#act .mspcap .mspmood{display:block;font:12px "Courier New",monospace;color:#5a5a5a}
+#act .mspcap p{margin:4px 0 0;white-space:pre-wrap}
+#act .mspft{display:flex;align-items:center;gap:10px;margin:6px 0 0}
+#act .mspft .bfmore{font:bold 12px "Courier New",monospace;color:#2a3fb0;cursor:pointer;text-decoration:underline}
+#act .mspft .bfc2{margin-left:auto;font:12px "Courier New",monospace;color:#6a6a6a}
+#act .bon.id{color:#9a7b20}
+#act .bon.id i{background:#e0bd55;box-shadow:0 0 0 1px #9a7b20 inset}
+#act .mspwho .bon.id{color:#9a7b20}
+#act .mspwho .bon.id i{background:#e0bd55;box-shadow:0 0 0 1px #9a7b20 inset}
+#act .bon{flex:none}
+#act .bon i{flex:0 0 auto}
+#act .bfthumb,#act .mspph img{opacity:1;filter:none}
+#act .bfthumb:hover,#act .mspph img:hover{opacity:1}
+#act .mspw{max-width:950px}
+#act .mspph{padding:5px;border:1px solid #c7cddc;background:#fff;text-align:center}
+#act .mspph img{width:auto;max-width:100%;max-height:none;object-fit:none;border:0;display:inline-block}
+#act .mspph{padding:0!important;border:0!important;background:none!important;margin:9px 0 0!important}
+#act .mspph img.bfthumb{width:260px!important;max-width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;border:0!important;background:none!important;display:block!important;margin:0 auto!important}
+#act .mspcap p.mspfull{white-space:normal;overflow:visible;display:block;-webkit-line-clamp:unset;max-height:none;word-break:break-word}
+#act .mspft{justify-content:flex-end}
+#act .mspf .mspw{max-width:460px}
+#act .mspcm{margin-top:6px;border-top:1px dotted #b9c0d4;padding-top:6px;font:12px "Courier New",monospace}
+#act .mspcmi{padding:4px 0;border-bottom:1px dotted #e0e3ec}
+#act .mspcmi b{color:#2a3fb0}
+#act .mspcmi time{color:#888;font-size:11px}
+#act .mspcmi p{margin:2px 0 0;word-break:break-word}
+#act .mspcmw{display:flex;gap:6px;margin-top:6px;align-items:flex-end}
+#act .mspcmw textarea{flex:1;min-width:0;height:38px;resize:vertical;font:12px "Courier New",monospace;border:1px solid #7f9db9;padding:3px}
+#act .mspcmw button{font:11px Tahoma,sans-serif;padding:3px 10px;cursor:pointer}
+#act .mspcm.blog{background:none;padding:0;margin-top:8px;border-top:1px dashed #b9c9e5;padding-top:6px;min-height:0;font:12px Verdana,Arial,sans-serif}
+#act .mspcm.blog .bcms{border-top:0;margin-top:0;padding-top:0}
+#act .bon.dn i{background:#e5484d!important}
+#act .mspcm .mspin{padding:9px 12px;font:12px Tahoma,Verdana,sans-serif;color:#222;line-height:1.5}
+#act .mspcm b{color:#2a3fb0;cursor:pointer}
+#act .mspcm b:hover{text-decoration:underline}
+#act .mspcm small{color:#888;margin-left:6px;white-space:nowrap;flex:none}
+#act .mspcmh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+#act .mspcmb{margin:4px 0 0;white-space:pre-wrap;word-break:break-word}
+#act .bon{color:#3a9a2a;font:bold 12px Tahoma,sans-serif;display:flex;align-items:center;gap:4px;animation:bonb 1.2s steps(2) infinite}
+#act .bon i{width:8px;height:8px;border-radius:50%;background:#5bbf4b;box-shadow:0 0 0 1px #2c7a22}
+#act .bfpic{flex:none;width:52px;height:52px;background:#ddd center/cover;border:1px solid #999;cursor:pointer}
+#act .bfname{font-weight:bold;color:#3b5998;cursor:pointer}
+#act .bftitle{display:block;margin:3px 0 2px;font-weight:bold;font-size:15px;color:#3b5998;cursor:pointer}
+#act .bftitle:hover,#act .bfname:hover{text-decoration:underline}
+#act .bfthumb{flex:none;width:84px;height:84px;object-fit:cover;border:1px solid #bbb;cursor:pointer;align-self:center}
+#act .mspf{height:auto;overflow:visible;padding:0 0 calc(var(--safe-b) + 96px)}
+#act .mspf .mspw{max-width:none;padding:0 10px}
+#act .mspbar{flex-wrap:wrap;row-gap:2px}
+#act .mspph img{max-width:100%;height:auto}
+#act .mspcap p.mspfull{white-space:normal;word-break:break-word}
+#act .mspft{justify-content:flex-end}
+#act .mspph img.bfthumb{width:260px;max-width:100%;height:auto;display:block;border:0;background:none;object-fit:contain}
+#act .mspph{padding:0;border:0;background:none;margin:9px 0 0}
+#act .mspcm.blog .bgl{background:none;padding:0}
+#act .bon.dn{color:#c0303a}
+
 </style>
 </head>
 <body>
@@ -1343,6 +1448,13 @@ body.th-dark .cmp .rin{background:color-mix(in srgb,var(--card) 70%,#000);border
 <p><b>Alerts</b> (the bell) opens the Alerts page. It walks you through turning on phone alerts for DMs, when someone @'s you, and when someone you follow posts, and lets you pick the sound for each. The bell turns blue when alerts are on. On iPhone, alerts only work once Away is added to your Home Screen and opened from there.</p>
 <p><b>Sounds</b> plays a little sound for new messages while Away is open. Blue means on.</p>
 <p><b>Profile</b> is where you'll edit your profile (coming soon).</p>
+<p><b>Your status</b> (tap the chip under your name on Home):</p>
+<p><b>Online</b> (green dot): you're here.</p>
+<p><b>Idle</b> (yellow dot): you don't pick this one. It turns on by itself when you haven't touched Away for 10 minutes, and goes away as soon as you do something.</p>
+<p><b>Away</b> (yellow moon): you're stepping away. You can write an away message, and people who IM you see it.</p>
+<p><b>Do not disturb</b> (red dot): no message sounds, no phone alerts, and calls get turned down for you (they see "has Do not disturb on"). Messages still come in, you just won't be bugged by them.</p>
+<p><b>Invisible</b> (gray dot): you look offline to everyone, but you can still use everything.</p>
+<p><b>Messaging someone who's offline:</b> until they come back on you can send them 1 message, 1 voice message, 1 voicemail and 1 forward. Each one asks first before it sends.</p>
 <p><b>Saving:</b> these settings save to your account, so they stay the same in your browser and in the Home Screen app. They only change the phone version, never the computer one.</p>
 </div></div>
 <div id="closed" class="scr"><div><img class="lgicon" src="../icon-192.png" alt=""><h2>Away is under construction</h2><p>The phone version is still being built. Check back soon!</p><button class="pbtn" id="clOut" style="width:220px">Sign out</button></div></div>
@@ -1457,7 +1569,7 @@ body.th-dark .cmp .rin{background:color-mix(in srgb,var(--card) 70%,#000);border
  <div class="imin"><button class="implus" id="imPlus" title="Send a photo or file"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></button><input type="file" id="imFile" accept="image/*,.pdf" hidden><div class="impill"><textarea id="imTa" rows="1" placeholder="Type a message..."></textarea><button class="imsm" id="imSm" aria-label="Emotes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.3c1.8 2.1 5.2 2.1 7 0" stroke-linecap="round"/><circle cx="9.2" cy="10" r=".9" fill="currentColor" stroke="none"/><circle cx="14.8" cy="10" r=".9" fill="currentColor" stroke="none"/></svg></button><button class="imsend" id="imSend" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5.5M6.5 11L12 5.5l5.5 5.5"/></svg></button></div></div>
 </div></div>
 
-<div id="act" class="scr"><div class="acth"><h1>Activity</h1><i class="pfp" id="actMe" role="button" aria-label="Your profile"></i></div><button class="actw" id="actW"><i id="actWi"></i>Write a new blog entry...</button><div class="actl" id="actL"></div></div>
+<div id="act" class="scr"><div class="acth"><h1>Activity</h1><i class="pfp" id="actMe" role="button" aria-label="Your profile"></i></div><div class="blog mspf"><div class="mspw"><div class="mspbar"><span class="mspl"><img src="data:image/png;base64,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" alt="">activity<i>everyone&#39;s lately</i></span><span class="mspn"><a data-an="home">home</a><a data-an="me">my page</a><a data-an="w">write one</a></span></div><div class="msptabs" id="actT"><a data-s="new" class="on">newest</a><a data-s="talk">most comments</a><a data-s="mine">mine</a></div><div class="bfl" id="actL"></div></div></div></div>
 <div id="read" class="scr"><iframe id="rdF" title="Read"></iframe></div>
 <div class="bgv" id="bgv" hidden><button class="bk bgbk" id="bgX" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="bgl" id="bgL"></div><input type="file" id="bgFile" accept="image/*" hidden></div>
 <nav class="tabs" id="tabs" hidden>
@@ -1580,9 +1692,9 @@ function callHang(){if(CALL.st==='idle')return;callSend(CALL.peer,CALL.st==='cal
 function callEnd(msg,after){const was=CALL.st,peer=CALL.peer;if(was==='live')callChime('leave');clearTimeout(CALL.to);ringTone(false);try{CALL.pc&&CALL.pc.close()}catch(e){}try{CALL.mic&&CALL.mic.getTracks().forEach(t=>t.stop())}catch(e){}const a=$('callAudio');if(a)a.srcObject=null;
  Object.assign(CALL,{st:'idle',pc:null,mic:null,pend:[],t0:0,muted:false,deaf:false,peer:null});clearInterval(CALL.tick);CALL.tick=0;const o=$('callv');
  if(after&&o&&peer){o._k='';o.classList.remove('callin','mini');o.querySelector('.callst').textContent=msg||'No answer';const b=o.querySelector('.callbt');
-  b.innerHTML='<button class="callact" data-c="msg" aria-label="Message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><small>Message</small></button><button class="callact again" data-c="again" aria-label="Call again"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><small>Call again</small></button><button class="callact" data-c="x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><small>Close</small></button>';
+  b.innerHTML='<button class="callact" data-c="msg" aria-label="Message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><small>Message</small></button><button class="callact" data-c="vm" aria-label="Voicemail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6.5" cy="12" r="3.5"/><circle cx="17.5" cy="12" r="3.5"/><path d="M6.5 15.5h11"/></svg><small>Voicemail</small></button><button class="callact again" data-c="again" aria-label="Call again"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><small>Call again</small></button><button class="callact" data-c="x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><small>Close</small></button>';
   const shut=()=>{o.classList.remove('on');setTimeout(()=>{if(CALL.st==='idle')o.remove()},300)};
-  b.querySelector('[data-c=msg]').onclick=async()=>{shut();await imOpen(peer);setTimeout(()=>{try{$('imTa').focus()}catch(e){}},350)};b.querySelector('[data-c=again]').onclick=()=>{o.remove();callStart(peer)};b.querySelector('[data-c=x]').onclick=shut;return}
+  b.querySelector('[data-c=msg]').onclick=async()=>{shut();await imOpen(peer);setTimeout(()=>{try{$('imTa').focus()}catch(e){}},350)};b.querySelector('[data-c=vm]').onclick=async()=>{shut();await imOpen(peer);IM.vm=IM.u;setTimeout(()=>{imVoice()},350)};b.querySelector('[data-c=again]').onclick=()=>{o.remove();callStart(peer)};b.querySelector('[data-c=x]').onclick=shut;return}
  if(o){o.classList.remove('on');setTimeout(()=>{if(CALL.st==='idle')o.remove()},300)}if(msg)toast(msg)}
 async function callUI(){let o=$('callv');if(CALL.st==='idle'){if(o)o.remove();return}const ring=CALL.st==='ringing';
  if(!o){document.body.insertAdjacentHTML('beforeend','<div class="callv" id="callv"><button class="callmin" aria-label="Back to the app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="callpf"></div><b class="callnm"></b><small class="callst"></small><div class="callbt"></div></div>');o=$('callv');requestAnimationFrame(()=>o.classList.add('on'));o.querySelector('.callmin').onclick=()=>o.classList.toggle('mini')}
@@ -2040,7 +2152,7 @@ let gt=0,gtm=0;async function gifs(q){const my=++gt,g=$('pkG');g.innerHTML='<div
 $('pkQ').oninput=()=>{clearTimeout(gtm);gtm=setTimeout(()=>gifs($('pkQ').value.trim()),350)};
 $('bEmo').onclick=()=>{if($('bEmo').dataset.k){pick(false);bIn.focus();return}pick(true,'emo')};$('pkH').onclick=()=>pick(false);bIn.addEventListener('focus',()=>{if($('pk').classList.contains('dock')&&$('pk').classList.contains('on'))pick(false)});$('pkX').onclick=$('pkBg').onclick=()=>pick(false);
 function openArt(id){keepLast({a:String(id).replace(/\D/g,'')});clearTimeout(openArt.t);openArt.t=setTimeout(()=>{if($('art').hidden)return;let ok=false;try{const d=$('artF').contentDocument,r=d&&d.getElementById('rd');ok=!!(r&&!r.hidden&&r.innerHTML.trim())}catch(e){ok=true}if(!ok){closeArt();toast('Couldn\u2019t open that')}},9000);const a=$('art'),f=$('artF'),n=String(id).replace(/\D/g,'');ARTT0=Date.now();let w=null;try{w=f.contentWindow;if(!(w&&w.rdOpen&&/solo=1/.test(w.location.search))||/cold=1/.test(location.search))w=null}catch(e){w=null}
- if(w)w.rdOpen(n);else{const u=new URL('../articles/?solo=1&m=1&v=s13#p-'+n,location.href).href;try{f.contentWindow.location.replace(u)}catch(e){f.src=u}}a.hidden=false;requestAnimationFrame(()=>a.classList.add('on'))}
+ if(w)w.rdOpen(n);else{const u=new URL('../articles/?solo=1&m=1&v=s14#p-'+n,location.href).href;try{f.contentWindow.location.replace(u)}catch(e){f.src=u}}a.hidden=false;requestAnimationFrame(()=>a.classList.add('on'))}
 /* warm the article window in the background once you're signed in, so the first article opens without loading a whole page */
 let ARTT0=0;function artWarm(){const f=$('artF');if(/cold=1/.test(location.search)||!f||!$('art').hidden)return;try{if(f.contentWindow&&f.contentWindow.rdOpen)return;f.contentWindow.location.replace(new URL('../articles/?solo=1&m=1&v=s11',location.href).href)}catch(e){}}
 function closeArt(){clearTimeout(openArt.t);keepLast({a:null});const a=$('art');a.classList.remove('on');setTimeout(()=>{a.hidden=true;try{const w=$('artF').contentWindow;if(w&&w.ART&&w.document.getElementById('rd')){const v=w.document.querySelectorAll('video,audio');v.forEach(x=>{try{x.pause()}catch(e){}})}}catch(e){}},420)}
@@ -2501,7 +2613,7 @@ function imAdd(m){if(!m||IM.ids.has(m.id))return;IM.ids.add(m.id);IM.msg.set(Str
  if(m.image){const[r,b]=imRowEl(mine);imQuote(b,m.style&&m.style.re);const pdf=/\.pdf$/i.test(m.image),voice=/\.(webm|m4a|ogg|mp3|aac)$/i.test(m.image),vid=/\.vid$/i.test(m.image);
   if(vid){b.classList.add('vid');const v=document.createElement('video');v.setAttribute('playsinline','');v.playsInline=true;v.controls=true;v.preload='metadata';b.append(v);picUrl(m.image).then(u=>{if(u)v.src=u+'#t=0.1';else{v.remove();const s=document.createElement('span');s.textContent='This video message expired';b.append(s)}})}
   else if(pdf){const a=document.createElement('a');a.textContent=m.file_name||'file.pdf';a.target='_blank';a.rel='noopener';b.append(a);picUrl(m.image).then(u=>{if(u)a.href=u})}
-  else if(voice){b.classList.add('voice');const au=document.createElement('audio');au.controls=true;au.preload='none';b.append(au);picUrl(m.image).then(u=>{if(u)au.src=u});if(m.body==='(voicemail)')m=Object.assign({},m,{body:''})}
+  else if(voice){b.classList.add('voice');if(m.body==='(voicemail)'){const l=document.createElement('div');l.className='imvml';l.textContent='Voicemail';b.append(l)}const au=document.createElement('audio');au.controls=true;au.preload='none';b.append(au);picUrl(m.image).then(u=>{if(u)au.src=u});if(m.body==='(voicemail)')m=Object.assign({},m,{body:''})}
   else{b.classList.add('pic');const im=document.createElement('img');im.className='imimg';im.alt='';b.append(im);picUrl(m.image).then(u=>{if(u){im.src=u;im.onload=()=>{l.scrollTop=l.scrollHeight}}})}
   if(m.body){const sp=document.createElement('span');sp.className='bt';sp.textContent=m.body;b.append(sp)}r.dataset.id=m.id;r.dataset.at=m.created_at||'';imPut(r);imRxDraw(r);return}
  if(/away-vc:[a-z0-9]{6,12}/.test(m.body||'')){imLine(who,mine,mine?'Private voice invite (sent)':'Join my private voice channel (on the computer)','',m);return}
@@ -2527,13 +2639,14 @@ const HXI={re:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
  rp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 3.5h14a2 2 0 012 2v10a2 2 0 01-2 2h-5l-2 3-2-3H5a2 2 0 01-2-2v-10a2 2 0 012-2z"/><path d="M12 7v5" stroke-linecap="round"/><circle cx="12" cy="14.6" r=".9" fill="currentColor" stroke="none"/></svg>',
  mo:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg>'};
 function hxDate(iso){const d=new Date(iso||'');if(!iso||isNaN(d))return '';return (d.getDate()+' '+['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][d.getMonth()]+' AT '+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})).toUpperCase()}
-function hxClose(){if(!HX)return;const x=HX;HX=null;x.classList.remove('on');setTimeout(()=>x.remove(),200)}
+/* the held message lifts out (its spot goes empty, like iMessage) and closing is quick; holding another one swaps right away */
+function hxClose(now){document.querySelectorAll('#hx').forEach(x=>{if(x!==HX&&!now)return;if(x._src)x._src.style.visibility='';if(now){x.remove();return}x.classList.remove('on');x.classList.add('out');setTimeout(()=>x.remove(),130)});HX=null}
 function hxSafeT(){const p=document.createElement('i');p.style.cssText='position:fixed;top:0;height:var(--safe-t,0px);width:0';document.body.append(p);const h=p.offsetHeight;p.remove();return h}
-function hxOpen(o){hxClose();const ov=document.createElement('div');ov.id='hx';if(o.mine)ov.className='mine';ov.setAttribute('style',(o.vars||'')+';--hxt:'+myTh().p2);
+function hxOpen(o){hxClose(true);const ov=document.createElement('div');ov.id='hx';ov._src=o.src;if(o.mine)ov.className='mine';ov.setAttribute('style',(o.vars||'')+';--hxt:'+myTh().p2);
  ov.innerHTML='<div class="hxbg"></div><div class="hxc"><div class="hxbar">'+HXE.map(e=>'<button data-e="'+e+'"'+(o.my.includes(e)?' class="on"':'')+'>'+e+'</button>').join('')+'<button class="hxp" aria-label="More reactions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="hxcl"></div><div class="hxm">'+(o.at?'<div class="hxd">'+esc(hxDate(o.at))+'</div>':'')+o.items.concat(o.sel?['mo']:[]).map(k=>'<button data-k="'+k+'"'+(k==='rp'?' class="red"':k==='mo'?' class="hxmo"':'')+'>'+HXI[k]+'<span>'+HXL[k]+'</span>'+(k==='mo'?'<em>&rsaquo;</em>':'')+'</button>').join('')+'</div></div>';
  const cl=ov.querySelector('.hxcl');cl.append(o.clone);if(o.clone.querySelector('.rxc'))cl.classList.add('rx');o.clone.querySelectorAll('button,a').forEach(x=>x.setAttribute('tabindex','-1'));document.body.append(ov);HX=ov;
  const c=ov.querySelector('.hxc'),r=o.src.getBoundingClientRect(),bh=ov.querySelector('.hxbar').offsetHeight+10,H=c.offsetHeight,t0=hxSafeT()+12;let top=r.top-bh;if(top+H>innerHeight-16)top=innerHeight-16-H;if(top<t0)top=t0;c.style.top=top+'px';
- requestAnimationFrame(()=>ov.classList.add('on'));
+ o.src.style.visibility='hidden';requestAnimationFrame(()=>ov.classList.add('on'));
  let dn=false;ov.addEventListener('pointerdown',()=>{dn=true},true);ov.addEventListener('click',e=>{if(!dn){e.stopPropagation();e.preventDefault();return}if(!e.target.closest('.hxbar,.hxm'))hxClose()},true);
  ov.querySelectorAll('.hxbar [data-e]').forEach(b=>b.onclick=()=>{hxClose();o.react(b.dataset.e)});
  ov.querySelector('.hxp').onclick=()=>{hxClose();HXCB=o.react;pick(true,'hrx')};
@@ -2549,10 +2662,10 @@ function hold(box,sel,skip,fn){if(!box)return;let t=0,x0=0,y0=0,fired=false;cons
 async function fwOpen(text){const TX=(Array.isArray(text)?text:[text]).filter(Boolean).map(x=>String(x).slice(0,300));if(!TX.length){toast('Only messages with words can be forwarded for now');return}if(!IM.list.length)try{await imLoad()}catch(e){}const L=IM.list.slice().sort((x,y)=>String(x.sn).toLowerCase()<String(y.sn).toLowerCase()?-1:1);
  const ov=document.createElement('div');ov.id='hxf';ov.innerHTML='<div class="hxbg"></div><div class="fws"><b>Forward to</b>'+(L.length?L.map(p=>'<button data-u="'+esc(p.id)+'"'+'><span class="fpic" data-pic="'+esc(p.avatar||'')+'"></span>'+esc(p.sn||'')+'</button>').join(''):'<p>No friends yet.</p>')+'<button class="x">Cancel</button></div>';document.body.append(ov);try{pcPics(ov)}catch(e){}requestAnimationFrame(()=>ov.classList.add('on'));
  const cl=()=>{ov.classList.remove('on');setTimeout(()=>ov.remove(),200)};ov.querySelector('.hxbg').onclick=cl;ov.querySelector('.x').onclick=cl;
- ov.querySelectorAll('[data-u]').forEach(b=>b.onclick=async()=>{cl();const to=b.dataset.u,p=IM.list.find(x=>x.id===to)||{},nm=p.sn||'them';let EX='',OFF=false;if(pcSt(to,p)==='off'){let used=false;try{const pr=await sb.from('profiles').select('last_seen').eq('id',to).maybeSingle();const ls=(pr&&pr.data&&pr.data.last_seen)||'1970-01-01T00:00:00Z';const q=await sb.from('messages').select('id').eq('sender',ME.id).eq('recipient',to).is('channel',null).eq('style->>off','1').gt('created_at',ls).limit(1);used=!!(q&&q.data&&q.data.length)}catch(e){}
-  if(used){toast(nm+' is offline. You already sent your 1 message.');return}
-  const v=await ask98(nm+' is offline. You can only send 1 message until they come on, so this forward is it. Add a message if you want:',{input:true,ok:'Send',ph:'Add a message (optional)'});if(v===null)return;EX=String(v||'').trim().slice(0,300);OFF=true}
-  const ALL=TX.map(b=>({body:b,fw:1})).concat(EX?[{body:EX}]:[]);for(const it of ALL){const body=it.body,style=OFF?(it.fw?{off:1,fw:1}:{off:1}):(it.fw?{fw:1}:null);
+ ov.querySelectorAll('[data-u]').forEach(b=>b.onclick=async()=>{cl();const to=b.dataset.u,p=IM.list.find(x=>x.id===to)||{},nm=p.sn||'them';let EX='',OFF=false;if(pcSt(to,p)==='off'){let used=false;try{const pr=await sb.from('profiles').select('last_seen').eq('id',to).maybeSingle();const ls=(pr&&pr.data&&pr.data.last_seen)||'1970-01-01T00:00:00Z';const q=await sb.from('messages').select('id').eq('sender',ME.id).eq('recipient',to).is('channel',null).eq('style->>off','1').eq('style->>fw','1').gt('created_at',ls).limit(1);used=!!(q&&q.data&&q.data.length)}catch(e){}
+  if(used){toast(nm+' is offline. You already sent your 1 forward.');return}
+  const v=await ask98(nm+' is offline. You can send 1 forward until they come on, so this is it. Add a note if you want:',{input:true,ok:'Send',ph:'Add a message (optional)'});if(v===null)return;EX=String(v||'').trim().slice(0,300);OFF=true}
+  const ALL=TX.map(b=>({body:b,fw:1})).concat(EX?[{body:EX}]:[]);for(const it of ALL){const body=it.body,style=OFF?{off:1,fw:1,offk:'fw'}:(it.fw?{fw:1}:null);
   const{data,error}=await sb.from('messages').insert(Object.assign({recipient:to,kind:'msg',body},style?{style}:{})).select(IMCOLS).single();if(error){if(/row-level|policy|42501/i.test((error.message||'')+(error.code||''))){const r=await dmReq(to,body,nm);toast(r.req?r.note:r.error);return}toast('That didn’t go through');return}
   if(IM.u===to&&$('imc').classList.contains('on'))imAdd(data)}
   toast('Sent to '+nm)})}
@@ -2570,7 +2683,7 @@ $('imSbD').onclick=()=>{const S=[...(IM.sel||[])];S.forEach(id=>{hidAdd('im.hid'
 $('imSbF').onclick=()=>{const S=IM.sel||new Set();const T=[...$('imLog').querySelectorAll('.imr[data-id]')].filter(r=>S.has(String(r.dataset.id))).map(r=>{const m=IM.msg.get(String(r.dataset.id))||{};return m.image&&!m.body?'':String(m.body||'')}).filter(Boolean);imSelEnd();fwOpen(T)};
 function imReply(m,mine){IM.re={id:m.id,sn:(mine?ME.sn:(IM.p&&IM.p.sn))||'',b:String(m.body||(m.image?'photo':'')).slice(0,60)};$('imReT').innerHTML='Replying to <b>'+esc(IM.re.sn)+'</b>';$('imRe').hidden=false;$('imTa').focus()}
 function imReClear(){IM.re=null;$('imRe').hidden=true}
-async function imOpen(u){if(!u||!ME)return;if(String(u)===String(ME.id)){pcOpen(u);return}IM.u=String(u);IM.ids=new Set();IM.msg=new Map();IM.rx=[];IM.pk=[];IM.fr=null;IM.seen=null;IM.myLast=null;IM.onAt=0;IM.offPend=false;IM.fmt=imFmt();imReClear();imRxWatch();emotes().then(()=>{if(IM.u===String(u))imRxAll()},()=>{});
+async function imOpen(u){if(!u||!ME)return;if(String(u)===String(ME.id)){pcOpen(u);return}IM.u=String(u);IM.vm=null;IM.ids=new Set();IM.msg=new Map();IM.rx=[];IM.pk=[];IM.fr=null;IM.seen=null;IM.myLast=null;IM.onAt=0;IM.offPend=false;IM.fmt=imFmt();imReClear();imRxWatch();emotes().then(()=>{if(IM.u===String(u))imRxAll()},()=>{});
  IM.p=Object.assign({id:IM.u},IM.list.find(x=>x.id===IM.u)||BX.prof[IM.u]||{});imHead();imFmtUi();imSelEnd();$('imLog').innerHTML='';delete $('imLog').dataset.lt;$('imTa').value='';imGrow();show('imc');
  const me=ME.id,uu=IM.u;
  sb.from('profiles').select(IMPCOLS).eq('id',uu).maybeSingle().then(r=>{if(r.data&&IM.u===uu){IM.p=Object.assign(IM.p,r.data,{id:uu});imHead()}},()=>{});
@@ -2620,12 +2733,16 @@ function ask98(msg, o) {
 }
 /* phone only: you can leave ONE message for someone who's offline. It says Sent until they come on (then Delivered, then Read) */
 /* photos, files, Shared stuff, voice and video to someone offline: the same 1-message rule and the same pop-up, never a red line */
-async function imOffOk(verb){if(!IM.u)return false;const p=IM.p||{},n=p.sn||'They';if(pcSt(IM.u,p)!=='off'){IM.offPend=false;return true}if(imOffUsed()){imBar();toast(n+' is offline. You already sent your 1 message.');return false}if(IM.offPend===IM.u)return true;const ok=await ask98(n+' is offline. You can only send 1 message until they come on. '+(verb||'Send it now?'),{ok:verb?'OK':'Send'});if(ok&&IM.u)IM.offPend=IM.u;return !!ok}
-function imOffStyle(row){if(IM.offPend&&IM.offPend===IM.u&&pcSt(IM.u,IM.p||{})==='off')row.style=Object.assign({},row.style||{},{off:1});return row}
+/* offline: you get ONE of each while they're away: a message (text / photo / file), a voice message (voice or video), a voicemail, a forward.
+   Each one asks first with the pop-up. */
+const OFFK={msg:'message',voice:'voice message',vm:'voicemail',fw:'forward'};
+function imOffKind(m){const st=m.style||{};if(st.offk)return st.offk;if(m.body==='(voicemail)')return 'vm';if(st.fw)return 'fw';if(m.image&&/\.(webm|m4a|ogg|mp3|aac|vid)$/i.test(m.image))return 'voice';return 'msg'}
+async function imOffOk(verb,k){k=k||'msg';if(!IM.u)return false;const p=IM.p||{},n=p.sn||'They';if(pcSt(IM.u,p)!=='off'){IM.offPend=false;return true}if(imOffUsed(k)){imBar();toast(n+' is offline. You already sent your 1 '+OFFK[k]+'.');return false}if(IM.offPend===IM.u+'|'+k)return true;const ok=await ask98(n+' is offline. You can send 1 '+OFFK[k]+' until they come on. '+(verb||'Send it now?'),{ok:verb?'OK':'Send'});if(ok&&IM.u)IM.offPend=IM.u+'|'+k;return !!ok}
+function imOffStyle(row){const P=String(IM.offPend||'');if(P&&P.split('|')[0]===IM.u&&pcSt(IM.u,IM.p||{})==='off')row.style=Object.assign({},row.style||{},{off:1,offk:P.split('|')[1]||'msg'});return row}
 function imTheirLast(){const p=IM.p||{};return Math.max(p.last_seen?new Date(p.last_seen).getTime():0,IM.onAt||0)}
-function imOffUsed(){const me=String(ME.id),t=imTheirLast();for(const m of IM.msg.values()){if(String(m.sender)===me&&m.style&&m.style.off&&new Date(m.created_at).getTime()>t)return true}return false}
+function imOffUsed(k){k=k||'msg';const me=String(ME.id),t=imTheirLast();for(const m of IM.msg.values()){if(String(m.sender)===me&&m.style&&m.style.off&&imOffKind(m)===k&&new Date(m.created_at).getTime()>t)return true}return false}
 function imBar(){const ta=$('imTa'),bx=document.querySelector('#imc .imin');if(!ta||!bx||!IM.u)return;const p=IM.p||{},off=pcSt(IM.u,p)==='off',lock=off&&imOffUsed();bx.classList.toggle('offl',lock);ta.disabled=lock;ta.placeholder=lock?(p.sn||'They')+' is offline':'Type a message...';if(lock){ta.value='';imGrow()}
- const l=$('imLog');if(l){let n=l.querySelector('.imnote.offn');if(off&&!lock){if(!n){n=document.createElement('div');n.className='imnote offn';n.textContent='Offline \u00b7 1 message only'}l.append(n);l.scrollTop=l.scrollHeight}else if(n)n.remove()}}
+ const l=$('imLog');if(l){let n=l.querySelector('.imnote.offn');const left=Object.keys(OFFK).filter(k=>k!=='fw'&&!imOffUsed(k)).map(k=>OFFK[k]);if(off&&left.length){if(!n){n=document.createElement('div');n.className='imnote offn'}n.textContent='Offline \u00b7 you can still send 1 '+left.join(', 1 ');l.append(n);l.scrollTop=l.scrollHeight}else if(n)n.remove()}}
 /* message requests: they only take messages from friends, so it waits in their requests */
 async function dmReq(to,text,nm){nm=nm||'They';let{error}=await sb.from('dm_requests').insert({recipient:to,body:String(text).slice(0,300)});
  if(error&&error.code==='23505'){const{data:ex}=await sb.from('dm_requests').select('id,status').eq('sender',ME.id).eq('recipient',to).maybeSingle();
@@ -2633,8 +2750,8 @@ async function dmReq(to,text,nm){nm=nm||'They';let{error}=await sb.from('dm_requ
   if(ex&&ex.status==='accepted'){await sb.from('dm_requests').delete().eq('id',ex.id);({error}=await sb.from('dm_requests').insert({recipient:to,body:String(text).slice(0,300)}))}}
  if(error)return{error:nm+' only takes messages from friends.'};return{req:true,note:nm+' only takes messages from friends, so this went to their message requests.'}}
 async function imReqOr(d,error,text){if(/row-level|policy|42501/i.test((error.message||'')+(error.code||''))){const r=await dmReq(IM.u,text,(IM.p&&IM.p.sn)||'They');if(r.req){d.classList.remove('pend');imSys(r.note);return}d.classList.add('fail');imSys(r.error,1);return}d.classList.add('fail');imSys('That did not go through. Try again in a moment.',1)}
-async function imSend(){const ta=$('imTa');let t=ta.value.trim();if(!t||!IM.u)return;const offNow=pcSt(IM.u,IM.p||{})==='off';if(offNow&&imOffUsed()){imBar();return}if(offNow){const n0=(IM.p&&IM.p.sn)||'They';ta.blur();if(!(await ask98(n0+' is offline. You can only send 1 message until they come on. Send it now?',{ok:'Send'})))return;if(!IM.u)return}ta.value='';imGrow();t=t.slice(0,300);let kind='msg',body=t;if(/^\/me\s+/i.test(t)){kind='me';body=t.replace(/^\/me\s+/i,'')}if(!body)return;
- const row={recipient:IM.u,kind,body};if(IM.re&&kind==='msg')row.style={re:IM.re};if(offNow)row.style=Object.assign({},row.style||{},{off:1});imReClear();imGrow();const d=imLine(ME.sn||'me',true,(kind==='me'?'/me ':'')+body,'',{style:row.style});d.classList.add('pend');
+async function imSend(){const ta=$('imTa');let t=ta.value.trim();if(!t||!IM.u)return;const offNow=pcSt(IM.u,IM.p||{})==='off';if(offNow&&imOffUsed('msg')){imBar();return}if(offNow){const n0=(IM.p&&IM.p.sn)||'They';ta.blur();if(!(await ask98(n0+' is offline. You can send 1 message until they come on. Send it now?',{ok:'Send'})))return;if(!IM.u)return}ta.value='';imGrow();t=t.slice(0,300);let kind='msg',body=t;if(/^\/me\s+/i.test(t)){kind='me';body=t.replace(/^\/me\s+/i,'')}if(!body)return;
+ const row={recipient:IM.u,kind,body};if(IM.re&&kind==='msg')row.style={re:IM.re};if(offNow)row.style=Object.assign({},row.style||{},{off:1,offk:'msg'});imReClear();imGrow();const d=imLine(ME.sn||'me',true,(kind==='me'?'/me ':'')+body,'',{style:row.style});d.classList.add('pend');
  const{data,error}=await sb.from('messages').insert(row).select('id,created_at').single();if(error){imReqOr(d,error,(kind==='me'?'/me ':'')+body);return}
  d.classList.remove('pend');IM.offPend=false;if(data)imSent(d,data,row);else IM.myLast=new Date().toISOString();imBar()}
 async function imPoke(){const now=Date.now();if(IM.pk.length&&now-IM.pk[IM.pk.length-1]<500)return;IM.pk=IM.pk.filter(x=>now-x<30000);if(IM.pk.length>=5)return;IM.pk.push(now);if(IM.pk.length===5)setTimeout(()=>imSys('hey stop that >:(',1),300);if(imOff())return;
@@ -2704,7 +2821,7 @@ function imMp(el){try{const c=getComputedStyle($('imc'));['--mp1','--mp2'].forEa
 async function imSendMedia(path,blob,ct,extra,what){const sl=imSys('sending '+what+'…');try{const up=await sb.storage.from('media').upload(path,blob,{contentType:ct,upsert:false});if(up.error)throw up.error;
   const{data,error}=await sb.from('messages').insert(imOffStyle(Object.assign({recipient:IM.u,kind:'msg',body:'',image:path},extra||{}))).select(IMCOLS).single();sl.remove();if(!error)IM.offPend=false;
   if(error){sb.storage.from('media').remove([path]).catch(()=>{});imSys(/row-level|policy|42501/i.test((error.message||'')+(error.code||''))?'They only take messages from friends.':'That did not go through.',1);return false}imAdd(data);imBar();imSeenDraw();return true}catch(e){sl.remove();imSys('Upload did not go through. Try again.',1);return false}}
-async function imVoice(){if(!IM.u||!(await imOffOk('Record it now?')))return;const box=document.querySelector('#imc .imin');if(!box||box.querySelector('.imrec'))return;if(!navigator.mediaDevices||!window.MediaRecorder){imSys('This browser can’t record voice messages.',1);return}
+async function imVoice(){if(!IM.u||!(await imOffOk('Record it now?',IM.vm===IM.u?'vm':'voice')))return;const box=document.querySelector('#imc .imin');if(!box||box.querySelector('.imrec'))return;if(!navigator.mediaDevices||!window.MediaRecorder){imSys('This browser can’t record voice messages.',1);return}
  let rec=null,st=null,keep=false,tick=0,raf=0,ac=null,an=null,buf=null,t0=Date.now(),lv=0,cols=[],off=0,last=performance.now();
  const bar=document.createElement('div');bar.className='imrec';bar.innerHTML='<button class="rx" type="button" aria-label="Throw away">'+HXI.dl+'</button><span class="rd"></span><span class="rt">0:00</span><canvas></canvas><button class="rs" type="button" aria-label="Send voice message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>';box.append(bar);
  const cv=bar.querySelector('canvas'),tm=bar.querySelector('.rt');
@@ -2716,7 +2833,7 @@ async function imVoice(){if(!IM.u||!(await imOffOk('Record it now?')))return;con
  const mt=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg'].find(t=>MediaRecorder.isTypeSupported(t))||'';rec=new MediaRecorder(st,mt?{mimeType:mt}:{});const ch=[];
  rec.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
  rec.onstop=()=>{const blob=new Blob(ch,{type:(rec.mimeType||mt||'audio/webm').split(';')[0]}),long=Date.now()-t0>=700&&blob.size>=500;done();if(!keep)return;if(!long){imSys('That recording was too short.',1);return}
-  if(blob.size>3*1048576){imSys('That recording is too big.',1);return}const ty=blob.type||'audio/webm',ext=/mp4|aac/.test(ty)?'m4a':/ogg/.test(ty)?'ogg':'webm';imSendMedia(ME.id+'/'+imUid()+'.'+ext,blob,ext==='m4a'?'audio/mp4':ty,null,'voice message')};
+  if(blob.size>3*1048576){imSys('That recording is too big.',1);return}const ty=blob.type||'audio/webm',ext=/mp4|aac/.test(ty)?'m4a':/ogg/.test(ty)?'ogg':'webm';{const vm=IM.vm===IM.u;IM.vm=null;imSendMedia(ME.id+'/'+imUid()+'.'+ext,blob,ext==='m4a'?'audio/mp4':ty,vm?{body:'(voicemail)'}:null,vm?'voicemail':'voice message')}};
  t0=Date.now();rec.start(250);
  try{ac=new(window.AudioContext||window.webkitAudioContext)();const src=ac.createMediaStreamSource(st);an=ac.createAnalyser();an.fftSize=512;buf=new Uint8Array(an.fftSize);src.connect(an)}catch(e){}
  tick=setInterval(()=>{const q=Math.floor((Date.now()-t0)/1000);tm.textContent=Math.floor(q/60)+':'+String(q%60).padStart(2,'0');if(q>=180)stop(true)},250);
@@ -2726,7 +2843,7 @@ async function imVoice(){if(!IM.u||!(await imOffOk('Record it now?')))return;con
   const g=cv.getContext('2d');if(!g)return;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);g.strokeStyle=getComputedStyle(cv).color;g.lineCap='round';g.lineWidth=3;
   for(let i=0;i<cols.length;i++){const x=W-(cols.length-1-i)*GAP-off-2;if(x<0||x>W)continue;const hh=1+cols[i]*(H-6);g.globalAlpha=x<20?x/20:.9;g.beginPath();g.moveTo(x,H/2-hh/2);g.lineTo(x,H/2+hh/2);g.stroke()}};
  raf=requestAnimationFrame(draw)}
-async function imVideo(){if(!IM.u||!(await imOffOk('Record it now?')))return;if(!navigator.mediaDevices||!window.MediaRecorder){imSys('This browser can’t record video messages.',1);return}
+async function imVideo(){if(!IM.u||!(await imOffOk('Record it now?','voice')))return;if(!navigator.mediaDevices||!window.MediaRecorder){imSys('This browser can’t record video messages.',1);return}
  const to=(IM.p&&IM.p.sn)||'them',ov=document.createElement('div');ov.id='vrec';imMp(ov);
  ov.innerHTML='<video class="vl" muted playsinline autoplay></video><video class="vt" playsinline loop hidden></video><div class="vcd" hidden></div><div class="vtop"><button class="vx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="vtm">0:00 / 0:30</span><button class="vf" aria-label="Flip camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a8 8 0 0114-3l2 2M20 15a8 8 0 01-14 3l-2-2"/><path d="M20 4v4h-4M4 20v-4h4"/></svg></button></div><div class="vbot"><button class="vrb" aria-label="Record"><i></i></button></div><div class="vtake" hidden><button class="vre">Retake</button><button class="vsd"></button></div>';
  document.body.append(ov);requestAnimationFrame(()=>ov.classList.add('on'));
@@ -2745,7 +2862,7 @@ async function imVideo(){if(!IM.u||!(await imOffOk('Record it now?')))return;if(
  q('.vf').onclick=()=>{if(cd||(rec&&rec.state==='recording'))return;face=face==='user'?'environment':'user';live()};q('.vre').onclick=live;
  q('.vsd').onclick=async()=>{if(!take)return;if(take.size>48*1048576){toast('Too big, try a shorter one');return}const b=q('.vsd');b.disabled=true;b.textContent='Sending…';const ty=take.type||'video/webm',ok=await imSendMedia(ME.id+'/'+imUid()+'.vid',take,/mp4/.test(ty)?'video/mp4':'video/webm',{once:false},'video message');if(ok)close();else{b.disabled=false;b.textContent='Send to '+to}};
  live()}
-async function imShared(){if(!IM.u)return;if(pcSt(IM.u,IM.p||{})==='off'&&imOffUsed()){imBar();toast(((IM.p&&IM.p.sn)||'They')+' is offline. You already sent your 1 message.');return}const ov=document.createElement('div');ov.id='hxf';imMp(ov);ov.innerHTML='<div class="hxbg"></div><div class="fws"><b>From Shared stuff</b><div class="shg"><p class="shm">Loading…</p></div><div class="shb"><button class="no">Cancel</button><button class="ok" disabled>Send</button></div></div>';
+async function imShared(){if(!IM.u)return;if(pcSt(IM.u,IM.p||{})==='off'&&imOffUsed('msg')){imBar();toast(((IM.p&&IM.p.sn)||'They')+' is offline. You already sent your 1 message.');return}const ov=document.createElement('div');ov.id='hxf';imMp(ov);ov.innerHTML='<div class="hxbg"></div><div class="fws"><b>From Shared stuff</b><div class="shg"><p class="shm">Loading…</p></div><div class="shb"><button class="no">Cancel</button><button class="ok" disabled>Send</button></div></div>';
  document.body.append(ov);requestAnimationFrame(()=>ov.classList.add('on'));const cl=()=>{ov.classList.remove('on');setTimeout(()=>ov.remove(),200)};ov.querySelector('.hxbg').onclick=cl;ov.querySelector('.no').onclick=cl;
  let L=[],sel=null;try{const{data}=await sb.storage.from('media').list(ME.id+'/files',{limit:500,sortBy:{column:'created_at',order:'desc'}});L=(data||[]).filter(f=>f.name&&f.id).map(f=>{const mt=(f.metadata&&f.metadata.mimetype)||'';return{n:f.name.replace(/^[a-z0-9]{6,12}-/,''),path:ME.id+'/files/'+f.name,mt,pic:/^image\//.test(mt),pdf:/pdf/.test(mt)}}).filter(f=>f.pic||f.pdf)}catch(e){}
  const g=ov.querySelector('.shg'),ok=ov.querySelector('.ok');if(!L.length){g.innerHTML='<p class="shm">No photos or PDFs in your Shared stuff yet. Upload some there first.</p>';return}g.innerHTML='';
@@ -2917,22 +3034,66 @@ function blogNew(foc){if(BG.tab!=='about'){BG.tab='about';bgDraw();blogFill()}co
 $('bgX').onclick=blogClose;
 /* Activity tab: everyone's blog entries + articles, newest first ("x posted on their blog!") */
 let actDirty=true;
-async function actLoad(){setTimeout(artWarm,1200);const L=$('actL');picUrl(ME.avatar).then(x=>{if(x){$('actMe').style.backgroundImage='url("'+x.replace(/["\\]/g,encodeURIComponent)+'")';$('actWi').style.backgroundImage=$('actMe').style.backgroundImage}});
- if(!actDirty&&L.children.length)return;actDirty=false;if(!L.children.length)L.innerHTML='<div class="none" style="padding:16px">Loading&hellip;</div>';
- const [bp,ar]=await Promise.all([sb.from('blog_posts').select('id,uid,title,body,image,created_at').order('created_at',{ascending:false}).limit(40),sb.from('articles').select('id,uid,title,subtitle,cover,words,published_at').eq('status','live').or('expires_at.is.null,expires_at.gt.'+new Date().toISOString()).eq('kind','article').order('published_at',{ascending:false}).limit(30)]);
- const B=(bp&&bp.data)||[],A=(ar&&ar.data)||[];const ids=[...new Set(B.map(x=>x.uid).concat(A.map(x=>x.uid)))];const prof=new Map();if(ids.length){try{const{data}=await sb.from('profiles').select('id,sn,avatar').in('id',ids);(data||[]).forEach(p=>prof.set(p.id,p))}catch(e){}}
- let cnt={},kud={};if(B.length){try{const bi=B.map(x=>x.id);const[c,k]=await Promise.all([sb.from('blog_comments').select('post_id').in('post_id',bi),sb.from('blog_likes').select('post_id').in('post_id',bi)]);(c.data||[]).forEach(x=>cnt[x.post_id]=(cnt[x.post_id]||0)+1);(k.data||[]).forEach(x=>kud[x.post_id]=(kud[x.post_id]||0)+1)}catch(e){}}
- const items=[...B.map(r=>({k:'blog',id:r.id,u:r.uid,at:r.created_at,t:r.title||'',x:String(r.body||'').replace(/<\/?[biu]>/gi,'').replace(/\s+/g,' ').slice(0,220),pic:r.image,f:(kud[r.id]||0)+' Kudos \u00b7 '+(cnt[r.id]||0)+' Comment'+(cnt[r.id]===1?'':'s')})),...A.map(r=>({k:'article',id:r.id,u:r.uid,at:r.published_at,t:r.title||'',x:r.subtitle||'',pic:r.cover,f:Math.max(1,Math.round((r.words||0)/238))+' min read'}))].sort((a,b)=>new Date(b.at)-new Date(a.at)).slice(0,50);
- if(!items.length){L.innerHTML='<div class="none" style="padding:16px">Nothing posted yet</div>';return}
- L.innerHTML=items.map(i=>{const p=prof.get(i.u)||{};return '<div class="acti" role="button" data-k="'+i.k+'" data-id="'+esc(i.id)+'" data-u="'+esc(i.u)+'" data-n="'+esc(p.sn||'')+'"><i class="av" role="button" aria-label="'+esc((p.sn||'someone')+(i.k==='blog'?'’s blog':'’s profile'))+'" data-pic="'+esc(p.avatar||'')+'"></i><div class="ab"><div class="aw"><b>'+esc(p.sn||'someone')+'</b> '+(i.k==='blog'?'posted on their blog!':'published an article!')+' <time>\u00b7 '+ago(i.at)+'</time></div>'+(i.t?'<h4>'+esc(i.t)+'</h4>':'')+(i.x?'<p>'+esc(i.x)+'</p>':'')+(i.pic?'<div class="apic" data-pic="'+esc(i.pic)+'"></div>':'')+'<div class="af">'+esc(i.f)+'</div></div></div>'}).join('');
- pcPics(L);L.querySelectorAll('.acti').forEach(el=>el.onclick=ev=>{if(ev.target.closest('.av')){if(el.dataset.k==='blog')blogOpen(el.dataset.u);else readOpen('@'+encodeURIComponent(el.dataset.n||''));return}if(el.dataset.k==='article')openArt(el.dataset.id);else blogOpen(el.dataset.u,el.dataset.id)})}
-$('actMe').onclick=()=>pcOpen(ME.id);$('actW').onclick=()=>blogOpen(ME.id,'new');
+/* Activity: the computer's activity page (away://blogs, feedFill) copied 1:1: blue "activity everyone's lately" bar (home / my page / write one),
+   newest / most comments / mine, a card per blog entry (picture, name, where they live, online, Last Entry + friends, Send Message / Add to friends
+   or My page / New entry, its photo, title, mood, the whole entry, N comments that open the comments right there) and profile comments in between */
+let ACTS='new';
+async function actLoad(){setTimeout(artWarm,1200);const L=$('actL');picUrl(ME.avatar).then(x=>{if(x)$('actMe').style.backgroundImage='url("'+x.replace(/["\\]/g,encodeURIComponent)+'")'});
+ if(!actDirty&&L.children.length)return;actDirty=false;if(!L.children.length)L.innerHTML='<div class="mspc msnon"><small>loading\u2026</small></div>';
+ $('actT').querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.s===ACTS));
+ const me=String(ME.id);let posts=[],cnt={},pcs=[],fr=new Map();
+ try{const[r,r2,f]=await Promise.all([sb.from('blog_posts').select('id,uid,title,body,image,mood,created_at').order('created_at',{ascending:false}).limit(30),sb.from('profile_comments').select('id,owner,author,body,created_at').order('created_at',{ascending:false}).limit(30),sb.from('friendships').select('requester,addressee,status').or('requester.eq.'+me+',addressee.eq.'+me)]);
+  posts=r.data||[];pcs=r2.data||[];(f.data||[]).forEach(x=>{const o=String(x.requester)===me?String(x.addressee):String(x.requester);fr.set(o,x.status==='accepted'?'friend':String(x.requester)===me?'sent':'got')});
+  const ids=posts.map(p=>p.id);if(ids.length){const c=await sb.from('blog_comments').select('post_id').in('post_id',ids);(c.data||[]).forEach(x=>cnt[x.post_id]=(cnt[x.post_id]||0)+1)}}catch(e){L.innerHTML='<div class="mspc msnon"><small>can\'t load right now</small></div>';return}
+ if(ACTS==='talk')pcs=[];else if(ACTS==='mine')pcs=pcs.filter(c=>String(c.author)===me||String(c.owner)===me);
+ if(ACTS==='mine')posts=posts.filter(p=>String(p.uid)===me);else if(ACTS==='talk')posts=posts.slice().sort((a,b)=>((cnt[b.id]||0)-(cnt[a.id]||0))||(new Date(b.created_at)-new Date(a.created_at)));
+ const uids=[...new Set(posts.map(p=>p.uid).concat(pcs.map(c=>c.author),pcs.map(c=>c.owner)))],prof=new Map(),nf={};
+ if(uids.length){try{const{data}=await sb.from('profiles').select('id,sn,avatar,location,last_seen,away_on').in('id',uids);(data||[]).forEach(p=>prof.set(String(p.id),p))}catch(e){}
+  await Promise.all([...new Set(posts.map(p=>String(p.uid)))].map(u=>sb.rpc('friend_count',{p_uid:u}).then(r=>{nf[u]=r&&typeof r.data==='number'?r.data:+(r&&r.data)||0},()=>{nf[u]=0})))}
+ if(!posts.length&&!pcs.length){L.innerHTML='<div class="mspc msnon"><h3>'+(ACTS==='mine'?'nothing from you yet':'no entries yet')+'</h3><p>'+(ACTS==='mine'?'write one and it shows up here.':'when anyone writes a blog entry it shows up here.')+'</p></div>';return}
+ const e=esc,pad=x=>String(x).padStart(2,'0'),bon=u=>{const p=prof.get(String(u))||{},st=pcSt(u,{last_seen:p.last_seen,away_on:p.away_on});return st==='away'?'<span class="bon aw"><i></i>Away</span>':st==='dnd'?'<span class="bon dn"><i></i>Do not disturb</span>':st==='on'?'<span class="bon"><i></i>Online Now!</span>':'<span class="bon off"><i></i>Offline</span>'};
+ const card=p=>{const pr=prof.get(String(p.uid))||{},sn=pr.sn||'someone',mine=String(p.uid)===me,f=mine?'me':fr.get(String(p.uid))||'',d=new Date(p.created_at),body=String(p.body||'').trim(),n=cnt[p.id]||0;
+  return '<div class="mspc" data-pid="'+e(p.id)+'" data-u="'+e(p.uid)+'" data-sn="'+e(sn)+'"><div class="mspin"><div class="msphd"><span class="mspav bfpic" data-pic="'+e(pr.avatar||'')+'"></span><div class="mspwho"><a class="bfname">'+e(sn)+'</a><span class="msploc">'+(pr.location?e(pr.location):'&nbsp;')+'</span>'+bon(p.uid)+'</div>'
+   +'<div class="mspmeta"><span>Last Entry:</span><b>'+pad(d.getMonth()+1)+'/'+pad(d.getDate())+'/'+d.getFullYear()+'</b><b>'+(nf[String(p.uid)]||0)+' friend'+(nf[String(p.uid)]===1?'':'s')+'</b></div></div>'
+   +(p.image?'<div class="mspph"><img class="bfthumb" data-src="'+e(p.image)+'" alt=""></div>':'')
+   +'<div class="mspact">'+(mine?'<a data-a="page"><i class="mi-pg"></i>My page</a><a data-a="new"><i class="mi-ad"></i>New entry</a>':'<a data-a="dm"><i class="mi-ms"></i>Send Message</a>'+(f==='friend'?'<span class="mspok"><i class="mi-ok"></i>Friends</span>':f==='sent'?'<span class="mspok"><i class="mi-ok"></i>Request sent</span>':'<a data-a="add"><i class="mi-ad"></i>'+(f==='got'?'Accept friend':'Add to friends')+'</a>'))+'</div>'
+   +'<div class="mspcap"'+(p.title?'':' data-nt="1"')+'>'+(p.title?'<a class="bftitle">'+e(p.title)+'</a>':'')+(p.mood?'<span class="mspmood">current mood: '+e(p.mood)+'</span>':'')
+   +(body?'<p class="mspfull">'+e(body).replace(/&lt;(\/?)([biu])&gt;/gi,'<$1$2>').replace(/\n/g,'<br>')+'</p>':'')
+   +'<div class="mspft"><a class="bfmore bfc2">'+n+' comment'+(n===1?'':'s')+'</a></div></div></div></div>'};
+ const pcm=c=>{const a=(prof.get(String(c.author))||{}).sn||'someone',o=(prof.get(String(c.owner))||{}).sn||'someone',d=new Date(c.created_at);return '<div class="mspc mspcm"><div class="mspin"><div class="mspcmh"><span><b data-u="'+e(c.author)+'">'+e(a)+'</b> left a comment on <b data-u="'+e(c.owner)+'">'+e(o)+'</b>&#39;s profile:</span><small>'+d.toLocaleDateString(undefined,{month:'short',day:'numeric'})+' '+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+'</small></div><p class="mspcmb">'+e(String(c.body).slice(0,300))+'</p></div></div>'};
+ /* profile comments go in by time, between the entries (the computer does the same) */
+ let h='',pi=0;const P=pcs.slice();posts.forEach(p=>{if(ACTS!=='talk')while(P.length&&new Date(P[0].created_at)>new Date(p.created_at))h+=pcm(P.shift());h+=card(p)});P.forEach(c=>h+=pcm(c));L.innerHTML=h;
+ pcPics(L);L.querySelectorAll('img.bfthumb[data-src]').forEach(async im=>{const x=await picUrl(im.dataset.src);if(x)im.src=x});
+ L.querySelectorAll('.mspcm b[data-u]').forEach(b=>b.onclick=()=>blogOpen(b.dataset.u));
+ L.querySelectorAll('.mspc[data-pid]').forEach(el=>{const u=el.dataset.u,id=el.dataset.pid;
+  el.querySelectorAll('.bfname,.mspav').forEach(x=>x.onclick=()=>blogOpen(u));
+  el.querySelectorAll('.bftitle,.bfthumb').forEach(x=>x.onclick=()=>blogOpen(u,id));
+  el.querySelector('.bfmore').onclick=()=>actCm(el,id);
+  el.querySelectorAll('[data-a]').forEach(a=>a.onclick=async()=>{const k=a.dataset.a;if(k==='page')blogOpen(ME.id);else if(k==='new')blogOpen(ME.id,'new');else if(k==='dm')imOpen(u);
+   else if(k==='add'){if(a.dataset.busy)return;a.dataset.busy=1;const got=a.textContent.indexOf('Accept')>=0;const{error}=got?await sb.from('friendships').update({status:'accepted'}).eq('requester',u).eq('addressee',ME.id):await sb.from('friendships').insert({addressee:u});delete a.dataset.busy;if(error){toast('That didn\u2019t go through');return}toast(got?'You\u2019re friends now':'Friend request sent');actDirty=true;actLoad()}})})}
+/* the comments open right under the entry, same as the computer (feedCm) */
+async function actCm(card,pid,keep){let box=card.querySelector('.mspcm');if(box&&!keep){box.remove();return}
+ if(!box){box=document.createElement('div');box.className='mspcm blog';card.querySelector('.mspcap').append(box)}
+ const me=String(ME.id),dt=t=>new Date(t).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'}),tm=t=>new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+ let C=[],owner='';try{const[a,b]=await Promise.all([sb.from('blog_comments').select('id,uid,body,created_at,parent_id').eq('post_id',pid).order('created_at'),sb.from('blog_posts').select('uid').eq('id',pid).maybeSingle()]);C=a.data||[];owner=String((b.data||{}).uid||'')}catch(e){box.innerHTML='<small>couldn\u2019t load comments</small>';return}
+ const who={};const ids=[...new Set(C.map(c=>c.uid))];if(ids.length){try{const{data}=await sb.from('profiles').select('id,sn,avatar').in('id',ids);(data||[]).forEach(p=>who[p.id]={sn:p.sn,av:p.avatar})}catch(e){}}
+ const byId={};C.forEach(c=>byId[c.id]=c);const root=c=>{let r=c,g=0;while(r.parent_id&&byId[r.parent_id]&&g++<20)r=byId[r.parent_id];return r},tops=C.filter(c=>!c.parent_id||!byId[c.parent_id]);
+ const one=(c,rep)=>{const w=who[c.uid]||{sn:'someone'},canDel=String(c.uid)===me||owner===me,to=rep&&c.parent_id&&byId[c.parent_id]&&byId[c.parent_id].parent_id?(who[byId[c.parent_id].uid]||{}).sn:'';return '<div class="bc'+(rep?' bcrep':'')+'" data-c="'+c.id+'" data-sn="'+esc(w.sn)+'"><span class="bcpic" data-pic="'+esc(w.av||'')+'"></span><div><b>'+esc(w.sn)+'</b>'+(to?' <small class="bcto">replying to '+esc(to)+'</small>':'')+' <small>'+dt(c.created_at)+' '+tm(c.created_at)+'</small><p>'+esc(c.body)+'</p><div class="bcacts"><a class="bcrp">Reply</a>'+(canDel?' \u00b7 <a class="bcdel">delete</a>':'')+'</div></div></div>'};
+ box.innerHTML='<div class="bgl"><div class="bcms" style="display:block">'+tops.map(t=>{const R=C.filter(c=>c!==t&&c.parent_id&&root(c)===t);return one(t)+(R.length?'<div class="bthr open" data-t="'+t.id+'"><div class="bthrl">'+R.map(c=>one(c,1)).join('')+'</div></div>':'')}).join('')+'<div class="bcnew"><textarea maxlength="1000" placeholder="Add a comment..."></textarea><button>Post Comment</button></div></div></div>';
+ pcPics(box);const a0=card.querySelector('.bfmore');if(a0)a0.textContent=C.length+' comment'+(C.length===1?'':'s');
+ const again=()=>{actDirty=true;actCm(card,pid,true)};
+ box.querySelector('.bcnew button').onclick=async ev=>{const ta=ev.target.previousElementSibling,t=ta.value.trim();if(!t)return;ev.target.disabled=true;const{error}=await sb.from('blog_comments').insert({post_id:+pid,body:t});if(error){ev.target.disabled=false;toast('Couldn\u2019t post that');return}again()};
+ box.querySelectorAll('.bcrp').forEach(a=>a.onclick=()=>{const c=a.closest('.bc');box.querySelectorAll('.bcrpbox').forEach(x=>x.remove());const bx=document.createElement('div');bx.className='bcnew bcrpbox';bx.innerHTML='<textarea maxlength="1000"></textarea><button>Reply</button><a class="bcx">cancel</a>';const ta=bx.querySelector('textarea');ta.placeholder='Reply to '+c.dataset.sn+'...';const thr=c.classList.contains('bcrep')?c.closest('.bthr'):(c.nextElementSibling&&c.nextElementSibling.classList.contains('bthr')?c.nextElementSibling:c);thr.after(bx);ta.focus();bx.querySelector('.bcx').onclick=()=>bx.remove();bx.querySelector('button').onclick=async ev=>{const t=ta.value.trim();if(!t)return;ev.target.disabled=true;const{error}=await sb.from('blog_comments').insert({post_id:+pid,body:t,parent_id:+c.dataset.c});if(error){ev.target.disabled=false;toast('Couldn\u2019t post that');return}again()}});
+ box.querySelectorAll('.bcdel').forEach(a=>a.onclick=async()=>{if(a.dataset.sure!=='1'){a.dataset.sure='1';a.textContent='sure?';return}await sb.from('blog_comments').delete().eq('id',a.closest('.bc').dataset.c);again()})}
+$('actT').querySelectorAll('a').forEach(a=>a.onclick=()=>{if(ACTS===a.dataset.s)return;ACTS=a.dataset.s;actDirty=true;actLoad()});
+document.querySelectorAll('#act [data-an]').forEach(a=>a.onclick=()=>{const k=a.dataset.an;if(k==='home')show('home');else if(k==='me')blogOpen(ME.id);else blogOpen(ME.id,'new')});
+$('actMe').onclick=()=>pcOpen(ME.id);
 /* Read tab: the articles app (our Substack copy) full screen, in your colors */
 /* RDFROM = the screen you were on when something outside Read (Activity, IM...) opened a page in it, so Read's back arrow can take you back there.
    Read never adds browser history entries (the iframe swaps its address in place), so Safari's own back can't land on a blank page */
 let RDFROM=null;
 function readOpen(h){const cur=(document.querySelector('.scr.on')||{}).id;h=h||'home';if(h!=='home'){if(cur&&cur!=='read')RDFROM=cur}else RDFROM=null;show('read');const f=$('rdF');
- if(!f.dataset.on){f.dataset.on=1;const u='../articles/?m=1&in=1&v=ph26#'+h;try{f.contentWindow.location.replace(new URL(u,location.href).href)}catch(e){f.src=u}}
+ if(!f.dataset.on){f.dataset.on=1;const u='../articles/?m=1&in=1&v=ph27#'+h;try{f.contentWindow.location.replace(new URL(u,location.href).href)}catch(e){f.src=u}}
  else if(h!=='home'){try{const w=f.contentWindow;if(w.rdIn)w.rdIn(decodeURIComponent(h));w.location.replace(w.location.href.split('#')[0]+'#'+h)}catch(e){}}}
 function readBack(){const s=RDFROM;RDFROM=null;if(!s)return false;show(s);return true}
 window.readBack=readBack;

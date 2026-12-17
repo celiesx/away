@@ -438,3 +438,9 @@ body.ptrok{overscroll-behavior-y:none}
 .phbox .phx svg.i{width:18px;height:18px}
 .phbox .phn{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 14px);text-align:center;color:#fff;font:500 14px/20px var(--sans);opacity:.85}
 .nimgs img,#rd .nbody img{cursor:zoom-in}
+/* notes can have up to 10 pictures: the computer grid shows 4 with "+N" on the last one (tap any to see them all) */
+.nimgs{position:relative}
+.nimgs.nm img:nth-of-type(n+5){display:none}
+.nimgs .nmore{position:absolute;right:0;bottom:0;width:calc(50% - 2px);height:calc(50% - 2px);display:grid;place-items:center;background:rgba(0,0,0,.45);color:#fff;font:600 26px/1 var(--sans);pointer-events:none}
+body.inaway .nimgs .nmore{display:none}
+body.inaway .nimgs.nm img:nth-of-type(n+5){display:block}

@@ -234,7 +234,7 @@ function postHtml(it) {
   const lab = it.lab ? it.lab : it.by ? '<div class="rs">' + ic('restack') + esc(it.by === ME ? 'You' : nm(it.by)) + ' restacked</div>' : old ? '<div class="rs">' + ic('clock') + 'From the archives</div>' : '';
   return '<div class="postw" style="' + accVars(a.uid) + '">' + lab + '<article class="post" data-id="' + a.id + '" style="' + (lab ? 'padding-top:0;' : '') + '">' +
     '<a class="pav" href="#@' + esc(nm(a.uid)) + '">' + avs(a.uid, 40) + '</a><div class="pb">' +
-    '<div class="ph"><a class="pn" href="#@' + esc(nm(a.uid)) + '">' + esc(nm(a.uid)) + '</a><span class="pd">' + ago(a.published_at) + '</span><span class="sp"></span><button class="pm" data-m title="More">' + ic('more') + '</button></div>' +
+    '<div class="ph"><a class="pn" href="#@' + esc(nm(a.uid)) + '">' + esc(nm(a.uid)) + '</a><span class="pd">' + ago(a.published_at) + (a.kind === 'post' && a.expires_at ? ' \u00b7 <span class="pexp">' + ic('hour') + esc(expLbl(a.expires_at)) + '</span>' : '') + '</span><span class="sp"></span><button class="pm" data-m title="More">' + ic('more') + '</button></div>' +
     (a.kind === 'post' ? noteHtml(a) : '<div class="car"><div class="trk">' + coverCard(a) + '</div><button class="carn prev" hidden>' + ic('chl') + '</button><button class="carn next">' + ic('chr') + '</button></div>') +
     actsHtml(a) + '</div></article></div>';
 }
@@ -260,7 +260,7 @@ document.addEventListener('click', e => { const im = e.target.closest('#rd .nbod
 function noteHtml(a) {
   const d = document.createElement('div'); d.innerHTML = clean(bodyOf(a).html);
   const imgs = $$('img', d).map(i => i.getAttribute('src')).filter(mediaOK), vids = $$('video', d).map(v => v.getAttribute('src') || ($('source', v) || { getAttribute: () => '' }).getAttribute('src')).filter(mediaOK), auds = $$('figure.aud', d).map(f => f.getAttribute('data-src') || ($('audio', f) || { getAttribute: () => '' }).getAttribute('src')).filter(mediaOK); $$('figure', d).forEach(f => f.remove()); $$('img,video,audio', d).forEach(i => i.remove());
-  return '<div class="ntext' + (INAWAY ? ' cl' : '') + '" data-open>' + d.innerHTML + '</div>' + (vids.length ? vids.slice(0, 1).map(u => '<div class="nvid"><video src="' + esc(u) + '" controls playsinline preload="metadata"></video></div>').join('') : '') + (auds.length ? '<div class="nvid na"><audio src="' + esc(auds[0]) + '" controls preload="metadata"></audio></div>' : '') + (imgs.length ? '<div class="nimgs n' + Math.min(imgs.length, 4) + '">' + imgs.slice(0, 4).map(u => '<img src="' + esc(u) + '" alt="" loading="lazy">').join('') + '</div>' : '');
+  return '<div class="ntext' + (INAWAY ? ' cl' : '') + '" data-open>' + d.innerHTML + '</div>' + (vids.length ? vids.slice(0, 1).map(u => '<div class="nvid"><video src="' + esc(u) + '" controls playsinline preload="metadata"></video></div>').join('') : '') + (auds.length ? '<div class="nvid na"><audio src="' + esc(auds[0]) + '" controls preload="metadata"></audio></div>' : '') + (imgs.length ? '<div class="nimgs n' + Math.min(imgs.length, 4) + (imgs.length > 4 ? ' nm' : '') + '">' + imgs.slice(0, 10).map(u => '<img src="' + esc(u) + '" alt="" loading="lazy">').join('') + (imgs.length > 4 ? '<span class="nmore">+' + (Math.min(imgs.length, 10) - 4) + '</span>' : '') + '</div>' : '');
 }
 function coverCard(a) {
   const cv = a.cover && mediaOK(a.cover);
@@ -432,10 +432,13 @@ async function archive() {
   const r = await sb.from('articles').select('id,uid,title,subtitle,cover,words,published_at,expires_at,archived_at').eq('status', 'live').neq('kind', 'post').order('published_at', { ascending: false }).limit(500);
   const arts = (r.data || []).filter(a => !gone(a)); arts.forEach(a => { A[a.id] = Object.assign(A[a.id] || {}, a); });
   mergeC(await counts(arts.map(a => a.id)));
+  /* Discussions = where people are talking right now: articles with replies, the one with the newest reply first */
+  const LASTC = {};
+  if (arts.length) { const q = await sb.from('article_comments').select('article_id,created_at').in('article_id', arts.map(a => a.id)).order('created_at', { ascending: false }).limit(1000); (q.data || []).forEach(c => { if (!LASTC[c.article_id]) LASTC[c.article_id] = c.created_at; }); }
   const draw = () => {
     $$('.tabs button', main).forEach(b => b.classList.toggle('on', b.dataset.t === ARCH));
-    const l = arts.slice(); if (ARCH === 'top') l.sort((x, y) => (CNT.lk[y.id] || 0) - (CNT.lk[x.id] || 0)); if (ARCH === 'talk') l.sort((x, y) => (CNT.cm[y.id] || 0) - (CNT.cm[x.id] || 0));
-    $('#arch').innerHTML = l.length ? l.map(rowHtml).join('') : '<div class="empty"><b>No articles yet</b>Everything anyone posts stays here.</div>';
+    const l = arts.slice(); if (ARCH === 'top') l.sort((x, y) => (CNT.lk[y.id] || 0) - (CNT.lk[x.id] || 0)); let L2 = l; if (ARCH === 'talk') L2 = l.filter(a => LASTC[a.id]).sort((x, y) => new Date(LASTC[y.id]) - new Date(LASTC[x.id]));
+    $('#arch').innerHTML = L2.length ? L2.map(a => ARCH === 'talk' ? rowHtml(a).replace('<div class="am">', '<div class="am"><span class="lastc">' + ic('msg') + 'last reply ' + esc(ago(LASTC[a.id])) + '</span>') : rowHtml(a)).join('') : ARCH === 'talk' ? '<div class="empty"><b>No discussions yet</b>When people reply to an article, it shows up here with the newest reply first.</div>' : '<div class="empty"><b>No articles yet</b>Everything anyone posts stays here.</div>';
     $$('#arch .arow').forEach(e => e.onclick = () => go('p-' + e.dataset.id));
   };
   $$('.tabs button', main).forEach(b => b.onclick = () => { ARCH = b.dataset.t; draw(); });
@@ -470,13 +473,18 @@ async function readPage() {
       const fol = others.filter(a => F.has(a.uid)), pool = fol.length ? fol : others;
       const top = pool.find(a => un(a) && a.cover && mediaOK(a.cover)) || pool.find(a => a.cover && mediaOK(a.cover)) || pool[0];
       h = top ? hero(top) + '<div class="rinh"><h2>Your inbox</h2><button data-all>See all</button></div>' + (pool.filter(a => a !== top).slice(0, 15).map(a => rowHtml(a, un(a))).join('') || empty('All caught up', 'New articles from people you follow land here.')) : empty('Nothing to read yet', 'Articles people write on Away show up here.');
+    } else if (RTAB === 'inbox') {
+      /* See all: the whole inbox (new from people you follow, or everyone while you follow no one), newest first */
+      const fol = others.filter(a => F.has(a.uid)), pool = fol.length ? fol : others;
+      h = '<div class="rinh"><h2>Your inbox</h2><button data-inbk>Back</button></div>' + (pool.map(a => rowHtml(a, un(a))).join('') || empty('All caught up', 'New articles from people you follow land here.'));
     } else if (RTAB === 'latest') h = others.map(a => rowHtml(a, un(a))).join('') || empty('Nothing yet', 'Articles people write on Away show up here.');
     else if (RTAB === 'saved') h = (SAVL || []).map(x => A[x.article_id]).filter(a => a && a.title != null && !gone(a)).map(a => rowHtml(a, false)).join('') || empty('Nothing saved', 'Tap the bookmark on an article to keep it here.');
     else h = (RDL || []).map(x => A[x.article_id]).filter(a => a && a.title != null && !gone(a)).map(a => rowHtml(a, false)).join('') || empty('No history yet', 'Articles you open show up here.');
     box.innerHTML = h;
     $$('.arow, .rhero', box).forEach(e => e.onclick = ev => { if (ev.target.closest('[data-sv]')) return; RDS.set(+e.dataset.id, new Date().toISOString()); $$('.udot', e).forEach(x => x.remove()); go('p-' + e.dataset.id); });
     $$('[data-sv]', box).forEach(b => b.onclick = ev => { ev.stopPropagation(); toggleSave(+b.dataset.sv).then(() => { if (RTAB === 'saved') mySaves().then(draw); }); });
-    const al = $('[data-all]', box); if (al) al.onclick = () => { RTAB = 'latest'; $$('[data-rt]', main).forEach(x => x.classList.toggle('on', x.dataset.rt === 'latest')); draw(); };
+    const al = $('[data-all]', box); if (al) al.onclick = () => { RTAB = 'inbox'; $$('[data-rt]', main).forEach(x => x.classList.remove('on')); draw(); box.scrollIntoView({ block: 'start' }); };
+    const ib = $('[data-inbk]', box); if (ib) ib.onclick = () => { RTAB = 'you'; $$('[data-rt]', main).forEach(x => x.classList.toggle('on', x.dataset.rt === 'you')); draw(); };
   };
   $$('[data-rt]', main).forEach(b => b.onclick = async () => { RTAB = b.dataset.rt; $$('[data-rt]', main).forEach(x => x.classList.toggle('on', x === b)); if (RTAB === 'saved') await mySaves(true); if (RTAB === 'hist') await myReads(true); draw(); });
   draw();
@@ -745,7 +753,7 @@ function notePage(a, at, needC) {
   $$('[data-open]', d).forEach(x => { x.removeAttribute('data-open'); x.classList.remove('cl'); });
   const ib = (k, i, c) => '<button ' + k + (c ? ' class="' + c + '"' : '') + '>' + ic(i) + '<span></span></button>';
   rd.innerHTML = '<div class="rscroll nnp"><div class="nnbar"><button class="phbk" data-x aria-label="Back">' + ic('chl') + '</button><b>Note</b><span></span></div>' +
-    '<div class="nncol"><div class="nnh"><a href="#@' + esc(nm(a.uid)) + '" data-x2>' + avs(a.uid, 40) + '</a><div class="nnw"><a class="nnn" href="#@' + esc(nm(a.uid)) + '" data-x2>' + esc(nm(a.uid)) + '</a><div class="nnd"><span>' + esc(shortD(a.published_at)) + '</span>' + (mine ? '' : '<span class="nnfw" hidden><i>\u00b7</i><button class="nnf" data-rfol>Follow</button></span>') + '</div></div><button class="ib nnm" data-more aria-label="More">' + ic('more') + '</button></div>' +
+    '<div class="nncol"><div class="nnh"><a href="#@' + esc(nm(a.uid)) + '" data-x2>' + avs(a.uid, 40) + '</a><div class="nnw"><a class="nnn" href="#@' + esc(nm(a.uid)) + '" data-x2>' + esc(nm(a.uid)) + '</a><div class="nnd"><span>' + esc(shortD(a.published_at)) + '</span>' + (a.expires_at ? '<i>\u00b7</i><span class="pexp">' + ic('hour') + esc(expLbl(a.expires_at)) + '</span>' : '') + (mine ? '' : '<span class="nnfw" hidden><i>\u00b7</i><button class="nnf" data-rfol>Follow</button></span>') + '</div></div><button class="ib nnm" data-more aria-label="More">' + ic('more') + '</button></div>' +
     '<div class="nnb">' + d.innerHTML + '</div>' +
     '<div class="acts nnacts" data-id="' + id + '">' + ib('data-like', 'heart', CNT.myLk.has(id) ? 'on' : '') + ib('data-cm', 'msg') + ib('data-rs', 'restack', CNT.myRs.has(id) ? 'rsd' : '') + ib('data-sh', 'share') + '</div>' +
     '<div class="nct nnct" data-nct="' + id + '" hidden></div><div class="nnreps" id="cmts"></div></div></div>' +
@@ -952,7 +960,7 @@ function openPostBox() {
   t.oninput = ok; t.addEventListener('paste', e => { const tx = e.clipboardData.getData('text/plain'); if (tx && !e.clipboardData.files.length) { e.preventDefault(); document.execCommand('insertText', false, tx); } });
   const close = () => ov.remove();
   $('[data-x]', ov).onclick = close; ov.onclick = e => { if (e.target === ov) close(); };
-  $('[data-img]', ov).onclick = () => { if (imgs.length >= 4) { toast('Up to 4 pictures'); return; } const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.multiple = true; i.onchange = async () => { for (const f of [...i.files].slice(0, 4 - imgs.length)) { const d = document.createElement('div'); d.className = 'up'; d.textContent = '…'; box.appendChild(d); ok(); try { const u = await window.edUpload(f); imgs.push(u); d.className = ''; d.innerHTML = '<img src="' + esc(u) + '" alt=""><button title="Remove">×</button>'; $('button', d).onclick = () => { imgs.splice(imgs.indexOf(u), 1); d.remove(); ok(); }; } catch (er) { d.remove(); toast('Upload failed'); } ok(); } }; i.click(); };
+  $('[data-img]', ov).onclick = () => { if (imgs.length >= 10) { toast('Up to 10 pictures'); return; } const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.multiple = true; i.onchange = async () => { for (const f of [...i.files].slice(0, 10 - imgs.length)) { const d = document.createElement('div'); d.className = 'up'; d.textContent = '…'; box.appendChild(d); ok(); try { const u = await window.edUpload(f); imgs.push(u); d.className = ''; d.innerHTML = '<img src="' + esc(u) + '" alt=""><button title="Remove">×</button>'; $('button', d).onclick = () => { imgs.splice(imgs.indexOf(u), 1); d.remove(); ok(); }; } catch (er) { d.remove(); toast('Upload failed'); } ok(); } }; i.click(); };
   pb.onclick = async () => {
     pb.disabled = true; pb.textContent = 'Posting…';
     const paras = t.innerText.replace(/\r/g, '').split(/\n{2,}/).map(x => x.trim()).filter(Boolean).map(x => '<p>' + esc(x).replace(/\n/g, '<br>') + '</p>').join('');
@@ -1007,13 +1015,15 @@ function openComposer(from) {
   ov = document.createElement('div'); ov.id = 'pcm';
   ov.innerHTML = '<div class="pct"><button class="pcp" data-x>Cancel</button><span class="sp"></span><button class="pcp" data-dr>Drafts</button><button class="pcp go" data-post hidden>Post</button></div>' +
     '<div class="pcu">' + avs(ME, 32) + '<b>' + esc(nm(ME)) + '</b></div><textarea class="pctx" placeholder="What’s on your mind?" rows="1"></textarea><div class="pci"></div>' +
-    '<div class="pcr"><button data-gal aria-label="Pictures">' + ic('gal') + '</button><button data-cam aria-label="Camera">' + ic('cam') + '</button></div>' +
+    '<div class="pcr"><button data-gal aria-label="Pictures">' + ic('gal') + '</button><button data-cam aria-label="Camera">' + ic('cam') + '</button><button data-exp class="pcexp" aria-label="Keep or disappear">' + ic('hour') + '<span></span></button></div>' +
     '<div class="pctl"><button data-art>' + ic('doc') + '<b>Write an article</b></button><button data-rec>' + ic('vid') + '<b>Record</b></button></div>';
   document.body.appendChild(ov);
   const t = $('.pctx', ov), pb = $('[data-post]', ov), dr = $('[data-dr]', ov), box = $('.pci', ov), imgs = [];
-  let did = from && from.id || null, posted = false;
+  let did = from && from.id || null, posted = false, exp = from && from.exp || 0;
+  const EXPL = { 0: 'Keeps forever', 1: 'Disappears after 1 day', 7: 'Disappears after 1 week' };
+  const expDraw = () => { const b = $('[data-exp]', ov); b.classList.toggle('on', !!exp); $('span', b).textContent = exp ? EXPL[exp] : ''; };
   /* saves itself while you type or add pictures (not only on Cancel), so leaving the box any way keeps the draft */
-  const autosave = () => { clearTimeout(autosave.t); autosave.t = setTimeout(() => { if (posted) return; const has = t.value.trim() || imgs.length; did = did || Date.now(); const l = ndGet().filter(x => x.id !== did); if (has) l.unshift({ id: did, text: t.value, imgs: imgs.slice(), t: Date.now() }); ndSet(l); }, 600); };
+  const autosave = () => { clearTimeout(autosave.t); autosave.t = setTimeout(() => { if (posted) return; const has = t.value.trim() || imgs.length; did = did || Date.now(); const l = ndGet().filter(x => x.id !== did); if (has) l.unshift({ id: did, text: t.value, imgs: imgs.slice(), exp, t: Date.now() }); ndSet(l); }, 600); };
   if (from) { t.value = from.text || ''; (from.imgs || []).forEach(u => addThumb(u)); }
   function addThumb(u) { imgs.push(u); const d = document.createElement('div'); d.innerHTML = '<img src="' + esc(u) + '" alt=""><button aria-label="Remove">×</button>'; box.appendChild(d); $('button', d).onclick = () => { imgs.splice(imgs.indexOf(u), 1); d.remove(); ok(); autosave(); }; if (typeof autosave === 'function' && !addThumb.init) autosave(); }
   const ok = () => { const has = !!(t.value.trim() || imgs.length); pb.hidden = !has; dr.hidden = has; pb.disabled = !!box.querySelector('.up'); t.style.height = 'auto'; t.style.height = Math.min(innerHeight * .4, t.scrollHeight) + 'px'; };
@@ -1023,28 +1033,29 @@ function openComposer(from) {
   const close = () => { if (vv) { vv.removeEventListener('resize', place); vv.removeEventListener('scroll', place); } ov.classList.remove('on'); setTimeout(() => ov.remove(), 250); };
   $('[data-x]', ov).onclick = () => {
     const has = t.value.trim() || imgs.length, l = ndGet().filter(x => x.id !== did);
-    clearTimeout(autosave.t); if (has) { l.unshift({ id: did || Date.now(), text: t.value, imgs: imgs.slice(), t: Date.now() }); toast('Saved to Drafts'); }
+    clearTimeout(autosave.t); if (has) { l.unshift({ id: did || Date.now(), text: t.value, imgs: imgs.slice(), exp, t: Date.now() }); toast('Saved to Drafts'); }
     ndSet(l); close();
   };
   dr.onclick = () => openDrafts(d => { close(); setTimeout(() => openComposer(d), 260); });
-  const pick = cap => { if (imgs.length >= 4) { toast('Up to 4 pictures'); return; } const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; if (cap) i.capture = 'environment'; else i.multiple = true; i.onchange = async () => { for (const f of [...i.files].slice(0, 4 - imgs.length)) { const d = document.createElement('div'); d.className = 'up'; d.textContent = '…'; box.appendChild(d); ok(); try { const u = await window.edUpload(f); d.remove(); addThumb(u); } catch (er) { d.remove(); toast('Upload failed'); } ok(); } }; i.click(); };
+  const pick = cap => { if (imgs.length >= 10) { toast('Up to 10 pictures'); return; } const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; if (cap) i.capture = 'environment'; else i.multiple = true; i.onchange = async () => { for (const f of [...i.files].slice(0, 10 - imgs.length)) { const d = document.createElement('div'); d.className = 'up'; d.textContent = '…'; box.appendChild(d); ok(); try { const u = await window.edUpload(f); d.remove(); addThumb(u); } catch (er) { d.remove(); toast('Upload failed'); } ok(); } }; i.click(); };
+  expDraw(); $('[data-exp]', ov).onclick = () => sheetMenu([0, 1, 7].map(d => ({ i: d === exp ? 'check' : 'hour', t: EXPL[d], fn: () => { exp = d; expDraw(); autosave(); } })), { t: 'Keep this post?', s: 'Pick how long it stays up' });
   $('[data-gal]', ov).onclick = () => pick(false);
   $('[data-cam]', ov).onclick = () => pick(true);
   $('[data-art]', ov).onclick = () => { close(); go('new'); };
   $('[data-rec]', ov).onclick = () => openRecord(() => close());
   pb.onclick = async () => {
     pb.disabled = true; pb.textContent = 'Posting…';
-    const r = await postNote(t.value, imgs.map(u => '<figure><img src="' + esc(u) + '" alt=""></figure>').join(''));
+    const r = await postNote(t.value, imgs.map(u => '<figure><img src="' + esc(u) + '" alt=""></figure>').join(''), exp);
     if (!r) { pb.disabled = false; pb.textContent = 'Post'; return; }
     posted = true; clearTimeout(autosave.t); if (did) ndSet(ndGet().filter(x => x.id !== did));
     close();
   };
   requestAnimationFrame(() => ov.classList.add('on')); setTimeout(() => t.focus(), 60);
 }
-async function postNote(text, extra) {
+async function postNote(text, extra, exp) {
   const paras = String(text || '').replace(/\r/g, '').split(/\n{2,}/).map(x => x.trim()).filter(Boolean).map(x => '<p>' + esc(x).replace(/\n/g, '<br>') + '</p>').join('');
   const html = clean(paras + (extra || '')), words = String(text || '').trim().split(/\s+/).filter(Boolean).length, now = new Date().toISOString();
-  const r = await sb.from('articles').insert({ kind: 'post', status: 'live', title: '', subtitle: '', body: { html }, words, published_at: now, updated_at: now }).select('id').single();
+  const r = await sb.from('articles').insert({ kind: 'post', status: 'live', title: '', subtitle: '', body: { html }, words, published_at: now, updated_at: now, expires_at: exp ? new Date(Date.now() + exp * 864e5).toISOString() : null }).select('id').single();
   if (r.error) { toast('Couldn’t post that'); return false; }
   toast('Posted'); main.dataset.v = ''; if ((location.hash.slice(1) || 'home') === 'home') route(); else setH('home');
   return true;

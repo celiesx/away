@@ -636,3 +636,14 @@
   - Note drafts save themselves while typing / adding pictures (before: only when you pressed Cancel), removed when posted.
   - Expand button gone from the phone reader.
   - OPEN: Activity tab "didn't update ... same as desktop just mobile pushed" — asked what she wants; Read card blog icon vs profile picture; inbox "See all" -> Latest.
+- Dec 17 07:38-07:43 batch (her answers):
+  - Activity tab = the computer's activity page 1:1 (blue "activity everyone's lately" bar with home / my page / write one, newest / most comments / mine, a card per blog entry with picture, name, where they live, online dot, Last Entry + N friends, Send Message / Add to friends or My page / New entry, photo, title, mood, whole entry, N comments that open the comment thread right in the card with Add a comment, profile comments in between). Old phone-only list + "Write a new blog entry" box gone. Tested all 3 tabs + posting a comment.
+  - Read inbox: kept the name; See all now opens the whole inbox (with Back), not Latest.
+  - Archive Discussions = where people are talking now: articles with replies, newest reply first, "last reply 3h".
+  - Help (Settings ?) explains Online / Idle (automatic, not pickable) / Away / Do not disturb / Invisible + the offline sending rule.
+  - Notes: up to 10 photos (phone swipes through all; computer grid shows 4 with "+N").
+  - Notes: Keep or disappear — hourglass button in the post box: Keeps forever / 1 day / 1 week (same choices as articles); feed + Note page show "disappears in 24h". Saved with drafts.
+  - Offline: one of EACH while they're offline: 1 message (text/photo/file), 1 voice message (voice/video), 1 voicemail, 1 forward, each asks first. Note in chat lists what's left. (Before: 1 total, so Message after a voicemail got blocked.)
+  - Call No answer screen: Message / Voicemail (records a voice message labeled Voicemail, same as the computer's '(voicemail)') / Call again / Close.
+  - IM hold menu: the held message lifts out (its spot goes empty), closes in 0.12s, holding another one swaps instantly (old overlay was lingering 0.2s+). Tested with real touch holds.
+  - Blog icon on Read cards: kept (her "keep blog").
