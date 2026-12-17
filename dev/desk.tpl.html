@@ -11926,8 +11926,8 @@ function gLib(B){const G=SITES2.filter(x=>!/youtube/.test(x[2]));B.innerHTML='<d
 function playGame(x){const id='g_'+x[0];if(wins[id]){show(id);return}const go=()=>window.open(x[2],'g_'+x[0],'popup,width=1100,height=760');const w=mkWin(id,x[1],EXT.games,'<div class="gcard"><img src="'+EXT.games+'"><b></b><p>itch won\'t let its games play inside other sites, so this one pops open in its own little window. hit Run game in there.</p><button class="gcgo">Play</button></div>',{x:260+Math.random()*60,y:90,w:380,h:300});w.querySelector('.gcard b').textContent=x[1];w.querySelector('.gcgo').onclick=go}
 
 /* tray overflow: a few icons stay out, the rest live behind the ^ */
-(function(){const BASE=['trMore','callIcons','volPop','clock'],DEF=['trMsg','ntWrap','volIco','wifiIco'];
- const getKeep=()=>{let k=DEF;try{if(window.AWDESK&&Array.isArray(AWDESK.trayKeep))k=AWDESK.trayKeep;else{const j=JSON.parse(localStorage.getItem('trayKeep')||'null');if(Array.isArray(j))k=j}}catch(e){}return new Set([...BASE,...k,'spTray'])};
+(function(){const BASE=['trMore','callIcons','volPop','clock'],DEF=['spTray','trMsg','ntWrap','volIco','wifiIco'];
+ const getKeep=()=>{let k=DEF;try{if(window.AWDESK&&Array.isArray(AWDESK.trayKeep))k=AWDESK.trayKeep;else{const j=JSON.parse(localStorage.getItem('trayKeep')||'null');if(Array.isArray(j))k=j}}catch(e){}let hid=false;try{hid=localStorage.getItem('spTrayHid')==='1'||!!(window.AWDESK&&AWDESK.spTrayHid)}catch(e){}k=k.filter(x=>x!=='spTray');if(!hid)k=['spTray'].concat(k);return new Set([...BASE,...k])};
  let KEEP=getKeep();
  const saveKeep=()=>{const a=[...KEEP].filter(x=>!BASE.includes(x));try{localStorage.setItem('trayKeep',JSON.stringify(a))}catch(e){}try{awDeskPut({trayKeep:a})}catch(e){}};
  const tray=document.querySelector('#bar .tray');if(!tray)return;
@@ -11939,7 +11939,8 @@ function playGame(x){const id='g_'+x[0];if(wins[id]){show(id);return}const go=()
  btn.onclick=e=>{e.stopPropagation();pop.hidden=!pop.hidden;btn.classList.toggle('on',!pop.hidden);btn.textContent=pop.hidden?'▲':'▼';if(!pop.hidden)place()};
  document.addEventListener('pointerdown',e=>{if(pop.hidden||pop.contains(e.target)||btn.contains(e.target))return;pop.hidden=true;btn.classList.remove('on');btn.textContent='▲'},true);
  const menu=(e,inPop)=>{const c=e.target.closest('#trOver>*,#bar .tray>*');if(!c||!c.id||BASE.includes(c.id))return;e.preventDefault();e.stopPropagation();
-  ctxMenu(e.clientX,e.clientY,[inPop?['Show on taskbar',()=>{KEEP.add(c.id);saveKeep();sweep()}]:['Hide behind \u25b2',()=>{KEEP.delete(c.id);saveKeep();sweep()}]])};
+  ctxMenu(e.clientX,e.clientY,[inPop?['Show on taskbar',()=>window.trayKeepSet(c.id,true)]:['Hide behind \u25b2',()=>window.trayKeepSet(c.id,false)]])};
+ window.trayKeepSet=(id,on)=>{on?KEEP.add(id):KEEP.delete(id);if(id==='spTray'){try{localStorage.setItem('spTrayHid',on?'0':'1')}catch(e){}try{awDeskPut({spTrayHid:!on})}catch(e){}}saveKeep();sweep()};window.trayKept=id=>KEEP.has(id);
  pop.addEventListener('contextmenu',e=>menu(e,true));tray.addEventListener('contextmenu',e=>menu(e,false));
  setTimeout(()=>{KEEP=getKeep();sweep()},4000);
  pop.addEventListener('click',()=>setTimeout(()=>{pop.hidden=true;btn.classList.remove('on');btn.textContent='▲'},0));})();
@@ -12115,8 +12116,9 @@ setInterval(()=>{const w=wins.spot;if(!w||!w.classList.contains('mumode')||w._mz
  document.addEventListener('pointerup',()=>{if(!w.classList.contains('mumode'))return;const h=w.offsetHeight;if(h>170&&h<300)w.style.height='170px';else if(h>=300&&h<440)w.style.height=Math.min(440,Math.max(300,(typeof winFloor==='function'?winFloor():innerHeight-40)-w.offsetTop-6))+'px'})},800);
 /* Spotify can live in the tray next to the clock instead of the taskbar */
 function sxTrayMode(){try{return localStorage.getItem('sx.tray')==='1'}catch(e){return false}}
+document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('#w_spot [data-x]');if(!x||typeof SX==='undefined'||!SX.now||!SX.now.on)return;const n=SX.now;try{if(SX.web&&n.dev===SX.webName)SX.web.pause();else sxApi('me/player/pause',{method:'PUT'})}catch(z){}n.pos=sxPos();n.at=Date.now();n.on=false;SX.lk=SX.lk||{};SX.lk.on={v:false,t:Date.now()+2500};setTimeout(()=>{try{sxTray()}catch(z){}},60)},true);
 function sxTrayApply(){const w=wins.spot;if(w&&w._tb)w._tb.style.display=sxTrayMode()?'none':'';sxTray()}
-function sxTrayMenu(e){const on=sxTrayMode();ctxMenu(e.clientX,e.clientY,[[on?'Show in the taskbar':'Keep in the tray',()=>{try{localStorage.setItem('sx.tray',on?'0':'1')}catch(z){}sxTrayApply()}],null,['Close Spotify',()=>{const w=wins.spot;const x=w&&w.querySelector('[data-x]');x&&x.click();setTimeout(sxTray,50)}]])}
+function sxTrayMenu(e){const on=sxTrayMode(),kept=!window.trayKept||window.trayKept('spTray');ctxMenu(e.clientX,e.clientY,[[on?'Show in the taskbar':'Keep in the tray',()=>{try{localStorage.setItem('sx.tray',on?'0':'1')}catch(z){}sxTrayApply()}],[kept?'Hide behind \u25b2':'Show on taskbar',()=>{try{window.trayKeepSet('spTray',!kept)}catch(z){}}],null,['Close Spotify',()=>{const w=wins.spot;const x=w&&w.querySelector('[data-x]');x&&x.click();setTimeout(sxTray,50)}]])}
 setInterval(()=>{if(sxTrayMode())sxTray()},1500);
 /* playing: right here in the website (Spotify Web Playback SDK), falls back to your phone/laptop */
 SX.web=null;SX.webId='';SX.webName='Away Message';
@@ -12312,9 +12314,9 @@ async function folCheck(){if(document.hidden||!FOL.ok||!FOL.ids.size)return;let 
  try{localStorage.setItem('fol.since',now)}catch(z){}}
 setTimeout(async()=>{await folLoad();folCheck()},15000);setInterval(folCheck,300000);
 /* little Spotify icon in the taskbar while Spotify is playing */
-function sxTray(){const play=!!(SX.now&&SX.now.on),keep=sxTrayMode();let b=$('spTray');if(!play&&!keep){b&&b.remove();return}if(!b){const mb=$('musBtn'),anc=$('trMsg')||$('ntWrap');if(!anc&&!mb)return;b=document.createElement('img');b.className='tri';b.id='spTray';b.src=SPOTICO;if(mb&&mb.parentElement&&mb.parentElement.classList.contains('tray'))mb.after(b);else anc.before(b);b.onclick=()=>{const w=wins.spot;if(w&&sxTrayMode()&&!w.classList.contains('hide')&&w.classList.contains('top')){w.classList.add('hide');return}openSpotify()};b.oncontextmenu=e=>{e.preventDefault();e.stopPropagation();sxTrayMenu(e)}}b.title=SX.now.t?'Spotify: '+SX.now.t+' – '+SX.now.a:'Spotify'}
+function sxTray(){let b=$('spTray');if(!b){const mb=$('musBtn'),anc=$('trMsg')||$('ntWrap');if(!anc&&!mb)return;b=document.createElement('img');b.className='tri';b.id='spTray';b.src=SPOTICO;if(mb&&mb.parentElement&&mb.parentElement.classList.contains('tray'))mb.after(b);else anc.before(b);b.onclick=()=>{const w=wins.spot;if(w&&sxTrayMode()&&!w.classList.contains('hide')&&w.classList.contains('top')){w.classList.add('hide');return}openSpotify()};b.oncontextmenu=e=>{e.preventDefault();e.stopPropagation();sxTrayMenu(e)}}b.title=SX.now.t?'Spotify: '+SX.now.t+' – '+SX.now.a:'Spotify'}
 async function sxWatch(){if(document.hidden)return;if(wins.spot&&wins.spot.isConnected)return;if(!await spTok())return;const j=await sxApi('me/player/currently-playing');if(!j||j.err)return;if(!j.item){SX.now.on=false;sxTray();return}const t=sxTrack(j.item)||{};Object.assign(SX.now,{t:t.name,a:t.art,img:t.img,big:t.big,uri:t.uri,len:(t.ms||1)/1000,pos:(j.progress_ms||0)/1000,at:Date.now(),on:sxLk('on',!!j.is_playing),none:false});sxTray()}
-setTimeout(sxWatch,9000);setInterval(sxWatch,60000);
+setTimeout(sxWatch,9000);setInterval(sxWatch,60000);setTimeout(()=>{try{sxTray()}catch(e){}},2500);
 /* last.fm inside the Spotify app: for people without Spotify connected, show what they've been listening to (can't play from it) */
 function lfUser(){try{return (window.MEPROF&&MEPROF.lastfm)||''}catch(e){return ''}}
 function lfKey(){try{const W=sxSW();return (W&&W.AWAY_CONFIG&&W.AWAY_CONFIG.lastfm)||''}catch(e){return ''}}
