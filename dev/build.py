@@ -29,4 +29,5 @@ if len(sys.argv) > 1 and sys.argv[1] == 'deploy':
     i = t.index('<body'); j = t.index('>', i) + 1
     open(os.path.join(D, '..', 'index.html'), 'w').write(t[:j] + '<script>window.DESKBUILD=' + n + '</script>' + g + t[j:])
     open(os.path.join(D, '..', 'app.html'), 'w').write(app.replace('__BUILD__', n))
+    open(os.path.join(D, '..', 'build.txt'), 'w').write(n)
     print('wrote ../index.html and ../app.html, build', n)
