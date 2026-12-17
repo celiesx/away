@@ -583,3 +583,19 @@
 - 21 profile colours no longer flash (starts with your colours, doesn't redraw unless something changed)
 - 22 a/lounge; 23 Edit board (name, about, tags, colour) in the info sheet for boards you made
 - Dec 17 01:02: status sheet: Idle is automatic (10 min without touching), choices are Online / Away / Do not disturb / Invisible like the computer; real pixel moon; selected button + Done readable in dark mode; pull down closes it
+- Dec 17 01:14: pull-down on the status sheet only worked from the handle/title (tested with fake touches from the title only). Now works from anywhere on the sheet; tested with real touch input (CDP touch drag) from handle, title, Away button, Done button, and the old version failing from the buttons.
+- Dec 17 01:15: Do not disturb now shows on your profile dot (red with the bar), on blogs and boards; your own dot reads your own setting right away. Status chip/sheet use the same dots as the profile (no moon).
+### Dec 17 01:13 list (to do)
+- board info: copy the computer's subscribe (★ + N subs), show subscribers, why people under Activity
+- edit board: Profile tag (5 letters + badge) separate from tags, Rules, Private, Delete — like the computer
+- unliking doesn't remove your face from "1 like"
+- emote autocomplete when typing :na (like Discord); emote-only messages big, emotes in text bigger
+- offline pop-up: title order + Send unreadable in dark
+- blogs: like count hard to see on someone else's blog when you liked it
+- call: deafen button, ringing (caller hears ring, they get an incoming call that rings), stop after 20 seconds with no answer
+- blog/profile: tapping their picture or banner opens the picture, not their profile
+- own blog: Cancel on the new entry leaves no way to write again
+- profile Likes box: odd gap when a row has no label
+- loading is slow: check for duplicate loads
+- colours strip: Done shouldn't float over the swatches; scrolling the profile shouldn't close the strip (only Done)
+- emotes editor: each emote shows twice; panel opens on top of the page instead of its own page
