@@ -619,3 +619,7 @@
 - emotes show as pictures inside the message box while typing (IM + boards), like the computer's box; text underneath still sends :name:
 - calls now use the computer's own 1:1 call (am-call channel: ring/accept/offer/answer/hangup), so phone and computer ring each other; tested phone-to-phone with two real browsers: rings, answer, audio both ways, deafen, hang up, 20s no answer
 - ASKED: "comments on blogs you don't have it" — the computer's blog tabs (About/Friends/Photos/Likes/Comments) when opening someone's blog?
+### Dec 17 06:49
+- phone Read cards peek like the computer: card stops 70px short, the next card / small Keep reading card (120px) peeks in — compared side by side with the computer feed
+- a photo in a normal post (note) opens the photo full screen (swipe between the post's photos, swipe down or X to close) instead of the post page; tapping the words still opens the post. Same on the post's own page.
+- Q answered: read time = words / 238 (ours); Substack doesn't publish theirs, write-ups say ~200 wpm

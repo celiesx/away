@@ -238,6 +238,25 @@ function postHtml(it) {
     (a.kind === 'post' ? noteHtml(a) : '<div class="car"><div class="trk">' + coverCard(a) + '</div><button class="carn prev" hidden>' + ic('chl') + '</button><button class="carn next">' + ic('chr') + '</button></div>') +
     actsHtml(a) + '</div></article></div>';
 }
+/* full-screen photos: swipe left/right between them, swipe down or tap X to close */
+function photoBox(L, i) {
+  L = L.filter(Boolean); if (!L.length) return; let k = Math.max(0, Math.min(L.length - 1, i || 0));
+  const o = document.createElement('div'); o.className = 'phbox';
+  o.innerHTML = '<div class="phtr">' + L.map(u => '<div class="phs"><img src="' + esc(u) + '" alt=""></div>').join('') + '</div><button class="phx" aria-label="Close">' + ic('x') + '</button>' + (L.length > 1 ? '<div class="phn"></div>' : '');
+  document.body.appendChild(o); const tr = $('.phtr', o), n = $('.phn', o);
+  const at = (j, anim) => { k = Math.max(0, Math.min(L.length - 1, j)); tr.style.transition = anim === false ? 'none' : ''; tr.style.transform = 'translateX(' + (-k * 100) + '%)'; if (n) n.textContent = (k + 1) + ' / ' + L.length; };
+  at(k, false); requestAnimationFrame(() => o.classList.add('on'));
+  const close = () => { o.classList.remove('on'); setTimeout(() => o.remove(), 200); document.removeEventListener('keydown', key); };
+  const key = e => { if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') at(k + 1); else if (e.key === 'ArrowLeft') at(k - 1); }; document.addEventListener('keydown', key);
+  $('.phx', o).onclick = close;
+  let x0 = null, y0 = 0, dx = 0, dy = 0, ax = null;
+  o.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = dy = 0; ax = null; tr.style.transition = 'none'; }, { passive: true });
+  o.addEventListener('touchmove', e => { if (x0 == null) return; dx = e.touches[0].clientX - x0; dy = e.touches[0].clientY - y0; if (!ax && Math.hypot(dx, dy) > 8) ax = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+    if (ax === 'x') tr.style.transform = 'translateX(calc(' + (-k * 100) + '% + ' + dx + 'px))'; else if (ax === 'y') { tr.style.transform = 'translate(' + (-k * 100) + '%,' + dy + 'px)'; o.style.background = 'rgba(0,0,0,' + Math.max(.3, .95 - Math.abs(dy) / 500) + ')'; } }, { passive: true });
+  o.addEventListener('touchend', () => { if (x0 == null) return; x0 = null; o.style.background = ''; if (ax === 'y' && Math.abs(dy) > 90) return close(); if (ax === 'x' && Math.abs(dx) > 50) at(k + (dx < 0 ? 1 : -1)); else at(k); });
+  o.addEventListener('click', e => { if (e.target === o || e.target.classList.contains('phs')) close(); });
+}
+document.addEventListener('click', e => { const im = e.target.closest('#rd .nbody img'); if (!im) return; e.preventDefault(); const L = $$('img', im.closest('.nbody')); photoBox(L.map(x => x.getAttribute('src')), L.indexOf(im)); });
 function noteHtml(a) {
   const d = document.createElement('div'); d.innerHTML = clean(bodyOf(a).html);
   const imgs = $$('img', d).map(i => i.getAttribute('src')).filter(mediaOK), vids = $$('video', d).map(v => v.getAttribute('src') || ($('source', v) || { getAttribute: () => '' }).getAttribute('src')).filter(mediaOK), auds = $$('figure.aud', d).map(f => f.getAttribute('data-src') || ($('audio', f) || { getAttribute: () => '' }).getAttribute('src')).filter(mediaOK); $$('figure', d).forEach(f => f.remove()); $$('img,video,audio', d).forEach(i => i.remove());
@@ -258,7 +277,7 @@ function wirePost(el) {
   const id = +el.dataset.id, a = A[id];
   wireActs(el, id);
   $('[data-m]', el).onclick = e => { e.stopPropagation(); postMenu(e.currentTarget, a); };
-  if (a.kind === 'post') { $$('[data-open],.nimgs img', el).forEach(x => x.onclick = e => { if (e.target.closest('a[href]')) return; go('p-' + id); });
+  if (a.kind === 'post') { $$('[data-open]', el).forEach(x => x.onclick = e => { if (e.target.closest('a[href]')) return; go('p-' + id); }); { const L = $$('.nimgs img', el); L.forEach((im, i) => im.onclick = e => { e.preventDefault(); e.stopPropagation(); photoBox(L.map(x => x.getAttribute('src')), i); }); }
     const nt = $('.ntext.cl', el); if (nt) requestAnimationFrame(() => { if (nt.scrollHeight > nt.clientHeight + 2) { const b = document.createElement('button'); b.className = 'smore'; b.textContent = 'See more'; b.onclick = e => { e.stopPropagation(); nt.classList.remove('cl'); b.remove(); }; nt.after(b); } });
     return; }
   { const sv = $('[data-sv]', el); if (sv) sv.onclick = e => { e.preventDefault(); e.stopPropagation(); toggleSave(id); }; }

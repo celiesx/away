@@ -51,9 +51,10 @@ body.inaway .nimgs.n1{margin-top:10px}
 .nvid audio{width:100%}
 /* article card: one card fills the width and snaps, so nothing is cut off at the sides */
 body.inaway .car{width:100%;margin-top:10px}
-body.inaway .trk{gap:0;scroll-snap-type:x mandatory;border-radius:12px}
-body.inaway .card{width:100%;height:330px;scroll-snap-align:start;scroll-snap-stop:always;border-radius:12px}
-body.inaway .card.kr{width:100%}
+/* like the computer: the next card (and the small Keep reading card) peeks in on the right */
+body.inaway .trk{gap:10px;scroll-snap-type:x mandatory;scroll-padding:0}
+body.inaway .card{width:calc(100% - 70px);height:330px;scroll-snap-align:start;scroll-snap-stop:always;border-radius:12px}
+body.inaway .card.kr{width:120px}
 body.inaway .pgf{height:330px}
 body.inaway .acts{margin:6px 0 0 -8px;gap:14px}
 body.inaway .acts svg.i{width:22px;height:22px;stroke-width:1.7}
