@@ -613,3 +613,9 @@
 - Home was loading everything twice at start (two starts racing) — fixed; blog posts load alongside the profile
 - colour strip: Done sits in its own header (doesn't float), scrolling your page doesn't close it
 - emotes editor: one picture per emote (the name was being turned into a second picture), full page
+### Dec 17 01:33
+- status icons = the computer's buddy list: green dot online, yellow moon away (same moon), yellow dot idle (automatic), red dot do not disturb, gray invisible
+- blog posts look like the computer's blog (no cards, date bar with line, one wrapped Posted by | Kudos | reactions | Comments | Add Comment line, dashed line between) — compared side by side with the computer page
+- emotes show as pictures inside the message box while typing (IM + boards), like the computer's box; text underneath still sends :name:
+- calls now use the computer's own 1:1 call (am-call channel: ring/accept/offer/answer/hangup), so phone and computer ring each other; tested phone-to-phone with two real browsers: rings, answer, audio both ways, deafen, hang up, 20s no answer
+- ASKED: "comments on blogs you don't have it" — the computer's blog tabs (About/Friends/Photos/Likes/Comments) when opening someone's blog?
