@@ -599,3 +599,17 @@
 - loading is slow: check for duplicate loads
 - colours strip: Done shouldn't float over the swatches; scrolling the profile shouldn't close the strip (only Done)
 - emotes editor: each emote shows twice; panel opens on top of the page instead of its own page
+### Done Dec 17 (01:13 list) — tested with real touch input on a phone-size copy
+- board info copies the computer: tags + edit, about w/ maker's picture, rules, by, ★ N subs · N views, subscriber pictures with + for the full list
+- edit board: Name, About, Rules, Tags, Colour, Profile tag (5 letters + badge), Private, Delete (tap twice)
+- unliking takes your face off "N likes" right away
+- typing :ha in IM / boards brings up matching emotes (tap to put it in); emote-only messages are big with no bubble, emotes in text are text height
+- offline pop-up: title above the message, Send readable in dark
+- blog reaction counts readable when you've reacted
+- call: deafen button, caller hears ringing, the other phone rings with Answer/Decline (if Away is open), no answer after 20s ends it, missed call toast
+- blog picture/banner and profile picture/banner open the picture (swipe down or tap to close)
+- own blog: Cancel leaves a "+ Write a new entry" button
+- Likes box gap fixed when a row has no label
+- Home was loading everything twice at start (two starts racing) — fixed; blog posts load alongside the profile
+- colour strip: Done sits in its own header (doesn't float), scrolling your page doesn't close it
+- emotes editor: one picture per emote (the name was being turned into a second picture), full page

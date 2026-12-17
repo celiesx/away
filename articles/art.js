@@ -314,7 +314,7 @@ function wireActs(root, id) {
   if (sh) sh.onclick = e => { e.stopPropagation(); share(id); };
 }
 function refreshActs(id) {
-  if (PHONE) paintNct(id);
+  if (PHONE) { paintNct(id); paintFaces(id); }
   $$('[data-id="' + id + '"] .acts, .rbot[data-id="' + id + '"]').forEach(box => {
     const lk = $('[data-like]', box), rs = $('[data-rs]', box), cm = $('[data-cm] span', box);
     if (lk) { lk.classList.toggle('on', CNT.myLk.has(id)); $('span', lk).textContent = fmtN(CNT.lk[id] || 0); }
@@ -733,10 +733,15 @@ async function wireEnd(a) {
   if (!box) return;
   const r = await sb.from('article_likes').select('uid,created_at').eq('article_id', id).order('created_at', { ascending: false }).limit(4);
   if (RA !== id) return;
-  const L = (r.data || []).filter(x => P[x.uid]); $('.rfaces', box).innerHTML = L.map(x => avs(x.uid, 32)).join('');
-  const lk = Math.max(CNT.lk[id] || 0, L.length), rs = CNT.rs[id] || 0; box.hidden = !(lk || rs);
-  $('.rlkt', box).textContent = fmtN(lk) + ' like' + (lk === 1 ? '' : 's') + (rs ? ' \u00b7 ' + fmtN(rs) + ' restack' + (rs === 1 ? '' : 's') : '');
+  FACES[id] = (r.data || []).map(x => x.uid); paintFaces(id);
 }
+/* the faces + "N likes" line follows your own like right away (you show up when you like, you're gone when you unlike) */
+const FACES = {};
+function paintFaces(id) { const box = rd && $('[data-rlk="' + id + '"]', rd); if (!box || !FACES[id]) return;
+  let L = FACES[id].filter(u => u !== ME && P[u]); if (CNT.myLk.has(id)) L.unshift(ME); L = L.slice(0, 4);
+  $('.rfaces', box).innerHTML = L.map(u => avs(u, 32)).join('');
+  const lk = CNT.lk[id] || 0, rs = CNT.rs[id] || 0; box.hidden = !(lk || rs);
+  $('.rlkt', box).textContent = fmtN(lk) + ' like' + (lk === 1 ? '' : 's') + (rs ? ' \u00b7 ' + fmtN(rs) + ' restack' + (rs === 1 ? '' : 's') : ''); }
 function paintNct(id) { const e = $('[data-nct="' + id + '"]', rd); if (!e) return; const pl = (n, w, ws) => fmtN(n) + ' ' + (n === 1 ? w : ws), lk = CNT.lk[id] || 0, cm = CNT.cm[id] || 0, rs = CNT.rs[id] || 0;
   e.innerHTML = [pl(lk, 'like', 'likes'), pl(cm, 'reply', 'replies'), pl(rs, 'restack', 'restacks')].map(x => '<span>' + esc(x) + '</span>').join('<i>\u00b7</i>'); }
 function bioHtml(a, left) {
