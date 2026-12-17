@@ -647,3 +647,12 @@
   - Call No answer screen: Message / Voicemail (records a voice message labeled Voicemail, same as the computer's '(voicemail)') / Call again / Close.
   - IM hold menu: the held message lifts out (its spot goes empty), closes in 0.12s, holding another one swaps instantly (old overlay was lingering 0.2s+). Tested with real touch holds.
   - Blog icon on Read cards: kept (her "keep blog").
+- Dec 17 08:01-08:10 (her answers):
+  - Activity tab: PUT BACK the way it was (I rebuilt it as the computer page without asking — wrong). What she meant: same posts, but it didn't update live + no notifications. Now: Activity updates by itself (realtime on blog_posts, articles, blog_comments, blog_likes added to the publication) and refreshes when you come back to the app. Notifications for new blog entries + articles now go to friends too (before: only Read followers). Notes stay followers only. NOT live-tested (sandbox can't reach Supabase realtime).
+  - Calls: a notification "X is calling you" (notify_call RPC, friends only, skipped on DND). The ring is re-sent every 3s so if they open Away from the notification while it's ringing, it rings there. Repeats are ignored (no busy). Tested a callee opening Away 5s into the call: rings, answers, stays live.
+  - Found: the call waited forever on the TURN server request if it hung (ring never sent) — now gives up after 4s.
+  - Default ringtone for everyone = LG Ice Cream 2 "Secret" cut from her video (snd/ring.m4a, 0.6-30.4s, outro cut). Phone + computer. Your own pick still wins; computer now uses your phone pick too.
+  - Opening the site played the ringtone (iPhone ignored muted on the unlock trick) — now it unlocks with a silent blip.
+  - Draft photo bug: the pop-up reader is reused and kept showing the last thing opened (her deleted article draft's photo) until the note loaded. Now it's wiped first.
+  - Keyboard after sending: refocuses the box right in the tap (couldn't reproduce in Chrome; iPhone check needed).
+  - Board info: maker's picture always shows (was only with an about/rules), + "messages disappear after 24 hours unless pinned" like the computer.

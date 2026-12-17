@@ -3212,6 +3212,7 @@ function callInit() {
   callMine = sb.channel('am-call-' + S.uid, { config: { broadcast: { self: false } } });
   const on = (ev, fn) => callMine.on('broadcast', { event: ev }, ({ payload: p }) => { if (p && p.to === S.uid) fire(fn(p)); });
   on('ring', async p => {
+    CALL.seen = CALL.seen || new Set(); if (CALL.seen.has(p.id)) return; CALL.seen.add(p.id);
     const who = profileOf(p.from); if (!who) return;
     if (CALL.st !== 'idle') { callSend(p.from, 'busy', { id: p.id }); return; }
     if (S.dnd) { callSend(p.from, 'decline', { id: p.id, dnd: 1 }); callMissed(p.from, p.why); return; }
@@ -3246,6 +3247,9 @@ async function callStart(to, why) {
   if (!(await callMic())) { callEnd(false, 'nomic'); return false; }
   const me = mine(); callSend(to, 'ring', { why: CALL.why, sn: me ? me.sn : '' });
   callTone(true, true);
+  /* their phone gets a notification, and the ring goes out again every 3s so it still reaches them if they open Away from it */
+  try { sb.rpc('notify_call', { p_to: to }).then(() => {}, () => {}); } catch {}
+  { const id0 = CALL.id; clearInterval(CALL.rr); CALL.rr = setInterval(() => { if (CALL.st !== 'calling' || CALL.id !== id0) { clearInterval(CALL.rr); return; } callSend(to, 'ring', { why: CALL.why, sn: me ? me.sn : '' }); }, 3000); }
   CALL.to = setTimeout(() => { if (CALL.st === 'calling') { callSend(CALL.peer, 'cancel'); callEnd(false, 'noanswer'); } }, 15000);
   return true;
 }
@@ -3259,6 +3263,7 @@ function callDecline() { if (CALL.st !== 'ringing') return; callSend(CALL.peer, 
 function callHang() { if (CALL.st === 'idle') return; callSend(CALL.peer, CALL.st === 'calling' ? 'cancel' : 'hangup'); callEnd(false, 'ended'); }
 function callMute(m) { CALL.muted = m == null ? !CALL.muted : !!m; if (CALL.mic) CALL.mic.getAudioTracks().forEach(t => t.enabled = !CALL.muted); callEmit(); }
 function callEnd(send, why) {
+  clearInterval(CALL.rr);
   if (send && CALL.peer) callSend(CALL.peer, 'hangup');
   clearTimeout(CALL.to); callTone(false);
   try { CALL.pc && CALL.pc.close(); } catch {} try { CALL.mic && CALL.mic.getTracks().forEach(t => t.stop()); } catch {}

@@ -688,6 +688,7 @@ let RA = null;
 async function openReader(id, at) {
   closeMenu();
   if (window.closeEditor) window.closeEditor(true);
+  if (RA !== id && !rd.hidden) rd.innerHTML = '';
   const a = await getArticle(id);
   if (!a) { toast('That article is gone'); if (SOLO) { closeReader(); return; } if (INAWAY) navBack(); else location.hash = BASE; return; }
   if (RA === id && !rd.hidden) { if (at != null) jump(at); return; }
@@ -1139,7 +1140,8 @@ async function boot() {
   if (!P[ME]) { gate('Members only', 'This is only for people on Away.'); return; }
   window.ART = { sb, W, ME, P, PREF, A, ic, esc, toast, go, back: navBack, setH, clean, mediaOK, menu, closeMenu, avs, nm, accVars, accOf, bodyOf, route, refresh: () => { main.dataset.v = ''; route(); } };
   addEventListener('hashchange', route);
-  if (SOLO) window.rdOpen = async id => { RA = null; try { history.replaceState(null, '', '#p-' + id); } catch (e) {} await openReader(+id, null); if (!rd.hidden) { const sc = $('.rscroll', rd); if (sc) sc.scrollTop = 0; window.parent.postMessage({ t: 'artOk' }, location.origin); } };
+  /* the pop-up reader is reused: wipe whatever was open before (it showed an old article draft's picture while the next one loaded) */
+  if (SOLO) window.rdOpen = async id => { RA = null; rd.innerHTML = ''; try { history.replaceState(null, '', '#p-' + id); } catch (e) {} await openReader(+id, null); if (!rd.hidden) { const sc = $('.rscroll', rd); if (sc) sc.scrollTop = 0; window.parent.postMessage({ t: 'artOk' }, location.origin); } };
   /* phone: links inside Read swap the address in place too, and the phone app can reset the back list when it opens a page here */
   if (INAWAY) {
     document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || a.target) return; const h = decodeURIComponent(a.getAttribute('href').slice(1)); if (!h) return; e.preventDefault(); setH(h); });
