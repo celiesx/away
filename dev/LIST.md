@@ -495,3 +495,5 @@
 - Phone profiles: Now playing from Last.fm, copy of desk (profiles.lastfm, every 25 s, skips when invisible or Spotify is playing on the desk, sends it live to others, saves song_title/song_url). Shows art, title (links to Last.fm), artist, "now playing"; otherwise the old saved song.
 - Desk article preview Desktop/Phone toggle: already there since Dec 9 (editor > Preview, top toggle). No change.
 - Read home top-left = Substack-style bookmark in your own color. Default for articles + Read = Substack orange (#ff6719, was crimson for article tints). Each person picks theirs: phone Settings > Text > Read color, same setting (article_prefs.accent) as "Your colour" in the computer's publish sheet (orange added there first). Phone Read no longer uses the profile color.
+
+- Dec 16 17:21 (her kimchi screenshot): blog posts sat see-through on top of a picture background (only patterns were meant to show behind posts). Now when someone uses a picture background, the posts column gets the same white box as About / Find them / Activity (desk + phone blog)
