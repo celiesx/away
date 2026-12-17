@@ -623,3 +623,4 @@
 - phone Read cards peek like the computer: card stops 70px short, the next card / small Keep reading card (120px) peeks in — compared side by side with the computer feed
 - a photo in a normal post (note) opens the photo full screen (swipe between the post's photos, swipe down or X to close) instead of the post page; tapping the words still opens the post. Same on the post's own page.
 - Q answered: read time = words / 238 (ours); Substack doesn't publish theirs, write-ups say ~200 wpm
+- Dec 17 06:54: weather big card stuck half-open again on her phone (Safari only; 10 tap sequences in Chrome never got stuck). Swapped the clip-path-on-blur animation for move+scale, hard hide whenever not fully open (touch, scroll, every 1.5s, app hidden), forced Safari repaint after hide.
