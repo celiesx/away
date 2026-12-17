@@ -437,3 +437,4 @@ body.mph #rd .cmts{padding-bottom:96px}
 /* note page counts line (IMG_4405) */
 body.mph .nct{display:flex;gap:8px;align-items:center;font:13px/18px var(--sans);color:var(--mut);padding:12px 0;margin-top:12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 body.mph .nct i{font-style:normal}
+body.mph .rcov{display:block;width:calc(100% + 40px);max-width:none;margin:4px -20px 22px;height:auto}

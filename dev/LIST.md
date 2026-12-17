@@ -514,3 +514,4 @@
   - Like/comment/restack/share is now a floating pill like Substack, not a full-width bar.
   - Note page: "N likes · N replies · N restacks" line under the note.
   - Sizes measured from her photos (text widths at 402 wide).
+  - Article top on the phone also shows the cover picture edge to edge under the writer line (like her IMG_4420), unless the picture is already in the article.
