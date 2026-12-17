@@ -25,6 +25,7 @@ const I = {
   arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
   chr: '<path d="m9 18 6-6-6-6"/>', chl: '<path d="m15 18-6-6 6-6"/>', chd: '<path d="m6 9 6 6 6-6"/>',
   mark: '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',
+  pulse: '<path d="M2 12h5l2.2-6 4.3 13 2.6-7H22"/>',
   book: '<path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1V19c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6.5V20"/>',
   sort: '<path d="M7 4v16M3.5 7.5 7 4l3.5 3.5M17 20V4M13.5 16.5 17 20l3.5-3.5"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -65,8 +66,13 @@ if (PHONE) document.body.classList.add('mph');
 const INAWAY = PHONE && !SOLO && /[?&]in=1/.test(location.search) && window.parent !== window;
 if (INAWAY) { document.body.classList.add('inaway'); const c = (/[?&]c=([0-9a-f]{6})(?:&|#|$)/i.exec(location.search) || [])[1]; if (c) document.documentElement.style.setProperty('--org', '#' + c); const bk = document.querySelector('#nav a.back'); if (bk) bk.addEventListener('click', e => { e.preventDefault(); try { window.parent.postMessage({ t: 'artHome' }, location.origin); } catch (x) {} }); }
 /* on the phone, Read and the article window follow the phone's Appearance setting (dark when Away's own page is dark) */
-if (PHONE && window.parent !== window) { const dk = () => { let on = false; try { on = window.parent.document.body.classList.contains('th-dark'); } catch (e) {} // your own Text & Background color wins on the article page itself (it is your reading setting); dark mode covers the rest
-  const r = document.getElementById('rd'); if (on && window.__rdLight && (SOLO || (r && !r.hidden))) on = false; document.body.classList.toggle('dk', on); }; dk(); try { new MutationObserver(dk).observe(window.parent.document.body, { attributes: true, attributeFilter: ['class'] }); } catch (e) {} try { new MutationObserver(dk).observe(document.getElementById('rd'), { attributes: true, attributeFilter: ['hidden'] }); } catch (e) {} }
+if (PHONE && window.parent !== window) { const dk = window.__dk = () => { let on = false; try { on = window.parent.document.body.classList.contains('th-dark'); } catch (e) {} // your own Text & Background color wins on the article page itself (it is your reading setting); dark mode covers the rest
+  const r = document.getElementById('rd'); if (on && window.__rdLight && (SOLO || (r && !r.hidden))) on = false;
+  /* Settings > Text > Read color > Read background: Match (follow Appearance), Light, Dark or your own colour */
+  let rb = ''; try { rb = (JSON.parse(localStorage.getItem('m.set') || '{}').rbg) || ''; } catch (e) {}
+  const own = /^#[0-9a-f]{6}$/i.test(rb); if (rb === 'light') on = false; else if (rb === 'dark') on = true; else if (own) { const n = parseInt(rb.slice(1), 16); on = (.299 * (n >> 16 & 255) + .587 * (n >> 8 & 255) + .114 * (n & 255)) / 255 < .5; }
+  if (own) { document.body.style.setProperty('--bg', rb); document.documentElement.style.background = rb; } else { document.body.style.removeProperty('--bg'); document.documentElement.style.background = ''; }
+  document.body.classList.toggle('dk', on); }; dk(); try { new MutationObserver(dk).observe(window.parent.document.body, { attributes: true, attributeFilter: ['class'] }); } catch (e) {} try { new MutationObserver(dk).observe(document.getElementById('rd'), { attributes: true, attributeFilter: ['hidden'] }); } catch (e) {} }
 let ME = null, P = {}, PREF = {}, BASE = 'home';
 const A = {};   // article cache by id
 
@@ -115,7 +121,7 @@ function blocksEl(a, limit) {
 }
 
 /* ---------- data ---------- */
-const COLS = 'id,uid,kind,title,subtitle,cover,body,byline,status,expires_at,words,created_at,updated_at,published_at';
+const COLS = 'id,uid,kind,title,subtitle,cover,body,byline,status,expires_at,words,created_at,updated_at,published_at,archived_at';
 async function counts(ids) {
   const o = { lk: {}, myLk: new Set(), cm: {}, rs: {}, myRs: new Set() }; if (!ids.length) return o;
   const [l, c, r] = await Promise.all([
@@ -139,7 +145,7 @@ async function toggleSave(id) {
   if (r.error) { on ? SAV.add(id) : SAV.delete(id); paintSave(id); toast('Couldn\u2019t save that'); return; }
   SAVL = null; toast(on ? 'Removed from Saved' : 'Saved');
 }
-function markRead(a) { if (!a || a.uid === ME || a.kind === 'post' || a.status !== 'live') return; const t = new Date().toISOString(); RDS.set(a.id, t); RDL = null; sb.from('article_reads').upsert({ article_id: a.id, read_at: t }, { onConflict: 'uid,article_id' }).then(() => {}, () => {}); }
+function markRead(a) { if (a) $$('.arow[data-id="' + a.id + '"] .udot').forEach(x => x.remove()); if (!a || a.uid === ME || a.kind === 'post' || a.status !== 'live') return; const t = new Date().toISOString(); RDS.set(a.id, t); RDL = null; sb.from('article_reads').upsert({ article_id: a.id, read_at: t }, { onConflict: 'uid,article_id' }).then(() => {}, () => {}); }
 const mergeC = o => { ['lk', 'cm', 'rs'].forEach(k => Object.assign(CNT[k], o[k])); o.myLk.forEach(x => CNT.myLk.add(x)); o.myRs.forEach(x => CNT.myRs.add(x)); };
 const AP = {};
 function getArticle(id) {
@@ -207,12 +213,12 @@ async function home() {
   const [a, r] = await Promise.all([
     sb.from('articles').select(COLS).eq('status', 'live').order('published_at', { ascending: false }).limit(30).then(x => INAWAY ? mySaves().then(() => x, () => x) : x),
     sb.from('article_restacks').select('article_id,uid,created_at').order('created_at', { ascending: false }).limit(30)]);
-  const arts = (a.data || []).filter(x => !gone(x)); arts.forEach(x => A[x.id] = x);
+  const arts = (a.data || []).filter(x => !gone(x)); arts.forEach(x => A[x.id] = x); const feedArts = arts.filter(x => !shelved(x));
   if (INAWAY) storyRow(arts);
   const rs = (r.data || []).filter(x => x.uid !== ME || true);
   const miss = [...new Set(rs.map(x => x.article_id).filter(id => !A[id]))];
   if (miss.length) { const m = await sb.from('articles').select(COLS).in('id', miss); (m.data || []).filter(x => !gone(x)).forEach(x => A[x.id] = x); }
-  const items = arts.map(x => ({ a: x, t: x.published_at }));
+  const items = feedArts.map(x => ({ a: x, t: x.published_at }));
   rs.forEach(x => { if (A[x.article_id]) items.push({ a: A[x.article_id], t: x.created_at, by: x.uid }); });
   items.sort((p, q) => new Date(q.t) - new Date(p.t));
   if (INAWAY && FEED === 'fol') { const F = await follows(); for (let i = items.length - 1; i >= 0; i--) { const it = items[i]; if (!F.has(it.by || it.a.uid)) items.splice(i, 1); } }
@@ -221,7 +227,7 @@ async function home() {
   if (!items.length) { f.innerHTML = INAWAY && FEED === 'fol' ? '<div class="empty"><b>Nothing from people you follow</b>Posts and articles from people you follow on Away show up here.</div>' : '<div class="empty"><b>Nothing here yet</b>Articles people write show up here.</div>'; side(arts.filter(x => x.kind !== 'post')); return; }
   f.innerHTML = items.map(postHtml).join('');
   $$('.post', f).forEach(wirePost);
-  side(arts.filter(x => x.kind !== 'post'));
+  side(feedArts.filter(x => x.kind !== 'post'));
 }
 function postHtml(it) {
   const a = it.a, old = Date.now() - new Date(a.published_at) > 30 * 864e5;
@@ -356,8 +362,16 @@ function menu(btn, items, sh) {
 function postMenu(btn, a) {
   const it = [{ i: 'link', t: 'Copy link', fn: () => share(a.id) }];
   if (a.kind !== 'post') it.push({ i: 'file', t: 'Save as PDF', fn: () => { go('p-' + a.id); setTimeout(() => window.print(), 700); } });
-  if (a.uid === ME) it.push('-', { i: 'edit', t: 'Edit', fn: () => go('e-' + a.id) }, delItem(a));
+  if (a.uid === ME) it.push('-', { i: 'edit', t: 'Edit', fn: () => go('e-' + a.id) }, { i: 'lib', t: a.archived_at ? 'Take out of archive' : 'Archive', fn: () => shelve(a) }, delItem(a));
   menu(btn, it, { t: 'Options', s: nm(a.uid) + '\u2019s ' + (a.kind === 'post' ? 'note' : 'article') });
+}
+async function shelve(a) {
+  const on = !a.archived_at, v = on ? new Date().toISOString() : null; closeMenu();
+  const r = await sb.from('articles').update({ archived_at: v }).eq('id', a.id).eq('uid', ME);
+  if (r.error) { toast('Couldn\u2019t do that, try again'); return; }
+  a.archived_at = v; if (A[a.id]) A[a.id].archived_at = v;
+  toast(on ? 'Archived. It\u2019s only in the Archive tab now' : 'Back on Home and your profile');
+  main.dataset.v = ''; route();
 }
 function delItem(a) {
   return { i: 'trash', t: 'Delete', red: 1, keep: 1, fn: async b => {
@@ -396,7 +410,7 @@ let ARCH = 'latest';
 async function archive() {
   setNav('archive');
   main.innerHTML = '<div class="col">' + (INAWAY ? phTop('t', 'Archive') : '') + '<div class="top"><div class="htitle">Archive</div><div class="tabs"><button data-t="latest">Latest</button><button data-t="top">Top</button><button data-t="talk">Discussions</button></div></div><div id="arch"><div class="empty">Loading…</div></div></div><aside class="side"></aside>';
-  const r = await sb.from('articles').select('id,uid,title,subtitle,cover,words,published_at,expires_at').eq('status', 'live').neq('kind', 'post').order('published_at', { ascending: false }).limit(500);
+  const r = await sb.from('articles').select('id,uid,title,subtitle,cover,words,published_at,expires_at,archived_at').eq('status', 'live').neq('kind', 'post').order('published_at', { ascending: false }).limit(500);
   const arts = (r.data || []).filter(a => !gone(a)); arts.forEach(a => { A[a.id] = Object.assign(A[a.id] || {}, a); });
   mergeC(await counts(arts.map(a => a.id)));
   const draw = () => {
@@ -422,9 +436,9 @@ async function readPage() {
   setNav('read');
   main.innerHTML = '<div class="col rdp">' + phTop('t', 'Read') + '<div class="rpills">' + [['you', 'For you'], ['latest', 'Latest'], ['saved', 'Saved'], ['hist', 'History']].map(([k, l]) => '<button data-rt="' + k + '" class="' + (RTAB === k ? 'on' : '') + '">' + l + '</button>').join('') + '</div><div id="rdl" class="phw"><div class="empty">Loading\u2026</div></div></div>';
   phWire();
-  const [r] = await Promise.all([sb.from('articles').select('id,uid,kind,title,subtitle,cover,words,status,published_at,expires_at').eq('status', 'live').neq('kind', 'post').order('published_at', { ascending: false }).limit(300), mySaves(), myReads(), follows()]);
+  const [r] = await Promise.all([sb.from('articles').select('id,uid,kind,title,subtitle,cover,words,status,published_at,expires_at,archived_at').eq('status', 'live').neq('kind', 'post').order('published_at', { ascending: false }).limit(300), mySaves(), myReads(), follows()]);
   if (main.dataset.v !== 'read') return;
-  const arts = (r.data || []).filter(a => !gone(a) && a.kind !== 'post'); arts.forEach(a => { A[a.id] = Object.assign(A[a.id] || {}, a); });
+  const arts = (r.data || []).filter(a => !gone(a) && !shelved(a) && a.kind !== 'post'); arts.forEach(a => { A[a.id] = Object.assign(A[a.id] || {}, a); });
   mergeC(await counts(arts.map(a => a.id)));
   const F = FOL || new Set(), others = arts.filter(a => a.uid !== ME), un = a => !RDS.has(a.id);
   const empty = (b, t) => '<div class="empty"><b>' + b + '</b>' + t + '</div>';
@@ -441,7 +455,7 @@ async function readPage() {
     else if (RTAB === 'saved') h = (SAVL || []).map(x => A[x.article_id]).filter(a => a && a.title != null && !gone(a)).map(a => rowHtml(a, false)).join('') || empty('Nothing saved', 'Tap the bookmark on an article to keep it here.');
     else h = (RDL || []).map(x => A[x.article_id]).filter(a => a && a.title != null && !gone(a)).map(a => rowHtml(a, false)).join('') || empty('No history yet', 'Articles you open show up here.');
     box.innerHTML = h;
-    $$('.arow, .rhero', box).forEach(e => e.onclick = ev => { if (ev.target.closest('[data-sv]')) return; go('p-' + e.dataset.id); });
+    $$('.arow, .rhero', box).forEach(e => e.onclick = ev => { if (ev.target.closest('[data-sv]')) return; RDS.set(+e.dataset.id, new Date().toISOString()); $$('.udot', e).forEach(x => x.remove()); go('p-' + e.dataset.id); });
     $$('[data-sv]', box).forEach(b => b.onclick = ev => { ev.stopPropagation(); toggleSave(+b.dataset.sv).then(() => { if (RTAB === 'saved') mySaves().then(draw); }); });
     const al = $('[data-all]', box); if (al) al.onclick = () => { RTAB = 'latest'; $$('[data-rt]', main).forEach(x => x.classList.toggle('on', x.dataset.rt === 'latest')); draw(); };
   };
@@ -449,6 +463,7 @@ async function readPage() {
   draw();
 }
 /* an article set to disappear: gone once its time has passed (only the writer still sees it, marked as disappeared) */
+function shelved(a) { return !!(a && a.archived_at); }
 function gone(a) { return !!(a && a.expires_at && new Date(a.expires_at) <= Date.now()); }
 function expLbl(t) { return new Date(t) <= Date.now() ? 'disappeared' : 'disappears ' + ago2(t); }
 function ago2(t) { const s = (new Date(t) - Date.now()) / 1000; if (s < 3600) return 'in ' + Math.max(1, Math.round(s / 60)) + 'm'; if (s < 86400) return 'in ' + Math.round(s / 3600) + 'h'; return 'in ' + Math.round(s / 86400) + 'd'; }
@@ -458,7 +473,7 @@ async function search() {
   setNav('search');
   main.innerHTML = INAWAY ? '<div class="col"><div class="phtop phs"><button class="phbk" data-bk aria-label="Back">' + ic('chl') + '</button><label class="srch">' + ic('search') + '<input id="sq" placeholder="Search..." autocomplete="off"></label></div><div id="sres"></div></div>' : '<div class="col"><div class="top"><div class="htitle">Search</div><label class="srch">' + ic('search') + '<input id="sq" placeholder="Search articles and writers" autocomplete="off"></label></div><div id="sres"></div></div><aside class="side"></aside>';
   if (INAWAY) phWire();
-  const r = await sb.from('articles').select('id,uid,title,subtitle,cover,words,published_at,expires_at').eq('status', 'live').neq('kind', 'post').order('published_at', { ascending: false }).limit(500);
+  const r = await sb.from('articles').select('id,uid,title,subtitle,cover,words,published_at,expires_at,archived_at').eq('status', 'live').neq('kind', 'post').order('published_at', { ascending: false }).limit(500);
   const arts = (r.data || []).filter(a => !gone(a)); const inp = $('#sq'); inp.focus();
   const draw = () => {
     const q = inp.value.trim().toLowerCase(), out = $('#sres');
@@ -477,7 +492,7 @@ async function writer(u) {
   const p = P[u] || {};
   if (INAWAY) main.innerHTML = '<div class="col wp phw" style="' + accVars(u) + '"><div class="phtop pwt"><button class="phbk" data-bk aria-label="Back">' + ic('chl') + '</button><button class="pwpill" data-pwtop>' + avs(u, 24, 'av pwsq') + '<span>' + esc(nm(u)) + '</span></button><span class="sp"></span><div class="phpill pwrt"><a href="#search" aria-label="Search">' + ic('search') + '</a><button data-pwm aria-label="More">' + ic('more') + '</button></div>' + (u === ME ? '' : '<button class="pwfol" data-fol hidden>Follow</button>') + '</div>' +
     '<div class="whd"><div class="whn"><h1>' + esc(nm(u)) + '</h1><div class="wh2">@' + esc(nm(u)) + '</div><div class="wh2" id="wfol">&nbsp;</div></div>' + avs(u, 72) + '</div>' + (p.bio ? '<div class="wbio">' + esc(String(p.bio).replace(/<[^>]+>/g, '')) + '</div>' : '') +
-    '<div class="wbt">' + (u === ME ? '<button class="btn" data-shw>Share</button><button class="btn g" data-new>Write</button>' : '<button class="btn" data-fol>Follow</button><button class="btn g sq" data-shw aria-label="Share">' + ic('send') + '</button>') + '</div><button class="wrec" id="wrec" hidden></button><div id="wl"><div class="empty">Loading…</div></div></div>';
+    '<div class="wbt">' + (u === ME ? '<button class="btn" data-shw>Share</button><button class="btn g" data-new>Write</button>' : '<button class="btn' + (FOL && FOL.has(u) ? ' g' : '') + '" data-fol' + (FOL ? '' : ' style="visibility:hidden"') + '>' + (FOL && FOL.has(u) ? 'Following' : 'Follow') + '</button><button class="btn g sq" data-shw aria-label="Share">' + ic('send') + '</button>') + '</div><button class="wrec" id="wrec" hidden></button><div id="wl"><div class="empty">Loading…</div></div></div>';
   else main.innerHTML = '<div class="col wp" style="' + accVars(u) + '">' + (p.banner && mediaOK(p.banner) ? '<div class="wban" style="background-image:url(\'' + esc(p.banner) + '\')"></div>' : '') + avs(u, 80, 'av wav') + '<h1>' + esc(nm(u)) + '</h1>' + (p.bio ? '<div class="wbio">' + esc(String(p.bio).replace(/<[^>]+>/g, '')) + '</div>' : '') + (u === ME ? '<button class="btn sm" data-new>' + ic('edit') + 'Write</button>' : '') + '<div id="wl"><div class="empty">Loading…</div></div></div><aside class="side"></aside>';
   const nb = $('[data-new]', main); if (nb) nb.onclick = () => go('new');
   if (INAWAY) { phWire(); const sw = $('[data-shw]', main); if (sw) sw.onclick = async () => { const l = location.origin + location.pathname + '#@' + encodeURIComponent(nm(u)); if (navigator.share) { try { await navigator.share({ title: nm(u), url: l }); } catch (e) {} return; } try { await navigator.clipboard.writeText(l); toast('Link copied'); } catch (e) {} }; }
@@ -521,15 +536,20 @@ async function phWriter(u, pv) {
   const bio = $('.phw .wbio', main);
   if (bio) { bio.classList.add('cl'); requestAnimationFrame(() => { if (bio.scrollHeight > bio.clientHeight + 2) { const b = document.createElement('button'); b.className = 'smore wsm'; b.textContent = 'See more'; b.onclick = () => { bio.classList.remove('cl'); b.remove(); }; bio.after(b); } }); }
   box.insertAdjacentHTML('beforebegin', '<div class="tabs wtabs"><button data-w="act">Activity</button><button data-w="posts">Posts</button><button data-w="rep">Replies</button><button data-w="likes">Likes</button></div>');
+  const qa = sb.from('articles').select(COLS).eq('uid', u).order('updated_at', { ascending: false }).limit(300);
+  qa.then(r0 => { if (WU !== u || !box.isConnected || box.dataset.full) return; const l0 = (r0.data || []).filter(a => a.status === 'live' && !gone(a) && !shelved(a)); l0.forEach(a => { A[a.id] = Object.assign(A[a.id] || {}, a); });
+    $$('.wtabs button', main).forEach(b => b.classList.toggle('on', b.dataset.w === WTAB));
+    if (WTAB === 'act' && l0.length) { box.innerHTML = l0.map(a => a.kind === 'post' ? postHtml({ a, t: a.published_at }) : pwArt(a)).join(''); $$('.post', box).forEach(wirePost); $$('.wart', box).forEach(e => { wireActs(e, +e.dataset.id); e.onclick = ev => { if (ev.target.closest('.acts,a[href],button')) return; go('p-' + e.dataset.id); }; }); }
+    else if (WTAB === 'posts' && l0.length) { box.innerHTML = l0.filter(a => a.kind !== 'post').map(a => rowHtml(a)).join(''); $$('.arow[data-id]', box).forEach(e => e.onclick = () => go('p-' + e.dataset.id)); } }).catch(() => {});
   const [ar, rr, cr, lr] = await Promise.all([
-    sb.from('articles').select(COLS).eq('uid', u).order('updated_at', { ascending: false }).limit(300),
+    qa,
     sb.from('article_restacks').select('article_id,uid,created_at').eq('uid', u).order('created_at', { ascending: false }).limit(100),
     sb.from('article_comments').select('id,article_id,uid,body,created_at,parent_id').eq('uid', u).order('created_at', { ascending: false }).limit(100),
     sb.from('article_likes').select('article_id,uid,created_at').eq('uid', u).order('created_at', { ascending: false }).limit(100)]);
   const mine = (ar.data || []).filter(a => u === ME || (a.status === 'live' && !gone(a))); mine.forEach(a => { A[a.id] = Object.assign(A[a.id] || {}, a); });
   const need = [...new Set([...(rr.data || []), ...(cr.data || []), ...(lr.data || [])].map(x => x.article_id).filter(id => !A[id] || !A[id].kind))];
   if (need.length) { const m = await sb.from('articles').select(COLS).in('id', need); (m.data || []).forEach(x => A[x.id] = Object.assign(A[x.id] || {}, x)); }
-  const ok = a => a && a.status === 'live' && !gone(a);
+  const ok = a => a && a.status === 'live' && !gone(a) && !shelved(a);
   const live = mine.filter(ok), dr = mine.filter(a => a.status !== 'live' && a.kind !== 'post');
   const actI = live.map(a => ({ a, t: a.published_at })); (rr.data || []).forEach(x => { if (ok(A[x.article_id])) actI.push({ a: A[x.article_id], t: x.created_at, by: x.uid }); }); actI.sort((p, q) => new Date(q.t) - new Date(p.t));
   const likeI = (lr.data || []).filter(x => ok(A[x.article_id])).map(x => ({ a: A[x.article_id], t: x.created_at }));
@@ -547,7 +567,7 @@ async function phWriter(u, pv) {
     if (WTAB === 'posts') { const arts = live.filter(a => a.kind !== 'post'); if (PSORT === 'top') arts.sort((x, y) => (CNT.lk[y.id] || 0) - (CNT.lk[x.id] || 0)); h = '<button class="pwsort" data-sort>' + (PSORT === 'top' ? 'Top' : 'Latest') + ic('chd') + '</button>' + (arts.length ? arts.map(a => rowHtml(a, u !== ME && new Date(a.published_at) > pv)).join('') : none('No articles yet', who + ' published an article yet.')) + (dr.length ? '<div class="lbl" style="margin-top:20px">Drafts (only you see these)</div>' + dr.map(a => '<div class="arow phr" data-e="' + a.id + '"><div class="ab"><div class="at"><h3>' + esc(a.title || 'Untitled') + '</h3><div class="am"><span>Draft · edited ' + esc(ago(a.updated_at)) + '</span></div></div></div></div>').join('') : ''); }
     if (WTAB === 'rep') h = reps.length ? reps.map(c => pwRep(u, c, PC[c.parent_id], CL[c.id] || 0, myCL.has(c.id))).join('') : none('No replies yet', who + ' replied to anything yet.');
     if (WTAB === 'likes') h = likeI.length ? likeI.map(it => postHtml(Object.assign({ lab: '<div class="rs rsl">' + ic('heart') + esc(u === ME ? 'You' : nm(u)) + ' liked</div>' }, it))).join('') : none('No likes yet', who + ' liked anything yet.');
-    box.innerHTML = h;
+    box.innerHTML = h; box.dataset.full = '1';
     $$('.post', box).forEach(wirePost);
     $$('.arow[data-id]', box).forEach(e => e.onclick = () => go('p-' + e.dataset.id));
     $$('.arow[data-e]', box).forEach(e => e.onclick = () => go('e-' + e.dataset.e));
@@ -577,6 +597,7 @@ async function pwHead(u) {
   const link = location.origin + location.pathname + '#@' + encodeURIComponent(nm(u));
   const mb = $('[data-pwm]', main);
   if (mb) mb.onclick = () => sheetMenu([{ i: 'link', t: 'Copy link', fn: async () => { try { await navigator.clipboard.writeText(link); toast('Link copied'); } catch (e) {} } }].concat(u === ME ? [{ i: 'edit', t: 'Write an article', fn: () => go('new') }, { i: 'doc', t: 'Drafts', fn: () => openDrafts() }] : []), { t: nm(u), s: '@' + nm(u) });
+  { const fb0 = $$('[data-fol]', main); if (fb0.length) { const F = await follows(); fb0.forEach(fb => { fb.textContent = F.has(u) ? 'Following' : 'Follow'; fb.classList.toggle('g', F.has(u)); fb.style.visibility = ''; }); } }
   const [fr, gr] = await Promise.all([
     sb.from('follows').select('follower', { count: 'exact', head: true }).eq('followee', u),
     sb.from('follows').select('followee').eq('follower', u).limit(200)]);
@@ -600,9 +621,10 @@ async function pwHead(u) {
 }
 
 /* ---------- activity ---------- */
+let AKIND = 'all';
 async function activity() {
   setNav('activity');
-  main.innerHTML = '<div class="col">' + (INAWAY ? phTop('t', 'Activity') : '') + '<div class="top"><div class="htitle">Activity</div></div><div id="act"><div class="empty">Loading…</div></div></div><aside class="side"></aside>';
+  main.innerHTML = '<div class="col">' + (INAWAY ? phTop('t', 'Activity') + '<div class="rpills apills">' + [['all', 'All'], ['rep', 'Replies'], ['rs', 'Restacks']].map(([k, l]) => '<button data-ak="' + k + '" class="' + (AKIND === k ? 'on' : '') + '">' + l + '</button>').join('') + '</div>' : '') + '<div class="top"><div class="htitle">Activity</div></div><div id="act"><div class="empty">Loading…</div></div></div><aside class="side"></aside>';
   const mine = await sb.from('articles').select('id,title').eq('uid', ME).limit(500);
   const ids = (mine.data || []).map(a => a.id), T = {}; (mine.data || []).forEach(a => T[a.id] = a.title);
   const myC = await sb.from('article_comments').select('id,article_id').eq('uid', ME).limit(500);
@@ -613,16 +635,18 @@ async function activity() {
     ids.length ? sb.from('article_restacks').select('article_id,uid,created_at').in('article_id', ids).neq('uid', ME).order('created_at', { ascending: false }).limit(60) : { data: [] },
     cids.length ? sb.from('article_comments').select('id,article_id,uid,body,created_at,parent_id').in('parent_id', cids).neq('uid', ME).order('created_at', { ascending: false }).limit(60) : { data: [] }]);
   const ev = [];
-  (l.data || []).forEach(x => ev.push({ t: x.created_at, u: x.uid, a: x.article_id, s: 'liked <b>' + esc(T[x.article_id] || 'your article') + '</b>' }));
-  (r.data || []).forEach(x => ev.push({ t: x.created_at, u: x.uid, a: x.article_id, s: 'restacked <b>' + esc(T[x.article_id] || 'your article') + '</b>' }));
+  (l.data || []).forEach(x => ev.push({ k: 'lk', t: x.created_at, u: x.uid, a: x.article_id, s: 'liked <b>' + esc(T[x.article_id] || 'your article') + '</b>' }));
+  (r.data || []).forEach(x => ev.push({ k: 'rs', t: x.created_at, u: x.uid, a: x.article_id, s: 'restacked <b>' + esc(T[x.article_id] || 'your article') + '</b>' }));
   const seen = new Set();
-  (rep.data || []).forEach(x => { seen.add(x.id); ev.push({ t: x.created_at, u: x.uid, a: x.article_id, s: 'replied to your comment', q: x.body }); });
-  (c.data || []).forEach(x => { if (!seen.has(x.id)) ev.push({ t: x.created_at, u: x.uid, a: x.article_id, s: 'commented on <b>' + esc(T[x.article_id] || 'your article') + '</b>', q: x.body }); });
+  (rep.data || []).forEach(x => { seen.add(x.id); ev.push({ k: 'rep', t: x.created_at, u: x.uid, a: x.article_id, s: 'replied to your comment', q: x.body }); });
+  (c.data || []).forEach(x => { if (!seen.has(x.id)) ev.push({ k: 'rep', t: x.created_at, u: x.uid, a: x.article_id, s: 'commented on <b>' + esc(T[x.article_id] || 'your article') + '</b>', q: x.body }); });
   ev.sort((p, q) => new Date(q.t) - new Date(p.t));
   try { localStorage.setItem('art.seen.' + ME, String(Date.now())); } catch (e) {}
   const dot = $('#nav a[data-go="activity"] .dot'); if (dot) dot.remove();
-  $('#act').innerHTML = ev.length ? ev.map(e => '<div class="nrow" data-go="p-' + e.a + '">' + avs(e.u, 40) + '<div class="nt"><b>' + esc(nm(e.u)) + '</b> ' + e.s + (e.q ? '<span class="nq">' + esc(e.q.length > 160 ? e.q.slice(0, 157) + '…' : e.q) + '</span>' : '') + '<small>' + ago(e.t) + '</small></div></div>').join('') : '<div class="empty"><b>Nothing yet</b>Likes, comments and restacks on your articles show up here.</div>';
-  $$('#act [data-go]').forEach(e => e.onclick = () => go(e.dataset.go));
+  const drawAct = () => { const L = INAWAY && AKIND !== 'all' ? ev.filter(e => e.k === AKIND) : ev;
+  $('#act').innerHTML = L.length ? L.map(e => '<div class="nrow" data-go="p-' + e.a + '">' + avs(e.u, 40) + '<div class="nt"><b>' + esc(nm(e.u)) + '</b> ' + e.s + (e.q ? '<span class="nq">' + esc(e.q.length > 160 ? e.q.slice(0, 157) + '…' : e.q) + '</span>' : '') + '<small>' + ago(e.t) + '</small></div></div>').join('') : (INAWAY ? '<div class="aempty">' + ic('pulse') + '<b>No activity yet</b><span>' + (AKIND === 'rep' ? 'Comments and replies will appear here.' : AKIND === 'rs' ? 'Restacks will appear here.' : 'Likes, comments, and replies will appear here.') + '</span></div>' : '<div class="empty"><b>Nothing yet</b>Likes, comments and restacks on your articles show up here.</div>');
+  $$('#act [data-go]').forEach(e => e.onclick = () => go(e.dataset.go)); };
+  drawAct(); $$('[data-ak]', main).forEach(b => b.onclick = () => { AKIND = b.dataset.ak; $$('[data-ak]', main).forEach(x => x.classList.toggle('on', x === b)); drawAct(); });
 }
 async function actDot() {
   let s = 0; try { s = +localStorage.getItem('art.seen.' + ME) || 0; } catch (e) {}
@@ -656,7 +680,7 @@ async function openReader(id, at) {
     '<hr class="rhr">' + (PHONE && a.cover && mediaOK(a.cover) && !(d.innerHTML || '').includes(a.cover) ? '<img class="rcov" src="' + esc(a.cover) + '" alt="">' : '') + '<div class="abody">' + d.innerHTML + '</div>' +
     (b.notes && b.notes.length ? '<div class="fns"><ol>' + b.notes.map((n, i) => '<li id="fn' + (i + 1) + '">' + clean(n) + '</li>').join('') + '</ol></div>' : '') +
     (pr.footer && pr.footer.html ? '<div class="rfoot abody">' + clean(pr.footer.html) + '</div>' : '') +
-    (PHONE ? endHtml(a) : '<div class="rbtns"><button class="btn g" data-sh2>' + ic('share') + 'Share</button><button class="btn g" data-gocm>' + ic('msg') + 'Leave a comment</button></div>' +
+    (PHONE ? endHtml(a) + bioHtml(a, 1) : '<div class="rbtns"><button class="btn g" data-sh2>' + ic('share') + 'Share</button><button class="btn g" data-gocm>' + ic('msg') + 'Leave a comment</button></div>' +
     bioHtml(a)) + '</div><div class="cmts" id="cmts"></div></div>') +
     '<div class="rbot" data-id="' + id + '"><div class="in"><button data-like class="' + (CNT.myLk.has(id) ? 'on' : '') + '">' + ic('heart') + '<span>' + fmtN(CNT.lk[id] || 0) + '</span></button><button data-cm>' + ic('msg') + '<span>' + fmtN(CNT.cm[id] || 0) + '</span></button><button data-rs class="' + (CNT.myRs.has(id) ? 'rsd' : '') + '">' + ic('restack') + '<span>' + fmtN(CNT.rs[id] || 0) + '</span></button><button data-sh>' + ic('share') + '</button></div></div>';
   const sc = $('.rscroll', rd), bar = $('.rbar', rd), body = $('.abody', rd);
@@ -700,9 +724,7 @@ function endHtml(a) {
   const lk = CNT.lk[id] || 0, rs = CNT.rs[id] || 0;
   return '<div class="rend">' +
     '<div class="rlk" data-rlk="' + id + '"' + (lk || rs ? '' : ' hidden') + '><span class="rfaces"></span><span class="rlkt">' + fmtN(lk) + ' like' + (lk === 1 ? '' : 's') + (rs ? ' \u00b7 ' + fmtN(rs) + ' restack' + (rs === 1 ? '' : 's') : '') + '</span></div>' +
-    '<div class="rpc"><a class="rpch" href="#@' + esc(nm(a.uid)) + '">' + (pb.av ? '<img src="' + esc(pb.av) + '" alt="">' : '<span class="av"></span>') + '<span><b>' + esc(pb.n) + '</b><small>by ' + esc(nm(a.uid)) + '</small></span></a>' +
-    (pb.bio ? '<p class="rpcd">' + esc(pb.bio.length > 160 ? pb.bio.slice(0, 157) + '\u2026' : pb.bio) + '</p>' : '') +
-    (mine ? '' : '<button class="rpcf" data-rfol>Follow</button>') + '<button class="rpcs" data-sh2>' + ic('share') + 'Share post</button></div></div>';
+    '</div>';
 }
 async function wireEnd(a) {
   const id = a.id, box = $('[data-rlk="' + id + '"]', rd), fb = $('[data-rfol]', rd);
@@ -717,8 +739,9 @@ async function wireEnd(a) {
 }
 function paintNct(id) { const e = $('[data-nct="' + id + '"]', rd); if (!e) return; const pl = (n, w, ws) => fmtN(n) + ' ' + (n === 1 ? w : ws), lk = CNT.lk[id] || 0, cm = CNT.cm[id] || 0, rs = CNT.rs[id] || 0;
   e.innerHTML = [pl(lk, 'like', 'likes'), pl(cm, 'reply', 'replies'), pl(rs, 'restack', 'restacks')].map(x => '<span>' + esc(x) + '</span>').join('<i>\u00b7</i>'); }
-function bioHtml(a) {
+function bioHtml(a, left) {
   const p = P[a.uid] || {}, bio = String(p.bio || '').replace(/<[^>]+>/g, '').trim();
+  if (left) return '<div class="bio bleft"><div class="blrow">' + avs(a.uid, 64, 'av bpic') + '<div class="blc"><a class="bname" href="#@' + esc(nm(a.uid)) + '">' + esc(nm(a.uid)) + '</a><button class="bt" aria-expanded="false"><span>Open Bio</span><i>+</i></button></div></div><div class="bx"><div>' + (bio ? '<p>' + esc(bio) + '</p>' : '') + '<p><a href="#@' + esc(nm(a.uid)) + '">See all of ' + esc(nm(a.uid)) + '\u2019s writing</a></p></div></div></div>';
   return '<div class="bio">' + avs(a.uid, 100, 'av bpic') + '<a class="bname" href="#@' + esc(nm(a.uid)) + '">' + esc(nm(a.uid)) + '</a><div class="bx"><div>' + (bio ? '<p>' + esc(bio) + '</p>' : '') + '<p><a href="#@' + esc(nm(a.uid)) + '">See all of ' + esc(nm(a.uid)) + '\u2019s writing</a></p></div></div><button class="bt" aria-expanded="false"><span>Open Bio</span><i>+</i></button></div>';
 }
 function jump(at, quiet) {
@@ -732,7 +755,7 @@ function closeReader(silent) {
   if (SOLO) { try { window.parent.postMessage({ t: 'artClose' }, location.origin); } catch (e) {} return; }
   if (rd.hidden || rd.classList.contains('rout')) return; RA = null; document.body.style.overflow = '';
   const done = () => { if (RA !== null) return; rd.hidden = true; rd.innerHTML = ''; rd.classList.remove('rout', 'rin'); };
-  if (silent) done(); else { rd.classList.remove('rin'); rd.classList.add('rout'); setTimeout(done, 230); }
+  if (silent || INAWAY) { done(); if (window.__dk) window.__dk(); } else { rd.classList.remove('rin'); rd.classList.add('rout'); setTimeout(done, 230); }
   if (!silent) { if (INAWAY) navBack(); else location.hash = BASE; }
 }
 
@@ -1012,7 +1035,7 @@ async function boot() {
   if (SOLO) { document.title = 'Article'; const pm = /^#p-(\d+)/.exec(location.hash); if (pm) getArticle(+pm[1]).catch(() => {}); }
   const [pr, pf] = await Promise.all([sb.from('profiles').select('id,sn,avatar,bio,banner,theme').limit(1000), sb.from('article_prefs').select('uid,header,footer,accent')]);
   (pr.data || []).forEach(p => P[p.id] = p); (pf.data || []).forEach(x => PREF[x.uid] = x);
-  ownAcc();
+  ownAcc(); follows().catch(() => {});
   if (!P[ME]) { gate('Members only', 'This is only for people on Away.'); return; }
   window.ART = { sb, W, ME, P, PREF, A, ic, esc, toast, go, back: navBack, setH, clean, mediaOK, menu, closeMenu, avs, nm, accVars, accOf, bodyOf, route, refresh: () => { main.dataset.v = ''; route(); } };
   addEventListener('hashchange', route);

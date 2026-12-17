@@ -438,3 +438,21 @@ body.mph #rd .cmts{padding-bottom:96px}
 body.mph .nct{display:flex;gap:8px;align-items:center;font:13px/18px var(--sans);color:var(--mut);padding:12px 0;margin-top:12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 body.mph .nct i{font-style:normal}
 body.mph .rcov{display:block;width:calc(100% + 40px);max-width:none;margin:4px -20px 22px;height:auto}
+/* SAPIENS bio, picture on the left (same Open Bio + as the computer) */
+body.mph .bio.bleft{margin:28px 0 8px;padding:24px 0 0;border-top:1px solid var(--line);display:block;text-align:left}
+body.mph .bio.bleft .blrow{display:flex;align-items:center;gap:16px}
+body.mph .bio.bleft .bpic{width:64px!important;height:64px!important;margin:0;flex:none}
+body.mph .bio.bleft .blc{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0}
+body.mph .bio.bleft .bname{font:20px/26px var(--serif)}
+body.mph .bio.bleft .bt{margin:0;height:34px;padding:0 16px;background:color-mix(in srgb,var(--ink) 7%,var(--bg))}
+body.mph .bio.bleft .bx{max-width:none}
+body.mph .bio.bleft .bx>div{padding-top:18px}
+body.mph .bio.bleft .bx p{font:16px/25px var(--serif)}
+body.mph .rend{border-bottom:0}
+/* Activity like Substack: All / Replies / Restacks, empty state with the pulse line */
+body.inaway .apills{margin-top:6px}
+body.inaway .aempty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:30vh 24px 0;color:var(--pt)}
+body.inaway .aempty svg.i{width:34px;height:34px;stroke-width:1.5;margin-bottom:18px}
+body.inaway .aempty b{font:600 17px/22px var(--sans)}
+body.inaway .aempty span{font:15px/20px var(--sans);color:var(--pt2);margin-top:6px}
+body.mph .rend+.bio.bleft{border-top:0;margin-top:4px;padding-top:6px}

@@ -515,3 +515,70 @@
   - Note page: "N likes · N replies · N restacks" line under the note.
   - Sizes measured from her photos (text widths at 402 wide).
   - Article top on the phone also shows the cover picture edge to edge under the writer line (like her IMG_4420), unless the picture is already in the article.
+
+## Dec 16 23:57 phone batch (13 screenshots + recording of tapping her picture on Home)
+1. Weather card still funny: big ghost "Good Night" behind the weather card, circles cut at the bottom (IMG_4703)
+2. Activity tab top right: profile picture cut off, "rip no banner" (IMG_4704)
+3. Read > Activity looks different from Substack's Activity (All / Replies / Restacks pills, trend + search/avatar pill, "No activity yet" pulse) (IMG_4706)
+4. Q: what is Discussions vs ... / how does something become an Archive
+5. Q: what does the orange dot mean
+6. Opened the article but the orange dot didn't go away
+7. Liked how cute the old bio card was ("like the sapiens for bio") — bring it back; maybe icon on the left, show more, fade
+8. Closing an article flashes white for a second on the phone (dark mode)
+9. Let people subscribe to a board
+10. Profile colours editor: can't get out of it / can't scroll down (IMG_4712)
+11. Profile text too light on light colours — hard to read (IMG_4712, IMG_4720 bottom: Likes / Listening to)
+12. IM on phone: pick a colour for whoever you're talking to (only you see it)
+13. Read/article area should have its own colour setting (she wanted white Read while the app is dark)
+14. Profile: "Follow" shows for a few seconds before it knows you follow them; posts "Loading..." (IMG_4714)
+15. Let people crop / adjust / arrange their pictures (and name them?)
+16. Better way to see/pick colours on the phone
+17. IM tab loading is slow + ugly (green "Loading..." bar over a faded Home) (IMG_4717)
+18. Offline "meow" box (XP Away Message dialog) — make it cute and in the phone theme (IMG_4718)
+19. Emoji codes show as text (":mlem:") on phone (IMG_4719, IMG_4720)
+20. Q: does Call really work, is it like a Discord call
+21. Recording: tapping her picture on Home opens her profile then it shuts by itself, had to tap again ("oop AWKWARDDD")
+22. Boards: she likes "a/" more (vs "/a/")
+23. Boards on phone: can't add tags or edit the board (IMG_4722)
+### Her answers (Dec 17 00:09) — do ALL of it in one go, no check-ins
+- 2: picture is getting cut off, period (Activity avatar) + phone blog banner
+- 3: copy Substack Activity, leave stats out
+- 4: people should be able to archive their own old stuff (Archive action on your own article)
+- 6: she DID open it, dot stayed — fix
+- 7: Sapiens bio mechanics (Open Bio +) but picture on the left
+- 8: white flash happens in light mode too — just fix it
+- 9: board Subscribe on phone; 18: cute phone offline pop-up
+- NEW: phone status: Online / Away / Idle + status + away message, cute phone version
+- 11: NO per-box picking. Automatic: light background -> dark text (like Discord/Reddit), unless they set their own font colour in settings
+- 12: their IM colour goes in SETTINGS (phone)
+- 13: Read colour setting: Match / Light / Dark + pick your own
+- 14: fix the actual loading (not a workaround)
+- 15: reposition (drag) pictures that get cut off, like banners (discussed before)
+- 16/10: colour picker must NOT cover the page — she needs to see the profile while picking, and be able to get out. No bigger swatches.
+- 17: never show the old desktop/AIM style on the phone; fix the IM load
+- 19: emotes show as names everywhere — make them show as emotes everywhere
+- 20: Call on phone = a private call
+- 21: look at the COLOURS in the recording — profile background flickers light/dark while open
+- 22: a/ ; 23: edit board + tags on phone
+### Done Dec 17 (all of the 00:09 list)
+- 1 weather: big card can't stay half-open (forced finish/hide + hides on any touch/scroll if not fully open)
+- 2 Activity picture round + not cut; phone blog shows the banner (blog banner or profile banner, same position as computer)
+- 3 Read > Activity like Substack: All / Replies / Restacks pills, pulse empty state. No stats.
+- 4 Archive your own article (… menu > Archive / Take out of archive): leaves Home, Read and your profile, stays in the Archive tab (articles.archived_at)
+- 6 dot goes away the moment you tap / open
+- 7 SAPIENS bio (Open Bio +) back at the end of articles on the phone, picture on the left; Substack gray pub card removed
+- 8 white flash: Read page switches colour first, reader closes at once
+- 9 Subscribe button + subscriber count + tags in the board info sheet
+- 10/16 colour strip is short (page stays visible above it) with a Done button
+- 11 every profile box picks dark or white text by itself from the colour behind it
+- 12 Settings > Text > Chat look > Their bubbles
+- 13 Settings > Text > Read color > Read background: Match / Light / Dark / Your own
+- 14 Follow/Following known before the profile draws; their articles show as soon as they arrive
+- 15 Move and scale step for profile picture, banner, blog picture, blog banner
+- 17 IM: phone look from the start (no green buddy list), one quick load, loads in the background after Home; faster screen switches
+- 18 offline pop-up: rounded phone card in your theme with a pixel moon
+- NEW status: tap the chip under your name on Home: Online / Idle / Away, status line, away message
+- 19 emotes show as pictures everywhere (statuses, Favorite friends, IM list, profiles...)
+- 20 Call (profile + IM) starts a private voice call (same private voice channel as the computer); invite shows Join call in IM
+- 21 profile colours no longer flash (starts with your colours, doesn't redraw unless something changed)
+- 22 a/lounge; 23 Edit board (name, about, tags, colour) in the info sheet for boards you made
