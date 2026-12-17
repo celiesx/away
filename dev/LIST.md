@@ -582,3 +582,4 @@
 - 20 Call (profile + IM) starts a private voice call (same private voice channel as the computer); invite shows Join call in IM
 - 21 profile colours no longer flash (starts with your colours, doesn't redraw unless something changed)
 - 22 a/lounge; 23 Edit board (name, about, tags, colour) in the info sheet for boards you made
+- Dec 17 01:02: status sheet: Idle is automatic (10 min without touching), choices are Online / Away / Do not disturb / Invisible like the computer; real pixel moon; selected button + Done readable in dark mode; pull down closes it

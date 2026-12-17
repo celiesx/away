@@ -68,18 +68,18 @@ input{font:inherit;color:inherit}
 body.th-dark .hst{background:rgba(255,255,255,.12)}
 .hst span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hst i,.sts .stdot{width:8px;height:8px;flex:none;background:#34c759;image-rendering:pixelated}
-.hst i.idle,.sts .stdot.idle{background:#f0b232}.hst i.away,.sts .stdot.away{background:none;width:10px;height:10px;-webkit-mask:var(--moon) center/contain no-repeat;mask:var(--moon) center/contain no-repeat;background-color:#f0b232}
-:root{--moon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h3v1H2zM1 1h2v1H1zM0 2h2v4H0zM1 6h2v1H1zM2 7h4v-1h1v-1h1v1H7v1H6v1H2z'/%3E%3C/svg%3E")}
+.hst i.idle,.sts .stdot.idle{background:#f0b232}.hst i.dnd,.sts .stdot.dnd{background:#f23f43;border-radius:0}.hst i.invis,.sts .stdot.invis{background:none;box-shadow:inset 0 0 0 2px #8e8e93}.hst i.away,.sts .stdot.away{background:none;width:10px;height:10px;-webkit-mask:var(--moon) center/contain no-repeat;mask:var(--moon) center/contain no-repeat;background-color:#f0b232}
+:root{--moon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath d='M4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM10 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1z'/%3E%3C/svg%3E")}
 .sts{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--card);color:var(--fg);border-radius:22px 22px 0 0;padding:10px 18px calc(var(--safe-b) + 18px);transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.9,.25,1);box-shadow:0 -10px 40px rgba(0,0,0,.15)}
 .sts.on{transform:none}.stsbg{position:fixed;inset:0;z-index:59;background:rgba(0,0,0,.25);opacity:0;transition:opacity .25s}.stsbg.on{opacity:1}
 .sts .hdl{display:block;width:36px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
 .sts h3{margin:0 0 12px;font:600 17px -apple-system,BlinkMacSystemFont,sans-serif;text-align:center}
-.stopts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stopts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stnote{margin:10px 2px 0;font-size:12px;color:var(--sub);text-align:center}
 .stopts button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px 12px;border:0;border-radius:16px;background:rgba(118,118,128,.1);color:var(--fg);font:500 14px -apple-system,BlinkMacSystemFont,sans-serif}
-.stopts button.on{background:var(--ac);color:var(--card)}.stopts .stdot{width:12px;height:12px}.stopts .stdot.away{width:16px;height:16px}
+.stopts button.on{background:var(--fg);color:var(--bg)}.stopts .stdot{width:12px;height:12px}.stopts .stdot.away{width:16px;height:16px}
 .sts label{display:block;margin-top:14px;font-size:13px;color:var(--sub)}
 .sts input{display:block;width:100%;box-sizing:border-box;margin-top:6px;border:0;border-radius:12px;background:rgba(118,118,128,.12);color:var(--fg);padding:11px 12px;font:16px -apple-system,BlinkMacSystemFont,sans-serif}
-.sts .stsave{display:block;width:100%;height:46px;margin-top:16px;border:0;border-radius:14px;background:var(--ac);color:var(--card);font:600 16px -apple-system,BlinkMacSystemFont,sans-serif}
+.sts .stsave{display:block;width:100%;height:46px;margin-top:16px;border:0;border-radius:14px;background:var(--fg);color:var(--bg);font:600 16px -apple-system,BlinkMacSystemFont,sans-serif}
 .hgear{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.7);display:grid;place-items:center;color:#3a3a3c;flex:none}.hgear svg{width:20px;height:20px}body.th-dark .hgear{background:rgba(255,255,255,.12);color:#e5e5ea}
 .hd time{font-size:13px;font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums;background:rgba(255,255,255,.7);padding:4px 10px;border-radius:12px}
 .sec{position:relative;margin:14px 16px 0}
@@ -1241,11 +1241,11 @@ html body .a98t{order:1;background:none;color:var(--fg);justify-content:center;p
 html body .a98x{display:none}
 html body .a98m{display:contents}
 html body .a98m p{order:2;margin:6px 0 2px;color:var(--sub);font-size:15px;line-height:1.4;text-align:center}
-html body .a98px{order:0;align-self:center;width:34px;height:34px;color:var(--ac);flex:none}
+html body .a98px{order:0;align-self:center;width:34px;height:34px;color:#f0b232;flex:none}
 html body .a98in{font:16px -apple-system,BlinkMacSystemFont,sans-serif;padding:10px 12px;border-radius:12px;box-shadow:none;border:0;background:rgba(118,118,128,.12);color:var(--fg);margin-top:8px;order:2;width:100%}
 html body .a98f{order:3;display:flex;flex-direction:row-reverse;gap:10px;padding:16px 0 0}
 html body .a98b{flex:1;min-width:0;height:44px;border-radius:13px;box-shadow:none;border:0;background:rgba(118,118,128,.14);color:var(--fg);font:600 16px -apple-system,BlinkMacSystemFont,sans-serif}
-html body .a98b.def{background:var(--ac);color:var(--card)}
+html body .a98b.def{background:var(--fg);color:var(--bg)}
 /* readable on any profile colours (decided per box, nobody has to pick) */
 .fpx .fpTl{--fpfg:#2e2a26;--fpsub:#6f675e;--fpcard:rgba(255,255,255,.55);--fppanel:rgba(255,255,255,.55);--fpline:rgba(0,0,0,.08);--fpbtn:rgba(0,0,0,.06);color:var(--fpfg)}
 .fpx .fpTd{--fpfg:#f2f3f5;--fpsub:#b5bac1;--fpcard:rgba(255,255,255,.07);--fppanel:rgba(0,0,0,.32);--fpline:rgba(255,255,255,.1);--fpbtn:rgba(255,255,255,.1);color:var(--fpfg)}
@@ -1464,16 +1464,23 @@ function drawLogin(m){mode=m||mode;const b=$('lgMode');
     let x=7;for(const c of sn)x=(x*31+c.charCodeAt(0))>>>0;
     const{error:e2}=await sb.rpc('claim_profile',{p_sn:sn,p_code:code,p_theme:{preset:'dollars',ac:'hsl('+(x%360)+',85%,60%)',bg:'#0b0b0c',fg:'#ecebe3',font:'mono',pat:'none'}});if(e2)throw e2;await route()}
   }catch(e){er.textContent=friendly(e)}finally{go.disabled=false}}}
-function stNow(){let m='on';try{m=localStorage.getItem('am.st')||'on'}catch(e){}if(ME&&ME.away_on)m='away';else if(m==='away')m='on';return m}
-function stChip(){const b=$('hSt');if(!b)return;const m=stNow(),L={on:'Online',idle:'Idle',away:'Away'};b.querySelector('i').className=m==='on'?'':m;const t=(m==='away'&&ME&&ME.away)?ME.away:(ME&&ME.mood)||'';b.querySelector('span').textContent=L[m]+(t?' \u00b7 '+t:'')}
-function stOpen(){let bg=$('stsBg'),sh=$('sts');if(!sh){document.body.insertAdjacentHTML('beforeend','<div class="stsbg" id="stsBg" hidden></div><div class="sts" id="sts" hidden><i class="hdl"></i><h3>Your status</h3><div class="stopts"><button data-m="on"><i class="stdot"></i>Online</button><button data-m="idle"><i class="stdot idle"></i>Idle</button><button data-m="away"><i class="stdot away"></i>Away</button></div><label>Status<input id="stMood" maxlength="60" placeholder="what are you up to?"></label><label id="stAwL">Away message<input id="stAway" maxlength="80" placeholder="gone to sleep, brb..."></label><button class="stsave" id="stSave">Done</button></div>');bg=$('stsBg');sh=$('sts');bg.onclick=()=>stClose()}
+const IDLE={on:false,last:Date.now()};
+function stNow(){let m='on';try{if(localStorage.getItem('am.invis')==='1')m='invis';else if(localStorage.getItem('am.dnd')==='1')m='dnd'}catch(e){}if(ME&&ME.away_on)m='away';return m}
+function stChip(){const b=$('hSt');if(!b)return;const m0=stNow(),m=m0==='on'&&IDLE.on?'idle':m0,L={on:'Online',idle:'Idle',away:'Away',dnd:'Do not disturb',invis:'Invisible'};b.querySelector('i').className=m==='on'?'':m;const t=(m==='away'&&ME&&ME.away)?ME.away:(ME&&ME.mood)||'';b.querySelector('span').textContent=L[m]+(t?' \u00b7 '+t:'')}
+function stOpen(){let bg=$('stsBg'),sh=$('sts');if(!sh){document.body.insertAdjacentHTML('beforeend','<div class="stsbg" id="stsBg" hidden></div><div class="sts" id="sts" hidden><i class="hdl"></i><h3>Your status</h3><div class="stopts"><button data-m="on"><i class="stdot"></i>Online</button><button data-m="away"><i class="stdot away"></i>Away</button><button data-m="dnd"><i class="stdot dnd"></i>Do not disturb</button><button data-m="invis"><i class="stdot invis"></i>Invisible</button></div><p class="stnote">You go idle by yourself when you leave the phone alone for 10 minutes.</p><label>Status<input id="stMood" maxlength="60" placeholder="what are you up to?"></label><label id="stAwL">Away message<input id="stAway" maxlength="80" placeholder="gone to sleep, brb..."></label><button class="stsave" id="stSave">Done</button></div>');bg=$('stsBg');sh=$('sts');bg.onclick=()=>stClose();
+  /* pull it down to close, like every phone sheet */
+  let y0=null,dy=0;sh.addEventListener('touchstart',e=>{if(e.target.closest('input,button'))return;y0=e.touches[0].clientY;dy=0;sh.style.transition='none'},{passive:true});
+  sh.addEventListener('touchmove',e=>{if(y0==null)return;dy=Math.max(0,e.touches[0].clientY-y0);sh.style.transform=dy?'translateY('+dy+'px)':'';if(dy&&e.cancelable)e.preventDefault()},{passive:false});
+  sh.addEventListener('touchend',()=>{if(y0==null)return;y0=null;sh.style.transition='';sh.style.transform='';if(dy>70)stClose()})}
  let m=stNow();const pick=()=>{sh.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('stAwL').hidden=m!=='away'};pick();sh.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{m=b.dataset.m;pick();if(m==='away')setTimeout(()=>$('stAway').focus(),50)});
  $('stMood').value=(ME&&ME.mood)||'';$('stAway').value=(ME&&ME.away)||'';
- $('stSave').onclick=async()=>{const mood=$('stMood').value.trim().slice(0,60),away=$('stAway').value.trim().slice(0,80),on=m==='away';try{localStorage.setItem('am.st',m)}catch(e){}try{presJoin.tr&&presJoin.tr()}catch(e){}
-  const{error}=await sb.from('profiles').update({mood,away,away_on:on}).eq('id',ME.id);if(error){toast('Couldn\u2019t save that right now');return}ME.mood=mood;ME.away=away;ME.away_on=on;if(BX.prof[ME.id])Object.assign(BX.prof[ME.id],{mood,away,away_on:on});stChip();stClose();toast(on?'You\u2019re away':m==='idle'?'You\u2019re idle':'You\u2019re online')};
+ $('stSave').onclick=async()=>{const mood=$('stMood').value.trim().slice(0,60),away=$('stAway').value.trim().slice(0,80),on=m==='away';try{localStorage.setItem('am.dnd',m==='dnd'?'1':'');localStorage.setItem('am.invis',m==='invis'?'1':'');localStorage.removeItem('am.st')}catch(e){}IDLE.on=false;try{presJoin.tr&&presJoin.tr()}catch(e){}
+  const{error}=await sb.from('profiles').update({mood,away,away_on:on}).eq('id',ME.id);if(error){toast('Couldn\u2019t save that right now');return}ME.mood=mood;ME.away=away;ME.away_on=on;if(BX.prof[ME.id])Object.assign(BX.prof[ME.id],{mood,away,away_on:on});stChip();stClose();toast({on:'You\u2019re online',away:'You\u2019re away',dnd:'Do not disturb is on',invis:'You\u2019re invisible'}[m])};
  bg.hidden=sh.hidden=false;requestAnimationFrame(()=>{bg.classList.add('on');sh.classList.add('on')})}
 function stClose(){const bg=$('stsBg'),sh=$('sts');if(!sh)return;bg.classList.remove('on');sh.classList.remove('on');setTimeout(()=>{if(!sh.classList.contains('on'))bg.hidden=sh.hidden=true},300)}
 $('hSt').onclick=e=>{e.stopPropagation();stOpen()};
+['pointerdown','keydown'].forEach(k=>document.addEventListener(k,()=>{IDLE.last=Date.now();if(IDLE.on){IDLE.on=false;try{presJoin.tr&&presJoin.tr()}catch(e){}stChip()}},{passive:true,capture:true}));
+setInterval(()=>{if(!IDLE.on&&!document.hidden&&Date.now()-IDLE.last>600000){IDLE.on=true;try{presJoin.tr&&presJoin.tr()}catch(e){}stChip()}},30000);
 /* private call from the phone: the same private voice channel as the computer (vc-hangout, a room only you two are in), voice only */
 const CALL={ch:null,room:null,peer:null,stream:null,pcs:new Map(),auds:new Map(),ice:null,t0:0,tick:0,muted:false};
 async function callIce(){const base=[{urls:'stun:stun.l.google.com:19302'}];if(CALL.ice)return CALL.ice;try{const g=await sb.auth.getSession(),t=g&&g.data&&g.data.session&&g.data.session.access_token;if(!t)return base;const r=await fetch('https://away-files.celiesx.workers.dev/turn',{method:'POST',headers:{authorization:'Bearer '+t,'content-type':'application/json'},body:'{}'});if(!r.ok)return base;const j=await r.json();let L=j&&j.iceServers;L=Array.isArray(L)?L:(L?[L]:[]);L=L.map(x=>Object.assign({},x,{urls:[].concat(x.urls||[]).filter(u=>!/:53(\?|$)/.test(u))})).filter(x=>x.urls.length);CALL.ice=base.concat(L);return CALL.ice}catch(e){return base}}
@@ -1539,7 +1546,7 @@ async function lfPoll(){if(!C.lastfm||!ME||!ME.lastfm||lfBusy||document.hidden)r
 setInterval(lfPoll,25000);
 let PRES=null;/* who is on right now, desk or phone: the one shared online list both read */
 function presJoin(){if(!ME||presJoin.c)return;let c;try{c=sb.channel('am-presence',{config:{presence:{key:ME.id}}})}catch(e){return}presJoin.c=c;let ok=false;
- const st=()=>{let v='on';try{if(localStorage.getItem('am.invis')==='1')v='invis';else if(localStorage.getItem('am.dnd')==='1')v='dnd';else{const m=localStorage.getItem('am.st');if(m==='idle'||m==='away')v=m}}catch(e){}return v};
+ const st=()=>{let v='on';try{if(localStorage.getItem('am.invis')==='1')v='invis';else if(localStorage.getItem('am.dnd')==='1')v='dnd';else if(IDLE.on)v='idle'}catch(e){}return v};
  const tr=()=>{if(ok&&!document.hidden){const v=st();c.track({t:Date.now(),st:v,np:v==='invis'?null:NP}).catch(()=>{})}};presJoin.tr=tr;
  c.on('presence',{event:'sync'},()=>{const M=new Map(),ps=c.presenceState()||{};Object.keys(ps).forEach(k=>{const L=ps[k]||[],e=L[L.length-1];if(e)M.set(k,e)});const o=PC.u&&PRES?JSON.stringify(npLive(PC.u)):'';PRES=M;try{if(IM.u&&IM.p)imHead()}catch(e){}try{if(PC.u&&!$('pc').hidden&&JSON.stringify(npLive(PC.u))!==o)pcDraw()}catch(e){}});
  c.subscribe(s=>{if(s==='SUBSCRIBED'){ok=true;tr();setTimeout(lfPoll,3000)}});
