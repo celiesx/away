@@ -683,14 +683,15 @@ async function openReader(id, at) {
   const a = await getArticle(id);
   if (!a) { toast('That article is gone'); if (SOLO) { closeReader(); return; } if (INAWAY) navBack(); else location.hash = BASE; return; }
   if (RA === id && !rd.hidden) { if (at != null) jump(at); return; }
-  RA = id; { const fresh = rd.hidden || rd.classList.contains('rout'); rd.classList.remove('rout'); rd.hidden = false; if (fresh) rd.classList.add('rin'); } document.body.style.overflow = 'hidden'; try { rd.classList.toggle('big', !SOLO && localStorage.getItem('art.big') === '1'); } catch (e) {}
+  RA = id; { const fresh = rd.hidden || rd.classList.contains('rout'); rd.classList.remove('rout'); rd.hidden = false; if (fresh) rd.classList.add('rin'); } document.body.style.overflow = 'hidden'; try { rd.classList.toggle('big', !SOLO && !PHONE && localStorage.getItem('art.big') === '1'); } catch (e) {}
   markRead(a);
   const needC = CNT.lk[id] == null;
   const b = bodyOf(a), d = blocksEl(a), pr = PREF[a.uid] || {};
   const by = [a.uid].concat((a.byline || []).filter(u => u !== a.uid && P[u]));
   const heads = $$(':scope>h2,:scope>h3', d);
   rd.setAttribute('style', accVars(a.uid));
-  rd.innerHTML = '<div class="rscroll"><div class="rbar"><button class="ib" data-x title="' + (SOLO ? 'Close' : 'Back') + '">' + (PHONE ? '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>' : ic(SOLO ? 'x' : 'chl')) + '</button><div class="mid">' + avs(a.uid, 30, '') + '</div><span class="sp"></span>' + (b.voice && mediaOK(b.voice.src) ? '<button class="ib" data-voice title="Listen">' + ic('play') + '</button>' : '') + (INDESK ? '<button class="ib" data-pop title="Pop out on your desk">' + ic('pop') + '</button>' : '') + (SOLO ? '' : '<button class="ib" data-big title="Bigger">' + ic('expand') + '</button>') + '<button class="ib" data-more title="More">' + ic('more') + '</button></div>' +
+  if (PHONE && a.kind === 'post') { notePage(a, at, needC); return; }
+  rd.innerHTML = '<div class="rscroll"><div class="rbar"><button class="ib" data-x title="' + (SOLO ? 'Close' : 'Back') + '">' + (PHONE ? '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>' : ic(SOLO ? 'x' : 'chl')) + '</button><div class="mid">' + avs(a.uid, 30, '') + '</div><span class="sp"></span>' + (b.voice && mediaOK(b.voice.src) ? '<button class="ib" data-voice title="Listen">' + ic('play') + '</button>' : '') + (INDESK ? '<button class="ib" data-pop title="Pop out on your desk">' + ic('pop') + '</button>' : '') + (SOLO || PHONE ? '' : '<button class="ib" data-big title="Bigger">' + ic('expand') + '</button>') + '<button class="ib" data-more title="More">' + ic('more') + '</button></div>' +
     (heads.length > 1 ? '<div class="toc"><div class="dl">' + heads.map((h, i) => '<i class="' + (h.tagName === 'H3' ? 'l3' : '') + '" data-h="' + i + '"></i>').join('') + '</div><div class="tl"><b>Contents</b>' + heads.map((h, i) => '<a class="' + (h.tagName === 'H3' ? 'l3' : '') + '" data-h="' + i + '">' + esc(h.textContent) + '</a>').join('') + '</div></div>' : '') +
     '<div class="rcol">' + (pr.header && pr.header.img && mediaOK(pr.header.img) ? '<div class="rhead"><img src="' + esc(pr.header.img) + '" alt=""></div>' : '') +
     (a.kind === 'post' ? '<div class="rby npost">' + avs(a.uid, 40) + '<div><div class="bn" style="font:600 15px/20px var(--sans);text-transform:none;letter-spacing:0"><a href="#@' + esc(nm(a.uid)) + '">' + esc(nm(a.uid)) + '</a></div><div class="bd" style="text-transform:none;letter-spacing:0;font:13px/18px var(--sans)">' + esc(ago(a.published_at)) + '</div></div></div><div class="abody nbody">' + d.innerHTML + '</div>' + (PHONE ? '<div class="nct" data-nct="' + id + '"></div>' : '') + '</div><div class="cmts" id="cmts"></div></div>' : '') +
@@ -737,6 +738,68 @@ async function openReader(id, at) {
   }
   if (at != null) requestAnimationFrame(() => setTimeout(() => { const el = jump(at, true); reveal(); if (el) setTimeout(() => flash(el), 300); }, 60)); else { sc.scrollTop = 0; reveal(); }
 }
+/* phone: a note opens as Substack's Note page (her IMG_4748/4749): back + "Note", who and when, the words, the pictures in a swipe row,
+   the four buttons, "N likes · N replies · N restacks", the replies, and "Leave a reply…" pinned at the bottom */
+function notePage(a, at, needC) {
+  const id = a.id, mine = a.uid === ME, d = document.createElement('div'); d.innerHTML = noteHtml(a);
+  $$('[data-open]', d).forEach(x => { x.removeAttribute('data-open'); x.classList.remove('cl'); });
+  const ib = (k, i, c) => '<button ' + k + (c ? ' class="' + c + '"' : '') + '>' + ic(i) + '<span></span></button>';
+  rd.innerHTML = '<div class="rscroll nnp"><div class="nnbar"><button class="phbk" data-x aria-label="Back">' + ic('chl') + '</button><b>Note</b><span></span></div>' +
+    '<div class="nncol"><div class="nnh"><a href="#@' + esc(nm(a.uid)) + '" data-x2>' + avs(a.uid, 40) + '</a><div class="nnw"><a class="nnn" href="#@' + esc(nm(a.uid)) + '" data-x2>' + esc(nm(a.uid)) + '</a><div class="nnd"><span>' + esc(shortD(a.published_at)) + '</span>' + (mine ? '' : '<span class="nnfw" hidden><i>\u00b7</i><button class="nnf" data-rfol>Follow</button></span>') + '</div></div><button class="ib nnm" data-more aria-label="More">' + ic('more') + '</button></div>' +
+    '<div class="nnb">' + d.innerHTML + '</div>' +
+    '<div class="acts nnacts" data-id="' + id + '">' + ib('data-like', 'heart', CNT.myLk.has(id) ? 'on' : '') + ib('data-cm', 'msg') + ib('data-rs', 'restack', CNT.myRs.has(id) ? 'rsd' : '') + ib('data-sh', 'share') + '</div>' +
+    '<div class="nct nnct" data-nct="' + id + '" hidden></div><div class="nnreps" id="cmts"></div></div></div>' +
+    '<div class="nnin"><div class="nnto" hidden><span></span><button aria-label="Cancel reply">' + ic('x') + '</button></div><div class="nnrow">' + avs(ME, 34) + '<textarea rows="1" maxlength="4000" placeholder="Leave a reply\u2026"></textarea><button class="nnpost" disabled>Post</button></div></div>';
+  $('[data-x]', rd).onclick = () => closeReader();
+  $$('[data-x2]', rd).forEach(x => x.addEventListener('click', () => closeReader(true)));
+  $('[data-more]', rd).onclick = e => { const it = [{ i: 'link', t: 'Copy link', fn: () => share(id) }]; if (mine) it.push('-', delItem(a)); menu(e.currentTarget, it); };
+  { const L = $$('.nimgs img', rd); L.forEach((im, i) => im.onclick = e => { e.preventDefault(); e.stopPropagation(); photoBox(L.map(x => x.getAttribute('src')), i); }); }
+  wireActs($('.nnacts', rd), id);
+  $('.nnacts [data-cm]', rd).onclick = () => noteReplyTo(null);
+  const fb = $('[data-rfol]', rd);
+  if (fb) follows().then(F => { if (RA !== id) return; const paint = () => { fb.parentNode.hidden = F.has(a.uid); }; paint();
+    fb.onclick = async () => { F.add(a.uid); paint(); const r = await sb.from('follows').insert({ followee: a.uid }); if (r.error) { F.delete(a.uid); paint(); toast('Couldn\u2019t save that'); } }; });
+  const box = $('.nnin', rd), t = $('textarea', box), pb = $('.nnpost', box);
+  const up = () => { pb.disabled = !t.value.trim(); t.style.height = 'auto'; t.style.height = Math.min(140, t.scrollHeight) + 'px'; };
+  t.oninput = up;
+  $('.nnto button', box).onclick = () => noteReplyTo(null, true);
+  pb.onclick = async () => { const v = t.value.trim(); if (!v) return; pb.disabled = true; const r = await sb.from('article_comments').insert({ article_id: id, parent_id: box.dataset.pid ? +box.dataset.pid : null, body: v.slice(0, 4000) }); if (r.error) { toast('Couldn\u2019t post that'); pb.disabled = false; return; } t.value = ''; up(); t.blur(); noteReplyTo(null, true); await noteReplies(a); };
+  paintNct(id);
+  if (needC) counts([id]).then(o => { mergeC(o); if (RA === id) refreshActs(id); }).catch(() => {});
+  noteReplies(a).then(() => { if (at === 'c' && RA === id) { const r = $('#cmts', rd); if (r) r.scrollIntoView({ block: 'start' }); } });
+  $('.rscroll', rd).scrollTop = 0; requestAnimationFrame(() => rd.classList.remove('rin'));
+}
+function noteReplyTo(c, quiet) {
+  const box = $('.nnin', rd); if (!box) return; const to = $('.nnto', box), t = $('textarea', box);
+  if (c) { box.dataset.pid = c.id; to.hidden = false; $('span', to).textContent = 'Replying to ' + nm(c.uid); t.placeholder = 'Write a reply\u2026'; }
+  else { delete box.dataset.pid; to.hidden = true; t.placeholder = 'Leave a reply\u2026'; }
+  if (!quiet) setTimeout(() => t.focus(), 30);
+}
+async function noteReplies(a) {
+  const box = $('#cmts', rd); if (!box) return; const id = a.id;
+  const r = await sb.from('article_comments').select('id,uid,parent_id,body,created_at').eq('article_id', id).order('created_at');
+  const L = r.data || [], ids = L.map(c => c.id);
+  const miss = [...new Set(L.map(c => c.uid))].filter(u => !P[u]);
+  if (miss.length) { const q = await sb.from('profiles').select('*').in('id', miss); (q.data || []).forEach(p => { P[p.id] = Object.assign(P[p.id] || {}, p); }); }
+  const lk = ids.length ? (await sb.from('article_comment_likes').select('comment_id,uid').in('comment_id', ids)).data || [] : [];
+  if (RA !== id || !box.isConnected) return;
+  const n = {}, my = new Set(); lk.forEach(x => { n[x.comment_id] = (n[x.comment_id] || 0) + 1; if (x.uid === ME) my.add(x.comment_id); });
+  CNT.cm[id] = L.length; refreshActs(id);
+  const byId = {}; L.forEach(c => byId[c.id] = c);
+  const top = c => { let x = c, g = 0; while (x.parent_id && byId[x.parent_id] && g++ < 30) x = byId[x.parent_id]; return x; };
+  const tops = L.filter(c => !c.parent_id || !byId[c.parent_id]);
+  const one = (c, kid) => '<div class="nnr' + (kid ? ' kid' : '') + '" data-c="' + c.id + '"><a href="#@' + esc(nm(c.uid)) + '" data-x2>' + avs(c.uid, kid ? 32 : 40) + '</a><div class="nnrb"><div class="nnrh"><a class="nnn" href="#@' + esc(nm(c.uid)) + '" data-x2>' + esc(nm(c.uid)) + '</a>' + (c.uid === a.uid ? '<span class="wtag">Author</span>' : '') + '<span class="sp"></span>' + (c.uid === ME || mineA ? '<button class="ib nnm" data-cmore aria-label="More">' + ic('more') + '</button>' : '') + '</div><div class="nnd"><span>' + esc(shortD(c.created_at)) + '</span></div>' +
+    (kid && c.parent_id && byId[c.parent_id] && byId[c.parent_id].parent_id ? '<div class="nnrto">Replying to ' + esc(nm(byId[c.parent_id].uid)) + '</div>' : '') +
+    '<div class="nnrt">' + esc(c.body) + '</div><div class="nnra"><button data-cl class="' + (my.has(c.id) ? 'on' : '') + '">' + ic('heart') + '<span>' + (n[c.id] || '') + '</span></button><button data-rp aria-label="Reply">' + ic('msg') + '</button></div></div></div>';
+  const mineA = a.uid === ME;
+  box.innerHTML = L.length ? tops.map(c => one(c) + L.filter(k => k !== c && k.parent_id && top(k) === c).map(k => one(k, 1)).join('')).join('') : '';
+  $$('[data-x2]', box).forEach(x => x.addEventListener('click', () => closeReader(true)));
+  $$('.nnr', box).forEach(el => { const cid = +el.dataset.c, c = byId[cid];
+    $('[data-rp]', el).onclick = () => noteReplyTo(c);
+    $('[data-cl]', el).onclick = async e => { const b = e.currentTarget, on = my.has(cid); on ? my.delete(cid) : my.add(cid); n[cid] = (n[cid] || 0) + (on ? -1 : 1); b.classList.toggle('on', !on); $('span', b).textContent = n[cid] || ''; const r2 = on ? await sb.from('article_comment_likes').delete().eq('comment_id', cid).eq('uid', ME) : await sb.from('article_comment_likes').insert({ comment_id: cid }); if (r2.error) toast('Couldn\u2019t save that'); };
+    const m = $('[data-cmore]', el); if (m) m.onclick = e => menu(e.currentTarget, [{ i: 'trash', t: 'Delete reply', fn: async () => { const r2 = await sb.from('article_comments').delete().eq('id', cid); if (r2.error) toast('Couldn\u2019t delete'); noteReplies(a); } }]);
+  });
+}
 function pubOf(u) { const p = P[u] || {}, t = (p.theme && typeof p.theme === 'object' ? p.theme : {}), b = t.blog || {}; return { n: (b.sn || '').trim() || nm(u), av: b.av && mediaOK(b.av) ? b.av : p.avatar, bio: String(b.bio || p.bio || '').replace(/<[^>]+>/g, '').trim() }; }
 function endHtml(a) {
   const id = a.id, pb = pubOf(a.uid), mine = a.uid === ME;
@@ -762,7 +825,7 @@ function paintFaces(id) { const box = rd && $('[data-rlk="' + id + '"]', rd); if
   const lk = CNT.lk[id] || 0, rs = CNT.rs[id] || 0; box.hidden = !(lk || rs);
   $('.rlkt', box).textContent = fmtN(lk) + ' like' + (lk === 1 ? '' : 's') + (rs ? ' \u00b7 ' + fmtN(rs) + ' restack' + (rs === 1 ? '' : 's') : ''); }
 function paintNct(id) { const e = $('[data-nct="' + id + '"]', rd); if (!e) return; const pl = (n, w, ws) => fmtN(n) + ' ' + (n === 1 ? w : ws), lk = CNT.lk[id] || 0, cm = CNT.cm[id] || 0, rs = CNT.rs[id] || 0;
-  e.innerHTML = [pl(lk, 'like', 'likes'), pl(cm, 'reply', 'replies'), pl(rs, 'restack', 'restacks')].map(x => '<span>' + esc(x) + '</span>').join('<i>\u00b7</i>'); }
+  const L = [lk ? pl(lk, 'like', 'likes') : '', cm ? pl(cm, 'reply', 'replies') : '', rs ? pl(rs, 'restack', 'restacks') : ''].filter(Boolean); e.hidden = !L.length; e.innerHTML = L.map(x => '<span>' + esc(x) + '</span>').join('<i>\u00b7</i>'); }
 function bioHtml(a, left) {
   const p = P[a.uid] || {}, bio = String(p.bio || '').replace(/<[^>]+>/g, '').trim();
   if (left) return '<div class="bio bleft"><div class="blrow">' + avs(a.uid, 64, 'av bpic') + '<div class="blc"><a class="bname" href="#@' + esc(nm(a.uid)) + '">' + esc(nm(a.uid)) + '</a><button class="bt" aria-expanded="false"><span>Open Bio</span><i>+</i></button></div></div><div class="bx"><div>' + (bio ? '<p>' + esc(bio) + '</p>' : '') + '<p><a href="#@' + esc(nm(a.uid)) + '">See all of ' + esc(nm(a.uid)) + '\u2019s writing</a></p></div></div></div>';

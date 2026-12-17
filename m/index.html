@@ -156,8 +156,8 @@ body.th-dark .hst{background:rgba(255,255,255,.12)}
 .csm .wkm{margin-top:auto;display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:11px;color:#8e8e93;gap:2px}
 .csm .wkm i{font-style:normal;font-size:12px;color:#3a3a3c;padding:3px 0;border-radius:50%}.csm .wkm i.td{background:#ff3b30;color:#fff;font-weight:700}
 .wxov{position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.3);opacity:0;transition:opacity .3s}.wxov.on{opacity:1}
-.wxbig{position:fixed;left:12px;right:12px;top:calc(var(--safe-t) + 14px);z-index:36;max-height:calc(100% - var(--safe-t) - 28px);overflow:auto;border-radius:28px;-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);transition:clip-path .42s cubic-bezier(.2,.9,.25,1),-webkit-clip-path .42s cubic-bezier(.2,.9,.25,1);transform-origin:0 0;transition:transform .38s cubic-bezier(.2,.9,.25,1);will-change:transform}
-.wxbig>*{opacity:0;transition:opacity .16s}.wxbig.on>*{opacity:1;transition:opacity .26s .1s}
+.wxbig{position:fixed;left:12px;right:12px;top:calc(var(--safe-t) + 14px);z-index:36;max-height:calc(100% - var(--safe-t) - 28px);overflow:auto;border-radius:28px;-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8)}
+.wxbig.anim{overflow:hidden!important}
 /* one layer: glass + everything in it open out of the weather widget's exact box and close back into it (no fade, so Safari keeps the blur on) */
 .wxbig .wx{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.3),inset 0 1px 0 rgba(255,255,255,.2),0 20px 60px rgba(0,0,0,.25);text-shadow:0 1px 2px rgba(0,0,0,.12)}
 .wxbig .wx.cloud{background:linear-gradient(180deg,rgba(142,147,155,.42),rgba(110,115,123,.34))}.wxbig .wx.clear{background:linear-gradient(180deg,rgba(74,144,217,.46),rgba(124,180,234,.34))}.wxbig .wx.night{background:linear-gradient(180deg,rgba(29,43,74,.5),rgba(52,70,108,.38))}.wxbig .wx.rain{background:linear-gradient(180deg,rgba(125,130,138,.44),rgba(95,100,108,.34))}.wxbig .wx.snow{background:linear-gradient(180deg,rgba(163,171,182,.46),rgba(130,138,150,.36))}
@@ -1075,7 +1075,7 @@ html:root body :is(#bgv,#peBlog) .fcmpg a:hover{text-decoration:underline}
 :is(#bgv,#peBlog) .fbav{width:84px!important;height:84px!important}
 :is(#bgv,#peBlog) .fbnm b{font-size:20px!important}
 :is(#bgv,#peBlog) .fbtabs{padding:0 6px!important;overflow:hidden}
-:is(#bgv,#peBlog) .fbtabs a{padding:7px 9px!important}
+:is(#bgv,#peBlog) .fbtabs a{padding:7px 9px!important}#bgv .dkb .bgtabs{margin:10px 0 0;padding:0!important;border-top:0;border-bottom:1px solid #d3d6db;display:flex;justify-content:space-between}#bgv .dkb .bgtabs a{flex:1;text-align:center;padding:8px 0!important;font-size:13px}#bgv .dkb .bgtm .fbcols{padding:10px 0 0!important}#bgv .dkb .bgtm .bmsp{margin:0 0 8px}
 @keyframes bonb{50%{opacity:.55}}
 html:root body :is(#bgv,#peBlog) .bgl>.fbp{min-height:100%;padding-bottom:calc(var(--safe-b) + 24px)}
 
@@ -1723,14 +1723,19 @@ function voiceWatch(){if(VOX.ch)return;try{const c=sb.channel('vc-hangout',{conf
  c.on('presence',{event:'sync'},()=>{let n=0;const st=c.presenceState()||{};Object.values(st).forEach(L=>{if((L||[]).some(x=>x&&(x.r||'h')==='h'))n++});if(n!==VOX.n){VOX.n=n;busyNow()}}).subscribe()}catch(e){}}
 setInterval(()=>{if(ME&&!document.hidden&&$('home').classList.contains('on'))busyNow()},30000);
 /* weather: the big card grows out of the small one and shrinks back into it. It used to do this with a clip-path on a blurred layer, and Safari on her phone kept painting the half-open card after it closed. Now it's a plain move + scale (Safari handles that), and whenever the big card isn't fully open it is hidden, full stop. */
-function wxFrom(){const b=$('wxBig'),w=$('wsm'),t=b.style.transform;b.style.transform='none';const B=b.getBoundingClientRect(),r=w.getBoundingClientRect();b.style.transform=t;if(!B.width||!B.height)return 'none';return 'translate('+(r.left-B.left)+'px,'+(r.top-B.top)+'px) scale('+(r.width/B.width)+','+(r.height/B.height)+')'}
-function wxHide(){const o=$('wxOv'),b=$('wxBig');clearTimeout(wxOpen.t);wxOpen.t=0;wxOpen.g=(wxOpen.g||0)+1;b.classList.remove('on');o.classList.remove('on');b.hidden=true;o.hidden=true;b.style.transition='none';b.style.transform='';void b.offsetWidth;b.style.transition='';
+function wxGeo(b,r,rad){b.style.right='auto';b.style.maxHeight='none';b.style.left=r.left+'px';b.style.top=r.top+'px';b.style.width=r.width+'px';b.style.height=r.height+'px';b.style.borderRadius=rad}
+function wxClear(b){['right','maxHeight','left','top','width','height','borderRadius','transition'].forEach(k=>b.style[k]='');b.classList.remove('anim');const k=b.querySelector('.wx');if(k)k.style.width=''}
+const WXT='left .38s cubic-bezier(.2,.9,.25,1),top .38s cubic-bezier(.2,.9,.25,1),width .38s cubic-bezier(.2,.9,.25,1),height .38s cubic-bezier(.2,.9,.25,1),border-radius .38s cubic-bezier(.2,.9,.25,1)';
+function wxHide(){const o=$('wxOv'),b=$('wxBig');clearTimeout(wxOpen.t);wxOpen.t=0;wxOpen.g=(wxOpen.g||0)+1;b.classList.remove('on');o.classList.remove('on');b.hidden=true;o.hidden=true;wxClear(b);
  /* make Safari repaint the spot the card was in, so nothing is left drawn there */
  const h=$('home');if(h){h.style.webkitTransform='translateZ(0)';requestAnimationFrame(()=>{h.style.webkitTransform=''})}}
-function wxOpen(on){const o=$('wxOv'),b=$('wxBig');clearTimeout(wxOpen.t);wxOpen.t=0;const g=wxOpen.g=(wxOpen.g||0)+1;
- if(on){o.hidden=b.hidden=false;b.scrollTop=0;b.classList.remove('on');b.style.transition='none';b.style.transform=wxFrom();void b.offsetWidth;b.style.transition='';
-  const go=()=>{if(wxOpen.g!==g||b.classList.contains('on'))return;o.classList.add('on');b.classList.add('on');b.style.transform='none'};requestAnimationFrame(go);setTimeout(go,80)}
- else{if(b.hidden)return;o.classList.remove('on');b.classList.remove('on');b.style.transform=wxFrom();wxOpen.t=setTimeout(()=>{if(wxOpen.g===g)wxHide()},360)}}
+/* the big card's own box grows out of the small one and shrinks back into it (no stretching: what's inside keeps its full size and is just cut off by the edges while it moves) */
+function wxOpen(on){const o=$('wxOv'),b=$('wxBig'),w=$('wsm'),k=b.querySelector('.wx');clearTimeout(wxOpen.t);wxOpen.t=0;const g=wxOpen.g=(wxOpen.g||0)+1;
+ const small=()=>w.getBoundingClientRect(),rad=(parseFloat(getComputedStyle(w).borderTopLeftRadius)||22)+'px';
+ if(on){wxClear(b);o.hidden=b.hidden=false;b.scrollTop=0;const F=b.getBoundingClientRect();if(k)k.style.width=F.width+'px';b.classList.add('anim','on');b.style.transition='none';wxGeo(b,small(),rad);void b.offsetWidth;
+  let gone=0;const go=()=>{if(gone||wxOpen.g!==g)return;gone=1;o.classList.add('on');b.style.transition=WXT;wxGeo(b,F,'28px');wxOpen.t=setTimeout(()=>{wxOpen.t=0;if(wxOpen.g===g)wxClear(b)},420)};requestAnimationFrame(go);setTimeout(go,60)}
+ else{if(b.hidden)return;o.classList.remove('on');b.classList.remove('on');const F=b.getBoundingClientRect();if(k)k.style.width=F.width+'px';b.classList.add('anim');b.style.transition='none';wxGeo(b,F,'28px');void b.offsetWidth;
+  b.style.transition=WXT;wxGeo(b,small(),rad);wxOpen.t=setTimeout(()=>{if(wxOpen.g===g)wxHide()},400)}}
 function wxGone(){const b=$('wxBig');if(!b.hidden&&!b.classList.contains('on'))wxHide()}
 document.addEventListener('visibilitychange',()=>{const b=$('wxBig');if(document.hidden&&!b.hidden)wxHide()});window.addEventListener('pageshow',wxGone);
 $('wsm').onclick=()=>wxOpen(true);{const stray=()=>{const b=$('wxBig');if(b&&!b.hidden&&!b.classList.contains('on')&&!wxOpen.t)wxHide()};$('home').addEventListener('scroll',stray,{passive:true});document.addEventListener('touchstart',stray,{passive:true,capture:true});setInterval(stray,1500)}$('wxX').onclick=$('wxOv').onclick=()=>wxOpen(false);
@@ -2035,7 +2040,7 @@ let gt=0,gtm=0;async function gifs(q){const my=++gt,g=$('pkG');g.innerHTML='<div
 $('pkQ').oninput=()=>{clearTimeout(gtm);gtm=setTimeout(()=>gifs($('pkQ').value.trim()),350)};
 $('bEmo').onclick=()=>{if($('bEmo').dataset.k){pick(false);bIn.focus();return}pick(true,'emo')};$('pkH').onclick=()=>pick(false);bIn.addEventListener('focus',()=>{if($('pk').classList.contains('dock')&&$('pk').classList.contains('on'))pick(false)});$('pkX').onclick=$('pkBg').onclick=()=>pick(false);
 function openArt(id){keepLast({a:String(id).replace(/\D/g,'')});clearTimeout(openArt.t);openArt.t=setTimeout(()=>{if($('art').hidden)return;let ok=false;try{const d=$('artF').contentDocument,r=d&&d.getElementById('rd');ok=!!(r&&!r.hidden&&r.innerHTML.trim())}catch(e){ok=true}if(!ok){closeArt();toast('Couldn\u2019t open that')}},9000);const a=$('art'),f=$('artF'),n=String(id).replace(/\D/g,'');ARTT0=Date.now();let w=null;try{w=f.contentWindow;if(!(w&&w.rdOpen&&/solo=1/.test(w.location.search))||/cold=1/.test(location.search))w=null}catch(e){w=null}
- if(w)w.rdOpen(n);else{const u=new URL('../articles/?solo=1&m=1&v=s11#p-'+n,location.href).href;try{f.contentWindow.location.replace(u)}catch(e){f.src=u}}a.hidden=false;requestAnimationFrame(()=>a.classList.add('on'))}
+ if(w)w.rdOpen(n);else{const u=new URL('../articles/?solo=1&m=1&v=s12#p-'+n,location.href).href;try{f.contentWindow.location.replace(u)}catch(e){f.src=u}}a.hidden=false;requestAnimationFrame(()=>a.classList.add('on'))}
 /* warm the article window in the background once you're signed in, so the first article opens without loading a whole page */
 let ARTT0=0;function artWarm(){const f=$('artF');if(/cold=1/.test(location.search)||!f||!$('art').hidden)return;try{if(f.contentWindow&&f.contentWindow.rdOpen)return;f.contentWindow.location.replace(new URL('../articles/?solo=1&m=1&v=s11',location.href).href)}catch(e){}}
 function closeArt(){clearTimeout(openArt.t);keepLast({a:null});const a=$('art');a.classList.remove('on');setTimeout(()=>{a.hidden=true;try{const w=$('artF').contentWindow;if(w&&w.ART&&w.document.getElementById('rd')){const v=w.document.querySelectorAll('video,audio');v.forEach(x=>{try{x.pause()}catch(e){}})}}catch(e){}},420)}
@@ -2764,8 +2769,15 @@ async function blogOpen(u,go,mode){if(!u)return;const same=BG.u===u&&BG.mode===(
  const me=ME.id,jobs=[];
  if(u!==me)jobs.push(sb.from('friendships').select('id,requester,addressee,status').or('and(requester.eq.'+me+',addressee.eq.'+u+'),and(requester.eq.'+u+',addressee.eq.'+me+')').then(r=>{const x=(r.data||[])[0];if(BG.u===u){BG.frRow=x||null;BG.fr=!x?'':x.status==='accepted'?'friend':String(x.requester)===me?'sent':'got'}},()=>{}));
  jobs.push(sb.from('friendships').select('requester,addressee').eq('status','accepted').or('requester.eq.'+u+',addressee.eq.'+u).then(async r=>{const ids=(r.data||[]).map(x=>String(x.requester)===String(u)?x.addressee:x.requester);if(!ids.length)return;const q=await sb.from('profiles').select('id,sn,avatar').in('id',ids);if(BG.u===u)BG.F=ids.map(i=>(q.data||[]).find(x=>String(x.id)===String(i))).filter(Boolean)},()=>{}));
- await Promise.all(jobs);if(BG.u!==u)return;await emotes();bgDraw();await blogFill();if(u===me&&(go==='new'||BG.mode!=='page'))blogNew(go==='new'?undefined:false)}
+ await Promise.all(jobs);if(BG.u!==u)return;await emotes();bgDraw();await blogFill();if(u===me&&go==='new')blogNew()}
 /* the blog: a copy of the desk's own blog page (away://blog, PAGES.blog): picture, "X's Blog", N entries, where they live, on/last login + friends + status on the right, "This is your page", then the entries. Your own blog keeps the entry form open at the top (no + New entry, she said it was redundant) */
+function bgTabsBody(){const tab=BG.tab||'about',mine=BG.u===ME.id,tmp=document.createElement('div');const m0=BG.mode;BG.mode='page';try{bgDraw(tmp)}finally{BG.mode=m0}
+ const T=(k,l)=>'<a class="'+(tab===k?'on':'')+'" data-bt="'+k+'">'+l+'</a>',fl=tmp.querySelector('.fbl'),fr=tmp.querySelector('.fbr');
+ const tabs='<div class="fbtabs bgtabs">'+T('about','About')+T('friends','Friends')+T('photos','Photos')+T('likes','Likes')+T('comments','Comments')+'</div>';
+ if(tab!=='about')return tabs+'<div class="bgtm"><div class="fbcols"><div class="fbl">'+(fl?fl.innerHTML:'')+'</div></div></div>';
+ const comp=fl&&fl.querySelector('.fbnew');
+ return tabs+'<div class="bgtm"><div class="fbcols"><div class="fbl">'+(fr?fr.innerHTML:'')+(mine?'<div class="bmsp"><span class="bfr">This is your page</span></div>'+(comp?comp.outerHTML:''):'')+'</div></div></div>'
+  +'<div class="bposts" id="bgPo"><div class="bpost"><small>loading&hellip;</small></div></div>'}
 function bgDrawBlog(){const box=$('bgL'),p=BG.p,u=BG.u;if(!p||!box)return;const e=esc,mine=u===ME.id,n=p.sn||'someone',t=(p.theme&&typeof p.theme==='object')?p.theme:{},BL=(t.blog&&typeof t.blog==='object')?t.blog:{},av=BL.av||p.avatar||'';
  const st=pcSt(u,{last_seen:p.last_seen,away_on:p.away_on}),ls=p.last_seen?new Date(p.last_seen):null,pad=x=>String(x).padStart(2,'0');
  const pres=st==='away'?'<span class="bon aw"><i></i>Away</span>':st==='dnd'?'<span class="bon dn"><i></i>Do not disturb</span>':st==='on'?'<span class="bon"><i></i>Online Now!</span>':'<span>Last Login:</span><b>'+(ls?pad(ls.getMonth()+1)+'/'+pad(ls.getDate())+'/'+ls.getFullYear():'a while ago')+'</b>';
@@ -2774,10 +2786,10 @@ function bgDrawBlog(){const box=$('bgL'),p=BG.p,u=BG.u;if(!p||!box)return;const 
  const ban=BL.bn||p.banner||'',bny=(o=>{const v=o&&o.bny;return typeof v==='number'&&isFinite(v)?Math.max(0,Math.min(100,v)):50})(BL.bn?BL:t);
  box.innerHTML='<div class="blog dkb">'+(ban?'<div class="bgban" data-pic="'+e(ban)+'" style="background-position:center '+bny+'%"></div>':'')+'<div class="bhd"><span class="bpic" data-pic="'+e(av)+'"></span><div><b>'+e(BL.sn||n)+'\'s Blog</b><small class="bcnt"></small>'+(p.location?'<small class="bloc">'+e(p.location)+'</small>':'')+'</div>'
   +'<div class="binfo">'+pres+'<span class="bfcw"><b class="bfc">'+(BG.F||[]).length+'</b> <b>friends</b></span>'+(stt?'<span class="bstat">\u201c'+e(stt)+'\u201d</span>':'')+'</div></div>'
-  +(mine?'<div class="bmsp"><span class="bfr">This is your page</span></div><div class="fbnew dkn"></div>':'')
-  +'<div class="bposts" id="bgPo"><div class="bpost"><small>loading&hellip;</small></div></div></div>';
+  +bgTabsBody()+'</div>';
  if(keep){const c=box.querySelector('.fbnew');if(c){c.classList.add('open');c.append(keep)}}
- pcPics(box);const pic=box.querySelector('.bpic');if(pic)pic.onclick=()=>picView(pic.dataset.pic);const bb=box.querySelector('.bgban');if(bb)bb.onclick=()=>picView(bb.dataset.pic)}
+ pcPics(box);const pic=box.querySelector('.bpic');if(pic)pic.onclick=()=>picView(pic.dataset.pic);const bb=box.querySelector('.bgban');if(bb)bb.onclick=()=>picView(bb.dataset.pic);
+ bgWire(box);if(BG.tab==='photos')bgPhotos();if(BG.tab==='comments'){const r=box.querySelector('.fbcm');if(r)pcWall(r)}}
 /* the profile page: a copy of the desk profile page (personPage), at desk's own narrow size. About / Your links / Activity sit beside every tab on desk; on the phone they only show under About */
 function bgLikes(t){const L=t&&t.likes;if(L&&typeof L==='object')return {food:L.food||'',music:L.music||'',drinks:L.drinks||'',places:L.places||'',other:L.other||''};return {food:'',music:'',drinks:'',places:'',other:(typeof L==='string'?L:'')||(t&&t.interests)||''}}
 function bgDraw(box0,p0){if(!box0&&BG.mode!=='page')return bgDrawBlog();const box=box0||$('bgL'),p=p0||BG.p,u=p0?ME.id:BG.u;if(!p||!box)return;const FF=p0?(PE.fr||[]):(BG.F||[]);const e=esc,mine=u===ME.id,n=p.sn||'someone',t=(p.theme&&typeof p.theme==='object')?p.theme:{},BL=(t.blog&&typeof t.blog==='object')?t.blog:{};
@@ -2920,7 +2932,7 @@ $('actMe').onclick=()=>pcOpen(ME.id);$('actW').onclick=()=>blogOpen(ME.id,'new')
    Read never adds browser history entries (the iframe swaps its address in place), so Safari's own back can't land on a blank page */
 let RDFROM=null;
 function readOpen(h){const cur=(document.querySelector('.scr.on')||{}).id;h=h||'home';if(h!=='home'){if(cur&&cur!=='read')RDFROM=cur}else RDFROM=null;show('read');const f=$('rdF');
- if(!f.dataset.on){f.dataset.on=1;const u='../articles/?m=1&in=1&v=ph24#'+h;try{f.contentWindow.location.replace(new URL(u,location.href).href)}catch(e){f.src=u}}
+ if(!f.dataset.on){f.dataset.on=1;const u='../articles/?m=1&in=1&v=ph25#'+h;try{f.contentWindow.location.replace(new URL(u,location.href).href)}catch(e){f.src=u}}
  else if(h!=='home'){try{const w=f.contentWindow;if(w.rdIn)w.rdIn(decodeURIComponent(h));w.location.replace(w.location.href.split('#')[0]+'#'+h)}catch(e){}}}
 function readBack(){const s=RDFROM;RDFROM=null;if(!s)return false;show(s);return true}
 window.readBack=readBack;
