@@ -631,3 +631,8 @@
   - Weather: the stretch/squash from the 06:54 fix looked wrong (her 07:17 screenshot) — now the card's own box grows/shrinks (nothing stretched, contents just cut off while it moves), still hard-hidden when not open. 10 tap scenarios + frames checked.
   - Reader expand button removed on the phone (it only made the article narrower).
   - ANSWERED/ASKED: Discussions = articles by most comments (real Substack: discussion threads); photos limit is 4 now; threads vs comments; blog icon on Read cards; inbox See all.
+- Dec 17 07:20-07:23:
+  - Do not disturb now does what it says: no message sounds on the phone (computer already muted sounds), and NO phone notifications — new profiles.dnd column, push-send skips anyone on DND (deployed v3). Phone status sheet + computer status menu both write it; phone syncs it once on start. Calls already auto-decline.
+  - Note drafts save themselves while typing / adding pictures (before: only when you pressed Cancel), removed when posted.
+  - Expand button gone from the phone reader.
+  - OPEN: Activity tab "didn't update ... same as desktop just mobile pushed" — asked what she wants; Read card blog icon vs profile picture; inbox "See all" -> Latest.

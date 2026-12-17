@@ -1011,17 +1011,19 @@ function openComposer(from) {
     '<div class="pctl"><button data-art>' + ic('doc') + '<b>Write an article</b></button><button data-rec>' + ic('vid') + '<b>Record</b></button></div>';
   document.body.appendChild(ov);
   const t = $('.pctx', ov), pb = $('[data-post]', ov), dr = $('[data-dr]', ov), box = $('.pci', ov), imgs = [];
-  let did = from && from.id || null;
+  let did = from && from.id || null, posted = false;
+  /* saves itself while you type or add pictures (not only on Cancel), so leaving the box any way keeps the draft */
+  const autosave = () => { clearTimeout(autosave.t); autosave.t = setTimeout(() => { if (posted) return; const has = t.value.trim() || imgs.length; did = did || Date.now(); const l = ndGet().filter(x => x.id !== did); if (has) l.unshift({ id: did, text: t.value, imgs: imgs.slice(), t: Date.now() }); ndSet(l); }, 600); };
   if (from) { t.value = from.text || ''; (from.imgs || []).forEach(u => addThumb(u)); }
-  function addThumb(u) { imgs.push(u); const d = document.createElement('div'); d.innerHTML = '<img src="' + esc(u) + '" alt=""><button aria-label="Remove">×</button>'; box.appendChild(d); $('button', d).onclick = () => { imgs.splice(imgs.indexOf(u), 1); d.remove(); ok(); }; }
+  function addThumb(u) { imgs.push(u); const d = document.createElement('div'); d.innerHTML = '<img src="' + esc(u) + '" alt=""><button aria-label="Remove">×</button>'; box.appendChild(d); $('button', d).onclick = () => { imgs.splice(imgs.indexOf(u), 1); d.remove(); ok(); autosave(); }; if (typeof autosave === 'function' && !addThumb.init) autosave(); }
   const ok = () => { const has = !!(t.value.trim() || imgs.length); pb.hidden = !has; dr.hidden = has; pb.disabled = !!box.querySelector('.up'); t.style.height = 'auto'; t.style.height = Math.min(innerHeight * .4, t.scrollHeight) + 'px'; };
-  t.oninput = ok; ok();
+  t.oninput = () => { ok(); autosave(); }; ok();
   const vv = window.visualViewport, place = () => { const tl = $('.pctl', ov); if (!tl) return; const kb = vv ? Math.max(0, innerHeight - vv.height - vv.offsetTop) : 0; tl.style.bottom = (kb ? kb + 8 : 0) + 'px'; tl.classList.toggle('kb', !!kb); };
   if (vv) { vv.addEventListener('resize', place); vv.addEventListener('scroll', place); } place();
   const close = () => { if (vv) { vv.removeEventListener('resize', place); vv.removeEventListener('scroll', place); } ov.classList.remove('on'); setTimeout(() => ov.remove(), 250); };
   $('[data-x]', ov).onclick = () => {
     const has = t.value.trim() || imgs.length, l = ndGet().filter(x => x.id !== did);
-    if (has) { l.unshift({ id: did || Date.now(), text: t.value, imgs: imgs.slice(), t: Date.now() }); toast('Saved to Drafts'); }
+    clearTimeout(autosave.t); if (has) { l.unshift({ id: did || Date.now(), text: t.value, imgs: imgs.slice(), t: Date.now() }); toast('Saved to Drafts'); }
     ndSet(l); close();
   };
   dr.onclick = () => openDrafts(d => { close(); setTimeout(() => openComposer(d), 260); });
@@ -1034,7 +1036,7 @@ function openComposer(from) {
     pb.disabled = true; pb.textContent = 'Posting…';
     const r = await postNote(t.value, imgs.map(u => '<figure><img src="' + esc(u) + '" alt=""></figure>').join(''));
     if (!r) { pb.disabled = false; pb.textContent = 'Post'; return; }
-    if (did) ndSet(ndGet().filter(x => x.id !== did));
+    posted = true; clearTimeout(autosave.t); if (did) ndSet(ndGet().filter(x => x.id !== did));
     close();
   };
   requestAnimationFrame(() => ov.classList.add('on')); setTimeout(() => t.focus(), 60);

@@ -2875,6 +2875,7 @@ async function setAway() {
   const p = mine(); if (!p) return;
   const sv = $('stSel').value, was = S.prevSv || (p.awayOn ? 'away' : 'on'); S.prevSv = sv; if (sv !== was) { const lines = { away: 'You went to sleep' + ($('awayIn').value.trim() ? ': ' + clamp($('awayIn').value.trim(), 80) : '.'), on: was === 'away' ? 'You woke up.' : 'You are available.', dnd: 'Do not disturb is on.', invis: 'You are invisible now.' }; S.sys.push({ ts: Date.now(), text: lines[sv] }); if (S.sys.length > 40) S.sys.shift(); renderLog(); }
   S.dnd = sv === 'dnd'; LS.set('am.dnd', S.dnd ? '1' : ''); S.invis = sv === 'invis'; LS.set('am.invis', S.invis ? '1' : ''); S.lastTracked = ''; trackMe();
+  sb.from('profiles').update({ dnd: S.dnd }).eq('id', S.uid).then(() => {}, () => {});
   const on = sv === 'away', msg = clamp($('awayIn').value.trim(), 80);
   if (on === p.awayOn && msg === p.away) return;
   const { error } = await sb.from('profiles').update({ away_on: on, away: msg }).eq('id', S.uid);
