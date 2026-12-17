@@ -505,3 +505,12 @@
 - Dec 16 18:17: Away volume (tray speaker + Volume Control mixer) did nothing to the Spotify window music: it only reached Spotify in the old Away Tunes "Spotify" mode. Now master + Music sliders (and mute) set the Spotify player volume too (same math as before: master x music / 0.4), tested with a fake player
 - Dec 16 18:18: red button on Spotify now also pauses the music (it closed the window and kept playing). Spotify icon is always in the little tray now, playing or not, pinned or not, next to Away Tunes. Hide it with right-click > Hide behind the arrow (and Show on taskbar to bring it back); remembered
 - Dec 16 18:47 (her video IMG_4697): clicking the picture in the tall mini player still flashed the empty gray block. Could not make it happen here, so it is blocked at the source: clicks on the picture do nothing, and whenever Playing Next is hidden the window snaps back to the player height before it can draw (only a real corner drag can make it taller). Tested: forced it to 530 px, it came back to 300 right away
+- Dec 16 19:30 phone Read (her Substack photos, "yes pls and everything else n double check looks"): DONE
+  - New "Read" tab in the phone Read bottom bar (after Home): Read title, For you / Latest / Saved / History pills, big picture card (pub picture + name, title, subtitle, date, likes, comments, bookmark), then "Your inbox" + See all with orange dots on ones you haven't opened. (Paid and Downloads left out, we don't have those.)
+  - Saved = bookmark button on the big cards (Home + Read); History = articles you opened. Both kept on your account (tables article_saves, article_reads), so phone and computer match.
+  - Article end on the phone: liker faces + "N likes · N restacks", gray publication card (blog picture + blog name from your Blog profile, "by name", blog bio, Follow/Following, Share post). Computer keeps the old bio card.
+  - Comments on the phone: "N comments" + sort arrows icon, gray "Leave a comment" box, Post button only shows while typing.
+  - Article top on the phone: writer picture left of name + date, no line under it, subtitle gray 16.
+  - Like/comment/restack/share is now a floating pill like Substack, not a full-width bar.
+  - Note page: "N likes · N replies · N restacks" line under the note.
+  - Sizes measured from her photos (text widths at 402 wide).

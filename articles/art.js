@@ -25,6 +25,8 @@ const I = {
   arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
   chr: '<path d="m9 18 6-6-6-6"/>', chl: '<path d="m15 18-6-6 6-6"/>', chd: '<path d="m6 9 6 6 6-6"/>',
   mark: '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',
+  book: '<path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1V19c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6.5V20"/>',
+  sort: '<path d="M7 4v16M3.5 7.5 7 4l3.5 3.5M17 20V4M13.5 16.5 17 20l3.5-3.5"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   send: '<path d="M21 3 10 14"/><path d="M21 3 14 21l-4-7-7-4z"/>',
   link: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
@@ -126,6 +128,18 @@ async function counts(ids) {
   return o;
 }
 let CNT = { lk: {}, myLk: new Set(), cm: {}, rs: {}, myRs: new Set() };
+/* Saved (bookmarks) and History (articles you opened): kept on your account, so phone and computer match */
+const SAV = new Set(); let SAVL = null, RDL = null; const RDS = new Map();
+async function mySaves(force) { if (SAVL && !force) return SAVL; const r = await sb.from('article_saves').select('article_id,created_at').order('created_at', { ascending: false }).limit(500); SAVL = r.data || []; SAV.clear(); SAVL.forEach(x => SAV.add(x.article_id)); return SAVL; }
+async function myReads(force) { if (RDL && !force) return RDL; const r = await sb.from('article_reads').select('article_id,read_at').order('read_at', { ascending: false }).limit(500); RDL = r.data || []; RDS.clear(); RDL.forEach(x => RDS.set(x.article_id, x.read_at)); return RDL; }
+function paintSave(id) { $$('[data-sv="' + id + '"]').forEach(b => { b.classList.toggle('on', SAV.has(id)); b.innerHTML = ic('mark'); b.setAttribute('aria-label', SAV.has(id) ? 'Saved' : 'Save'); }); }
+async function toggleSave(id) {
+  const on = SAV.has(id); on ? SAV.delete(id) : SAV.add(id); paintSave(id);
+  const r = on ? await sb.from('article_saves').delete().eq('article_id', id).eq('uid', ME) : await sb.from('article_saves').insert({ article_id: id });
+  if (r.error) { on ? SAV.add(id) : SAV.delete(id); paintSave(id); toast('Couldn\u2019t save that'); return; }
+  SAVL = null; toast(on ? 'Removed from Saved' : 'Saved');
+}
+function markRead(a) { if (!a || a.uid === ME || a.kind === 'post' || a.status !== 'live') return; const t = new Date().toISOString(); RDS.set(a.id, t); RDL = null; sb.from('article_reads').upsert({ article_id: a.id, read_at: t }, { onConflict: 'uid,article_id' }).then(() => {}, () => {}); }
 const mergeC = o => { ['lk', 'cm', 'rs'].forEach(k => Object.assign(CNT[k], o[k])); o.myLk.forEach(x => CNT.myLk.add(x)); o.myRs.forEach(x => CNT.myRs.add(x)); };
 const AP = {};
 function getArticle(id) {
@@ -160,6 +174,7 @@ async function show(h) {
   main.dataset.v = h; window.scrollTo(0, 0);
   if (h === 'home') return home();
   if (h === 'archive') return archive();
+  if (h === 'read') return readPage();
   if (h === 'activity') return activity();
   if (h === 'search') return search();
   if (h === 'me') return writer(ME);
@@ -169,7 +184,7 @@ async function show(h) {
 /* phone Read tab: every move swaps the address in place (no browser history entries, so Safari's back never lands on a blank page),
    and our own list remembers where you came from so the back arrow always goes one real step back, never in a loop */
 let STK = [], NBK = false;
-const ROOTS = /^(home|archive|activity)$/;
+const ROOTS = /^(home|read|archive|activity)$/;
 function stkNote(h) { if (!INAWAY) return; if (NBK) { NBK = false; return; } if (ROOTS.test(h)) { STK = [h]; return; } if (STK[STK.length - 1] !== h) STK.push(h); }
 function curH() { return decodeURIComponent(location.hash.slice(1)) || 'home'; }
 function setH(h) { if (!INAWAY) { location.hash = h; return; } if (curH() === h) { route(); return; } location.replace('#' + h); }
@@ -190,7 +205,7 @@ async function home() {
   if (INAWAY) phWire();
   { const cb = $('.compose', main); if (cb) cb.onclick = () => openPostBox(); }
   const [a, r] = await Promise.all([
-    sb.from('articles').select(COLS).eq('status', 'live').order('published_at', { ascending: false }).limit(30),
+    sb.from('articles').select(COLS).eq('status', 'live').order('published_at', { ascending: false }).limit(30).then(x => INAWAY ? mySaves().then(() => x, () => x) : x),
     sb.from('article_restacks').select('article_id,uid,created_at').order('created_at', { ascending: false }).limit(30)]);
   const arts = (a.data || []).filter(x => !gone(x)); arts.forEach(x => A[x.id] = x);
   if (INAWAY) storyRow(arts);
@@ -224,7 +239,7 @@ function noteHtml(a) {
 }
 function coverCard(a) {
   const cv = a.cover && mediaOK(a.cover);
-  return '<a class="card cv' + (cv ? '' : ' plain') + '" data-at="top"' + (cv ? ' style="background-image:url(\'' + esc(a.cover) + '\')"' : '') + '><div class="cvi"><div class="cvp">' + avs(a.uid, 20, '') + '<span>' + esc(nm(a.uid)) + '</span></div><div class="cvt">' + esc(a.title || 'Untitled') + '</div>' + (a.subtitle ? '<div class="cvs">' + esc(a.subtitle) + '</div>' : '') + '</div></a>';
+  return '<a class="card cv' + (cv ? '' : ' plain') + '" data-at="top"' + (cv ? ' style="background-image:url(\'' + esc(a.cover) + '\')"' : '') + '><div class="cvi"><div class="cvp">' + avs(a.uid, 20, '') + '<span>' + esc(nm(a.uid)) + '</span></div><div class="cvt">' + esc(a.title || 'Untitled') + '</div>' + (a.subtitle ? '<div class="cvs">' + esc(a.subtitle) + '</div>' : '') + '</div>' + (INAWAY ? '<button class="cvbk' + (SAV.has(a.id) ? ' on' : '') + '" data-sv="' + a.id + '" aria-label="Save">' + ic('mark') + '</button>' : '') + '</a>';
 }
 function actsHtml(a) {
   const id = a.id;
@@ -240,6 +255,7 @@ function wirePost(el) {
   if (a.kind === 'post') { $$('[data-open],.nimgs img', el).forEach(x => x.onclick = e => { if (e.target.closest('a[href]')) return; go('p-' + id); });
     const nt = $('.ntext.cl', el); if (nt) requestAnimationFrame(() => { if (nt.scrollHeight > nt.clientHeight + 2) { const b = document.createElement('button'); b.className = 'smore'; b.textContent = 'See more'; b.onclick = e => { e.stopPropagation(); nt.classList.remove('cl'); b.remove(); }; nt.after(b); } });
     return; }
+  { const sv = $('[data-sv]', el); if (sv) sv.onclick = e => { e.preventDefault(); e.stopPropagation(); toggleSave(id); }; }
   buildPages(el, a);
   const trk = $('.trk', el), nx = $('.carn.next', el), pv = $('.carn.prev', el);
   const step = () => ($('.card', trk) || {}).offsetWidth + 10 || 340;
@@ -292,6 +308,7 @@ function wireActs(root, id) {
   if (sh) sh.onclick = e => { e.stopPropagation(); share(id); };
 }
 function refreshActs(id) {
+  if (PHONE) paintNct(id);
   $$('[data-id="' + id + '"] .acts, .rbot[data-id="' + id + '"]').forEach(box => {
     const lk = $('[data-like]', box), rs = $('[data-rs]', box), cm = $('[data-cm] span', box);
     if (lk) { lk.classList.toggle('on', CNT.myLk.has(id)); $('span', lk).textContent = fmtN(CNT.lk[id] || 0); }
@@ -399,6 +416,37 @@ function rowHtml(a, nw) {
   return '<div class="arow" data-id="' + a.id + '" style="' + accVars(a.uid) + '"><div class="at"><div class="an">' + esc(nm(a.uid)) + '</div><h3>' + esc(a.title || 'Untitled') + '</h3>' + (a.subtitle ? '<p>' + esc(a.subtitle) + '</p>' : '') +
     '<div class="am"><span>' + esc(longDate(a.published_at || a.created_at)) + '</span><span>' + ic('heart') + fmtN(CNT.lk[a.id] || 0) + '</span><span>' + ic('msg') + fmtN(CNT.cm[a.id] || 0) + '</span>' + (a.expires_at ? '<span>' + ic('hour') + expLbl(a.expires_at) + '</span>' : '') + '</div></div>' +
     (a.cover && mediaOK(a.cover) ? '<img class="ath" src="' + esc(a.cover) + '" alt="">' : '') + '</div>';
+}
+let RTAB = 'you';
+async function readPage() {
+  setNav('read');
+  main.innerHTML = '<div class="col rdp">' + phTop('t', 'Read') + '<div class="rpills">' + [['you', 'For you'], ['latest', 'Latest'], ['saved', 'Saved'], ['hist', 'History']].map(([k, l]) => '<button data-rt="' + k + '" class="' + (RTAB === k ? 'on' : '') + '">' + l + '</button>').join('') + '</div><div id="rdl" class="phw"><div class="empty">Loading\u2026</div></div></div>';
+  phWire();
+  const [r] = await Promise.all([sb.from('articles').select('id,uid,kind,title,subtitle,cover,words,status,published_at,expires_at').eq('status', 'live').neq('kind', 'post').order('published_at', { ascending: false }).limit(300), mySaves(), myReads(), follows()]);
+  if (main.dataset.v !== 'read') return;
+  const arts = (r.data || []).filter(a => !gone(a) && a.kind !== 'post'); arts.forEach(a => { A[a.id] = Object.assign(A[a.id] || {}, a); });
+  mergeC(await counts(arts.map(a => a.id)));
+  const F = FOL || new Set(), others = arts.filter(a => a.uid !== ME), un = a => !RDS.has(a.id);
+  const empty = (b, t) => '<div class="empty"><b>' + b + '</b>' + t + '</div>';
+  const hero = a => { const cv = a.cover && mediaOK(a.cover), pb = pubOf(a.uid);
+    return '<div class="rhero' + (cv ? '' : ' plain') + '" data-id="' + a.id + '" style="' + accVars(a.uid) + (cv ? ';background-image:url(\'' + esc(a.cover) + '\')' : '') + '"><div class="rhi"><div class="rhp">' + (pb.av ? '<img src="' + esc(pb.av) + '" alt="">' : '') + '<span>' + esc(pb.n) + '</span></div><div class="rht">' + esc(a.title || 'Untitled') + '</div>' + (a.subtitle ? '<div class="rhs">' + esc(a.subtitle) + '</div>' : '') +
+      '<div class="rhm"><span>' + esc(shortD(a.published_at)) + '</span><i>\u00b7</i><span>' + ic('heart') + fmtN(CNT.lk[a.id] || 0) + '</span>' + (CNT.cm[a.id] ? '<span>' + ic('msg') + fmtN(CNT.cm[a.id]) + '</span>' : '') + '</div></div><button class="cvbk' + (SAV.has(a.id) ? ' on' : '') + '" data-sv="' + a.id + '" aria-label="Save">' + ic('mark') + '</button></div>'; };
+  const draw = () => {
+    const box = $('#rdl'); if (!box) return; let h = '';
+    if (RTAB === 'you') {
+      const fol = others.filter(a => F.has(a.uid)), pool = fol.length ? fol : others;
+      const top = pool.find(a => un(a) && a.cover && mediaOK(a.cover)) || pool.find(a => a.cover && mediaOK(a.cover)) || pool[0];
+      h = top ? hero(top) + '<div class="rinh"><h2>Your inbox</h2><button data-all>See all</button></div>' + (pool.filter(a => a !== top).slice(0, 15).map(a => rowHtml(a, un(a))).join('') || empty('All caught up', 'New articles from people you follow land here.')) : empty('Nothing to read yet', 'Articles people write on Away show up here.');
+    } else if (RTAB === 'latest') h = others.map(a => rowHtml(a, un(a))).join('') || empty('Nothing yet', 'Articles people write on Away show up here.');
+    else if (RTAB === 'saved') h = (SAVL || []).map(x => A[x.article_id]).filter(a => a && a.title != null && !gone(a)).map(a => rowHtml(a, false)).join('') || empty('Nothing saved', 'Tap the bookmark on an article to keep it here.');
+    else h = (RDL || []).map(x => A[x.article_id]).filter(a => a && a.title != null && !gone(a)).map(a => rowHtml(a, false)).join('') || empty('No history yet', 'Articles you open show up here.');
+    box.innerHTML = h;
+    $$('.arow, .rhero', box).forEach(e => e.onclick = ev => { if (ev.target.closest('[data-sv]')) return; go('p-' + e.dataset.id); });
+    $$('[data-sv]', box).forEach(b => b.onclick = ev => { ev.stopPropagation(); toggleSave(+b.dataset.sv).then(() => { if (RTAB === 'saved') mySaves().then(draw); }); });
+    const al = $('[data-all]', box); if (al) al.onclick = () => { RTAB = 'latest'; $$('[data-rt]', main).forEach(x => x.classList.toggle('on', x.dataset.rt === 'latest')); draw(); };
+  };
+  $$('[data-rt]', main).forEach(b => b.onclick = async () => { RTAB = b.dataset.rt; $$('[data-rt]', main).forEach(x => x.classList.toggle('on', x === b)); if (RTAB === 'saved') await mySaves(true); if (RTAB === 'hist') await myReads(true); draw(); });
+  draw();
 }
 /* an article set to disappear: gone once its time has passed (only the writer still sees it, marked as disappeared) */
 function gone(a) { return !!(a && a.expires_at && new Date(a.expires_at) <= Date.now()); }
@@ -593,6 +641,7 @@ async function openReader(id, at) {
   if (!a) { toast('That article is gone'); if (SOLO) { closeReader(); return; } if (INAWAY) navBack(); else location.hash = BASE; return; }
   if (RA === id && !rd.hidden) { if (at != null) jump(at); return; }
   RA = id; { const fresh = rd.hidden || rd.classList.contains('rout'); rd.classList.remove('rout'); rd.hidden = false; if (fresh) rd.classList.add('rin'); } document.body.style.overflow = 'hidden'; try { rd.classList.toggle('big', !SOLO && localStorage.getItem('art.big') === '1'); } catch (e) {}
+  markRead(a);
   const needC = CNT.lk[id] == null;
   const b = bodyOf(a), d = blocksEl(a), pr = PREF[a.uid] || {};
   const by = [a.uid].concat((a.byline || []).filter(u => u !== a.uid && P[u]));
@@ -601,14 +650,14 @@ async function openReader(id, at) {
   rd.innerHTML = '<div class="rscroll"><div class="rbar"><button class="ib" data-x title="' + (SOLO ? 'Close' : 'Back') + '">' + (PHONE ? '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>' : ic(SOLO ? 'x' : 'chl')) + '</button><div class="mid">' + avs(a.uid, 30, '') + '</div><span class="sp"></span>' + (b.voice && mediaOK(b.voice.src) ? '<button class="ib" data-voice title="Listen">' + ic('play') + '</button>' : '') + (INDESK ? '<button class="ib" data-pop title="Pop out on your desk">' + ic('pop') + '</button>' : '') + (SOLO ? '' : '<button class="ib" data-big title="Bigger">' + ic('expand') + '</button>') + '<button class="ib" data-more title="More">' + ic('more') + '</button></div>' +
     (heads.length > 1 ? '<div class="toc"><div class="dl">' + heads.map((h, i) => '<i class="' + (h.tagName === 'H3' ? 'l3' : '') + '" data-h="' + i + '"></i>').join('') + '</div><div class="tl"><b>Contents</b>' + heads.map((h, i) => '<a class="' + (h.tagName === 'H3' ? 'l3' : '') + '" data-h="' + i + '">' + esc(h.textContent) + '</a>').join('') + '</div></div>' : '') +
     '<div class="rcol">' + (pr.header && pr.header.img && mediaOK(pr.header.img) ? '<div class="rhead"><img src="' + esc(pr.header.img) + '" alt=""></div>' : '') +
-    (a.kind === 'post' ? '<div class="rby npost">' + avs(a.uid, 40) + '<div><div class="bn" style="font:600 15px/20px var(--sans);text-transform:none;letter-spacing:0"><a href="#@' + esc(nm(a.uid)) + '">' + esc(nm(a.uid)) + '</a></div><div class="bd" style="text-transform:none;letter-spacing:0;font:13px/18px var(--sans)">' + esc(ago(a.published_at)) + '</div></div></div><div class="abody nbody">' + d.innerHTML + '</div></div><div class="cmts" id="cmts"></div></div>' : '') +
-    (a.kind === 'post' ? '' : '<div class="rpub">' + esc(nm(a.uid)) + '</div><h1 class="rtitle">' + esc(a.title || 'Untitled') + '</h1>' + (a.subtitle ? '<p class="rsub">' + esc(a.subtitle) + '</p>' : '') +
+    (a.kind === 'post' ? '<div class="rby npost">' + avs(a.uid, 40) + '<div><div class="bn" style="font:600 15px/20px var(--sans);text-transform:none;letter-spacing:0"><a href="#@' + esc(nm(a.uid)) + '">' + esc(nm(a.uid)) + '</a></div><div class="bd" style="text-transform:none;letter-spacing:0;font:13px/18px var(--sans)">' + esc(ago(a.published_at)) + '</div></div></div><div class="abody nbody">' + d.innerHTML + '</div>' + (PHONE ? '<div class="nct" data-nct="' + id + '"></div>' : '') + '</div><div class="cmts" id="cmts"></div></div>' : '') +
+    (a.kind === 'post' ? '' : '<div class="rpub">' + esc(pubOf(a.uid).n) + '</div><h1 class="rtitle">' + esc(a.title || 'Untitled') + '</h1>' + (a.subtitle ? '<p class="rsub">' + esc(a.subtitle) + '</p>' : '') +
     '<div class="rby rby2"><div><div class="bn">' + by.map(u => '<a href="#@' + esc(nm(u)) + '">' + esc(nm(u)) + '</a>').join(', ') + '</div><div class="bd">' + esc(longDate(a.published_at || a.updated_at)) + (a.status !== 'live' ? ' · DRAFT' : '') + (a.expires_at ? '<span class="exp">' + ic('hour') + expLbl(a.expires_at) + '</span>' : '') + '</div></div><span class="avs">' + by.map(u => avs(u, 30)).join('') + '</span></div>' +
     '<hr class="rhr"><div class="abody">' + d.innerHTML + '</div>' +
     (b.notes && b.notes.length ? '<div class="fns"><ol>' + b.notes.map((n, i) => '<li id="fn' + (i + 1) + '">' + clean(n) + '</li>').join('') + '</ol></div>' : '') +
     (pr.footer && pr.footer.html ? '<div class="rfoot abody">' + clean(pr.footer.html) + '</div>' : '') +
-    '<div class="rbtns"><button class="btn g" data-sh2>' + ic('share') + 'Share</button><button class="btn g" data-gocm>' + ic('msg') + 'Leave a comment</button></div>' +
-    bioHtml(a) + '</div><div class="cmts" id="cmts"></div></div>') +
+    (PHONE ? endHtml(a) : '<div class="rbtns"><button class="btn g" data-sh2>' + ic('share') + 'Share</button><button class="btn g" data-gocm>' + ic('msg') + 'Leave a comment</button></div>' +
+    bioHtml(a)) + '</div><div class="cmts" id="cmts"></div></div>') +
     '<div class="rbot" data-id="' + id + '"><div class="in"><button data-like class="' + (CNT.myLk.has(id) ? 'on' : '') + '">' + ic('heart') + '<span>' + fmtN(CNT.lk[id] || 0) + '</span></button><button data-cm>' + ic('msg') + '<span>' + fmtN(CNT.cm[id] || 0) + '</span></button><button data-rs class="' + (CNT.myRs.has(id) ? 'rsd' : '') + '">' + ic('restack') + '<span>' + fmtN(CNT.rs[id] || 0) + '</span></button><button data-sh>' + ic('share') + '</button></div></div>';
   const sc = $('.rscroll', rd), bar = $('.rbar', rd), body = $('.abody', rd);
   $('[data-x]', rd).onclick = () => closeReader();
@@ -618,10 +667,11 @@ async function openReader(id, at) {
   const vb = $('[data-voice]', rd); if (vb) vb.onclick = () => playFloat(b.voice.src, a.title, nm(a.uid), P[a.uid] && P[a.uid].avatar);
   wireActs($('.rbot', rd), id);
   if (needC) counts([id]).then(o => { mergeC(o); if (RA !== id) return; const bt = $('.rbot', rd); if (!bt) return; const L = $('[data-like]', bt), C = $('[data-cm]', bt), R = $('[data-rs]', bt);
-    if (L) { L.classList.toggle('on', CNT.myLk.has(id)); $('span', L).textContent = fmtN(CNT.lk[id] || 0); } if (C) $('span', C).textContent = fmtN(CNT.cm[id] || 0); if (R) { R.classList.toggle('rsd', CNT.myRs.has(id)); $('span', R).textContent = fmtN(CNT.rs[id] || 0); } }).catch(() => {});
+    if (L) { L.classList.toggle('on', CNT.myLk.has(id)); $('span', L).textContent = fmtN(CNT.lk[id] || 0); } if (C) $('span', C).textContent = fmtN(CNT.cm[id] || 0); if (R) { R.classList.toggle('rsd', CNT.myRs.has(id)); $('span', R).textContent = fmtN(CNT.rs[id] || 0); } if (PHONE) paintNct(id); }).catch(() => {});
   $('.rbot [data-cm]', rd).onclick = () => $('#cmts').scrollIntoView({ behavior: 'smooth' });
-  $('[data-sh2]', rd).onclick = () => share(id);
-  $('[data-gocm]', rd).onclick = () => { $('#cmts').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => { const t = $('#cmts textarea'); if (t) t.focus(); }, 500); };
+  { const s2 = $('[data-sh2]', rd); if (s2) s2.onclick = () => share(id); }
+  if (PHONE) { if (a.kind === 'post') paintNct(id); else wireEnd(a); }
+  if ($('[data-gocm]', rd)) $('[data-gocm]', rd).onclick = () => { $('#cmts').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => { const t = $('#cmts textarea'); if (t) t.focus(); }, 500); };
   const bt = $('.bio .bt', rd); if (bt) bt.onclick = () => { const x = $('.bio .bx', rd), open = bt.getAttribute('aria-expanded') !== 'true'; x.style.height = (open ? 0 : x.scrollHeight) + 'px'; void x.offsetHeight; x.style.height = (open ? x.scrollHeight : 0) + 'px'; bt.setAttribute('aria-expanded', open); $('span', bt).textContent = open ? 'Close Bio' : 'Open Bio'; x.addEventListener('transitionend', function f() { if (open) x.style.height = 'auto'; x.removeEventListener('transitionend', f); }); };
   hydrate(body, a);
   $$('sup.fn', body).forEach(s => s.onclick = () => { const n = $('#fn' + s.dataset.fn, rd); if (n) { n.scrollIntoView({ behavior: 'smooth', block: 'center' }); flash(n); } });
@@ -644,6 +694,29 @@ async function openReader(id, at) {
   }
   if (at != null) requestAnimationFrame(() => setTimeout(() => { const el = jump(at, true); reveal(); if (el) setTimeout(() => flash(el), 300); }, 60)); else { sc.scrollTop = 0; reveal(); }
 }
+function pubOf(u) { const p = P[u] || {}, t = (p.theme && typeof p.theme === 'object' ? p.theme : {}), b = t.blog || {}; return { n: (b.sn || '').trim() || nm(u), av: b.av && mediaOK(b.av) ? b.av : p.avatar, bio: String(b.bio || p.bio || '').replace(/<[^>]+>/g, '').trim() }; }
+function endHtml(a) {
+  const id = a.id, pb = pubOf(a.uid), mine = a.uid === ME;
+  const lk = CNT.lk[id] || 0, rs = CNT.rs[id] || 0;
+  return '<div class="rend">' +
+    '<div class="rlk" data-rlk="' + id + '"' + (lk || rs ? '' : ' hidden') + '><span class="rfaces"></span><span class="rlkt">' + fmtN(lk) + ' like' + (lk === 1 ? '' : 's') + (rs ? ' \u00b7 ' + fmtN(rs) + ' restack' + (rs === 1 ? '' : 's') : '') + '</span></div>' +
+    '<div class="rpc"><a class="rpch" href="#@' + esc(nm(a.uid)) + '">' + (pb.av ? '<img src="' + esc(pb.av) + '" alt="">' : '<span class="av"></span>') + '<span><b>' + esc(pb.n) + '</b><small>by ' + esc(nm(a.uid)) + '</small></span></a>' +
+    (pb.bio ? '<p class="rpcd">' + esc(pb.bio.length > 160 ? pb.bio.slice(0, 157) + '\u2026' : pb.bio) + '</p>' : '') +
+    (mine ? '' : '<button class="rpcf" data-rfol>Follow</button>') + '<button class="rpcs" data-sh2>' + ic('share') + 'Share post</button></div></div>';
+}
+async function wireEnd(a) {
+  const id = a.id, box = $('[data-rlk="' + id + '"]', rd), fb = $('[data-rfol]', rd);
+  if (fb) { const F = await follows(); const paint = () => { fb.textContent = F.has(a.uid) ? 'Following' : 'Follow'; fb.classList.toggle('on', F.has(a.uid)); }; paint();
+    fb.onclick = async () => { const on = F.has(a.uid); on ? F.delete(a.uid) : F.add(a.uid); paint(); const r = on ? await sb.from('follows').delete().eq('followee', a.uid) : await sb.from('follows').insert({ followee: a.uid }); if (r.error) { on ? F.add(a.uid) : F.delete(a.uid); paint(); toast('Couldn\u2019t save that'); } }; }
+  if (!box) return;
+  const r = await sb.from('article_likes').select('uid,created_at').eq('article_id', id).order('created_at', { ascending: false }).limit(4);
+  if (RA !== id) return;
+  const L = (r.data || []).filter(x => P[x.uid]); $('.rfaces', box).innerHTML = L.map(x => avs(x.uid, 32)).join('');
+  const lk = Math.max(CNT.lk[id] || 0, L.length), rs = CNT.rs[id] || 0; box.hidden = !(lk || rs);
+  $('.rlkt', box).textContent = fmtN(lk) + ' like' + (lk === 1 ? '' : 's') + (rs ? ' \u00b7 ' + fmtN(rs) + ' restack' + (rs === 1 ? '' : 's') : '');
+}
+function paintNct(id) { const e = $('[data-nct="' + id + '"]', rd); if (!e) return; const pl = (n, w, ws) => fmtN(n) + ' ' + (n === 1 ? w : ws), lk = CNT.lk[id] || 0, cm = CNT.cm[id] || 0, rs = CNT.rs[id] || 0;
+  e.innerHTML = [pl(lk, 'like', 'likes'), pl(cm, 'reply', 'replies'), pl(rs, 'restack', 'restacks')].map(x => '<span>' + esc(x) + '</span>').join('<i>\u00b7</i>'); }
 function bioHtml(a) {
   const p = P[a.uid] || {}, bio = String(p.bio || '').replace(/<[^>]+>/g, '').trim();
   return '<div class="bio">' + avs(a.uid, 100, 'av bpic') + '<a class="bname" href="#@' + esc(nm(a.uid)) + '">' + esc(nm(a.uid)) + '</a><div class="bx"><div>' + (bio ? '<p>' + esc(bio) + '</p>' : '') + '<p><a href="#@' + esc(nm(a.uid)) + '">See all of ' + esc(nm(a.uid)) + '\u2019s writing</a></p></div></div><button class="bt" aria-expanded="false"><span>Open Bio</span><i>+</i></button></div>';
@@ -736,7 +809,7 @@ async function comments(a) {
   const kids = {}; L.forEach(c => { (kids[c.parent_id || 0] = kids[c.parent_id || 0] || []).push(c); });
   const sortL = l => { const x = l.slice(); if (CSORT === 'new') x.sort((p, q) => new Date(q.created_at) - new Date(p.created_at)); else if (CSORT === 'top') x.sort((p, q) => (n[q.id] || 0) - (n[p.id] || 0) || new Date(p.created_at) - new Date(q.created_at)); return x; };
   const one = c => '<div class="cm" data-c="' + c.id + '">' + avs(c.uid, 36) + '<div class="cb"><div class="cn"><a href="#@' + esc(nm(c.uid)) + '">' + esc(nm(c.uid)) + '</a>' + (c.uid === a.uid ? '<span class="wtag">Writer</span>' : '') + '<small>' + ago(c.created_at) + '</small>' + (byW.has(c.id) && c.uid !== a.uid ? '<span class="lw">' + avs(a.uid, 14, '') + 'Liked by ' + esc(nm(a.uid)) + '</span>' : '') + '</div><div class="ct">' + esc(c.body) + '</div><div class="ca"><button data-cl class="' + (mine.has(c.id) ? 'on' : '') + '">' + ic('heart') + '<span>' + (n[c.id] || '') + '</span></button><button data-rp>' + ic('msg') + 'Reply</button>' + (c.uid === ME || a.uid === ME ? '<button data-del>' + ic('trash') + '</button>' : '') + '</div>' + ((kids[c.id] || []).length ? '<div class="kids">' + sortL(kids[c.id]).map(one).join('') + '</div>' : '') + '</div></div>';
-  box.innerHTML = '<div class="ch"><h3>' + L.length + ' Comment' + (L.length === 1 ? '' : 's') + '</h3><select aria-label="Sort"><option value="top">Top</option><option value="new">Newest</option><option value="old">Oldest</option></select></div>' + form(null) + sortL(kids[0] || []).map(one).join('');
+  box.innerHTML = '<div class="ch"><h3>' + L.length + (PHONE ? ' comment' : ' Comment') + (L.length === 1 ? '' : 's') + '</h3>' + (PHONE ? '<label class="csort">' + ic('sort') : '') + '<select aria-label="Sort"><option value="top">Top</option><option value="new">Newest</option><option value="old">Oldest</option></select>' + (PHONE ? '</label>' : '') + '</div>' + form(null) + sortL(kids[0] || []).map(one).join('');
   $('select', box).value = CSORT; $('select', box).onchange = e => { CSORT = e.target.value; comments(a); };
   box.dataset.aid = String(a.id);
   wireForm($('.cform', box), a, null);
@@ -747,7 +820,7 @@ async function comments(a) {
     const del = $(':scope>.ca [data-del]', cb); if (del) del.onclick = async () => { if (del.dataset.sure !== '1') { del.dataset.sure = '1'; del.innerHTML = ic('trash') + 'Delete?'; return; } const r2 = await sb.from('article_comments').delete().eq('id', id); if (r2.error) toast('Couldn’t delete'); comments(a); };
   });
 }
-const form = pid => '<div class="cform"' + (pid ? ' style="margin:12px 0 4px"' : '') + '>' + avs(ME, pid ? 28 : 36) + '<div class="cin"><textarea rows="' + (pid ? 2 : 1) + '" placeholder="' + (pid ? 'Write a reply…' : 'Write a comment…') + '"></textarea><button class="btn sm" disabled style="opacity:.5">Post</button></div></div>';
+const form = pid => '<div class="cform"' + (pid ? ' style="margin:12px 0 4px"' : '') + '>' + avs(ME, pid ? 28 : 36) + '<div class="cin"><textarea rows="' + (pid ? 2 : 1) + '" placeholder="' + (pid ? 'Write a reply…' : PHONE ? 'Leave a comment' : 'Write a comment…') + '"></textarea><button class="btn sm" disabled style="opacity:.5">Post</button></div></div>';
 function wireForm(f, a, pid) {
   const t = $('textarea', f), b = $('button', f);
   const up = () => { const ok = t.value.trim().length > 0; b.disabled = !ok; b.style.opacity = ok ? '' : '.5'; t.style.height = 'auto'; t.style.height = Math.min(240, t.scrollHeight + 2) + 'px'; };
@@ -937,7 +1010,7 @@ async function boot() {
   if (!ses) { gate('Sign in on Away first', 'Articles uses your Away account. Sign in there, then come back.'); return; }
   ME = ses.user.id;
   if (SOLO) { document.title = 'Article'; const pm = /^#p-(\d+)/.exec(location.hash); if (pm) getArticle(+pm[1]).catch(() => {}); }
-  const [pr, pf] = await Promise.all([sb.from('profiles').select('id,sn,avatar,bio,banner').limit(1000), sb.from('article_prefs').select('uid,header,footer,accent')]);
+  const [pr, pf] = await Promise.all([sb.from('profiles').select('id,sn,avatar,bio,banner,theme').limit(1000), sb.from('article_prefs').select('uid,header,footer,accent')]);
   (pr.data || []).forEach(p => P[p.id] = p); (pf.data || []).forEach(x => PREF[x.uid] = x);
   ownAcc();
   if (!P[ME]) { gate('Members only', 'This is only for people on Away.'); return; }
