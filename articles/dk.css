@@ -14,7 +14,7 @@ body.dk .kr{background:color-mix(in srgb,var(--wacc,var(--acc)) 12%,#1e1f21)}
 body.dk .arow .ath{background:#262729}
 body.dk .wp .wban{background:#262729 center/cover}
 body.dk .wp .wav{border:4px solid #303133}
-body.dk #rd{background:#1e1f21}
+body.dk #rd{background:#1e1f21;--rdbg:#1e1f21}
 body.dk .rbar{background:#1e1f21}
 body.dk .rby .avs img{border:2px solid #303133}
 body.dk .exp{background:color-mix(in srgb,var(--wacc,var(--acc)) 10%,#1e1f21)}

@@ -516,6 +516,6 @@ body.mph .rend+.bio.bleft{border-top:0;margin-top:4px;padding-top:6px}
 .pcr .pcexp.on{color:var(--org,#ff6719)}
 .pexp{display:inline-flex;align-items:center;gap:3px}
 .pexp svg.i{width:13px;height:13px}
-/* the Note page uses the normal app look like Substack's (white, or dark with dark mode), not your article reading colour */
-#rd.isnote,#rd.isnote .rscroll,#rd.isnote .nnp,#rd.isnote .nnbar{background:var(--bg)!important;color:var(--ink)!important}
+/* the Note page follows Settings > Read background like articles; its top bar matches the page */
+#rd .nnbar{background:var(--rdbg,var(--bg))}
 #rd .nnbar .phbk{background:var(--chip);box-shadow:0 0 0 1px var(--line);width:44px;height:44px}
