@@ -67,7 +67,7 @@ const INAWAY = PHONE && !SOLO && /[?&]in=1/.test(location.search) && window.pare
 if (INAWAY) { document.body.classList.add('inaway'); const c = (/[?&]c=([0-9a-f]{6})(?:&|#|$)/i.exec(location.search) || [])[1]; if (c) document.documentElement.style.setProperty('--org', '#' + c); const bk = document.querySelector('#nav a.back'); if (bk) bk.addEventListener('click', e => { e.preventDefault(); try { window.parent.postMessage({ t: 'artHome' }, location.origin); } catch (x) {} }); }
 /* on the phone, Read and the article window follow the phone's Appearance setting (dark when Away's own page is dark) */
 if (PHONE && window.parent !== window) { const dk = window.__dk = () => { let on = false; try { on = window.parent.document.body.classList.contains('th-dark'); } catch (e) {} // your own Text & Background color wins on the article page itself (it is your reading setting); dark mode covers the rest
-  const r = document.getElementById('rd'); if (on && window.__rdLight && (SOLO || (r && !r.hidden))) on = false;
+  const r = document.getElementById('rd'); if (on && window.__rdLight && (SOLO || (r && !r.hidden)) && !(r && r.classList.contains('isnote'))) on = false;
   /* Settings > Text > Read color > Read background: Match (follow Appearance), Light, Dark or your own colour */
   let rb = ''; try { rb = (JSON.parse(localStorage.getItem('m.set') || '{}').rbg) || ''; } catch (e) {}
   const own = /^#[0-9a-f]{6}$/i.test(rb); if (rb === 'light') on = false; else if (rb === 'dark') on = true; else if (own) { const n = parseInt(rb.slice(1), 16); on = (.299 * (n >> 16 & 255) + .587 * (n >> 8 & 255) + .114 * (n & 255)) / 255 < .5; }
@@ -699,6 +699,7 @@ async function openReader(id, at) {
   const by = [a.uid].concat((a.byline || []).filter(u => u !== a.uid && P[u]));
   const heads = $$(':scope>h2,:scope>h3', d);
   rd.setAttribute('style', accVars(a.uid));
+  rd.classList.toggle('isnote', PHONE && a.kind === 'post'); try { window.__dk && window.__dk(); } catch (e) {}
   if (PHONE && a.kind === 'post') { notePage(a, at, needC); return; }
   rd.innerHTML = '<div class="rscroll"><div class="rbar"><button class="ib" data-x title="' + (SOLO ? 'Close' : 'Back') + '">' + (PHONE ? '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>' : ic(SOLO ? 'x' : 'chl')) + '</button><div class="mid">' + avs(a.uid, 30, '') + '</div><span class="sp"></span>' + (b.voice && mediaOK(b.voice.src) ? '<button class="ib" data-voice title="Listen">' + ic('play') + '</button>' : '') + (INDESK ? '<button class="ib" data-pop title="Pop out on your desk">' + ic('pop') + '</button>' : '') + (SOLO || PHONE ? '' : '<button class="ib" data-big title="Bigger">' + ic('expand') + '</button>') + '<button class="ib" data-more title="More">' + ic('more') + '</button></div>' +
     (heads.length > 1 ? '<div class="toc"><div class="dl">' + heads.map((h, i) => '<i class="' + (h.tagName === 'H3' ? 'l3' : '') + '" data-h="' + i + '"></i>').join('') + '</div><div class="tl"><b>Contents</b>' + heads.map((h, i) => '<a class="' + (h.tagName === 'H3' ? 'l3' : '') + '" data-h="' + i + '">' + esc(h.textContent) + '</a>').join('') + '</div></div>' : '') +

@@ -656,3 +656,5 @@
   - Draft photo bug: the pop-up reader is reused and kept showing the last thing opened (her deleted article draft's photo) until the note loaded. Now it's wiped first.
   - Keyboard after sending: refocuses the box right in the tap (couldn't reproduce in Chrome; iPhone check needed).
   - Board info: maker's picture always shows (was only with an about/rules), + "messages disappear after 24 hours unless pinned" like the computer.
+- Dec 17 16:43: pinned pictures in board info > Pins open full screen (tested real tap, viewer on top).
+- Dec 17 16:44: Note page was gray (her article reading background colour from Settings) with a white header + white shadowed back button — not like her Substack refs. Now the Note page uses the normal app look: white, or dark when the app is dark (like the Read feed), back button a filled circle like Substack's. Articles keep the reading colour.
