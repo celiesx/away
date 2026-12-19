@@ -721,7 +721,7 @@ async function openReader(id, at) {
   $('[data-x]', rd).onclick = () => closeReader();
   { const bg = $('[data-big]', rd); if (bg) bg.onclick = () => { rd.classList.toggle('big'); try { localStorage.setItem('art.big', rd.classList.contains('big') ? '1' : ''); } catch (e) {} }; }
   { const pp = $('[data-pop]', rd); if (pp) pp.onclick = () => { try { window.top.openArtWin(id, a.title || nm(a.uid)); } catch (e) {} closeReader(); }; }
-  $('[data-more]', rd).onclick = e => { const it = [{ i: 'link', t: 'Copy link', fn: () => share(id) }]; if (a.kind !== 'post') it.push({ i: 'file', t: 'Open as PDF', fn: () => window.print() }); if (a.uid === ME) it.push('-', { i: 'edit', t: 'Edit', fn: () => go('e-' + id) }, delItem(a)); menu(e.currentTarget, it); };
+  $('[data-more]', rd).onclick = e => { const it = [{ i: 'link', t: 'Copy link', fn: () => share(id) }]; if (a.kind !== 'post') it.push({ i: 'file', t: 'Open as PDF', fn: () => setTimeout(() => window.print(), 400) }); if (a.uid === ME) it.push('-', { i: 'edit', t: 'Edit', fn: () => go('e-' + id) }, delItem(a)); menu(e.currentTarget, it); };
   const vb = $('[data-voice]', rd); if (vb) vb.onclick = () => playFloat(b.voice.src, a.title, nm(a.uid), P[a.uid] && P[a.uid].avatar);
   wireActs($('.rbot', rd), id);
   if (needC) counts([id]).then(o => { mergeC(o); if (RA !== id) return; const bt = $('.rbot', rd); if (!bt) return; const L = $('[data-like]', bt), C = $('[data-cm]', bt), R = $('[data-rs]', bt);

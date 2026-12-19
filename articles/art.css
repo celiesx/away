@@ -446,6 +446,7 @@ body.inaway .nimgs .nmore{display:none}
 body.inaway .nimgs.nm img:nth-of-type(n+5){display:block}
 /* saving / printing an article as a PDF: plain white page, normal-size pictures, no buttons (her Dec 19 PDF had the gray reading colour and a full-page picture) */
 @media print{
+  .psheet,#pdr,.menu,#toast{display:none!important}
   @page{margin:14mm}
   html,body{background:#fff!important}
   html body #rd,html body #rd .rd,html body #rd .col,html body #rd .rscroll,html body #rd .nnp,html body #rd .nnbar{background:#fff!important;color:#1a1a1a!important;box-shadow:none!important;position:static!important;overflow:visible!important;height:auto!important;max-height:none!important;transform:none!important}
