@@ -58,7 +58,8 @@ const ic = n => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + (I[n]
 const main = $('#main'), rd = $('#rd');
 const SOLO = /[?&]solo=1/.test(location.search);
 const PHONE = /[?&]m=1/.test(location.search);
-if (PHONE) { try { const M = JSON.parse(localStorage.getItem('m.set') || '{}'), F = ['Georgia,serif', '-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif', '"Iowan Old Style","Palatino Linotype",Palatino,serif', 'Avenir,"Avenir Next","Helvetica Neue",sans-serif', 'Charter,"Bitstream Charter",Georgia,serif', 'Palatino,"Palatino Linotype",serif', 'ui-serif,"New York",Georgia,serif', 'ui-monospace,Menlo,monospace'];
+/* your Text & Background (and font) settings; read again whenever you change them in Settings, since Read stays loaded in the background */
+function rdSet() { try { const M = JSON.parse(localStorage.getItem('m.set') || '{}'), F = ['Georgia,serif', '-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif', '"Iowan Old Style","Palatino Linotype",Palatino,serif', 'Avenir,"Avenir Next","Helvetica Neue",sans-serif', 'Charter,"Bitstream Charter",Georgia,serif', 'Palatino,"Palatino Linotype",serif', 'ui-serif,"New York",Georgia,serif', 'ui-monospace,Menlo,monospace'];
   // same reading background as the phone's boards: your Text & Background color, or (on "match") the theme you picked (black, dark blue, a dark own color)
   const lum = c => { c = String(c || '').replace('#', ''); if (c.length === 3) c = c.split('').map(x => x + x).join(''); const n = parseInt(c, 16) || 0; return (.299 * ((n >> 16) & 255) + .587 * ((n >> 8) & 255) + .114 * (n & 255)) / 255; };
   const thDark = M.th === 'dark' || M.th === 'black' || M.th === 'navy' || (M.th === 'pen' && M.abg && lum(M.abg) < .5);
@@ -66,7 +67,8 @@ if (PHONE) { try { const M = JSON.parse(localStorage.getItem('m.set') || '{}'), 
   const bg = M.bg || (M.th === 'pen' && M.abg ? mixH(M.abg, thDark ? .35 : .14, thDark ? '#000000' : '#f7f7f9') : M.th === 'navy' ? '#101a2e' : thDark ? '#000' : M.th === 'cream' ? '#fffaf1' : ''), dark = !!bg && lum(bg) < .5, ink = M.ink || (dark ? '#e5e5ea' : '');
   const st = document.createElement('style'); st.textContent = '.abody{' + (M.font != null && F[M.font] ? 'font-family:' + F[M.font] + '!important;' : '') + (M.size ? 'font-size:' + (M.size + 2) + 'px!important;line-height:1.6!important;' : '') + (M.w ? 'font-weight:' + M.w + '!important;' : '') + (M.al ? 'text-align:' + M.al + '!important;' : '') + (M.lig === false ? 'font-variant-ligatures:none!important;' : '') + (M.ink ? 'color:' + M.ink + '!important;' : '') + '}';
   const sb2 = document.createElement('style'); sb2.id = 'rdbgst'; sb2.textContent = (!M.ink && ink ? '.abody{color:' + ink + '!important}' : '') + (bg ? '#rd,#rd .rd,#rd .col{background:' + bg + '!important;--rdbg:' + bg + '!important}' : '') + (dark ? '#rd,#rd h1,#rd h2,#rd .rt,#rd .rsub,#rd .bn,#rd .nnn,#rd .nnb,#rd .nnrt,#rd .nnbar b{color:#e5e5ea!important}' : '');
-  document.head.append(st, sb2); window.__rdLight = !!bg && !dark; } catch (e) {} }
+  st.id = 'rdst'; ['rdst', 'rdbgst'].forEach(i => { const o = document.getElementById(i); if (o) o.remove(); }); document.head.append(st, sb2); window.__rdLight = !!bg && !dark; if (window.__dk) window.__dk(); } catch (e) {} }
+if (PHONE) { rdSet(); window.addEventListener('storage', e => { if (e.key === 'm.set') rdSet(); }); }
 const INDESK = (() => { try { return !SOLO && window.top !== window && typeof window.top.openArtWin === 'function'; } catch (e) { return false; } })();
 if (SOLO) document.body.classList.add('solo');
 if (PHONE) document.body.classList.add('mph');

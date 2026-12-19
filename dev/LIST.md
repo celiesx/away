@@ -687,3 +687,8 @@
 - [x] Phone calendar: tap a day → habit sheet (check habits + notes), same health_log data + same pink/tan/red marks as desktop
 - [ ] Desktop downloadable APPLICATION (zip) — she said yes; call it an application, not a site
 - [ ] Make sure everything syncs desktop<->phone, esp boards: desktop board msg shows on phone (test for real on her laptop)
+- [x] Launchpad button was drawn on top of the gear (class name clash with the login "?" button) — now sits next to it
+- [x] Tapping anything first pauses her music on iPhone — the ringtone unlock blip grabbed the audio; Away's sounds now mix with music (audio session ambient), only ringing/calls take over
+- [x] Text & Background changes didn't reach Read/articles until reload (they stay loaded in background) — now apply right away
+- [x] Horoscope icon blurry — asks Google for the 128px icon
+- [ ] Text & Background: doesn't say what it changes on the thing itself — proposed labels/preview, waiting for her ok
