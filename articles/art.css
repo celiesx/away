@@ -444,3 +444,15 @@ body.ptrok{overscroll-behavior-y:none}
 .nimgs .nmore{position:absolute;right:0;bottom:0;width:calc(50% - 2px);height:calc(50% - 2px);display:grid;place-items:center;background:rgba(0,0,0,.45);color:#fff;font:600 26px/1 var(--sans);pointer-events:none}
 body.inaway .nimgs .nmore{display:none}
 body.inaway .nimgs.nm img:nth-of-type(n+5){display:block}
+/* saving / printing an article as a PDF: plain white page, normal-size pictures, no buttons (her Dec 19 PDF had the gray reading colour and a full-page picture) */
+@media print{
+  @page{margin:14mm}
+  html,body{background:#fff!important}
+  html body #rd,html body #rd .rd,html body #rd .col,html body #rd .rscroll,html body #rd .nnp,html body #rd .nnbar{background:#fff!important;color:#1a1a1a!important;box-shadow:none!important;position:static!important;overflow:visible!important;height:auto!important;max-height:none!important;transform:none!important}
+  html body #rd .abody,html body #rd h1,html body #rd h2,html body #rd .rt,html body #rd .rsub,html body #rd .nnb,html body #rd .nnrt,html body #rd .nnn{color:#1a1a1a!important}
+  html body #rd img,html body #rd video{max-height:9cm!important;width:auto!important;max-width:100%!important;height:auto!important;object-fit:contain!important;margin-left:auto;margin-right:auto;display:block}
+  html body #rd figure,html body #rd img,html body #rd .nnr{break-inside:avoid}
+  html body #rd .nimgs{display:flex!important;flex-wrap:wrap;gap:6px;overflow:visible!important;margin:8px 0!important;padding:0!important}
+  html body #rd .nimgs img{max-height:6cm!important;width:auto!important;flex:none}
+  .nnin,.nnbar .phbk,.nnacts,.nnm,.nnra,.nnf,.nnfw,.phbox,.rbar,.rbot{display:none!important}
+}

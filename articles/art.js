@@ -1,3 +1,10 @@
+/* iPhone shows its Photo Library / Take Photo / Choose Files menu next to the file input itself; ours were hidden or off in a corner,
+   so the menu popped up in odd places. Put the input right where you tapped, just for that moment. */
+(()=>{let LX=innerWidth/2,LY=innerHeight/2;document.addEventListener('pointerdown',e=>{LX=e.clientX;LY=e.clientY},true);
+ const oc=HTMLInputElement.prototype.click;HTMLInputElement.prototype.click=function(){if(this.type!=='file')return oc.call(this);
+  const el=this,was=el.isConnected,css=el.getAttribute('style'),hid=el.hidden;el.hidden=false;el.style.cssText='position:fixed;left:'+Math.max(0,LX-1)+'px;top:'+Math.max(0,LY-1)+'px;width:2px;height:2px;opacity:0;margin:0;padding:0;border:0;z-index:-1';
+  if(!was)document.body.append(el);let done=0;const back=()=>{if(done)return;done=1;setTimeout(()=>{if(!was)el.remove();else{if(css==null)el.removeAttribute('style');else el.setAttribute('style',css);el.hidden=hid}},300)};
+  el.addEventListener('change',back,{once:true});el.addEventListener('cancel',back,{once:true});setTimeout(back,120000);return oc.call(el)}})();
 /* Away Articles: feed, archive, writer pages, pop-out reader, comments */
 (() => {
 const C = window.AWAY_CONFIG;
