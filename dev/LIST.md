@@ -683,7 +683,8 @@
 - [x] Horoscope on phone = her Co-Star mobile screenshot copied (CO — STAR bar, TODAY, grayscale circle pic, YOUR DAY AT A GLANCE, serif quote, Do/Don't, white DIVE DEEPER). Added a back arrow; left off Co-Star's bottom tabs — ask what goes there
 - [x] Birthday didn't sync to phone horoscope (phone never loaded it) — now loads it from her profile
 - [ ] 知恵袋 (Naver Knowledge iN) on phone
-- [ ] Mail on phone (incl. its sign-in gate, synced + custom settings)
+- [x] Mail on phone = iPhone Mail (iOS 26) copy: Inbox w/ Friends/Requests/Updates/All Mail pills, rows, swipe More/Flag/Trash + swipe right read/unread, Select (Mark/Move/Trash), filter unread, search, Mailboxes (Inbox, Flagged, Away: Sent/Archive/Work/Private/Trash), message view w/ thread, Reply sheet (Reply/Reply All/Forward/Trash, Flag, Mark Unread, Move, Archive), Move sheet, compose sheet (To picker from friends, subject, body, picture), friend-request Accept/Decline, Go to post/chat/board; same letters/mail_notes tables + desktop Mail colors (mm.prefs synced)
+- [ ] Mail sign-in gate on phone? (desktop asks for password before Mail) — asked her
 - [ ] Voice channel on phone
 - [x] Phone calendar: tap a day → habit sheet (check habits + notes), same health_log data + same pink/tan/red marks as desktop
 - [ ] Desktop downloadable APPLICATION (zip) — she said yes; call it an application, not a site
