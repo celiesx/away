@@ -668,3 +668,13 @@
   - Read was a black screen for a while on first tap: Read now loads in the background ~3.5s after Away opens (tested: cards already there 250ms after tapping Read).
   - PDF save of an article: printed the gray reading colour + a full-page picture. Now prints plain white, pictures max ~9cm, no buttons; the phone app around it isn't printed. Checked the PDF output.
   - Photo picker menu (Photo Library / Take Photo / Choose Files) popped up in odd spots — iPhone puts it next to the hidden file input, which sat in corners. Now the input moves to where you tapped right before opening (all pickers, app + Read). The menu itself is iPhone's; the camera button already goes straight to the camera.
+
+## Dec 19 (11:35–11:39)
+- [x] Board + chat send keeps keyboard up (tap never takes focus from the box; board box clears right away, text comes back if send fails)
+- [x] Photo picker anchors to the full tapped button (not a 2px dot) so iPhone's menu grows from the button
+- [ ] Mail on phone (synced with desktop, custom colors/look like desktop) — asked where it goes
+- [ ] Horoscope on phone — asked where it goes
+- [ ] Habit tracker: tap a day on calendar to mark habits like desktop
+- [ ] "row thing like MacBook when u open the rest of apps" — asked what she means
+- [ ] Desktop downloadable app question — answered
+- [ ] Gray in articles: still not found (her Text & Background is white/maroon)
