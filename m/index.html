@@ -1276,9 +1276,6 @@ html body .a98b.def{background:var(--fg);color:var(--bg)}
 .crpfr{position:absolute;box-shadow:0 0 0 9999px rgba(0,0,0,.6);outline:1.5px solid rgba(255,255,255,.9);pointer-events:none}.crpfr.rd{border-radius:50%}
 .crpz{display:flex;align-items:center;gap:12px;padding:14px 24px 18px}.crpz svg{width:20px;height:20px;flex:none;opacity:.8}.crpz input{flex:1;accent-color:#fff}
 .bgban{height:118px;background:#8b9dc3 center/cover no-repeat;margin:0 0 4px}
-.rdbg{display:flex;flex-wrap:wrap;gap:10px;padding:0 16px}.rdbg button,.rdbg label{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--sub);background:none;border:0;padding:0;width:62px}
-.rdbg i{width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}.rdbg .on i{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--fg)}.rdbg .on{color:var(--fg)}
-.rdbg input{position:absolute;inset:0;opacity:0;width:100%;height:46px}
 .callv{position:fixed;inset:0;z-index:95;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(180deg,var(--tint),var(--bg));color:var(--fg);opacity:0;transform:translateY(20px);transition:opacity .25s,transform .3s cubic-bezier(.2,.9,.25,1)}
 .callv.on{opacity:1;transform:none}
 .callv .callmin{position:absolute;top:calc(var(--safe-t) + 12px);left:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(118,118,128,.16);color:var(--fg);display:grid;place-items:center}.callv .callmin svg{width:22px;height:22px}
@@ -1437,8 +1434,6 @@ body.th-dark .cmp .rin{background:color-mix(in srgb,var(--card) 70%,#000);border
  <div class="snav"><button class="snb" data-back="adv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Text</button><h1>Read color</h1></div>
  <div class="sprev rdpv" id="rdPv"><div class="pvl">Preview</div><div class="rdpr"><span class="rdbk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h14v2.6H5zM5 7.9h14v2.6H5zM5 12.3h14v8.6l-7-3.9-7 3.9z"/></svg></span><span class="rdkr">Keep reading</span><span class="rdpl">+</span></div><small>Orange like Substack until you pick your own. It tints the + button, the bookmark and the buttons in Read for you, and the links and quotes on articles you write for everyone. Same setting as Your colour when you publish on the computer.</small></div>
  <h4 class="ah4">Your color</h4><div class="sw" id="rdS"></div>
- <h4 class="ah4">Read background</h4><div class="rdbg" id="rdB"></div>
- <p class="shint">Match follows Appearance. Pick Light to keep Read white even when the rest of Away is dark.</p>
 </div>
 <div id="alr" class="scr">
  <div class="snav"><button class="snb" data-back="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Settings</button><h1>Alerts</h1></div>
@@ -2051,9 +2046,9 @@ let gt=0,gtm=0;async function gifs(q){const my=++gt,g=$('pkG');g.innerHTML='<div
 $('pkQ').oninput=()=>{clearTimeout(gtm);gtm=setTimeout(()=>gifs($('pkQ').value.trim()),350)};
 $('bEmo').onclick=()=>{if($('bEmo').dataset.k){pick(false);bIn.focus();return}pick(true,'emo')};$('pkH').onclick=()=>pick(false);bIn.addEventListener('focus',()=>{if($('pk').classList.contains('dock')&&$('pk').classList.contains('on'))pick(false)});$('pkX').onclick=$('pkBg').onclick=()=>pick(false);
 function openArt(id){keepLast({a:String(id).replace(/\D/g,'')});clearTimeout(openArt.t);openArt.t=setTimeout(()=>{if($('art').hidden)return;let ok=false;try{const d=$('artF').contentDocument,r=d&&d.getElementById('rd');ok=!!(r&&!r.hidden&&r.innerHTML.trim())}catch(e){ok=true}if(!ok){closeArt();toast('Couldn\u2019t open that')}},9000);const a=$('art'),f=$('artF'),n=String(id).replace(/\D/g,'');ARTT0=Date.now();let w=null;try{w=f.contentWindow;if(!(w&&w.rdOpen&&/solo=1/.test(w.location.search))||/cold=1/.test(location.search))w=null}catch(e){w=null}
- if(w)w.rdOpen(n);else{const u=new URL('../articles/?solo=1&m=1&v=s17#p-'+n,location.href).href;try{f.contentWindow.location.replace(u)}catch(e){f.src=u}}a.hidden=false;requestAnimationFrame(()=>a.classList.add('on'))}
+ if(w)w.rdOpen(n);else{const u=new URL('../articles/?solo=1&m=1&v=s18#p-'+n,location.href).href;try{f.contentWindow.location.replace(u)}catch(e){f.src=u}}a.hidden=false;requestAnimationFrame(()=>a.classList.add('on'))}
 /* warm the article window in the background once you're signed in, so the first article opens without loading a whole page */
-let ARTT0=0;function artWarm(){const f=$('artF');if(/cold=1/.test(location.search)||!f||!$('art').hidden)return;try{if(f.contentWindow&&f.contentWindow.rdOpen)return;f.contentWindow.location.replace(new URL('../articles/?solo=1&m=1&v=s17',location.href).href)}catch(e){}}
+let ARTT0=0;function artWarm(){const f=$('artF');if(/cold=1/.test(location.search)||!f||!$('art').hidden)return;try{if(f.contentWindow&&f.contentWindow.rdOpen)return;f.contentWindow.location.replace(new URL('../articles/?solo=1&m=1&v=s18',location.href).href)}catch(e){}}
 function closeArt(){clearTimeout(openArt.t);keepLast({a:null});const a=$('art');a.classList.remove('on');setTimeout(()=>{a.hidden=true;try{const w=$('artF').contentWindow;if(w&&w.ART&&w.document.getElementById('rd')){const v=w.document.querySelectorAll('video,audio');v.forEach(x=>{try{x.pause()}catch(e){}})}}catch(e){}},420)}
 window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.t==='artClose')closeArt();if(e.origin===location.origin&&e.data&&e.data.t==='artOk'){clearTimeout(openArt.t);if(/dbg=1/.test(location.search)&&ARTT0)toast('article open '+(Date.now()-ARTT0)+' ms')}});
 /* photos in boards: shrink big phone photos, upload, then post */
@@ -2084,7 +2079,7 @@ function themeApply(){const r=document.documentElement.style,ac=(ME&&ME.theme&&M
   const mt=(ME&&ME.theme)||{},hx=v=>/^#[0-9a-f]{6}$/i.test(v||''),sc=hx(mt.p1)?mt.p1:'#6a2a4a';r.setProperty('--snd',sc);r.setProperty('--sndi',hexL(sc)<.6?'#fff':'#1c1c1e')}
  return dark}
 function mixHex(c,p,b){const h=x=>{x=x.replace('#','');if(x.length===3)x=x.replace(/./g,'$&$&');return[0,2,4].map(i=>parseInt(x.substr(i,2),16))},A=h(c),B=h(b);return'#'+A.map((v,i)=>Math.round(v*p+B[i]*(1-p)).toString(16).padStart(2,'0')).join('')}
-function setApply(){const r=document.documentElement.style,dark=themeApply();try{rdbHost()}catch(e){}try{$('szPv').style.fontSize=''}catch(e){}
+function setApply(){if(SET.rbg!==undefined){delete SET.rbg;try{setSave()}catch(e){}}const r=document.documentElement.style,dark=themeApply();try{$('szPv').style.fontSize=''}catch(e){}
  r.setProperty('--rf',FONTS[SET.font]?FONTS[SET.font][1]:FONTS[1][1]);r.setProperty('--rs',SET.size+'px');r.setProperty('--rw',SET.w);r.setProperty('--ra',SET.al);r.setProperty('--rl',SET.lig?'normal':'none');
  const pen=SET.th==='pen';fontW();r.setProperty('--rw',SET.w);const rb=SET.bg||(pen&&SET.abg?mixHex(SET.abg,dark?.35:.14,dark?'#000000':'#f7f7f9'):SET.th==='navy'?'#101a2e':dark?'#000':'#fff');r.setProperty('--rb',rb);r.setProperty('--ri',SET.ink||(hexL(rb)<.5?'#e5e5ea':'#282c37'));
  $('dim').style.opacity=(SET.dim*.55).toFixed(2);
@@ -2137,11 +2132,7 @@ function rdcTell(c){['rdF','artF'].forEach(id=>{try{const w=$(id).contentWindow;
 function rdcDraw(){const cur=RDA||'#ff6719';$('rdPv').style.setProperty('--rdc',cur);
  $('rdS').innerHTML=RDC.map(c=>'<button data-c="'+c+'" style="background:'+c+'" class="'+(cur===c?'on':'')+'" aria-label="'+(c==='#ff6719'?'Substack orange':c)+'"></button>').join('')+'<label aria-label="Pick any color"><input type="color" id="rdC" value="'+cur+'"></label>';
  $('rdS').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>rdcSave(b.dataset.c==='#ff6719'?null:b.dataset.c));
- $('rdC').oninput=e=>$('rdPv').style.setProperty('--rdc',e.target.value);$('rdC').onchange=e=>rdcSave(e.target.value);
- const rb=SET.rbg||'',own=/^#[0-9a-f]{6}$/i.test(rb);$('rdB').innerHTML=[['','Match','linear-gradient(135deg,#fff 50%,#161718 50%)'],['light','Light','#fff'],['dark','Dark','#161718']].map(([k,l,bg])=>'<button data-rb="'+k+'" class="'+(rb===k?'on':'')+'"><i style="background:'+bg+'"></i>'+l+'</button>').join('')+'<label class="'+(own?'on':'')+'"><i style="background:'+(own?rb:'conic-gradient(#f66,#fd6,#6d6,#6df,#66f,#f6f,#f66)')+'"></i>Your own<input type="color" value="'+(own?rb:'#fff4f6')+'"></label>';
- $('rdB').querySelectorAll('[data-rb]').forEach(b=>b.onclick=()=>{SET.rbg=b.dataset.rb;setSave();rdbTell();rdcDraw()});const ri=$('rdB').querySelector('input');ri.onchange=e=>{SET.rbg=e.target.value;setSave();rdbTell();rdcDraw()}}
-function rdbTell(){['rdF','artF'].forEach(id=>{try{const w=$(id).contentWindow;if(w&&w.__dk)w.__dk()}catch(e){}});rdbHost()}
-function rdbHost(){const v=SET.rbg||'',bg=v==='light'?'#fff':v==='dark'?'#161718':/^#[0-9a-f]{6}$/i.test(v)?v:'';['read','art'].forEach(id=>{const el=$(id);if(el)el.style.background=bg})}
+ $('rdC').oninput=e=>$('rdPv').style.setProperty('--rdc',e.target.value);$('rdC').onchange=e=>rdcSave(e.target.value);}
 async function rdcSave(c){if(!ME)return;const old=RDA;RDA=c;rdcDraw();const{error}=await sb.from('article_prefs').upsert({uid:ME.id,accent:c,updated_at:new Date().toISOString()},{onConflict:'uid'});if(error){RDA=old;rdcDraw();toast('Couldn’t save that');return}rdcTell(c)}
 $('sRdc').onclick=async()=>{show('rdc');rdcDraw();if(!ME)return;try{const{data}=await sb.from('article_prefs').select('accent').eq('uid',ME.id).maybeSingle();RDA=(data&&data.accent)||null;rdcDraw()}catch(e){}};
 $('sChl').onclick=()=>{chlDraw();show('chl')};$('chUp').onclick=()=>$('chFile').click();$('chRm').onclick=()=>{SET.cpic='';chlSave()};
@@ -2953,7 +2944,7 @@ $('actMe').onclick=()=>pcOpen(ME.id);$('actW').onclick=()=>blogOpen(ME.id,'new')
    Read never adds browser history entries (the iframe swaps its address in place), so Safari's own back can't land on a blank page */
 let RDFROM=null;
 function readOpen(h){const cur=(document.querySelector('.scr.on')||{}).id;h=h||'home';if(h!=='home'){if(cur&&cur!=='read')RDFROM=cur}else RDFROM=null;show('read');const f=$('rdF');
- if(!f.dataset.on){f.dataset.on=1;const u='../articles/?m=1&in=1&v=ph30#'+h;try{f.contentWindow.location.replace(new URL(u,location.href).href)}catch(e){f.src=u}}
+ if(!f.dataset.on){f.dataset.on=1;const u='../articles/?m=1&in=1&v=ph31#'+h;try{f.contentWindow.location.replace(new URL(u,location.href).href)}catch(e){f.src=u}}
  else if(h!=='home'){try{const w=f.contentWindow;if(w.rdIn)w.rdIn(decodeURIComponent(h));w.location.replace(w.location.href.split('#')[0]+'#'+h)}catch(e){}}}
 function readBack(){const s=RDFROM;RDFROM=null;if(!s)return false;show(s);return true}
 window.readBack=readBack;

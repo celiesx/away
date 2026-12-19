@@ -69,13 +69,6 @@ if (INAWAY) { document.body.classList.add('inaway'); const c = (/[?&]c=([0-9a-f]
 /* on the phone, Read and the article window follow the phone's Appearance setting (dark when Away's own page is dark) */
 if (PHONE && window.parent !== window) { const dk = window.__dk = () => { let on = false; try { on = window.parent.document.body.classList.contains('th-dark'); } catch (e) {} // your own Text & Background color wins on the article page itself (it is your reading setting); dark mode covers the rest
   const r = document.getElementById('rd'); if (on && window.__rdLight && (SOLO || (r && !r.hidden))) on = false;
-  /* Settings > Text > Read color > Read background: Match (follow Appearance), Light, Dark or your own colour */
-  let rb = ''; try { rb = (JSON.parse(localStorage.getItem('m.set') || '{}').rbg) || ''; } catch (e) {}
-  const own = /^#[0-9a-f]{6}$/i.test(rb); { const x = document.getElementById('rdbgst'); if (x) x.disabled = !!rb; }
-  /* Light / Dark / your own colour paint the reader itself (article and note pages), top bar included */
-  { let x = document.getElementById('rdpick'); if (!x) { x = document.createElement('style'); x.id = 'rdpick'; document.head.append(x); } const c = rb === 'light' ? '#ffffff' : rb === 'dark' ? '#161718' : own ? rb : ''; x.textContent = c ? '#rd,#rd .rd,#rd .col{background:' + c + '!important;--rdbg:' + c + '!important}' : ''; }
-  if (rb === 'light') on = false; else if (rb === 'dark') on = true; else if (own) { const n = parseInt(rb.slice(1), 16); on = (.299 * (n >> 16 & 255) + .587 * (n >> 8 & 255) + .114 * (n & 255)) / 255 < .5; }
-  if (own) { document.body.style.setProperty('--bg', rb); document.documentElement.style.background = rb; } else { document.body.style.removeProperty('--bg'); document.documentElement.style.background = ''; }
   document.body.classList.toggle('dk', on); }; dk(); try { new MutationObserver(dk).observe(window.parent.document.body, { attributes: true, attributeFilter: ['class'] }); } catch (e) {} try { new MutationObserver(dk).observe(document.getElementById('rd'), { attributes: true, attributeFilter: ['hidden'] }); } catch (e) {} }
 let ME = null, P = {}, PREF = {}, BASE = 'home';
 const A = {};   // article cache by id
