@@ -115,7 +115,9 @@ body.th-dark .hst{background:rgba(255,255,255,.12)}
 .wk{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;background:var(--card);border-radius:20px;padding:8px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .wk div{display:flex;flex-direction:column;align-items:center;padding:6px 0;border-radius:13px;color:#aeaeb2}
 .wk small{font-size:12px}.wk b{font-size:17px;font-weight:500;color:#3a3a3c;margin-top:2px}
-.wk .td{background:#f2f2f7}.wk .td small{color:#3a3a3c}.wk .td b{font-weight:700;color:#1c1c1e}
+.wk .td{background:#f2f2f7}
+.wk div{cursor:pointer}.wk div.hlall b,.wk div.hlpart b,.wk div.hlmiss b{width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%}.wk div.hlall b{background:#f7bcd0;color:#5e2235!important}.wk div.hlpart b{background:#f4cda4;color:#5a3a1c!important}.wk div.hlmiss b{background:#d7282f;color:#fff!important}
+.hls .hlsl{margin:4px 0 12px;border-radius:12px;overflow:hidden;background:var(--bg2,rgba(120,120,128,.08))}.hls .hlsl button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:0 14px;font-size:17px;text-align:left;border-top:.5px solid var(--line)}.hls .hlsl button:first-child{border-top:0}.hls .hlsl i{width:22px;height:22px;border-radius:50%;border:1.5px solid #c7c7cc;flex:none;display:grid;place-items:center}.hls .hlsl .x i{background:var(--ac,#007aff);border-color:var(--ac,#007aff)}.hls .hlsl .x i:after{content:'';width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}.hls .hlsl .x span{text-decoration:line-through;opacity:.55}.hls .hlsl p{margin:0;padding:14px;font-size:15px;color:var(--sub)}.hls textarea{width:100%;box-sizing:border-box;height:84px;border-radius:12px;border:.5px solid var(--line);background:transparent;color:inherit;font-family:inherit;font-size:16px;line-height:1.35;padding:10px 12px;resize:none;outline:none}.wk .td small{color:#3a3a3c}.wk .td b{font-weight:700;color:#1c1c1e}
 /* overview */
 .ovt{display:flex;align-items:baseline;justify-content:space-between;margin:26px 20px 8px}
 .ovt h3{font-size:22px;font-weight:700;margin:0;letter-spacing:-.3px}.ovt span{font-size:14px;color:var(--sub)}
@@ -1451,6 +1453,7 @@ body.th-dark .cmp .rin{background:color-mix(in srgb,var(--card) 70%,#000);border
  <div class="sact tones" id="alRing"></div>
  <p class="shint">Plays when someone calls you, and while you&rsquo;re calling someone. The default is the LG Ice Cream &ldquo;Secret&rdquo; ringtone. Pick any sound, or a video and it&rsquo;ll use the video&rsquo;s sound (first 30 seconds on repeat).</p>
 </div>
+<div class="sheetbg" id="hlsBg" hidden></div><div class="csh hls" id="hls" hidden><div class="pt"><b id="hlsT"></b><button id="hlsX">Done</button></div><div id="hlsB"></div></div>
 <div class="sheetbg" id="cshBg" hidden></div><div class="csh" id="csh" hidden><div class="pt"><b>Background color</b><button id="cshX">Done</button></div><p>Colors Home, Boards and Settings. Your reading area is set in Text.</p><div class="sw" id="cshS"></div></div>
 <div id="dim"></div>
 <div id="im" class="scr iml"><h1 class="lt">IM</h1><div class="flist cl" id="imList"></div></div>
@@ -1662,10 +1665,22 @@ async function picUrl(path){if(!path)return '';if(/^(https?:|data:image\/)/.test
 function ago(t){const s=(Date.now()-new Date(t))/1000;if(s<60)return 'now';if(s<3600)return Math.floor(s/60)+'m';if(s<86400)return Math.floor(s/3600)+'h';return Math.floor(s/86400)+'d'}
 function greet(){const h=new Date().getHours();return h<5?'Good Night':h<12?'Good Morning':h<17?'Good Afternoon':h<22?'Good Evening':'Good Night'}
 function tick(){$('hTime').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});$('gm').textContent=greet();$('gr').textContent=greet()}
-function week(){const d=new Date(),dow=(d.getDay()+6)%7,mon=new Date(d);mon.setDate(d.getDate()-dow);let h='';for(let i=0;i<7;i++){const x=new Date(mon);x.setDate(mon.getDate()+i);h+='<div class="'+(i===dow?'td':'')+'"><small>'+x.toLocaleDateString([],{weekday:'short'})+'</small><b>'+x.getDate()+'</b></div>'}$('wk').innerHTML=h}
+function week(){const d=new Date(),dow=(d.getDay()+6)%7,mon=new Date(d);mon.setDate(d.getDate()-dow);let h='';for(let i=0;i<7;i++){const x=new Date(mon);x.setDate(mon.getDate()+i);const k=hlK(x),st=HLP.cfg&&HLP.cfg.on?hlSt(k,hlK(d)):'';h+='<div data-k="'+k+'" class="'+(i===dow?'td':'')+(st?' hl'+st:'')+'"><small>'+x.toLocaleDateString([],{weekday:'short'})+'</small><b>'+x.getDate()+'</b></div>'}$('wk').innerHTML=h}
+/* habit tracker: tap a day on the week to check off your habits (same data as the desktop calendar) */
+const HLP={cfg:null,days:{},t:{}};const hlK=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function hlSt(k,td){const hb=HLP.cfg.habits||[],r=HLP.days[k]||{},t=(r.t||[]).filter(x=>hb.includes(x)).length;if(hb.length&&t>=hb.length)return 'all';if(t>0)return 'part';if(k<td&&HLP.cfg.since&&k>=HLP.cfg.since&&hb.length)return 'miss';return ''}
+async function hlLoad(){try{const{data,error}=await sb.from('health_log').select('day,data').eq('owner',ME.id);if(error)return;const c={on:false,habits:[]};HLP.days={};(data||[]).forEach(r=>{if(r.day==='_cfg')Object.assign(c,r.data||{});else if(/^\d{4}-\d\d-\d\d$/.test(r.day))HLP.days[r.day]=r.data||{}});HLP.cfg=c;week()}catch(e){}}
+function hlSave(k){clearTimeout(HLP.t[k]);HLP.t[k]=setTimeout(async()=>{try{const r=await sb.from('health_log').upsert({owner:ME.id,day:k,data:HLP.days[k],updated_at:new Date().toISOString()},{onConflict:'owner,day'});if(r&&r.error)toast('Couldn\u2019t save that')}catch(e){toast('Couldn\u2019t save that')}},600)}
+function hlShow(on,k){const bg=$('hlsBg'),c=$('hls');if(!on){bg.classList.remove('on');c.classList.remove('on');setTimeout(()=>{bg.hidden=c.hidden=true},350);week();return}hlDraw(k);bg.hidden=c.hidden=false;requestAnimationFrame(()=>{bg.classList.add('on');c.classList.add('on')})}
+function hlDraw(k){const [y,m,dd]=k.split('-').map(Number);$('hlsT').textContent=new Date(y,m-1,dd).toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'});const hb=HLP.cfg.habits||[],r=HLP.days[k]||{},t=r.t||[];
+ $('hlsB').innerHTML='<div class="hlsl">'+(hb.length?hb.map(h=>'<button data-h="'+esc(h)+'" class="'+(t.includes(h)?'x':'')+'"><i></i><span>'+esc(h)+'</span></button>').join(''):'<p>No habits yet. Add them in Edit my page \u203a Health.</p>')+'</div><textarea id="hlsN" placeholder="symptoms, meds, how you feel..." maxlength="400">'+esc(r.n||'')+'</textarea>';
+ $('hlsB').querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const q=HLP.days[k]=HLP.days[k]||{t:[],n:''};q.t=q.t||[];const h=b.dataset.h;q.t=q.t.includes(h)?q.t.filter(x=>x!==h):[...q.t,h];b.classList.toggle('x',q.t.includes(h));hlSave(k)});
+ $('hlsN').oninput=e=>{const q=HLP.days[k]=HLP.days[k]||{t:[],n:''};q.n=e.target.value;hlSave(k)}}
+$('wk').onclick=e=>{const c=e.target.closest('[data-k]');if(!c)return;if(!HLP.cfg){toast('Still loading your habits');return}if(!HLP.cfg.on){toast('Turn on Health in Edit my page to track habits');return}hlShow(true,c.dataset.k)};
+$('hlsX').onclick=()=>hlShow(false);$('hlsBg').onclick=()=>hlShow(false);
 async function home(){const th=ME.theme||{};const ac=th.ac||'';themeApply();
  $('hName').textContent=ME.sn||'';picUrl(ME.avatar).then(u=>{if(u)$('hPfp').style.backgroundImage='url("'+u+'")'});
- tick();week();setInterval(tick,15000);weather();overview();voiceWatch();dmWatch()}
+ tick();week();hlLoad();setInterval(tick,15000);weather();overview();voiceWatch();dmWatch()}
 /* weather */
 const W_I={
  sun:'<svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="12" r="4.6"/><g stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>',

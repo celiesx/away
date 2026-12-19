@@ -678,3 +678,8 @@
 - [ ] "row thing like MacBook when u open the rest of apps" — asked what she means
 - [ ] Desktop downloadable app question — answered
 - [ ] Gray in articles: still not found (her Text & Background is white/maroon)
+- [x] PDF gray: menu dim layer was printing over the page — print waits for it to close, layer hidden in print
+- [ ] Launchpad on phone (MacBook Launchpad style) holding: Horoscope, Naver Knowledge iN, Mail, Voice channel
+- [x] Phone calendar: tap a day → habit sheet (check habits + notes), same health_log data + same pink/tan/red marks as desktop
+- [ ] Desktop downloadable APPLICATION (zip) — she said yes; call it an application, not a site
+- [ ] Make sure everything syncs desktop<->phone, esp boards: desktop board msg shows on phone (test for real on her laptop)
