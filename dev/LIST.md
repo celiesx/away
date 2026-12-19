@@ -694,3 +694,4 @@
 - [x] Text & Background changes didn't reach Read/articles until reload (they stay loaded in background) — now apply right away
 - [x] Horoscope icon blurry — asks Google for the 128px icon
 - [ ] Text & Background: doesn't say what it changes on the thing itself — proposed labels/preview, waiting for her ok
+- Auto sign-off on phone: she said no, phone stays signed in (desktop keeps its Auto sign-off setting)
