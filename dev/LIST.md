@@ -680,7 +680,8 @@
 - [ ] Gray in articles: still not found (her Text & Background is white/maroon)
 - [x] PDF gray: menu dim layer was printing over the page — print waits for it to close, layer hidden in print
 - [x] Launchpad on phone (grid button next to the gear on Home) — blur, Search, icon grid, page dot
-- [x] Horoscope on phone = desktop Away! Horoscopes page (quote, reading, do/don't, dive deeper, add birthday)
+- [x] Horoscope on phone = her Co-Star mobile screenshot copied (CO — STAR bar, TODAY, grayscale circle pic, YOUR DAY AT A GLANCE, serif quote, Do/Don't, white DIVE DEEPER). Added a back arrow; left off Co-Star's bottom tabs — ask what goes there
+- [x] Birthday didn't sync to phone horoscope (phone never loaded it) — now loads it from her profile
 - [ ] 知恵袋 (Naver Knowledge iN) on phone
 - [ ] Mail on phone (incl. its sign-in gate, synced + custom settings)
 - [ ] Voice channel on phone

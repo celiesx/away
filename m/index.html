@@ -129,26 +129,23 @@ body.th-dark .hst{background:rgba(255,255,255,.12)}
 .lpg .lpi img{max-width:64px;max-height:64px;width:56px;height:auto;image-rendering:pixelated;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
 .lpg b{font:500 12px/1.2 -apple-system,BlinkMacSystemFont,sans-serif;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
 .lpdots{margin-top:auto;display:flex;gap:8px}.lpdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4)}.lpdots i.on{background:#fff}
-#hz{background:#f4f4f2}#hz .hzw{padding:calc(var(--safe-t,env(safe-area-inset-top)) + 4px) 0 calc(var(--safe-b) + 30px)}#hz .snav{margin:0 10px 6px}
-.hpcs{background:#f4f4f2;color:#2a2a28}
-.hpcs .hpbar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:linear-gradient(#f9d3e3,#e996b9);border-bottom:3px solid #c9608e}
-.hpcs .hpbar img{width:32px;height:32px;image-rendering:pixelated}
-.hpcs .hpbar b{font:bold italic 24px Georgia,serif;color:#7a1f4c;text-shadow:1px 1px #fff}
-.hpcs .hpbar i{color:#7a3a5a;font-size:12px;margin-left:auto}
-.hpcs .cs{position:relative;padding:26px 22px 30px;text-align:left}
-.hpcs .cspic{width:62px;height:62px;border-radius:50%;margin-bottom:12px;background:#e2e2e0 center/cover no-repeat;filter:grayscale(1) contrast(1.05)}
-.hpcs .csl{margin:0 0 14px;font:11px Tahoma,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8e8e8a}
-.hpcs .csq{margin:0 0 16px;font:400 30px/1.18 Georgia,'Times New Roman',serif;color:#2a2a28;letter-spacing:-.01em;text-wrap:balance}
-.hpcs .csby{margin:-8px 0 18px;font:12px Tahoma,sans-serif;color:#9a9a94;letter-spacing:.04em}
-.hpcs .csb{margin:0 0 12px;font:14px/1.72 Tahoma,'Segoe UI',sans-serif;color:#55554f}
-.hpcs .csmeta{color:#9a9a94;font-size:12px}
-.hpcs .csdo{display:flex;gap:26px;margin:20px 0 18px}.hpcs .csdo>div{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
-.hpcs .csdo i{font:11px Tahoma,sans-serif;font-style:normal;letter-spacing:.12em;color:#a6a6a0;margin-bottom:5px}
-.hpcs .csdo b{font:400 17px/1.45 Georgia,'Times New Roman',serif;color:#2a2a28}
-.hpcs .csdd{max-height:0;overflow:hidden;opacity:0;transform:translateY(-6px);transition:max-height .5s cubic-bezier(.22,.61,.36,1),opacity .45s ease .06s,transform .45s ease .06s}.hpcs .csdd.on{opacity:1;transform:none}
-.hpcs .csmore{margin-top:6px;background:#2a2a28;color:#f4f4f2;border:0;border-radius:2px;padding:12px 24px;font:600 11px Tahoma,sans-serif;letter-spacing:.16em}
-.hpcs .csbd{display:flex;gap:6px;margin:4px 0 0}.hpcs .csbd input{font:16px Tahoma,sans-serif;padding:4px 6px}.hpcs .csbd button{font:14px Tahoma,sans-serif;padding:4px 12px;border:1px solid #bbb;background:#fff;border-radius:3px}
-.hpcs .hpfoot{display:flex;justify-content:center;padding:10px;border-top:1px solid #f0c6d7;font-size:10px;color:#8a5a70}.hpcs .hpfoot:empty{display:none}
+#hz{background:#141414;color:#fff}
+#hz .hzbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;height:38px;padding:var(--safe-t) 25px 0 29px;background:#141414;border-bottom:1px solid #3a3a3a;font:400 12px/1 ui-monospace,'SF Mono',Menlo,monospace;letter-spacing:.06em;color:#fff}
+#hz .hzbk{width:26px;height:38px;margin-left:-22px;margin-right:0;color:#fff;display:grid;place-items:center}#hz .hzbk svg{width:18px;height:18px}
+#hz .hzbar b{font-weight:400}#hz .hzbar span{margin-left:auto;display:flex;align-items:center;gap:7px}#hz .hzbar span svg{width:15px;height:15px}
+#hz .hzc{padding:7px 30px calc(var(--safe-b) + 40px) 30px}
+#hz .hzpic{width:83px;height:83px;border-radius:50%;margin:0 0 24px auto;background:#d9d9d9 center/cover no-repeat;filter:grayscale(1) contrast(1.05)}
+#hz .hzl{margin:0 0 11px;font:400 13px/1 ui-monospace,'SF Mono',Menlo,monospace;letter-spacing:.04em;color:#fff}
+#hz .hzq{margin:0 0 32px;font:400 36px/1.2 'Times New Roman',Times,serif;letter-spacing:-.005em;color:#fff}
+#hz .hzby{margin:-30px 0 34px;font:400 12px/1.4 ui-monospace,'SF Mono',Menlo,monospace;color:#9a9a9a}
+#hz .hzb{margin:0 0 16px;font:400 13px/1.8 -apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;color:#f2f2f2}
+#hz .hzmeta{color:#8a8a8a;font-size:12px}
+#hz .hzdo{display:flex;margin:33px 0 50px}#hz .hzdo>div{display:flex;flex-direction:column;min-width:0}#hz .hzdo>div:first-child{min-width:94px;padding-right:18px;box-sizing:border-box;flex:none}
+#hz .hzdo i{font:400 13px/1 ui-monospace,'SF Mono',Menlo,monospace;font-style:normal;color:#8c8c8c;margin-bottom:10px}
+#hz .hzdo b{font:400 18px/26px 'Times New Roman',Times,serif;color:#fff;white-space:nowrap}
+#hz .hzdd{max-height:0;overflow:hidden;opacity:0;transition:max-height .5s cubic-bezier(.22,.61,.36,1),opacity .4s ease}#hz .hzdd.on{opacity:1}
+#hz .hzmore{display:flex;align-items:center;justify-content:center;gap:9px;width:154px;height:40px;background:#f7f7f7;color:#141414;border:0;border-radius:0;font:400 13px/1 ui-monospace,'SF Mono',Menlo,monospace;letter-spacing:.04em}#hz .hzmore svg{width:13px;height:13px}#hz .hzmore.up svg{transform:rotate(180deg)}
+#hz .hzbd{display:flex;gap:8px;margin-top:8px}#hz .hzbd input{flex:1;min-width:0;height:40px;background:#141414;color:#fff;border:1px solid #555;border-radius:0;font:16px ui-monospace,Menlo,monospace;padding:0 10px;color-scheme:dark}#hz .hzbd button{height:40px;padding:0 16px;background:#f7f7f7;color:#141414;font:400 13px ui-monospace,Menlo,monospace;letter-spacing:.04em}.hpcs .hpfoot:empty{display:none}
 
 .hls .hlsl{margin:4px 0 12px;border-radius:12px;overflow:hidden;background:var(--bg2,rgba(120,120,128,.08))}.hls .hlsl button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:0 14px;font-size:17px;text-align:left;border-top:.5px solid var(--line)}.hls .hlsl button:first-child{border-top:0}.hls .hlsl i{width:22px;height:22px;border-radius:50%;border:1.5px solid #c7c7cc;flex:none;display:grid;place-items:center}.hls .hlsl .x i{background:var(--ac,#007aff);border-color:var(--ac,#007aff)}.hls .hlsl .x i:after{content:'';width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}.hls .hlsl .x span{text-decoration:line-through;opacity:.55}.hls .hlsl p{margin:0;padding:14px;font-size:15px;color:var(--sub)}.hls textarea{width:100%;box-sizing:border-box;height:84px;border-radius:12px;border:.5px solid var(--line);background:transparent;color:inherit;font-family:inherit;font-size:16px;line-height:1.35;padding:10px 12px;resize:none;outline:none}.wk .td small{color:#3a3a3c}.wk .td b{font-weight:700;color:#1c1c1e}
 /* overview */
@@ -1487,7 +1484,7 @@ body.th-dark .cmp .rin{background:color-mix(in srgb,var(--card) 70%,#000);border
  <p class="shint">Plays when someone calls you, and while you&rsquo;re calling someone. The default is the LG Ice Cream &ldquo;Secret&rdquo; ringtone. Pick any sound, or a video and it&rsquo;ll use the video&rsquo;s sound (first 30 seconds on repeat).</p>
 </div>
 <div class="lp" id="lp" hidden><div class="lps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21" stroke-linecap="round"/></svg><input id="lpQ" placeholder="Search" autocomplete="off" autocapitalize="off" spellcheck="false"></div><div class="lpg" id="lpG"></div><div class="lpdots"><i class="on"></i></div></div>
-<div id="hz" class="scr"><div class="hzw"><div class="snav"><button class="snb" data-back="home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Home</button></div><div id="hzB"></div></div></div>
+<div id="hz" class="scr"><div class="hzbar"><button class="hzbk" data-back="home" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><b>CO — STAR</b><span>TODAY<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg></span></div><div id="hzB"></div></div>
 <div class="sheetbg" id="hlsBg" hidden></div><div class="csh hls" id="hls" hidden><div class="pt"><b id="hlsT"></b><button id="hlsX">Done</button></div><div id="hlsB"></div></div>
 <div class="sheetbg" id="cshBg" hidden></div><div class="csh" id="csh" hidden><div class="pt"><b>Background color</b><button id="cshX">Done</button></div><p>Colors Home, Boards and Settings. Your reading area is set in Text.</p><div class="sw" id="cshS"></div></div>
 <div id="dim"></div>
@@ -1730,17 +1727,18 @@ let HZ=(()=>{try{const c=JSON.parse(localStorage.getItem('deskHoro')||'{}');retu
 function hzLoad(){if(hzBusy||(HZ.day===new Date().toLocaleDateString('en-CA')&&HZ.signs&&Object.values(HZ.signs).filter(Boolean).length===12))return;if(!C.url)return;hzBusy=true;fetch(C.url+'/functions/v1/horoscope?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d&&d.signs&&Object.values(d.signs).some(Boolean)){HZ={day:new Date().toLocaleDateString('en-CA'),signs:d.signs};try{localStorage.setItem('deskHoro',JSON.stringify(HZ))}catch(e){}if($('hz').classList.contains('on'))hzDraw()}}).catch(()=>{}).finally(()=>{hzBusy=false})}
 function hzDraw(){const e=esc,bd=ME.birthday||'',mine=hzSign(bd),NM=ME.sn||'you',d=new Date(),h=d.getHours();const greet=h<5?'Good night':h<12?'Good morning':h<17?'Good afternoon':h<21?'Good evening':'Good night';const when=d.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'});
  const txt=mine?((HZ.signs||{})[mine]||''):'',SEN=txt?txt.split(/(?<=[.!?])\s+/).filter(Boolean):[],head=SEN[0]||'',body=SEN.slice(1,3).join(' '),deeper=SEN.slice(3).join(' '),Q=hzQuote(),SN=mine?mine[0].toUpperCase()+mine.slice(1):'';
- const pic='<div class="cspic" id="hzPic"></div>';let hero;
- if(!bd)hero='<div class="cs">'+pic+'<p class="csl">your day at a glance</p><h2 class="csq">Add your birthday and this page becomes yours.</h2><p class="csb">Only your sign shows up anywhere on the site. Everyone else\u2019s readings are below either way.</p><div class="csbd"><input id="csBd" type="date" aria-label="your birthday"><button id="csBdS">save it</button></div></div>';
- else if(!txt)hero='<div class="cs">'+pic+'<p class="csl">your day at a glance</p><h2 class="csq">'+e(SN)+'\u2019s reading hasn\u2019t come in yet today.</h2><p class="csb">It lands each morning.</p></div>';
- else hero='<div class="cs">'+pic+'<p class="csl">your day at a glance</p><h2 class="csq">'+e(Q[0])+'</h2>'+(Q[1]?'<p class="csby">\u2014 '+e(Q[1])+'</p>':'')+(head?'<p class="csb">'+e(head+(body?' '+body:''))+'</p>':'')
-  +'<div class="csdo"><div><i>Do</i>'+hzPick(CSDO,mine,'do').map(x=>'<b>'+e(x)+'</b>').join('')+'</div><div><i>Don\'t</i>'+hzPick(CSDONT,mine,'dont').map(x=>'<b>'+e(x)+'</b>').join('')+'</div></div>'
-  +'<div class="csdd" id="csDD"><div class="csddi">'+(deeper?'<p class="csb">'+e(deeper)+'</p>':'')+'<p class="csb csmeta">'+e(greet)+', '+e(NM)+'. It\u2019s '+e(when)+'. Reading for '+e(SN)+'.</p></div></div><button class="csmore" id="csMore">DIVE DEEPER \u2192</button></div>';
- $('hzB').innerHTML='<div class="hp hpcs"><div class="hpbar"><img src="https://www.google.com/s2/favicons?domain=astrology.com&sz=128" alt=""><b>Away! Horoscopes</b><i>'+(HZ.day?new Date(HZ.day+'T12:00').toLocaleDateString([],{month:'long',day:'numeric'}):'updated daily')+'</i></div>'+hero+'<div class="hpfoot">'+(HZ.signs?'<span>readings from astrology.com</span>':'')+'</div></div>';
+ let h2='<div class="hzc"><div class="hzpic" id="hzPic"></div><p class="hzl">YOUR DAY AT A GLANCE</p>';
+ if(!bd)h2+='<h2 class="hzq">Add your birthday and this page becomes yours.</h2><p class="hzb">Only your sign shows up anywhere on the site.</p><div class="hzbd"><input id="csBd" type="date" aria-label="your birthday"><button id="csBdS">SAVE IT</button></div>';
+ else if(!txt)h2+='<h2 class="hzq">'+e(SN)+'\u2019s reading hasn\u2019t come in yet today.</h2><p class="hzb">It lands each morning.</p>';
+ else h2+='<h2 class="hzq">'+e(Q[0])+'</h2>'+(Q[1]?'<p class="hzby">\u2014 '+e(Q[1])+'</p>':'')+(head?'<p class="hzb">'+e(head+(body?' '+body:''))+'</p>':'')
+  +'<div class="hzdo"><div><i>Do</i>'+hzPick(CSDO,mine,'do').map(x=>'<b>'+e(x)+'</b>').join('')+'</div><div><i>Don\'t</i>'+hzPick(CSDONT,mine,'dont').map(x=>'<b>'+e(x)+'</b>').join('')+'</div></div>'
+  +'<div class="hzdd" id="csDD">'+(deeper?'<p class="hzb">'+e(deeper)+'</p>':'')+'<p class="hzb hzmeta">'+e(greet)+', '+e(NM)+'. It\u2019s '+e(when)+'. Reading for '+e(SN)+'.</p></div><button class="hzmore" id="csMore"><span>DIVE DEEPER</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></button>';
+ $('hzB').innerHTML=h2+'</div>';
  picUrl(ME.avatar).then(u=>{const p=$('hzPic');if(u&&p)p.style.backgroundImage='url("'+u+'")'});
- const m=$('csMore');if(m)m.onclick=()=>{const f=$('csDD'),open=!f.classList.contains('on');if(open){f.style.maxHeight=f.scrollHeight+'px';f.classList.add('on');m.textContent='\u2190 LESS';setTimeout(()=>{if(f.classList.contains('on'))f.style.maxHeight='none'},520)}else{f.style.maxHeight=f.scrollHeight+'px';requestAnimationFrame(()=>{f.style.maxHeight='0px';f.classList.remove('on')});m.textContent='DIVE DEEPER \u2192'}};
+ const m=$('csMore');if(m)m.onclick=()=>{const f=$('csDD'),open=!f.classList.contains('on'),l=m.querySelector('span');if(open){f.style.maxHeight=f.scrollHeight+'px';f.classList.add('on');l.textContent='LESS';m.classList.add('up');setTimeout(()=>{if(f.classList.contains('on'))f.style.maxHeight='none'},520)}else{f.style.maxHeight=f.scrollHeight+'px';requestAnimationFrame(()=>{f.style.maxHeight='0px';f.classList.remove('on')});l.textContent='DIVE DEEPER';m.classList.remove('up')}};
  const sv=$('csBdS');if(sv)sv.onclick=async()=>{const i=$('csBd');if(!i||!i.value)return;try{const{error}=await sb.from('profiles').update({birthday:i.value}).eq('id',ME.id);if(error){toast('Couldn\u2019t save that');return}ME.birthday=i.value;toast('Saved');hzDraw()}catch(x){toast('Couldn\u2019t save that')}}}
-function hzOpen(){hzDraw();hzLoad();show('hz')}
+async function hzBd(){if(ME.birthday!==undefined&&ME._bdAt&&Date.now()-ME._bdAt<60000)return;try{const r=await sb.from('profiles').select('birthday').eq('id',ME.id).maybeSingle();if(r.data){ME.birthday=r.data.birthday||'';ME._bdAt=Date.now()}}catch(e){}}
+function hzOpen(){hzDraw();hzLoad();show('hz');hzBd().then(()=>{if($('hz').classList.contains('on'))hzDraw()})}
 
 $('wk').onclick=e=>{const c=e.target.closest('[data-k]');if(!c)return;if(!HLP.cfg){toast('Still loading your habits');return}if(!HLP.cfg.on){toast('Turn on Health in Edit my page to track habits');return}hlShow(true,c.dataset.k)};
 $('hlsX').onclick=()=>hlShow(false);$('hlsBg').onclick=()=>hlShow(false);
