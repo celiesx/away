@@ -155,9 +155,10 @@ body.th-dark .hst{background:rgba(255,255,255,.12)}
 .csm .dd{font-size:44px;font-weight:300;line-height:1.05;letter-spacing:-1px}
 .csm .wkm{margin-top:auto;display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:11px;color:#8e8e93;gap:2px}
 .csm .wkm i{font-style:normal;font-size:12px;color:#3a3a3c;padding:3px 0;border-radius:50%}.csm .wkm i.td{background:#ff3b30;color:#fff;font-weight:700}
-.wxov{position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.22);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;transition:opacity .3s}.wxov.on{opacity:1}
-.wxbig{position:fixed;left:12px;right:12px;top:calc(var(--safe-t) + 14px);z-index:36;max-height:calc(100% - var(--safe-t) - 28px);overflow:auto;border-radius:28px;-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8)}
-.wxbig.anim{overflow:hidden!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(118,123,131,.94)}.wxbig.anim:has(.wx.clear){background:rgba(84,150,220,.94)}.wxbig.anim:has(.wx.night){background:rgba(36,50,82,.95)}.wxbig.anim:has(.wx.rain){background:rgba(108,113,121,.94)}.wxbig.anim:has(.wx.snow){background:rgba(150,158,170,.94)}
+.wxov{position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.16);-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);opacity:0;transition:opacity .22s}.wxov.on{opacity:1}
+.wxbig{position:fixed;left:12px;right:12px;top:calc(var(--safe-t) + 14px);z-index:36;max-height:calc(100% - var(--safe-t) - 28px);overflow:auto;border-radius:28px}
+/* the card itself has no blur: the blurred background behind it (.wxov) already gives the frosted look, so nothing switches when it finishes opening */
+.wxbig.anim{overflow:hidden!important}
 /* one layer: glass + everything in it open out of the weather widget's exact box and close back into it (no fade, so Safari keeps the blur on) */
 .wxbig .wx{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.3),inset 0 1px 0 rgba(255,255,255,.2),0 20px 60px rgba(0,0,0,.25);text-shadow:0 1px 2px rgba(0,0,0,.12)}
 .wxbig .wx.cloud{background:linear-gradient(180deg,rgba(142,147,155,.42),rgba(110,115,123,.34))}.wxbig .wx.clear{background:linear-gradient(180deg,rgba(74,144,217,.46),rgba(124,180,234,.34))}.wxbig .wx.night{background:linear-gradient(180deg,rgba(29,43,74,.5),rgba(52,70,108,.38))}.wxbig .wx.rain{background:linear-gradient(180deg,rgba(125,130,138,.44),rgba(95,100,108,.34))}.wxbig .wx.snow{background:linear-gradient(180deg,rgba(163,171,182,.46),rgba(130,138,150,.36))}
