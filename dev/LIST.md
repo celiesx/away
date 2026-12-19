@@ -684,7 +684,7 @@
 - [x] Birthday didn't sync to phone horoscope (phone never loaded it) — now loads it from her profile
 - [ ] 知恵袋 (Naver Knowledge iN) on phone
 - [x] Mail on phone = iPhone Mail (iOS 26) copy: Inbox w/ Friends/Requests/Updates/All Mail pills, rows, swipe More/Flag/Trash + swipe right read/unread, Select (Mark/Move/Trash), filter unread, search, Mailboxes (Inbox, Flagged, Away: Sent/Archive/Work/Private/Trash), message view w/ thread, Reply sheet (Reply/Reply All/Forward/Trash, Flag, Mark Unread, Move, Archive), Move sheet, compose sheet (To picker from friends, subject, body, picture), friend-request Accept/Decline, Go to post/chat/board; same letters/mail_notes tables + desktop Mail colors (mm.prefs synced)
-- [ ] Mail sign-in gate on phone? (desktop asks for password before Mail) — asked her
+- [x] Mail password step on phone (she said yes): same box as desktop (보안접속 ON, 아이디, 비밀번호 + arrow, 로그인 상태 유지, 아이디저장, Discord), checks the real password, "Log Out of Mail" in the ... menu
 - [ ] Voice channel on phone
 - [x] Phone calendar: tap a day → habit sheet (check habits + notes), same health_log data + same pink/tan/red marks as desktop
 - [ ] Desktop downloadable APPLICATION (zip) — she said yes; call it an application, not a site
