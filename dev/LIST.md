@@ -716,5 +716,5 @@
   - phone: Mail "Report Message", IM/board hold -> Report (now quotes + reason, no more 1-a-day limit), profile ... -> Report, blog posts "Report", comments "report"
   - desktop: IM right-click Report, board message menu Report (app), Mail right-click "Report Message…", blog posts/comments Report, thumbs-down form "Report instead"
   - Logs: report row says where (in Mail/IM/board/post/comment/profile), "> quote", their reason, "Mail <reporter>" (opens desktop Mail compose to them with the report quoted), "Mark done" (greys it out)
-- [ ] Blog posts look (dashed lines, gray date bars, long | links row) — gave her my take, waiting
-- [ ] Blog edit links -> move to Edit page (she doesn't like edit on blogs) — waiting on her ok with the posts batch
+- [x] Blog posts on phone (she said mhm): no dashed lines or gray date bars; small date · time above the title; one row: Kudos pill, the 5 reactions, "N comments", and ••• with Delete (yours) or Report
+- [x] No edit links on the blog itself; About/BYF/Likes are edited in Edit Profile (blog bio in Edit Profile > Blog view)
