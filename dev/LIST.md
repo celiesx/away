@@ -707,3 +707,14 @@
 - [x] Compose: + next to To: opens Contacts ("Choose a contact to mail"): Contacts = friends, then Others = everyone else on Away (with a line saying so); typing To: suggests friends then Others
 - [x] Move sheet: Back / Away / X header like iPhone
 - Not copied: Remind Me, Junk, Categorize Sender, Mute, Notify Me, Block, VIP, "Sent from my iPhone"
+
+## Dec 19 16:41–16:46 (blog + reports)
+- [x] Blog About (phone): birthday (Month Day · N days away), sign with the desktop's pixel zodiac (tap your own -> Horoscope), listening to (live song or profile song)
+- [x] Blog Page look background on phone: was already there (pattern/wallpaper) — I was wrong earlier
+- [x] Mail colors desktop<->phone: already synced (mm.prefs)
+- [x] Reports everywhere: new report_item RPC (reports.src/quote/ref/handled_at, up to 15 a day, once per item; thumbs down still once a day)
+  - phone: Mail "Report Message", IM/board hold -> Report (now quotes + reason, no more 1-a-day limit), profile ... -> Report, blog posts "Report", comments "report"
+  - desktop: IM right-click Report, board message menu Report (app), Mail right-click "Report Message…", blog posts/comments Report, thumbs-down form "Report instead"
+  - Logs: report row says where (in Mail/IM/board/post/comment/profile), "> quote", their reason, "Mail <reporter>" (opens desktop Mail compose to them with the report quoted), "Mark done" (greys it out)
+- [ ] Blog posts look (dashed lines, gray date bars, long | links row) — gave her my take, waiting
+- [ ] Blog edit links -> move to Edit page (she doesn't like edit on blogs) — waiting on her ok with the posts batch
