@@ -695,3 +695,15 @@
 - [x] Horoscope icon blurry — asks Google for the 128px icon
 - [ ] Text & Background: doesn't say what it changes on the thing itself — proposed labels/preview, waiting for her ok
 - Auto sign-off on phone: she said no, phone stays signed in (desktop keeps its Auto sign-off setting)
+
+## Dec 19 16:27–16:36 (her iPhone Mail recording)
+- [x] Mail sign-in: her pink reference copied (pink page, round person picture, white email box, password box + pink arrow, "Sign in options" -> Email and password / Discord). Wrong password: "The password is incorrect. Try again." Stays signed in until Log Out of Mail
+- [x] Open Chat / Go to Board from a mail -> Back comes back to Mail (Go to Post opens over Mail)
+- [x] Blog "Write a new entry": emotes show as the picture in the box (saved as :name: like desktop)
+- [x] Mail threads like iPhone: "N Messages" title, back button shows unread count, older messages collapsed (tap to open), See More + reply arrow
+- [x] Emotes show as pictures in mail; voice messages play (or "expired"); "(voicemail)" shows as Voicemail; missing pictures hide instead of a gray box
+- [x] ... button = iPhone popover: Categories / List View, About Categories, Show Contact Photos, Fonts & Colors, Check for New Mail, Log Out of Mail
+- [x] Category info cards (Requests / Updates / See All Messages tip — that tip is the same setting as desktop's)
+- [x] Compose: + next to To: opens Contacts ("Choose a contact to mail"): Contacts = friends, then Others = everyone else on Away (with a line saying so); typing To: suggests friends then Others
+- [x] Move sheet: Back / Away / X header like iPhone
+- Not copied: Remind Me, Junk, Categorize Sender, Mute, Notify Me, Block, VIP, "Sent from my iPhone"
