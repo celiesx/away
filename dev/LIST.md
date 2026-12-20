@@ -718,3 +718,6 @@
   - Logs: report row says where (in Mail/IM/board/post/comment/profile), "> quote", their reason, "Mail <reporter>" (opens desktop Mail compose to them with the report quoted), "Mark done" (greys it out)
 - [x] Blog posts on phone (she said mhm): no dashed lines or gray date bars; small date · time above the title; one row: Kudos pill, the 5 reactions, "N comments", and ••• with Delete (yours) or Report
 - [x] No edit links on the blog itself; About/BYF/Likes are edited in Edit Profile (blog bio in Edit Profile > Blog view)
+
+## Dec 20
+- Phone blog restyled in the Joe (Pinterest fb layout) style: About / Your links / Activity are rounded gray cards with small gray titles, icon rows (pin, cake, sign, headphones, friends, link, boards), no box headers or dotted lines. Activity kept (friends row + status pill; DND now says Do not disturb, not Online Now). Posts are one rounded card each: date, title, mood, photo, small reactions, then a Kudos | Comment | ••• bar. Composer and "This is your page" match. Nothing removed.

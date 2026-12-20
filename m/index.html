@@ -1165,8 +1165,8 @@ body.th-dark .chpic button{background:rgba(255,255,255,.1);color:#e5e5ea}
 .bgl{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0;background:#e9ebee}
 /* desk blog profile page (personPage), copied from the desk CSS */
 html:root body :is(#bgv,#peBlog) .fbp{background:#e9ebee;padding:0;font:12px Tahoma,Verdana,sans-serif;color:#1d2129}
-html:root body :is(#bgv,#peBlog) .fbp a{color:#3b5998;cursor:pointer;text-decoration:none}
-html:root body :is(#bgv,#peBlog) .fbp a:hover{text-decoration:underline}
+html:root body :is(#bgv,#peBlog) :is(.fbp,.dkb) a{color:#3b5998;cursor:pointer;text-decoration:none}
+html:root body :is(#bgv,#peBlog) :is(.fbp,.dkb) a:hover{text-decoration:underline}
 html:root body :is(#bgv,#peBlog) .fbhead{background:#fff;border-bottom:1px solid #d3d6db}
 html:root body :is(#bgv,#peBlog) .fbcover{height:168px;background:#8b9dc3 center/cover no-repeat;border-bottom:1px solid #c9ccd1}
 html:root body :is(#bgv,#peBlog) .fbcover.nob{background:linear-gradient(#8b9dc3,#6d7fa5)}
@@ -1202,8 +1202,8 @@ html:root body :is(#bgv,#peBlog) .fbci:hover{background:#f5f6f7}
 html:root body :is(#bgv,#peBlog) .fbfr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px}
 html:root body :is(#bgv,#peBlog) .fbfr a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;text-align:center}
 html:root body :is(#bgv,#peBlog) .fbfp{width:62px;height:62px;background:#ccc center/cover no-repeat;border:1px solid #d3d6db}
-html:root body :is(#bgv,#peBlog) .fbp .bposts{background:transparent}html:root body :is(#bgv,#peBlog) .fbp[style*="url("] .bposts{background:#fff;border:1px solid #d3d6db;padding:0 12px}
-html:root body :is(#bgv,#peBlog) .fbp .non{color:#8d949e}
+html:root body :is(#bgv,#peBlog) :is(.fbp,.dkb) .bposts{background:transparent}html:root body :is(#bgv,#peBlog) .fbp[style*="url("] .bposts{background:#fff;border:1px solid #d3d6db;padding:0 12px}
+html:root body :is(#bgv,#peBlog) :is(.fbp,.dkb) .non{color:#8d949e}
 html:root body :is(#bgv,#peBlog) .fbcover{transition:background-size .45s ease;background-size:cover}
 html:root body :is(#bgv,#peBlog) .fbcover:not(.nob){cursor:zoom-in}
 html:root body :is(#bgv,#peBlog) .fbcover:not(.nob):hover{background-size:118%}
@@ -1542,6 +1542,56 @@ body.th-dark .cmp .rin{background:color-mix(in srgb,var(--card) 70%,#000);border
 
 /* saving an open article as a PDF prints just the article, not the app around it */
 @media print{body:has(#art:not([hidden]))>*:not(#art){display:none!important}body:has(#art:not([hidden])) #art{position:static!important;inset:auto!important;transform:none!important;height:auto!important;background:#fff!important}body:has(#art:not([hidden])) #artF{position:static!important;width:100%!important;height:100vh!important}}
+
+/* blog Dec 20: Joe-style (Pinterest fb layout) rounded gray cards, icon rows, no box headers or dotted lines; posts one card each with an action bar */
+html:root body :is(#bgv,#peBlog) :is(.fbp,.dkb) .fbbox{background:#f0f0f0;border:0;border-radius:20px;padding:14px 16px;margin:0 0 12px;box-shadow:none}
+html:root body :is(#bgv,#peBlog) :is(.fbp,.dkb) .fbbox h4{background:none;border:0;padding:0 0 8px;margin:0;font:500 13px -apple-system,'SF Pro Text',Helvetica,sans-serif;text-transform:none;letter-spacing:0;color:#8a8a8e}
+html:root body :is(#bgv,#peBlog) :is(.fbp,.dkb) .fbbox .fbbd{padding:0;background:none}
+html:root body :is(#bgv,#peBlog) :is(.fbp,.dkb) .fbbox .fbtxt{font:15px/1.45 -apple-system,'SF Pro Text',Helvetica,sans-serif;color:#1c1c1e}
+html:root body :is(#bgv,#peBlog) :is(.fbp,.dkb) .fbkv,html:root body :is(#bgv,#peBlog) :is(.fbp,.dkb) .fbkv+.fbkv{display:flex;align-items:center;gap:10px;border:0;padding:6px 0;font:14px/1.35 -apple-system,'SF Pro Text',Helvetica,sans-serif;color:#1c1c1e}
+html:root body :is(#bgv,#peBlog) :is(.fbp,.dkb) .fbkv>i{font-style:normal;color:#8a8a8e;min-width:0;font-size:13px}
+html:root body :is(#bgv,#peBlog) :is(.fbp,.dkb) :is(.k-bd,.k-loc,.fbnp,.k-fr)>i{display:none}
+html:root body :is(#bgv,#peBlog) :is(.fbp,.dkb) :is(.k-bd,.k-loc,.fbnp,.k-fr,.k-lk,.k-bo)::before{content:'';flex:0 0 18px;width:18px;height:18px;background:#6e6e73;-webkit-mask:var(--ki) center/18px no-repeat;mask:var(--ki) center/18px no-repeat}
+html:root body :is(#bgv,#peBlog) :is(.fbp,.dkb) .k-bd{--ki:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h16v-7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2z'/%3E%3Cpath d='M4 15c2 1.5 4 1.5 5.3 0s4-1.5 5.4 0 4 1.5 5.3 0'/%3E%3Cpath d='M12 11V7'/%3E%3Cpath d='M12 4.5v.01'/%3E%3C/svg%3E")}
+html:root body :is(#bgv,#peBlog) :is(.fbp,.dkb) .k-loc{--ki:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z'/%3E%3Ccircle cx='12' cy='10' r='2.2'/%3E%3C/svg%3E")}
+html:root body :is(#bgv,#peBlog) :is(.fbp,.dkb) .fbnp{--ki:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 15v-3a8 8 0 0 1 16 0v3'/%3E%3Crect x='3' y='14' width='4' height='6' rx='1.5'/%3E%3Crect x='17' y='14' width='4' height='6' rx='1.5'/%3E%3C/svg%3E")}
+html:root body :is(#bgv,#peBlog) :is(.fbp,.dkb) .k-fr{--ki:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3.2'/%3E%3Cpath d='M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5'/%3E%3Cpath d='M16 4.8a3.2 3.2 0 0 1 0 6.4M18 14.8c1.8.7 2.8 2.5 3 5.2'/%3E%3C/svg%3E")}
+html:root body :is(#bgv,#peBlog) :is(.fbp,.dkb) .k-lk{--ki:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1'/%3E%3Cpath d='M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1'/%3E%3C/svg%3E")}
+html:root body :is(#bgv,#peBlog) :is(.fbp,.dkb) .k-bo{--ki:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 18V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H8z'/%3E%3C/svg%3E")}
+html:root body :is(#bgv,#peBlog) :is(.fbp,.dkb) .fbzod>i{display:none}
+html:root body :is(#bgv,#peBlog) :is(.fbp,.dkb) .fbzod img{width:18px;height:18px;image-rendering:pixelated;vertical-align:-4px;margin-right:10px}
+html:root body :is(#bgv,#peBlog) :is(.fbp,.dkb) .fbbyf{display:flex;align-items:baseline;gap:8px;border:0;margin-top:8px;padding:0}
+html:root body :is(#bgv,#peBlog) :is(.fbp,.dkb) .fbbyf>i{font-size:12px;letter-spacing:0;text-transform:none;color:#8a8a8e}
+html:root body :is(#bgv,#peBlog) :is(.fbp,.dkb) .fbkv.fbstat{display:inline-flex;width:auto;gap:7px;margin-top:6px;padding:6px 12px;border-radius:16px;background:#e2e2e4;font-size:13px}
+html:root body :is(#bgv,#peBlog) :is(.fbp,.dkb) .fbkv.fbstat .bon{font:500 13px -apple-system,Helvetica,sans-serif;animation:none}
+html:root body :is(#bgv,#peBlog) :is(.fbp,.dkb) .fbkv.fbstat .bon.dn{color:#c4302b}
+html:root body :is(#bgv,#peBlog) :is(.fbp,.dkb) .fbkv.fbstat .bon.dn>i{background:#e5484d!important;box-shadow:0 0 0 1px #a8221f inset!important}
+html:root body :is(#bgv,#peBlog) :is(.fbp,.dkb) .fbkv.fbstat .fbtxt{font-size:13px;color:#3a3a3c}
+html:root body #bgv .bgl .bposts .bpost{background:#f0f0f0;border:0;border-radius:20px;box-shadow:none;padding:14px 16px 4px;margin:0 0 12px;overflow:visible}
+html:root body #bgv .bgl .bposts .bpost .bdate{font-size:12px;color:#8a8a8e;margin:0 0 6px;border:0;padding:0;background:none}
+html:root body #bgv .bgl .bposts .bpost h3{font:600 17px/1.3 -apple-system,'SF Pro Display',Helvetica,sans-serif;color:#1c1c1e;margin:0 0 4px}
+html:root body #bgv .bgl .bposts .bpost .bmood{font-size:13px;color:#6e6e73;margin:0 0 6px}
+html:root body #bgv .bgl .bposts .bpost .bmood b{font-weight:500}
+html:root body #bgv .bgl .bposts .bpost .bimg{display:block;border-radius:14px;margin:8px 0;max-width:100%}
+html:root body #bgv .bgl .bposts .bpost .bbody{font:15px/1.45 -apple-system,'SF Pro Text',Helvetica,sans-serif;color:#1c1c1e}
+html:root body #bgv .bgl .bposts .bact2{display:grid;grid-template-columns:1fr 1fr 44px;align-items:center;gap:0;margin-top:10px;position:relative}
+html:root body #bgv .bgl .bposts .bact2 .brx{grid-column:1/-1;grid-row:1;display:flex;gap:2px;padding:0 0 8px}
+html:root body #bgv .bgl .bposts .bact2 .brxb{height:26px;padding:0 6px;border:0;border-radius:13px;background:none;display:inline-flex;align-items:center;gap:3px;font-size:12px;color:#6e6e73}
+html:root body #bgv .bgl .bposts .bact2 .brxb.on{background:#e2e2e4;border:0;color:#1c1c1e}
+html:root body #bgv .bgl .bposts .bact2 .bsp{display:none}
+html:root body #bgv .bgl .bposts .bact2 :is(.bkd,.bcmn,.bmore){grid-row:2;height:40px;display:flex;align-items:center;justify-content:center;gap:5px;border:0;border-top:1px solid #dcdcdf;border-radius:0;background:none;font:500 14px -apple-system,Helvetica,sans-serif;color:#6e6e73;padding:0;width:auto}
+html:root body #bgv .bgl .bposts .bact2 .bkd b{font-weight:500}
+html:root body #bgv .bgl .bposts .bact2 .bkd i{font-style:normal;color:#8a8a8e}
+html:root body #bgv .bgl .bposts .bact2 .bkd.on{color:var(--ac,#c9608e);border-color:#dcdcdf}
+html:root body #bgv .bgl .bposts .bact2 .bmore{font-size:11px;letter-spacing:1px}
+html:root body #bgv .bgl .bposts .bact2 .bmore.on{background:none;color:#1c1c1e}
+html:root body #bgv .bgl .bposts .bact2 .bmenu{top:auto;bottom:44px;right:0}
+html:root body #bgv .bgl .bposts .bpost .bcms{border-top:1px solid #dcdcdf;margin:0 -16px;padding:8px 16px}
+html:root body #bgv .bgl .bposts .bpost .bdate{text-transform:none;letter-spacing:0;font-weight:400}
+html:root body #bgv .dkb .bmsp{border:0;margin:4px 0 6px;padding:0 4px}html:root body #bgv .dkb .bmsp .bfr{font:13px -apple-system,Helvetica,sans-serif;color:#8a8a8e}
+html:root body #bgv .dkb .fbcomp{background:#f0f0f0;border:0;border-radius:20px;padding:12px 14px;margin:0 0 12px}
+html:root body #bgv .dkb .fbcomp .fbcl{border:0;padding:0 0 8px;background:none}html:root body #bgv .dkb .fbcomp .fbcl b{font:500 13px -apple-system,Helvetica,sans-serif;color:#6e6e73}html:root body #bgv .dkb .fbcomp .fbcl b::before{display:none}
+html:root body #bgv .dkb .fbcomp .fbci{background:#fff;border:0;border-radius:18px;padding:10px 14px;font:15px -apple-system,Helvetica,sans-serif;color:#8a8a8e}
 </style>
 </head>
 <body>
@@ -3386,11 +3436,11 @@ function bgDraw(box0,p0){if(!box0&&BG.mode!=='page')return bgDrawBlog();const bo
  else if(tab==='comments')main='<div class="fbcomp fbcm" data-wu="'+e(u)+'"><div class="fbcl"><b>Comments</b></div><div class="fcm fbfcm">'+(mine?'':'<div class="fcmc"><textarea class="fbci" maxlength="500" placeholder="Leave a comment for '+e(n)+'&hellip;"></textarea><button>Post</button></div>')+'<div class="fcml"><small>loading&hellip;</small></div></div></div>';
  else main=(mine?'<div class="fbcomp fbnew"><div class="fbcl"><b class="act" data-st="1">Status</b><b class="act" data-ph="1">Photo</b></div><div class="fbci" data-nw="1">Write a new entry&hellip;</div></div>':'')+'<div class="bposts" id="bgPo"><div class="bpost"><small>loading&hellip;</small></div></div>';
  const LKS=(Array.isArray(p.links)?p.links:[]).filter(x=>x&&x.url);
- const links=LKS.slice(0,6).map(x=>'<div class="fbkv"><i>'+e(String(x.label||'link').slice(0,22))+'</i><a class="fblk" href="'+e(/^https?:\/\//i.test(x.url)?x.url:'https://'+x.url)+'" target="_blank" rel="noopener">'+e(String(x.url).replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/[?#].*$/,'').replace(/\/$/,''))+'</a></div>').join('')
-  +(mine&&!LKS.length?'<div class="fbkv"><i>none yet</i><a data-ba="edit">add some</a></div>':'')
-  +'<div class="fbkv"><i>boards</i><a data-ba="boards">all the boards</a></div>';
+ const links=LKS.slice(0,6).map(x=>'<div class="fbkv k-lk"><i>'+e(String(x.label||'link').slice(0,22))+'</i><a class="fblk" href="'+e(/^https?:\/\//i.test(x.url)?x.url:'https://'+x.url)+'" target="_blank" rel="noopener">'+e(String(x.url).replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/[?#].*$/,'').replace(/\/$/,''))+'</a></div>').join('')
+  +(mine&&!LKS.length?'<div class="fbkv k-lk"><i>none yet</i><a data-ba="edit">add some</a></div>':'')
+  +'<div class="fbkv k-bo"><i>boards</i><a data-ba="boards">all the boards</a></div>';
  const st=pcSt(u,{last_seen:p.last_seen,away_on:p.away_on}),on=st!=='off';
- const stat='<div class="fbkv fbstat">'+(on?(st==='away'?'<span class="bon aw"><i></i>Away</span>':'<span class="bon"><i></i>Online Now!</span>'):'<i>offline</i>')+(on?'<span class="fbtxt" data-f="mood">'+(p.mood?e(p.mood):'<small class="non"></small>')+'</span>':'<b>'+(p.last_seen?new Date(p.last_seen).toLocaleDateString([],{month:'short',day:'numeric'}):'a while ago')+'</b>')+'</div>';
+ const stat='<div class="fbkv fbstat">'+(on?(st==='away'?'<span class="bon aw"><i></i>Away</span>':st==='dnd'?'<span class="bon dn"><i></i>Do not disturb</span>':'<span class="bon"><i></i>Online Now!</span>'):'<i>offline</i>')+(on?'<span class="fbtxt" data-f="mood">'+(p.mood?e(p.mood):'<small class="non"></small>')+'</span>':'<b>'+(p.last_seen?new Date(p.last_seen).toLocaleDateString([],{month:'short',day:'numeric'}):'a while ago')+'</b>')+'</div>';
  const ac=/^#[0-9a-f]{3,8}$/i.test(t.ac||'')?t.ac:'#888888',pat=/^[a-z]+$/.test(t.pat||'')?t.pat:'none';
  const wp=p.wallpaper&&/^(data:image\/|https:\/\/)/.test(p.wallpaper)?p.wallpaper:'',dim=(p.wall_dim==null?60:p.wall_dim)/100;
  const wpSt=wp?' style="--ac:'+ac+';background-image:linear-gradient(rgba(0,0,0,'+dim+'),rgba(0,0,0,'+dim+')),url('+String(wp).replace(/["()\\]/g,encodeURIComponent)+');background-size:cover;background-position:center;background-attachment:local"':pat!=='none'?' data-pat="'+pat+'" style="--ac:'+ac+'"':' style="--ac:'+ac+'"';
@@ -3405,9 +3455,9 @@ function bgDraw(box0,p0){if(!box0&&BG.mode!=='page')return bgDrawBlog();const bo
   +'<div class="fbcols"><div class="fbl">'+main+'</div>'+(tab!=='about'?'':'<div class="fbr">'
   +actBox('About'+ed('bio'),'<div class="fbtxt" data-f="bio">'+((BL.bio||p.bio)?bFmt(String(BL.bio||p.bio)):'<small class="non">'+(mine?'add something about you':'no bio yet')+'</small>')+'</div>'
    +((t.byf||mine)?'<div class="fbbyf"><i>byf</i><div class="fbtxt" data-f="byf">'+(t.byf?bFmt(String(t.byf)):'<small class="non">before you follow…</small>')+'</div>'+ed('byf')+'</div>':'')
-   +(p.location?'<div class="fbkv"><i>lives in</i>'+e(p.location)+'</div>':'')+bgExtra(p,u,mine))
+   +(p.location?'<div class="fbkv k-loc"><i>lives in</i>'+e(p.location)+'</div>':'')+bgExtra(p,u,mine))
   +actBox(mine?'Your links':'Find them',links)
-  +actBox('Activity','<div class="fbkv"><i>friends</i>'+FF.length+'</div>'+stat)
+  +actBox('Activity','<div class="fbkv k-fr"><span><b>'+FF.length+'</b> friend'+(FF.length===1?'':'s')+'</span></div>'+stat)
   +'</div>')+'</div></div>';
  if(keep){const c=box.querySelector('.fbnew');if(c){c.classList.add('open');c.append(keep)}}
  box.scrollTop=sc;pcPics(box);if(box0)return;bgWire(box);
@@ -3417,7 +3467,7 @@ function bgDraw(box0,p0){if(!box0&&BG.mode!=='page')return bgDrawBlog();const bo
 const ZODI_={"aries": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAALCAYAAACksgdhAAAAUElEQVR4XmNkgIIqtaD/IGbbrXWMMDF0ORR5mAYQQGbD+DAxEA2Xx6YQmy0wQ5jQnYIMQIYhOxfdcAzF2JxKEKC4Hw3gdR7JAJ/7ybKJfpoAjCUrHJqyXzEAAAAASUVORK5CYII=", "taurus": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAALCAYAAABLcGxfAAAAVUlEQVR4XmOoUgv6D8IMeACGGkKasBqISxO6YkZkl+ByWtutdXB1TPjcDgLIilEANifh9Rsu56CLE3QSOkDRgMsWZADXAPMcsiZsBqAEKwigK0IPJQDwczEMm3Se9gAAAABJRU5ErkJggg==", "gemini": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAALCAYAAABLcGxfAAAAO0lEQVR4XmOsUgv6z4AE2m6tY0TmI8uD5OCS6BrRAbpBYICuCcRHF2PCMIoAGJEaiIoH5DhgxBfT2OQArdYd5IBvqWUAAAAASUVORK5CYII=", "cancer": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAALCAYAAACprHcmAAAATklEQVR4XmNgIAEwwtRWqQX9J0ofskIQG5dGJnTT2m6tg9uGDjAU4wNgU9CthZmOLI7PRqz+IMoZMFOJUgxzDoqbkd2FzR8YwYTLsyAAACriJ7N/LQ7rAAAAAElFTkSuQmCC", "leo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAALCAYAAABGbhwYAAAATUlEQVR4XmNkQANVakH/YUJtt9YxosuDAbIibHw4QFeIrJgJq9GEADYTYQBsIrICXGy8HkCxgSjTGBgYWEBhhc9tBAG6ZrzBA1IM0wAAEtcpDRlwvQUAAAAASUVORK5CYII=", "virgo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAAOCAYAAAD0f5bSAAAAcElEQVR4XmNgYGBgqFIL+g+iYWx0PkwOBpjQFbfdWseILIZuKAiANSErRNaATRyuCQZwKUJ3Ntx56ACXASD/4tSEzRCYQURrQgYkaYJFBUmaYCFNtCbkCCeoCTkU8UUJCgDZgGwLXoCsmGhN6ABZIwA4STt/nramvwAAAABJRU5ErkJggg==", "libra": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAKCAYAAACALL/6AAAARElEQVR4XmNkQANVakH/YUJtt9YxosszIQvAFMMUImvGACBJdAXYxFBsQAcEnYTPPzDAgtedUIDuN9oCRmKchC9eCAIA5Ukfs0IKM0oAAAAASUVORK5CYII=", "scorpio": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAANCAYAAABy6+R8AAAAT0lEQVR4XmNgYGBgqFIL+g+isbGR5WCABV1x2611jNgUIgMmZA5IAz4+DIA1oSvGJYaiiVSA4jxiwXDQhB5vBP2EHB0wzSiRiQ8QSiUEAQCozh3rcB3E7wAAAABJRU5ErkJggg==", "sagittarius": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAALCAYAAABLcGxfAAAAVklEQVR4XmNkwAGq1IL+o0u13VrHiEs9CgBphhnAREgHuk14NcAUIzsFrAHdFGQxnO5G1oTsZhiAyaP4GlkTLpOx+oGo4EN2BjY/4QxndDdjBQRNRAIACqIvOQFBkFwAAAAASUVORK5CYII=", "capricorn": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAALCAYAAABLcGxfAAAATElEQVR4XmNgQANVakH/QRhdHAaYQAx8CnACZJMJ2kAKADsJHbTdWseIyxYWfKajawIZRJSfkAMGq5PwAbxOIjrI8UUeiieQPYnLgwByZiNepqVTAQAAAABJRU5ErkJggg==", "aquarius": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAHCAYAAAA8sqwkAAAAO0lEQVR4XmNgwAGq1IL+Y5NihAniUoAM2m6tYwQrRFZMDJs8gGwTLjYIMIEIkAKw+6BsEA3i43IeSQAAHwcnMiVuPCsAAAAASUVORK5CYII=", "pisces": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAALCAYAAABGbhwYAAAAUUlEQVR4XmNgYGBgqFIL+g+i0QFIHCbHBJPEpbjt1jpGFAPQFaLz4SbicwIIwBViWIEGwPbjch8M4HUnTjcSMhXFM4TciRKwyADZFoK+hikGANSZJ3h9rZKPAAAAAElFTkSuQmCC"};
 function bgExtra(p,u,mine){const e=esc;let h='';const bd=p&&p.birthday;
  if(bd){const pr=String(bd).split('-').map(Number),m=pr.length===3?pr[1]:pr[0],dd=pr.length===3?pr[2]:pr[1];if(m&&dd){const MO=['January','February','March','April','May','June','July','August','September','October','November','December'];const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());let nx=new Date(now.getFullYear(),m-1,dd);if(nx<t0)nx.setFullYear(now.getFullYear()+1);const days=Math.round((nx-t0)/864e5);
-  h+='<div class="fbkv"><i>birthday</i>'+MO[m-1]+' '+dd+(days===0?' \u00b7 today!':days===1?' \u00b7 tomorrow!':' \u00b7 '+days+' days away')+'</div>';
+  h+='<div class="fbkv k-bd"><i>birthday</i>'+MO[m-1]+' '+dd+(days===0?' \u00b7 today!':days===1?' \u00b7 tomorrow!':' \u00b7 '+days+' days away')+'</div>';
   const z=hzSign(bd);if(z){const N=z[0].toUpperCase()+z.slice(1);h+='<div class="fbkv fbzod"><i>sign</i>'+(mine?'<a data-zod="1">':'<span>')+'<img src="'+ZODI_[z]+'" alt="">'+N+(mine?'</a>':'</span>')+'</div>'}}}
  const lv=npLive(u),sg=(p&&p.song)||{};if(lv)h+='<div class="fbkv fbnp"><i>listening to</i><span>'+(lv.u?'<a href="'+e(lv.u)+'" target="_blank" rel="noopener noreferrer">'+e(lv.t)+'</a>':e(lv.t))+(lv.a?' <small>by '+e(lv.a)+'</small>':'')+' <em>\u266a now</em></span></div>';else if(sg.title)h+='<div class="fbkv fbnp"><i>listening to</i><span>'+e(sg.title)+'</span></div>';
  return h}
