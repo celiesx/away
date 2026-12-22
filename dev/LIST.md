@@ -722,3 +722,6 @@
 ## Dec 20
 - Phone blog restyled in the Joe (Pinterest fb layout) style: About / Your links / Activity are rounded gray cards with small gray titles, icon rows (pin, cake, sign, headphones, friends, link, boards), no box headers or dotted lines. Activity kept (friends row + status pill; DND now says Do not disturb, not Online Now). Posts are one rounded card each: date, title, mood, photo, small reactions, then a Kudos | Comment | ••• bar. Composer and "This is your page" match. Nothing removed.
 - Desktop: fixed "press to start" doing nothing. A stray word left in the page code by the reports change (Dec 19) stopped the rest of the desktop code from running (also why the logo box was empty and it said Version 1.0).
+- Desktop board: pins that are just a photo (made on the phone) now show the photo in the board panel, not only the name.
+- Desktop profile cards (board panel, popup, full window): text color now works when the profile colors go dark to light (monica) or are mid gray (kimchi): bottom color blends toward the top color, darker text on mid tones, Likes labels readable.
+- Desktop buddy list: removed the plain browser tooltip on the song line so only the song card pops up.
