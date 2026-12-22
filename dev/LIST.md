@@ -721,3 +721,4 @@
 
 ## Dec 20
 - Phone blog restyled in the Joe (Pinterest fb layout) style: About / Your links / Activity are rounded gray cards with small gray titles, icon rows (pin, cake, sign, headphones, friends, link, boards), no box headers or dotted lines. Activity kept (friends row + status pill; DND now says Do not disturb, not Online Now). Posts are one rounded card each: date, title, mood, photo, small reactions, then a Kudos | Comment | ••• bar. Composer and "This is your page" match. Nothing removed.
+- Desktop: fixed "press to start" doing nothing. A stray word left in the page code by the reports change (Dec 19) stopped the rest of the desktop code from running (also why the logo box was empty and it said Version 1.0).
