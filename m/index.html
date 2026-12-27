@@ -2348,23 +2348,25 @@ const WXF='cubic-bezier(.75,0,.35,1)';
    corners shrinking to match (what Apple does when an app goes back into its widget) */
 function wxSmall(F,W,rad){const s=W.width/F.width;return {tf:'translate('+(W.left-F.left)+'px,'+(W.top-F.top)+'px) scale('+s+')',h:(W.height/s)+'px',r:(rad/s)+'px'}}
 function wxClear(b){['transform','transition','opacity','transformOrigin','height','maxHeight','borderRadius'].forEach(k=>b.style[k]='');b.classList.remove('anim')}
-function wxHide(){const o=$('wxOv'),b=$('wxBig'),w=$('wsm');clearTimeout(wxOpen.t);wxOpen.t=0;wxOpen.g=(wxOpen.g||0)+1;b.classList.remove('on');o.classList.remove('on');o.style.transition='';b.hidden=true;o.hidden=true;wxClear(b);if(w){w.style.transition='';w.style.opacity=''}
+function wxHide(){const o=$('wxOv'),b=$('wxBig'),w=$('wsm');try{wxOpen.an&&wxOpen.an.cancel()}catch(e){}wxOpen.an=null;clearTimeout(wxOpen.t);wxOpen.t=0;wxOpen.g=(wxOpen.g||0)+1;b.classList.remove('on');o.classList.remove('on');o.style.transition='';b.hidden=true;o.hidden=true;wxClear(b);if(w){w.style.transition='';w.style.opacity=''}
  /* make Safari repaint the spot the card was in, so nothing is left drawn there */
  const h=$('home');if(h){h.style.webkitTransform='translateZ(0)';requestAnimationFrame(()=>{h.style.webkitTransform=''})}}
 function wxOpen(on){const o=$('wxOv'),b=$('wxBig'),w=$('wsm');clearTimeout(wxOpen.t);wxOpen.t=0;const g=wxOpen.g=(wxOpen.g||0)+1;
  const rad=parseFloat(getComputedStyle(w).borderTopLeftRadius)||22;
- if(on){wxClear(b);o.style.transition='';o.hidden=b.hidden=false;b.scrollTop=0;const F=b.getBoundingClientRect(),W=w.getBoundingClientRect(),S=wxSmall(F,W,rad);
+ if(on){try{wxOpen.an&&wxOpen.an.cancel()}catch(e){}wxOpen.an=null;wxClear(b);o.style.transition='';o.hidden=b.hidden=false;b.scrollTop=0;const F=b.getBoundingClientRect(),W=w.getBoundingClientRect(),S=wxSmall(F,W,rad);
   b.classList.add('anim','on');b.style.transformOrigin='0 0';b.style.transition='none';b.style.maxHeight='none';b.style.height=S.h;b.style.borderRadius=S.r;b.style.transform=S.tf;b.style.opacity='0';void b.offsetWidth;
   let gone=0;const go=()=>{if(gone||wxOpen.g!==g)return;gone=1;o.classList.add('on');w.style.transition='opacity .1s';w.style.opacity='0';
    b.style.transition='transform .44s '+WXE+',height .44s '+WXE+',border-radius .44s '+WXE+',opacity .1s linear';b.style.transform='none';b.style.height=F.height+'px';b.style.borderRadius='28px';b.style.opacity='1';
    wxOpen.t=setTimeout(()=>{wxOpen.t=0;if(wxOpen.g===g)wxClear(b)},480)};requestAnimationFrame(go);setTimeout(go,60)}
  else{if(b.hidden)return;b.classList.remove('on');const F=b.getBoundingClientRect(),W=w.getBoundingClientRect(),S=wxSmall(F,W,rad);
   b.classList.add('anim');b.style.transformOrigin='0 0';b.style.transition='none';b.style.maxHeight='none';b.style.height=F.height+'px';b.style.borderRadius='28px';b.style.transform='none';b.style.opacity='1';void b.offsetWidth;
-  /* shrink into the small one, then the small one shows through as the card fades, then the blur behind lets go */
-  b.style.transition='transform .42s '+WXE+',height .42s '+WXF+',border-radius .42s '+WXF+',opacity .14s linear .3s';b.style.transform=S.tf;b.style.height=S.h;b.style.borderRadius=S.r;b.style.opacity='0';
-  w.style.transition='opacity .14s linear .28s';w.style.opacity='1';
-  o.style.transition='opacity .22s linear .32s';o.classList.remove('on');
-  wxOpen.t=setTimeout(()=>{if(wxOpen.g===g)wxHide()},560)}}
+  /* Dec 27, frame by frame from her recording of the iPhone Weather app closing: first the whole card shrinks as a little full screen (everything scaled, nothing cut) flying up over the small one, then it becomes the small one's shape while it fades and the small one shows through. The small card here is about as wide as the big one, so the old "scale to its width" barely shrank anything and it only looked chopped from the bottom. */
+  const m=.5,mx=W.left+W.width/2-F.width*m/2-F.left,my=W.top-F.top-W.height*.35,K=[{transform:'none',height:F.height+'px',borderRadius:'28px',opacity:1,easing:'cubic-bezier(.3,.7,.4,1)'},{offset:.58,transform:'translate('+mx+'px,'+my+'px) scale('+m+')',height:F.height+'px',borderRadius:(30/m)+'px',opacity:1,easing:'cubic-bezier(.45,0,.3,1)'},{offset:.8,opacity:1},{transform:S.tf,height:S.h,borderRadius:S.r,opacity:0}];
+  if(b.animate){b.style.transition='none';const an=b.animate(K,{duration:470,fill:'forwards'});wxOpen.an=an;b.style.transform=S.tf;b.style.height=S.h;b.style.borderRadius=S.r;b.style.opacity='0'}
+  else{b.style.transition='transform .42s '+WXE+',height .42s '+WXF+',border-radius .42s '+WXF+',opacity .14s linear .3s';b.style.transform=S.tf;b.style.height=S.h;b.style.borderRadius=S.r;b.style.opacity='0'}
+  w.style.transition='opacity .14s linear .33s';w.style.opacity='1';
+  o.style.transition='opacity .22s linear .3s';o.classList.remove('on');
+  wxOpen.t=setTimeout(()=>{if(wxOpen.g===g){try{wxOpen.an&&wxOpen.an.cancel()}catch(e){}wxOpen.an=null;wxHide()}},560)}}
 function wxGone(){const b=$('wxBig');if(!b.hidden&&!b.classList.contains('on'))wxHide()}
 document.addEventListener('visibilitychange',()=>{const b=$('wxBig');if(document.hidden&&!b.hidden)wxHide()});window.addEventListener('pageshow',wxGone);
 $('wsm').onclick=()=>wxOpen(true);{const stray=()=>{const b=$('wxBig');if(b&&!b.hidden&&!b.classList.contains('on')&&!wxOpen.t)wxHide()};$('home').addEventListener('scroll',stray,{passive:true});document.addEventListener('touchstart',stray,{passive:true,capture:true});setInterval(stray,1500)}$('wxX').onclick=$('wxOv').onclick=()=>wxOpen(false);
