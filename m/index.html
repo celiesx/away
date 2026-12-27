@@ -1753,6 +1753,7 @@ html:root body #bgv .dkb .fbcomp .fbci{background:#fff;border:0;border-radius:18
 </nav>
 <div class="toast" id="toast"></div>
 
+<script>/* ?dbg=1 only: puts the first script error in the tab title, for checking from the cloud browser */if(/[?&]dbg=1/.test(location.search)){addEventListener("error",function(e){if(!/^ERR/.test(document.title))document.title="ERR "+e.message+" @"+e.lineno+":"+e.colno+" "+String(e.filename||"").split("/").pop()});addEventListener("unhandledrejection",function(e){if(!/^ERR/.test(document.title))document.title="ERR promise "+String(e.reason&&e.reason.message||e.reason)})}</script>
 <script src="../config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js"></script>
 <script src="../r2.js"></script>
