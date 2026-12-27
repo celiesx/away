@@ -14,7 +14,7 @@ body.dk .kr{background:color-mix(in srgb,var(--wacc,var(--acc)) 12%,#1e1f21)}
 body.dk .arow .ath{background:#262729}
 body.dk .wp .wban{background:#262729 center/cover}
 body.dk .wp .wav{border:4px solid #303133}
-body.dk #rd{background:#1e1f21}
+body.dk #rd{background:#1e1f21;--rdbg:#1e1f21}
 body.dk .rbar{background:#1e1f21}
 body.dk .rby .avs img{border:2px solid #303133}
 body.dk .exp{background:color-mix(in srgb,var(--wacc,var(--acc)) 10%,#1e1f21)}
@@ -149,3 +149,4 @@ body.dk .wrh span{color:#9b9ca0}
 body.dk .wrt{color:#9b9ca0}
 body.dk .wrx{color:#e7e7e8}
 body.inaway.dk .phw .postw,body.inaway.dk .phw .wart,body.inaway.dk .phw .wrep{border-bottom:3px solid var(--pband)}
+body.dk .pcr .pcexp{color:#e7e7e8}body.dk .pcr .pcexp.on{color:var(--org,#ff6719)}

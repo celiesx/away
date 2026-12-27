@@ -495,3 +495,233 @@
 - Phone profiles: Now playing from Last.fm, copy of desk (profiles.lastfm, every 25 s, skips when invisible or Spotify is playing on the desk, sends it live to others, saves song_title/song_url). Shows art, title (links to Last.fm), artist, "now playing"; otherwise the old saved song.
 - Desk article preview Desktop/Phone toggle: already there since Dec 9 (editor > Preview, top toggle). No change.
 - Read home top-left = Substack-style bookmark in your own color. Default for articles + Read = Substack orange (#ff6719, was crimson for article tints). Each person picks theirs: phone Settings > Text > Read color, same setting (article_prefs.accent) as "Your colour" in the computer's publish sheet (orange added there first). Phone Read no longer uses the profile color.
+
+- Dec 16 17:21 (her kimchi screenshot): blog posts sat see-through on top of a picture background (only patterns were meant to show behind posts). Now when someone uses a picture background, the posts column gets the same white box as About / Find them / Activity (desk + phone blog)
+- Dec 16 17:30: Away Explorer tabs were squished to tiny icons with most of the row empty (a size setting made each tab count as 0 wide). Now they fill the row like real tabs, up to 220px each, names showing, and only shrink when there are a lot. Update mailbox "Restart" now asks GitHub for the new version (no hard refresh needed); the ?u= it adds is cleaned off the address after loading. Asked her: auto-resume music after a restart + Explorer refresh picks up updates
+- Dec 16 17:51: refresh button stays as is (she said a restart button makes no sense since Restart exists). Fixed: every normal refresh pinged the mailbox for an update she already had (the browser handed back its old saved copy). Now on load the site checks once and quietly swaps to the new version before anything starts (once per version, no loop); the mailbox only pings for updates that come out while you are on
+- Dec 16 17:59-18:00 player: (1) laggy buttons: the Playing Next button waited 280 ms on every click to check for a double click (now instant, double click still works), and play/pause/skip/back/seek went through Spotify's servers even when the song plays inside Away (now talks to the player directly, track name changes right away on skip). (2) tall mini player with Playing Next hidden left an empty gray block under the controls; now it shrinks to fit. (3) Continue Playing rows get the same hover star as playlist rows. (4) liked stars are hot pink (#ff1493) everywhere in the player
+- Dec 16 18:03: clicking the picture in the mini player does nothing now (it used to open the big player, which caused the gray thing). The cover in the main window bottom bar still opens the big player
+- Dec 16 18:09: update mailbox took ~5 min and made no sound. It checked every 4 min by downloading the whole 7 MB page. Now the build writes a tiny build.txt; the desk checks it every minute (first check 30 s after load) and right when you come back to the tab, so a new version shows ~1-3 min after a push (GitHub takes ~1-2 min to publish). Update chime is about 3x louder and waits for the sound system to wake instead of getting dropped. On-load stale check also uses build.txt (was downloading the page a second time)
+- Dec 16 18:17: Away volume (tray speaker + Volume Control mixer) did nothing to the Spotify window music: it only reached Spotify in the old Away Tunes "Spotify" mode. Now master + Music sliders (and mute) set the Spotify player volume too (same math as before: master x music / 0.4), tested with a fake player
+- Dec 16 18:18: red button on Spotify now also pauses the music (it closed the window and kept playing). Spotify icon is always in the little tray now, playing or not, pinned or not, next to Away Tunes. Hide it with right-click > Hide behind the arrow (and Show on taskbar to bring it back); remembered
+- Dec 16 18:47 (her video IMG_4697): clicking the picture in the tall mini player still flashed the empty gray block. Could not make it happen here, so it is blocked at the source: clicks on the picture do nothing, and whenever Playing Next is hidden the window snaps back to the player height before it can draw (only a real corner drag can make it taller). Tested: forced it to 530 px, it came back to 300 right away
+- Dec 16 19:30 phone Read (her Substack photos, "yes pls and everything else n double check looks"): DONE
+  - New "Read" tab in the phone Read bottom bar (after Home): Read title, For you / Latest / Saved / History pills, big picture card (pub picture + name, title, subtitle, date, likes, comments, bookmark), then "Your inbox" + See all with orange dots on ones you haven't opened. (Paid and Downloads left out, we don't have those.)
+  - Saved = bookmark button on the big cards (Home + Read); History = articles you opened. Both kept on your account (tables article_saves, article_reads), so phone and computer match.
+  - Article end on the phone: liker faces + "N likes · N restacks", gray publication card (blog picture + blog name from your Blog profile, "by name", blog bio, Follow/Following, Share post). Computer keeps the old bio card.
+  - Comments on the phone: "N comments" + sort arrows icon, gray "Leave a comment" box, Post button only shows while typing.
+  - Article top on the phone: writer picture left of name + date, no line under it, subtitle gray 16.
+  - Like/comment/restack/share is now a floating pill like Substack, not a full-width bar.
+  - Note page: "N likes · N replies · N restacks" line under the note.
+  - Sizes measured from her photos (text widths at 402 wide).
+  - Article top on the phone also shows the cover picture edge to edge under the writer line (like her IMG_4420), unless the picture is already in the article.
+
+## Dec 16 23:57 phone batch (13 screenshots + recording of tapping her picture on Home)
+1. Weather card still funny: big ghost "Good Night" behind the weather card, circles cut at the bottom (IMG_4703)
+2. Activity tab top right: profile picture cut off, "rip no banner" (IMG_4704)
+3. Read > Activity looks different from Substack's Activity (All / Replies / Restacks pills, trend + search/avatar pill, "No activity yet" pulse) (IMG_4706)
+4. Q: what is Discussions vs ... / how does something become an Archive
+5. Q: what does the orange dot mean
+6. Opened the article but the orange dot didn't go away
+7. Liked how cute the old bio card was ("like the sapiens for bio") — bring it back; maybe icon on the left, show more, fade
+8. Closing an article flashes white for a second on the phone (dark mode)
+9. Let people subscribe to a board
+10. Profile colours editor: can't get out of it / can't scroll down (IMG_4712)
+11. Profile text too light on light colours — hard to read (IMG_4712, IMG_4720 bottom: Likes / Listening to)
+12. IM on phone: pick a colour for whoever you're talking to (only you see it)
+13. Read/article area should have its own colour setting (she wanted white Read while the app is dark)
+14. Profile: "Follow" shows for a few seconds before it knows you follow them; posts "Loading..." (IMG_4714)
+15. Let people crop / adjust / arrange their pictures (and name them?)
+16. Better way to see/pick colours on the phone
+17. IM tab loading is slow + ugly (green "Loading..." bar over a faded Home) (IMG_4717)
+18. Offline "meow" box (XP Away Message dialog) — make it cute and in the phone theme (IMG_4718)
+19. Emoji codes show as text (":mlem:") on phone (IMG_4719, IMG_4720)
+20. Q: does Call really work, is it like a Discord call
+21. Recording: tapping her picture on Home opens her profile then it shuts by itself, had to tap again ("oop AWKWARDDD")
+22. Boards: she likes "a/" more (vs "/a/")
+23. Boards on phone: can't add tags or edit the board (IMG_4722)
+### Her answers (Dec 17 00:09) — do ALL of it in one go, no check-ins
+- 2: picture is getting cut off, period (Activity avatar) + phone blog banner
+- 3: copy Substack Activity, leave stats out
+- 4: people should be able to archive their own old stuff (Archive action on your own article)
+- 6: she DID open it, dot stayed — fix
+- 7: Sapiens bio mechanics (Open Bio +) but picture on the left
+- 8: white flash happens in light mode too — just fix it
+- 9: board Subscribe on phone; 18: cute phone offline pop-up
+- NEW: phone status: Online / Away / Idle + status + away message, cute phone version
+- 11: NO per-box picking. Automatic: light background -> dark text (like Discord/Reddit), unless they set their own font colour in settings
+- 12: their IM colour goes in SETTINGS (phone)
+- 13: Read colour setting: Match / Light / Dark + pick your own
+- 14: fix the actual loading (not a workaround)
+- 15: reposition (drag) pictures that get cut off, like banners (discussed before)
+- 16/10: colour picker must NOT cover the page — she needs to see the profile while picking, and be able to get out. No bigger swatches.
+- 17: never show the old desktop/AIM style on the phone; fix the IM load
+- 19: emotes show as names everywhere — make them show as emotes everywhere
+- 20: Call on phone = a private call
+- 21: look at the COLOURS in the recording — profile background flickers light/dark while open
+- 22: a/ ; 23: edit board + tags on phone
+### Done Dec 17 (all of the 00:09 list)
+- 1 weather: big card can't stay half-open (forced finish/hide + hides on any touch/scroll if not fully open)
+- 2 Activity picture round + not cut; phone blog shows the banner (blog banner or profile banner, same position as computer)
+- 3 Read > Activity like Substack: All / Replies / Restacks pills, pulse empty state. No stats.
+- 4 Archive your own article (… menu > Archive / Take out of archive): leaves Home, Read and your profile, stays in the Archive tab (articles.archived_at)
+- 6 dot goes away the moment you tap / open
+- 7 SAPIENS bio (Open Bio +) back at the end of articles on the phone, picture on the left; Substack gray pub card removed
+- 8 white flash: Read page switches colour first, reader closes at once
+- 9 Subscribe button + subscriber count + tags in the board info sheet
+- 10/16 colour strip is short (page stays visible above it) with a Done button
+- 11 every profile box picks dark or white text by itself from the colour behind it
+- 12 Settings > Text > Chat look > Their bubbles
+- 13 Settings > Text > Read color > Read background: Match / Light / Dark / Your own
+- 14 Follow/Following known before the profile draws; their articles show as soon as they arrive
+- 15 Move and scale step for profile picture, banner, blog picture, blog banner
+- 17 IM: phone look from the start (no green buddy list), one quick load, loads in the background after Home; faster screen switches
+- 18 offline pop-up: rounded phone card in your theme with a pixel moon
+- NEW status: tap the chip under your name on Home: Online / Idle / Away, status line, away message
+- 19 emotes show as pictures everywhere (statuses, Favorite friends, IM list, profiles...)
+- 20 Call (profile + IM) starts a private voice call (same private voice channel as the computer); invite shows Join call in IM
+- 21 profile colours no longer flash (starts with your colours, doesn't redraw unless something changed)
+- 22 a/lounge; 23 Edit board (name, about, tags, colour) in the info sheet for boards you made
+- Dec 17 01:02: status sheet: Idle is automatic (10 min without touching), choices are Online / Away / Do not disturb / Invisible like the computer; real pixel moon; selected button + Done readable in dark mode; pull down closes it
+- Dec 17 01:14: pull-down on the status sheet only worked from the handle/title (tested with fake touches from the title only). Now works from anywhere on the sheet; tested with real touch input (CDP touch drag) from handle, title, Away button, Done button, and the old version failing from the buttons.
+- Dec 17 01:15: Do not disturb now shows on your profile dot (red with the bar), on blogs and boards; your own dot reads your own setting right away. Status chip/sheet use the same dots as the profile (no moon).
+### Dec 17 01:13 list (to do)
+- board info: copy the computer's subscribe (★ + N subs), show subscribers, why people under Activity
+- edit board: Profile tag (5 letters + badge) separate from tags, Rules, Private, Delete — like the computer
+- unliking doesn't remove your face from "1 like"
+- emote autocomplete when typing :na (like Discord); emote-only messages big, emotes in text bigger
+- offline pop-up: title order + Send unreadable in dark
+- blogs: like count hard to see on someone else's blog when you liked it
+- call: deafen button, ringing (caller hears ring, they get an incoming call that rings), stop after 20 seconds with no answer
+- blog/profile: tapping their picture or banner opens the picture, not their profile
+- own blog: Cancel on the new entry leaves no way to write again
+- profile Likes box: odd gap when a row has no label
+- loading is slow: check for duplicate loads
+- colours strip: Done shouldn't float over the swatches; scrolling the profile shouldn't close the strip (only Done)
+- emotes editor: each emote shows twice; panel opens on top of the page instead of its own page
+### Done Dec 17 (01:13 list) — tested with real touch input on a phone-size copy
+- board info copies the computer: tags + edit, about w/ maker's picture, rules, by, ★ N subs · N views, subscriber pictures with + for the full list
+- edit board: Name, About, Rules, Tags, Colour, Profile tag (5 letters + badge), Private, Delete (tap twice)
+- unliking takes your face off "N likes" right away
+- typing :ha in IM / boards brings up matching emotes (tap to put it in); emote-only messages are big with no bubble, emotes in text are text height
+- offline pop-up: title above the message, Send readable in dark
+- blog reaction counts readable when you've reacted
+- call: deafen button, caller hears ringing, the other phone rings with Answer/Decline (if Away is open), no answer after 20s ends it, missed call toast
+- blog picture/banner and profile picture/banner open the picture (swipe down or tap to close)
+- own blog: Cancel leaves a "+ Write a new entry" button
+- Likes box gap fixed when a row has no label
+- Home was loading everything twice at start (two starts racing) — fixed; blog posts load alongside the profile
+- colour strip: Done sits in its own header (doesn't float), scrolling your page doesn't close it
+- emotes editor: one picture per emote (the name was being turned into a second picture), full page
+### Dec 17 01:33
+- status icons = the computer's buddy list: green dot online, yellow moon away (same moon), yellow dot idle (automatic), red dot do not disturb, gray invisible
+- blog posts look like the computer's blog (no cards, date bar with line, one wrapped Posted by | Kudos | reactions | Comments | Add Comment line, dashed line between) — compared side by side with the computer page
+- emotes show as pictures inside the message box while typing (IM + boards), like the computer's box; text underneath still sends :name:
+- calls now use the computer's own 1:1 call (am-call channel: ring/accept/offer/answer/hangup), so phone and computer ring each other; tested phone-to-phone with two real browsers: rings, answer, audio both ways, deafen, hang up, 20s no answer
+- ASKED: "comments on blogs you don't have it" — the computer's blog tabs (About/Friends/Photos/Likes/Comments) when opening someone's blog?
+### Dec 17 06:49
+- phone Read cards peek like the computer: card stops 70px short, the next card / small Keep reading card (120px) peeks in — compared side by side with the computer feed
+- a photo in a normal post (note) opens the photo full screen (swipe between the post's photos, swipe down or X to close) instead of the post page; tapping the words still opens the post. Same on the post's own page.
+- Q answered: read time = words / 238 (ours); Substack doesn't publish theirs, write-ups say ~200 wpm
+- Dec 17 06:54: weather big card stuck half-open again on her phone (Safari only; 10 tap sequences in Chrome never got stuck). Swapped the clip-path-on-blur animation for move+scale, hard hide whenever not fully open (touch, scroll, every 1.5s, app hidden), forced Safari repaint after hide.
+- Dec 17 06:59: calls — the double 'Private voice invite (sent)' was 2 separate calls at 1:08/1:09 AM from the OLD version (that posted a chat line every call; the current one doesn't post anything). Deafen now also mutes your mic (undeafen puts it back how it was). Chimes on mute/unmute/deafen/undeafen + join/leave sounds. No answer / declined / busy -> call screen stays with Message (opens the chat to leave a text) / Call again / Close. New ringtone: softer default ring + Settings > Alerts > Ringtone: pick your own sound or a video (uses the video's sound, first 28s on repeat), saved to your settings. Her LG Ice Cream 'Secret' clip: she picks it herself (not put into the public repo).
+- Dec 17 07:13-07:20 batch:
+  - Tapping a note (post) on the phone opens a Substack Note page (her IMG_4748/4749): back + "Note", name, date, Follow, the words, photos swipe row, heart/reply/restack/share, "N likes · N replies · N restacks" (only non-zero, hidden at 0), replies with heart + reply (nested one level, "Replying to"), "..." Delete on your own replies, "Leave a reply..." pinned at the bottom. Tested: open, reply to a reply, like, photo viewer, back.
+  - Blog: the computer profile page's tabs (About / Friends / Photos / Likes / Comments) under the blog header, About shows About / Find them / Activity boxes, then (your own) "This is your page" + Status | Photo / Write a new entry... box, then entries. Your own blog no longer opens the entry form by itself. Tested every tab.
+  - Weather: the stretch/squash from the 06:54 fix looked wrong (her 07:17 screenshot) — now the card's own box grows/shrinks (nothing stretched, contents just cut off while it moves), still hard-hidden when not open. 10 tap scenarios + frames checked.
+  - Reader expand button removed on the phone (it only made the article narrower).
+  - ANSWERED/ASKED: Discussions = articles by most comments (real Substack: discussion threads); photos limit is 4 now; threads vs comments; blog icon on Read cards; inbox See all.
+- Dec 17 07:20-07:23:
+  - Do not disturb now does what it says: no message sounds on the phone (computer already muted sounds), and NO phone notifications — new profiles.dnd column, push-send skips anyone on DND (deployed v3). Phone status sheet + computer status menu both write it; phone syncs it once on start. Calls already auto-decline.
+  - Note drafts save themselves while typing / adding pictures (before: only when you pressed Cancel), removed when posted.
+  - Expand button gone from the phone reader.
+  - OPEN: Activity tab "didn't update ... same as desktop just mobile pushed" — asked what she wants; Read card blog icon vs profile picture; inbox "See all" -> Latest.
+- Dec 17 07:38-07:43 batch (her answers):
+  - Activity tab = the computer's activity page 1:1 (blue "activity everyone's lately" bar with home / my page / write one, newest / most comments / mine, a card per blog entry with picture, name, where they live, online dot, Last Entry + N friends, Send Message / Add to friends or My page / New entry, photo, title, mood, whole entry, N comments that open the comment thread right in the card with Add a comment, profile comments in between). Old phone-only list + "Write a new blog entry" box gone. Tested all 3 tabs + posting a comment.
+  - Read inbox: kept the name; See all now opens the whole inbox (with Back), not Latest.
+  - Archive Discussions = where people are talking now: articles with replies, newest reply first, "last reply 3h".
+  - Help (Settings ?) explains Online / Idle (automatic, not pickable) / Away / Do not disturb / Invisible + the offline sending rule.
+  - Notes: up to 10 photos (phone swipes through all; computer grid shows 4 with "+N").
+  - Notes: Keep or disappear — hourglass button in the post box: Keeps forever / 1 day / 1 week (same choices as articles); feed + Note page show "disappears in 24h". Saved with drafts.
+  - Offline: one of EACH while they're offline: 1 message (text/photo/file), 1 voice message (voice/video), 1 voicemail, 1 forward, each asks first. Note in chat lists what's left. (Before: 1 total, so Message after a voicemail got blocked.)
+  - Call No answer screen: Message / Voicemail (records a voice message labeled Voicemail, same as the computer's '(voicemail)') / Call again / Close.
+  - IM hold menu: the held message lifts out (its spot goes empty), closes in 0.12s, holding another one swaps instantly (old overlay was lingering 0.2s+). Tested with real touch holds.
+  - Blog icon on Read cards: kept (her "keep blog").
+- Dec 17 08:01-08:10 (her answers):
+  - Activity tab: PUT BACK the way it was (I rebuilt it as the computer page without asking — wrong). What she meant: same posts, but it didn't update live + no notifications. Now: Activity updates by itself (realtime on blog_posts, articles, blog_comments, blog_likes added to the publication) and refreshes when you come back to the app. Notifications for new blog entries + articles now go to friends too (before: only Read followers). Notes stay followers only. NOT live-tested (sandbox can't reach Supabase realtime).
+  - Calls: a notification "X is calling you" (notify_call RPC, friends only, skipped on DND). The ring is re-sent every 3s so if they open Away from the notification while it's ringing, it rings there. Repeats are ignored (no busy). Tested a callee opening Away 5s into the call: rings, answers, stays live.
+  - Found: the call waited forever on the TURN server request if it hung (ring never sent) — now gives up after 4s.
+  - Default ringtone for everyone = LG Ice Cream 2 "Secret" cut from her video (snd/ring.m4a, 0.6-30.4s, outro cut). Phone + computer. Your own pick still wins; computer now uses your phone pick too.
+  - Opening the site played the ringtone (iPhone ignored muted on the unlock trick) — now it unlocks with a silent blip.
+  - Draft photo bug: the pop-up reader is reused and kept showing the last thing opened (her deleted article draft's photo) until the note loaded. Now it's wiped first.
+  - Keyboard after sending: refocuses the box right in the tap (couldn't reproduce in Chrome; iPhone check needed).
+  - Board info: maker's picture always shows (was only with an about/rules), + "messages disappear after 24 hours unless pinned" like the computer.
+- Dec 17 16:43: pinned pictures in board info > Pins open full screen (tested real tap, viewer on top).
+- Dec 17 16:44: Note page was gray (her article reading background colour from Settings) with a white header + white shadowed back button — not like her Substack refs. Now the Note page uses the normal app look: white, or dark when the app is dark (like the Read feed), back button a filled circle like Substack's. Articles keep the reading colour.
+- Dec 17 18:06: she reminded: Light/Dark didn't work + people can pick their own (Settings > Text > Read background, built 00:09). Undid my 16:44 "notes ignore the reading colour". Cause: the boards' Text & Background colour was painted over the reader with !important, so Light / Dark / your own colour in Read background never showed (own colour never painted the reader at all). Now Read background decides the article AND note pages: Match = like before, Light = white, Dark = dark, own = that colour (text flips light on dark colours), top bar matches. Checked all 4 + app-dark-with-Light.
+- Dec 19: she ok'd merging: removed the extra "Read background" (Match/Light/Dark/own) I added on Dec 17 00:09 without checking — Settings > Text > Text & Background already had Background with a Match swatch. Now that's the only one: Match = follows Appearance (white / dark), a colour = that colour on boards + article/note pages. Old Read background pick is cleared from settings on load. Checked Match light, Match dark, gray, pink, dark purple.
+- Dec 19 11:11: weather card — she sent Apple's Weather widget opening/closing as the reference ("never fixed"). Rebuilt like Apple: the big card grows out of the small one and shrinks back into it with everything inside scaled evenly (no squish, no cut-off), fades into the small one at the end; the home screen blurs + dims behind it. While moving it uses a plain see-through colour instead of the blur (Safari kept the blurred card painted half-open), still hard-hidden whenever it's not fully open. 10 tap scenarios ok, frames compared with her recording.
+- Dec 19 11:17: weather card opened gray then turned purple after a sec (the plain colour while moving, then the blur kicking in). Now the card has no blur of its own; the blurred, dimmed background behind it gives the frosted purple look from the first frame, so nothing switches.
+- Dec 19 11:22-11:26 batch:
+  - Weather close now like Apple's (her recording at 30fps): card shrinks evenly AND gets cut to the small card's height so it lands exactly on it, corners shrinking to match; the small one shows through as the card fades; THEN the blur behind lets go. Open is the same in reverse. 10 tap scenarios ok.
+  - Pin "where's my pin": lounge pin points to pins/41048657...jpg but that file is NOT in storage anymore (only 2 old pins/ files exist) — can't bring it back; couldn't find what deleted it. Pin row now says "picture's gone" instead of being blank.
+  - Read was a black screen for a while on first tap: Read now loads in the background ~3.5s after Away opens (tested: cards already there 250ms after tapping Read).
+  - PDF save of an article: printed the gray reading colour + a full-page picture. Now prints plain white, pictures max ~9cm, no buttons; the phone app around it isn't printed. Checked the PDF output.
+  - Photo picker menu (Photo Library / Take Photo / Choose Files) popped up in odd spots — iPhone puts it next to the hidden file input, which sat in corners. Now the input moves to where you tapped right before opening (all pickers, app + Read). The menu itself is iPhone's; the camera button already goes straight to the camera.
+
+## Dec 19 (11:35–11:39)
+- [x] Board + chat send keeps keyboard up (tap never takes focus from the box; board box clears right away, text comes back if send fails)
+- [x] Photo picker anchors to the full tapped button (not a 2px dot) so iPhone's menu grows from the button
+- [ ] Mail on phone (synced with desktop, custom colors/look like desktop) — asked where it goes
+- [ ] Horoscope on phone — asked where it goes
+- [ ] Habit tracker: tap a day on calendar to mark habits like desktop
+- [ ] "row thing like MacBook when u open the rest of apps" — asked what she means
+- [ ] Desktop downloadable app question — answered
+- [ ] Gray in articles: still not found (her Text & Background is white/maroon)
+- [x] PDF gray: menu dim layer was printing over the page — print waits for it to close, layer hidden in print
+- [x] Launchpad on phone (grid button next to the gear on Home) — blur, Search, icon grid, page dot
+- [x] Horoscope on phone = her Co-Star mobile screenshot copied (CO — STAR bar, TODAY, grayscale circle pic, YOUR DAY AT A GLANCE, serif quote, Do/Don't, white DIVE DEEPER). Added a back arrow; left off Co-Star's bottom tabs — ask what goes there
+- [x] Birthday didn't sync to phone horoscope (phone never loaded it) — now loads it from her profile
+- [ ] 知恵袋 (Naver Knowledge iN) on phone
+- [x] Mail on phone = iPhone Mail (iOS 26) copy: Inbox w/ Friends/Requests/Updates/All Mail pills, rows, swipe More/Flag/Trash + swipe right read/unread, Select (Mark/Move/Trash), filter unread, search, Mailboxes (Inbox, Flagged, Away: Sent/Archive/Work/Private/Trash), message view w/ thread, Reply sheet (Reply/Reply All/Forward/Trash, Flag, Mark Unread, Move, Archive), Move sheet, compose sheet (To picker from friends, subject, body, picture), friend-request Accept/Decline, Go to post/chat/board; same letters/mail_notes tables + desktop Mail colors (mm.prefs synced)
+- [x] Mail password step on phone (she said yes): same box as desktop (보안접속 ON, 아이디, 비밀번호 + arrow, 로그인 상태 유지, 아이디저장, Discord), checks the real password, "Log Out of Mail" in the ... menu
+- [ ] Voice channel on phone
+- [x] Phone calendar: tap a day → habit sheet (check habits + notes), same health_log data + same pink/tan/red marks as desktop
+- [ ] Desktop downloadable APPLICATION (zip) — she said yes; call it an application, not a site
+- [ ] Make sure everything syncs desktop<->phone, esp boards: desktop board msg shows on phone (test for real on her laptop)
+- [x] Launchpad button was drawn on top of the gear (class name clash with the login "?" button) — now sits next to it
+- [x] Tapping anything first pauses her music on iPhone — the ringtone unlock blip grabbed the audio; Away's sounds now mix with music (audio session ambient), only ringing/calls take over
+- [x] Text & Background changes didn't reach Read/articles until reload (they stay loaded in background) — now apply right away
+- [x] Horoscope icon blurry — asks Google for the 128px icon
+- [ ] Text & Background: doesn't say what it changes on the thing itself — proposed labels/preview, waiting for her ok
+- Auto sign-off on phone: she said no, phone stays signed in (desktop keeps its Auto sign-off setting)
+
+## Dec 19 16:27–16:36 (her iPhone Mail recording)
+- [x] Mail sign-in: her pink reference copied (pink page, round person picture, white email box, password box + pink arrow, "Sign in options" -> Email and password / Discord). Wrong password: "The password is incorrect. Try again." Stays signed in until Log Out of Mail
+- [x] Open Chat / Go to Board from a mail -> Back comes back to Mail (Go to Post opens over Mail)
+- [x] Blog "Write a new entry": emotes show as the picture in the box (saved as :name: like desktop)
+- [x] Mail threads like iPhone: "N Messages" title, back button shows unread count, older messages collapsed (tap to open), See More + reply arrow
+- [x] Emotes show as pictures in mail; voice messages play (or "expired"); "(voicemail)" shows as Voicemail; missing pictures hide instead of a gray box
+- [x] ... button = iPhone popover: Categories / List View, About Categories, Show Contact Photos, Fonts & Colors, Check for New Mail, Log Out of Mail
+- [x] Category info cards (Requests / Updates / See All Messages tip — that tip is the same setting as desktop's)
+- [x] Compose: + next to To: opens Contacts ("Choose a contact to mail"): Contacts = friends, then Others = everyone else on Away (with a line saying so); typing To: suggests friends then Others
+- [x] Move sheet: Back / Away / X header like iPhone
+- Not copied: Remind Me, Junk, Categorize Sender, Mute, Notify Me, Block, VIP, "Sent from my iPhone"
+
+## Dec 19 16:41–16:46 (blog + reports)
+- [x] Blog About (phone): birthday (Month Day · N days away), sign with the desktop's pixel zodiac (tap your own -> Horoscope), listening to (live song or profile song)
+- [x] Blog Page look background on phone: was already there (pattern/wallpaper) — I was wrong earlier
+- [x] Mail colors desktop<->phone: already synced (mm.prefs)
+- [x] Reports everywhere: new report_item RPC (reports.src/quote/ref/handled_at, up to 15 a day, once per item; thumbs down still once a day)
+  - phone: Mail "Report Message", IM/board hold -> Report (now quotes + reason, no more 1-a-day limit), profile ... -> Report, blog posts "Report", comments "report"
+  - desktop: IM right-click Report, board message menu Report (app), Mail right-click "Report Message…", blog posts/comments Report, thumbs-down form "Report instead"
+  - Logs: report row says where (in Mail/IM/board/post/comment/profile), "> quote", their reason, "Mail <reporter>" (opens desktop Mail compose to them with the report quoted), "Mark done" (greys it out)
+- [x] Blog posts on phone (she said mhm): no dashed lines or gray date bars; small date · time above the title; one row: Kudos pill, the 5 reactions, "N comments", and ••• with Delete (yours) or Report
+- [x] No edit links on the blog itself; About/BYF/Likes are edited in Edit Profile (blog bio in Edit Profile > Blog view)
+
+## Dec 20
+- Phone blog restyled in the Joe (Pinterest fb layout) style: About / Your links / Activity are rounded gray cards with small gray titles, icon rows (pin, cake, sign, headphones, friends, link, boards), no box headers or dotted lines. Activity kept (friends row + status pill; DND now says Do not disturb, not Online Now). Posts are one rounded card each: date, title, mood, photo, small reactions, then a Kudos | Comment | ••• bar. Composer and "This is your page" match. Nothing removed.
+- Desktop: fixed "press to start" doing nothing. A stray word left in the page code by the reports change (Dec 19) stopped the rest of the desktop code from running (also why the logo box was empty and it said Version 1.0).
+- Desktop board: pins that are just a photo (made on the phone) now show the photo in the board panel, not only the name.
+- Desktop profile cards (board panel, popup, full window): text color now works when the profile colors go dark to light (monica) or are mid gray (kimchi): bottom color blends toward the top color, darker text on mid tones, Likes labels readable.
+- Desktop buddy list: removed the plain browser tooltip on the song line so only the song card pops up.

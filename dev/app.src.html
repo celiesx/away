@@ -2020,6 +2020,7 @@ function openMenu(x, y, m, touch) {
   if (isRoom(S.conv) && (m.text || (m.image && !isFile(m)))) items.push(['Pin', () => pinMsg(m)]);
   if (m.text) items.push(['Copy text', () => { try { navigator.clipboard.writeText(m.text); } catch {} }]);
   if (m.uid === S.uid || (isStaff() && isRoom(S.conv))) items.push(['Delete', () => delMsg(m)]);
+  if (m.uid && m.uid !== S.uid) items.push(['Report', () => { const o = { what: 'this message', uid: m.uid, who: (profileOf(m.uid) || {}).sn || '', quote: m.text || '(picture)', src: isRoom(S.conv) ? 'board' : 'im', ref: (isRoom(S.conv) ? 'board:' : 'im:') + m.id }; try { if (parent && parent !== window && parent.dReport) { parent.dReport(o); return; } } catch {} const why = prompt('Report this message? Only mods and the admin see reports. What happened? (optional)', ''); if (why === null) return; sb.rpc('report_item', { p_target: o.uid, p_src: o.src, p_quote: o.quote, p_reason: clamp(why, 200), p_ref: o.ref }).then(({ error }) => say(error ? (/already/.test(error.message || '') ? 'You already reported this.' : modErr(error)) : 'Report sent. Only mods and the admin see it.')); }]);
   const quick = h('div', { class: 'qrow' }, QUICK.map(e => h('button', { type: 'button', 'aria-label': 'React ' + e, onclick: () => { closeMenu(); toggleReact(m, e); } }, e)),
     h('button', { type: 'button', 'aria-label': 'More reactions', onclick: () => { closeMenu(); openPicker(x, y, e => toggleReact(m, e)); } }, '+'));
   menuEl = h('div', { class: 'msgmenu', role: 'menu' }, quick, items.map(([l, f]) => h('button', { type: 'button', role: 'menuitem', onclick: () => { closeMenu(); f(); } }, l)));
@@ -2875,6 +2876,7 @@ async function setAway() {
   const p = mine(); if (!p) return;
   const sv = $('stSel').value, was = S.prevSv || (p.awayOn ? 'away' : 'on'); S.prevSv = sv; if (sv !== was) { const lines = { away: 'You went to sleep' + ($('awayIn').value.trim() ? ': ' + clamp($('awayIn').value.trim(), 80) : '.'), on: was === 'away' ? 'You woke up.' : 'You are available.', dnd: 'Do not disturb is on.', invis: 'You are invisible now.' }; S.sys.push({ ts: Date.now(), text: lines[sv] }); if (S.sys.length > 40) S.sys.shift(); renderLog(); }
   S.dnd = sv === 'dnd'; LS.set('am.dnd', S.dnd ? '1' : ''); S.invis = sv === 'invis'; LS.set('am.invis', S.invis ? '1' : ''); S.lastTracked = ''; trackMe();
+  sb.from('profiles').update({ dnd: S.dnd }).eq('id', S.uid).then(() => {}, () => {});
   const on = sv === 'away', msg = clamp($('awayIn').value.trim(), 80);
   if (on === p.awayOn && msg === p.away) return;
   const { error } = await sb.from('profiles').update({ away_on: on, away: msg }).eq('id', S.uid);
@@ -3211,6 +3213,7 @@ function callInit() {
   callMine = sb.channel('am-call-' + S.uid, { config: { broadcast: { self: false } } });
   const on = (ev, fn) => callMine.on('broadcast', { event: ev }, ({ payload: p }) => { if (p && p.to === S.uid) fire(fn(p)); });
   on('ring', async p => {
+    CALL.seen = CALL.seen || new Set(); if (CALL.seen.has(p.id)) return; CALL.seen.add(p.id);
     const who = profileOf(p.from); if (!who) return;
     if (CALL.st !== 'idle') { callSend(p.from, 'busy', { id: p.id }); return; }
     if (S.dnd) { callSend(p.from, 'decline', { id: p.id, dnd: 1 }); callMissed(p.from, p.why); return; }
@@ -3245,6 +3248,9 @@ async function callStart(to, why) {
   if (!(await callMic())) { callEnd(false, 'nomic'); return false; }
   const me = mine(); callSend(to, 'ring', { why: CALL.why, sn: me ? me.sn : '' });
   callTone(true, true);
+  /* their phone gets a notification, and the ring goes out again every 3s so it still reaches them if they open Away from it */
+  try { sb.rpc('notify_call', { p_to: to }).then(() => {}, () => {}); } catch {}
+  { const id0 = CALL.id; clearInterval(CALL.rr); CALL.rr = setInterval(() => { if (CALL.st !== 'calling' || CALL.id !== id0) { clearInterval(CALL.rr); return; } callSend(to, 'ring', { why: CALL.why, sn: me ? me.sn : '' }); }, 3000); }
   CALL.to = setTimeout(() => { if (CALL.st === 'calling') { callSend(CALL.peer, 'cancel'); callEnd(false, 'noanswer'); } }, 15000);
   return true;
 }
@@ -3258,6 +3264,7 @@ function callDecline() { if (CALL.st !== 'ringing') return; callSend(CALL.peer, 
 function callHang() { if (CALL.st === 'idle') return; callSend(CALL.peer, CALL.st === 'calling' ? 'cancel' : 'hangup'); callEnd(false, 'ended'); }
 function callMute(m) { CALL.muted = m == null ? !CALL.muted : !!m; if (CALL.mic) CALL.mic.getAudioTracks().forEach(t => t.enabled = !CALL.muted); callEmit(); }
 function callEnd(send, why) {
+  clearInterval(CALL.rr);
   if (send && CALL.peer) callSend(CALL.peer, 'hangup');
   clearTimeout(CALL.to); callTone(false);
   try { CALL.pc && CALL.pc.close(); } catch {} try { CALL.mic && CALL.mic.getTracks().forEach(t => t.stop()); } catch {}
