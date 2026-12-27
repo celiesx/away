@@ -725,3 +725,9 @@
 - Desktop board: pins that are just a photo (made on the phone) now show the photo in the board panel, not only the name.
 - Desktop profile cards (board panel, popup, full window): text color now works when the profile colors go dark to light (monica) or are mid gray (kimchi): bottom color blends toward the top color, darker text on mid tones, Likes labels readable.
 - Desktop buddy list: removed the plain browser tooltip on the song line so only the song card pops up.
+
+## Dec 27 round (her 13:33-13:38)
+- Weather location: before, it asked the phone once; if that didn't come back it used her profile place ("California, USA" is only a state, skipped), then a built-in Sacramento, and kept that Sacramento for 6 hours without asking again. Now it asks the phone every time (a fix up to 10 min old is fine), names the place from the spot (BigDataCloud), and if the phone won't say it uses the connection's rough area, then the profile city, Sacramento last. Only real phone fixes are kept (15 min). Also refreshes when you come back to the page after 15 min.
+- Weather close: main already had an Apple-style close (Dec 19, scale into the tile + height cut + fade). Her recording shows the iPhone keeps the whole app as a little full screen while it shrinks and only folds to the widget's height at the very end; ours shrank height and size together, so the bottom was cut from the first frame. Height/corners now fold late (cubic-bezier .75,0,.35,1), size still eases out.
+- Phone blog Photos tab: tapping a picture now opens it big (like desk viewPic) and closing leaves you on Photos where you were. Before, it jumped to About at that post.
+- ?dbg=1 on the phone puts the first script error in the tab title (checking aid, invisible otherwise).

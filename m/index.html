@@ -3496,7 +3496,8 @@ function bgWire(box){const u=BG.u,n=(BG.p||{}).sn||'someone';box.querySelectorAl
 async function bgPhotos(){const box=document.querySelector('#bgL .fbph'),u=BG.u;if(!box||!u)return;let rows=null;try{const r=await sb.from('blog_posts').select('id,image,title,created_at').eq('uid',u).not('image','is',null).order('created_at',{ascending:false}).limit(60);rows=r.data}catch(e){}
  if(!box.isConnected||BG.u!==u)return;const pics=(rows||[]).filter(x=>x&&x.image);if(!pics.length){box.innerHTML='<small class="non">'+esc((BG.p||{}).sn||'they')+' hasn\'t posted any pictures yet</small>';return}
  box.innerHTML='<div class="fbgrid">'+pics.map(x=>'<a data-id="'+x.id+'" data-pic="'+esc(x.image)+'"></a>').join('')+'</div>';pcPics(box);
- box.querySelectorAll('.fbgrid a').forEach(a=>a.onclick=async()=>{BG.tab='about';BG.go=a.dataset.id;bgDraw();await blogFill()})}
+ /* Dec 27: a tap opens the picture big, like the desk's Photos tab (viewPic); closing it leaves you on Photos where you were. It used to jump to About at that post */
+ box.querySelectorAll('.fbgrid a').forEach(a=>a.onclick=()=>picView(a.dataset.pic))}
 function bgEdit(f){const box=document.querySelector('#bgL .fbtxt[data-f="'+f+'"]');if(!box||box._ed||BG.u!==ME.id)return;box._ed=1;const p=BG.p||{},TH=(p.theme&&typeof p.theme==='object')?p.theme:{},LK=bgLikes(TH);
  const cur=f==='bio'?String(p.bio||''):f==='byf'?String(TH.byf||''):f==='likes'?String(LK.other||''):String(LK[f.slice(5)]||'');
  const html0=box.innerHTML;box.innerHTML='<textarea class="fbta" maxlength="400" placeholder="'+(f==='bio'?'a bit about you':f==='byf'?'before you follow…':f==='likes'?'anything else':'a few '+f.slice(5))+'"></textarea><div class="fbeb"><button type="button" data-a="s">Save</button><button type="button" data-a="c">Cancel</button></div>';
